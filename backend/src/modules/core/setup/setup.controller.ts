@@ -8,7 +8,7 @@ import { CreateOwnerDto } from './dto/create-owner.dto';
 
 const SETUP_MAX_ATTEMPTS = 5;
 
-// SETUP_TOKEN kommt aus clients/<slug>/.env (mylib env), mylib admin schickt ihn mit.
+// SETUP_TOKEN kommt aus der .env des Mandanten (tenants/<slug>/.env bzw. backend/.env).
 // Ohne Token in der Umgebung bleibt /setup zu. Hashen macht beide Seiten gleich lang für timingSafeEqual.
 const sha = (v: string) => createHash('sha256').update(v).digest();
 function setupTokenOk(given: string | undefined): boolean {

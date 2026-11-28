@@ -21,8 +21,8 @@ describe('RpsHandler (RPSLS)', () => {
 
     it('bereits gesetzte Wahl ist nicht überschreibbar', () => {
         const { newState } = h.applyMove(h.createInitialState(I, T), { choice: 'rock' }, 'initiator');
-        expect(() => h.applyMove(newState, { choice: 'paper' }, 'initiator')).toThrow(BadRequestException);
-        expect(() => h.applyMove(newState, { choice: 'paper' }, 'target')).not.toThrow();
+        expect(() => h.applyMove(newState as any, { choice: 'paper' }, 'initiator')).toThrow(BadRequestException);
+        expect(() => h.applyMove(newState as any, { choice: 'paper' }, 'target')).not.toThrow();
     });
 
     it('not finished until both chose', () => {

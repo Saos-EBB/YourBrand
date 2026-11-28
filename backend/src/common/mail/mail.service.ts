@@ -25,11 +25,11 @@ export class MailService {
     // Registrierung mit bereits bekannter Adresse: Hinweis statt 409, damit nicht erkennbar ist, ob ein Konto existiert
     async sendAccountExistsEmail(to: string) {
         await this.resend.emails.send({
-            from: mailFrom(),
+            from: 'onboarding@resend.dev',
             to,
-            subject: `Registrierung – ${brand()}`,
+            subject: `Registrierung – Paarship`,
             html: `
-        <h2>Du hast dich schon bei ${brand()} registriert</h2>
+        <h2>Du hast dich schon bei Paarship registriert</h2>
         <p>Für diese E-Mail-Adresse gibt es bereits ein Konto. Du kannst dich einfach anmelden, bei vergessenem Passwort nutzt du „Passwort vergessen“.</p>
         <p>Warst du das nicht, kannst du diese Mail ignorieren.</p>
       `,

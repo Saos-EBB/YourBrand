@@ -92,6 +92,8 @@ SEED_RESET=true
 
 COOKIE_SAMESITE=lax
 NODE_ENV=development
+# Demo braucht /beef/dev/quick-fight; nie in Produktion
+ENABLE_DEV_ROUTES=true
 DEMO_MEDIA_PATH=
 TENANT=default
 EOF
