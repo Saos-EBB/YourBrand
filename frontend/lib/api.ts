@@ -33,6 +33,12 @@ async function tryRefresh(): Promise<boolean> {
   return refreshPromise
 }
 
+// Nach dem Neuladen ist das Access-Token weg (nur im Speicher): einmal ueber das Refresh-Cookie holen.
+// false = nicht angemeldet.
+export async function ensureSession(): Promise<boolean> {
+  return useAuthStore.getState().accessToken ? true : tryRefresh()
+}
+
 interface FetchApiOptions extends RequestInit {
   rawBody?: boolean
 }

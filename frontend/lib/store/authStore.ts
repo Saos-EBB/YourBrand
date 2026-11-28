@@ -54,7 +54,11 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: 'xxx-auth',
-      partialize: (state) => ({ accessToken: state.accessToken, user: state.user }),
+      // Access-Token nur im Speicher (kein Auslesen per XSS aus localStorage). Nach dem Neuladen
+      // holt lib/api.ts ein neues ueber /auth/refresh (httpOnly-Cookie), siehe ensureSession.
+      partialize: (state) => ({ user: state.user }),
+      // Alte Eintraege mit gespeichertem Token nicht wieder einlesen
+      merge: (persisted, current) => ({ ...current, user: (persisted as Partial<AuthState> | undefined)?.user ?? null }),
     }
   )
 )

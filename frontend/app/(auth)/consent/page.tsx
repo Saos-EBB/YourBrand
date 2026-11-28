@@ -28,7 +28,6 @@ interface AgbVersion {
 
 export default function ConsentPage() {
   const router = useRouter()
-  const { accessToken } = useAuthStore()
   const { t } = useTranslation()
 
   const [versions, setVersions] = useState<AgbVersion[]>([])
@@ -64,7 +63,8 @@ export default function ConsentPage() {
           consents: versions.map((v) => ({ agb_version_id: v.id, accepted: true })),
         }),
       })
-      const role = getJwtRole(accessToken)
+      // Token frisch lesen: nach dem Neuladen setzt es erst der Refresh in fetchApi
+      const role = getJwtRole(useAuthStore.getState().accessToken)
       router.push(role === 'admin' || role === 'owner' ? '/dashboard' : '/onboarding')
     } catch (err) {
       setError(err instanceof Error ? err.message : t.consent.errorSave)

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { fetchApi } from '@/lib/api'
+import { ensureSession, fetchApi } from '@/lib/api'
 import { useAuthStore, type User } from '@/lib/store/authStore'
 import { useAccessibilityStore } from '@/lib/store/accessibilityStore'
 import { initProfanityFilter } from '@/lib/profanity'
@@ -19,7 +19,9 @@ export function useBootstrap() {
 
     const { setUser, setBanned } = useAuthStore.getState()
 
-    fetchApi<User>('/profile/me')
+    // Token erst ueber das Refresh-Cookie holen (nach dem Neuladen nicht mehr im Speicher)
+    ensureSession()
+      .then(() => fetchApi<User>('/profile/me'))
       .then((user) => {
         setUser(user)
         if (user.is_banned === true) {

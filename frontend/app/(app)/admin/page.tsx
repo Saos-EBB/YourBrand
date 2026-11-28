@@ -8,7 +8,7 @@ import {
   AlertCircle, BookOpen, Check, Coins, Crown, FileText,
   Image as ImageIcon, Inbox, Shield, ShoppingBag, Swords, Users, Zap,
 } from 'lucide-react'
-import { fetchApi } from '@/lib/api'
+import { ensureSession, fetchApi } from '@/lib/api'
 import { useAuthStore } from '@/lib/store/authStore'
 import { useHiddenStore } from '@/lib/store/hiddenStore'
 import BanModal from '@/components/ui/BanModal'
@@ -67,13 +67,9 @@ export default function AdminPage() {
   const [usersBanMap, setUsersBanMap] = useState<Record<string, { is_banned: boolean; ban_reason: string | null }>>({})
   const [pendingBeefsCount, setPendingBeefsCount] = useState(0)
 
+  // Rolle steht erst fest, wenn das Token da ist (nach dem Neuladen ueber /auth/refresh)
   useEffect(() => {
-    if (useAuthStore.persist.hasHydrated()) {
-      setHydrated(true)
-    } else {
-      const unsub = useAuthStore.persist.onFinishHydration(() => setHydrated(true))
-      return unsub
-    }
+    ensureSession().finally(() => setHydrated(true))
   }, [])
 
   const role = getJwtRole(accessToken)
