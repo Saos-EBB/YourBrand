@@ -1,5 +1,6 @@
 import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
 import { AuthService } from './auth.service';
+import { comparePassword } from '../../../common/bcrypt/bcrypt-pool.helper';
 
 jest.mock('../../../common/bcrypt/bcrypt-pool.helper', () => ({
     comparePassword: jest.fn().mockResolvedValue(true),
@@ -54,5 +55,25 @@ describe('AuthService – Refresh-Rotation und Bestätigung', () => {
         await expect(service.login({ identifier: 'a@b.de', password: 'pw' } as any)).rejects.toThrow(ForbiddenException);
         expect(mail.sendVerificationEmail).toHaveBeenCalledWith('a@b.de', expect.any(String));
         expect(tokens.save).not.toHaveBeenCalled();
+    });
+
+    it('Konto löschen: falsches Passwort → 401, nichts gelöscht', async () => {
+        users.findOne.mockResolvedValue({ id: 'u1', role: 'user', password_hash: 'h', deleted_at: null });
+        (comparePassword as jest.Mock).mockResolvedValueOnce(false);
+        await expect(service.deleteAccount('u1', 'falsch')).rejects.toThrow(UnauthorizedException);
+        expect(users.save).not.toHaveBeenCalled();
+    });
+
+    it('Konto löschen: Owner → 403', async () => {
+        users.findOne.mockResolvedValue({ id: 'u1', role: 'owner', password_hash: 'h', deleted_at: null });
+        await expect(service.deleteAccount('u1', 'pw')).rejects.toThrow(ForbiddenException);
+        expect(users.save).not.toHaveBeenCalled();
+    });
+
+    it('Konto löschen: richtiges Passwort → gelöscht', async () => {
+        users.findOne.mockResolvedValue({ id: 'u1', role: 'user', password_hash: 'h', deleted_at: null });
+        tokens.update.mockResolvedValue(undefined);
+        await service.deleteAccount('u1', 'pw');
+        expect(users.save).toHaveBeenCalledWith(expect.objectContaining({ deleted_at: expect.any(Date) }));
     });
 });

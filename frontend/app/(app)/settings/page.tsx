@@ -244,6 +244,7 @@ export default function SettingsPage() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [deleteError, setDeleteError]           = useState<string | null>(null)
   const [deleteLoading, setDeleteLoading]       = useState(false)
+  const [deletePassword, setDeletePassword]     = useState('')
   const deleteDialogRef = useRef<HTMLDivElement>(null)
 
   const [subDetail, setSubDetail]         = useState<SubDetail | null>(null)
@@ -350,13 +351,18 @@ export default function SettingsPage() {
   function closeDeleteDialog() {
     setDeleteDialogOpen(false)
     setDeleteError(null)
+    setDeletePassword('')
   }
 
   async function handleDeleteAccount() {
     setDeleteLoading(true)
     setDeleteError(null)
     try {
-      await fetchApi('/auth/account', { method: 'DELETE' })
+      // Backend verlangt das aktuelle Passwort, ein Access-Token allein loescht kein Konto
+      await fetchApi('/auth/account', {
+        method: 'DELETE',
+        body: JSON.stringify({ current_password: deletePassword }),
+      })
       useAuthStore.getState().logout()
       router.replace('/login')
     } catch (err) {
@@ -1362,6 +1368,18 @@ export default function SettingsPage() {
                 </li>
               </ul>
 
+              <div className="space-y-1.5 mb-4">
+                <label htmlFor="delete-password" className="text-sm font-medium text-on-surface">{t.settings.currentPassword}</label>
+                <input
+                  id="delete-password"
+                  type="password"
+                  value={deletePassword}
+                  onChange={(e) => setDeletePassword(e.target.value)}
+                  autoComplete="current-password"
+                  className="w-full px-3 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface text-sm focus:outline-none focus:border-primary-fixed-dim transition-colors min-h-[44px]"
+                />
+              </div>
+
               {deleteError && (
                 <p role="alert" className="text-sm text-error mb-4 flex items-center gap-1.5">
                   <AlertCircle className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
@@ -1378,7 +1396,7 @@ export default function SettingsPage() {
                 </button>
                 <button
                   onClick={handleDeleteAccount}
-                  disabled={deleteLoading}
+                  disabled={deleteLoading || !deletePassword}
                   className="flex-1 py-3 rounded-full bg-error text-on-error text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 min-h-[44px]"
                 >
                   {deleteLoading && (

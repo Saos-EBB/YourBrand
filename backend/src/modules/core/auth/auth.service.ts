@@ -8,7 +8,7 @@ import { hashPassword, comparePassword, needsRehash, BCRYPT_ROUNDS } from '../..
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { ConsentItemDto } from './dto/consent.dto';
-import { User } from './entities/user.entity';
+import { User, UserRole } from './entities/user.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
 import { Profile } from '../profile/entities/profile.entity';
 import { AgbVersion } from '../profile/entities/agb-version.entity';
@@ -357,10 +357,16 @@ export class AuthService {
         return this.agbVersionRepository.find({ where: { is_current: true } });
     }
 
-    async deleteAccount(userId: string): Promise<{ message: string }> {
+    async deleteAccount(userId: string, currentPassword?: string): Promise<{ message: string }> {
         const user = await this.userRepository.findOne({ where: { id: userId } });
         if (!user) throw new NotFoundException('User nicht gefunden');
         if (user.deleted_at) throw new BadRequestException('Account bereits gelöscht');
+        // Geloeschter Owner zaehlt weiter fuer setupComplete und blockiert per one_owner-Index einen neuen
+        if (user.role === UserRole.OWNER) throw new ForbiddenException('Owner-Konto kann nicht gelöscht werden');
+        // Ein gestohlenes Access-Token allein reicht nicht; nur Konten ohne Passwort (Google) ohne Pruefung
+        if (user.password_hash && !(await comparePassword(currentPassword ?? '', user.password_hash))) {
+            throw new UnauthorizedException('Passwort ist falsch');
+        }
         user.deleted_at = new Date();
         await this.revokeAllRefreshTokens(userId);
         await this.userRepository.save(user);

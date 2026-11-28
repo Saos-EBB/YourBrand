@@ -11,6 +11,7 @@ import { ResetPasswordDto } from './dto/reset-password.dto';
 import { ConsentDto } from './dto/consent.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { ChangeEmailDto } from './dto/change-email.dto';
+import { DeleteAccountDto } from './dto/delete-account.dto';
 import { isLoadtestRequest } from '../../../common/loadtest/loadtest-key';
 
 // Lokal liegen Frontend und Backend auf derselben Site (localhost:3001 /
@@ -142,8 +143,8 @@ export class AuthController {
     @Delete('account')
     @UseGuards(JwtGuard)
     @HttpCode(HttpStatus.OK)
-    async deleteAccount(@Req() req: any, @Res({ passthrough: true }) res: Response) {
-        const result = await this.authService.deleteAccount(req.user.sub);
+    async deleteAccount(@Req() req: any, @Body() dto: DeleteAccountDto, @Res({ passthrough: true }) res: Response) {
+        const result = await this.authService.deleteAccount(req.user.sub, dto.current_password);
         res.clearCookie('refreshToken', CLEAR_COOKIE_OPTIONS);
         return result;
     }
