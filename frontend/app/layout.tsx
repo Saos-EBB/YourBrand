@@ -4,6 +4,7 @@ import {
   Big_Shoulders, Barlow, JetBrains_Mono,
 } from "next/font/google";
 import Script from "next/script";
+import { headers } from "next/headers";
 import "./globals.css";
 import { ThemeInitializer } from "@/components/ThemeInitializer";
 import { HiddenInitializer } from "@/components/HiddenInitializer";
@@ -48,6 +49,8 @@ export default async function RootLayout({
 }>) {
   // Mandanten-Config (GET /api/v1/tenant) — Branding, Theme, Sprache, Module.
   const tenant = await getTenant();
+  // Nonce aus proxy.ts (CSP), sonst blockiert der Browser das Theme-Skript
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const tokensCss = themeTokensCss(tenant.theme);
   const { layout } = tenant.theme;
   // Nur "dark" | "light" (Backend-validiert) — sicher im Inline-Script.
@@ -69,7 +72,7 @@ export default async function RootLayout({
       {/* Ternary statt &&: ein leerer String waere ein Textknoten im <head> -> Hydration-Fehler */}
       <head>{tokensCss ? <style id="tenant-theme">{tokensCss}</style> : null}</head>
       <body className={`bg-background min-h-screen font-sans text-on-surface`}>
-        <Script id="theme-init" strategy="beforeInteractive">{`(function(){try{var t=localStorage.getItem('xxx-theme');var st=t?JSON.parse(t).state:null;var theme=st?st.theme:null;document.documentElement.classList.add((theme||'${defaultTheme}')==='light'?'light':'dark');if(st&&st.classicPalette)document.documentElement.classList.add('palette-classic');}catch(e){document.documentElement.classList.add('${defaultTheme}');}})();`}</Script>
+        <Script id="theme-init" strategy="beforeInteractive" nonce={nonce}>{`(function(){try{var t=localStorage.getItem('xxx-theme');var st=t?JSON.parse(t).state:null;var theme=st?st.theme:null;document.documentElement.classList.add((theme||'${defaultTheme}')==='light'?'light':'dark');if(st&&st.classicPalette)document.documentElement.classList.add('palette-classic');}catch(e){document.documentElement.classList.add('${defaultTheme}');}})();`}</Script>
         <TenantProvider config={tenant}>
           <DemoBanner />
           <ThemeInitializer />
