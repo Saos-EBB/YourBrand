@@ -20,7 +20,7 @@ interface PublicProfile {
   id: string
   userId: string
   nickname: string
-  birthdate: string | null
+  age: number | null
   bio: string | null
   city: string | null
   gender: string | null
@@ -64,10 +64,6 @@ function getJwtRole(token: string | null): string | null {
   } catch {
     return null
   }
-}
-
-function calcAge(birthdate: string): number {
-  return Math.floor((Date.now() - new Date(birthdate).getTime()) / (365.25 * 24 * 60 * 60 * 1000))
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -252,8 +248,8 @@ export default function PublicProfilePage() {
             {/* Nickname + age — bottom left */}
             <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm px-4 py-2 rounded-xl">
               <h1 className="text-2xl font-bold text-white leading-tight">{profile.nickname}</h1>
-              {profile.birthdate && (
-                <p className="text-sm text-white/70 mt-0.5">{calcAge(profile.birthdate)} {t.publicProfile.years}</p>
+              {profile.age != null && (
+                <p className="text-sm text-white/70 mt-0.5">{profile.age} {t.publicProfile.years}</p>
               )}
               {profile.publicId && (
                 <p className="text-xs text-white/50 mt-0.5 font-mono">#ID-{profile.publicId}</p>

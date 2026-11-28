@@ -13,7 +13,7 @@ export function BoardNote({ post, href }: { post: BoardPost; href?: string }) {
   const meta = [
     kindLabel(t.board, post.kind),
     post.street,
-    post.distance_m != null ? formatDistance(t.board, post.distance_m) : null,
+    post.distance != null ? t.board.distanceKm.replace('{km}', post.distance) : null,
   ].filter(Boolean).join(' · ')
 
   const note = (
@@ -68,8 +68,3 @@ export function rangeLabel(t: BoardText, range: BoardRange | 'public'): string {
   }[range]
 }
 
-export function formatDistance(t: BoardText, meters: number): string {
-  return meters < 1000
-    ? t.distanceM.replace('{m}', String(Math.max(10, Math.round(meters / 10) * 10)))
-    : t.distanceKm.replace('{km}', (meters / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 }))
-}

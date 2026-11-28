@@ -7,6 +7,7 @@ import {
     Get,
     HttpCode,
     Param,
+    ParseUUIDPipe,
     Patch,
     Post,
     Put,
@@ -24,6 +25,7 @@ import { ProfileService } from './profile.service';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { SearchProfileDto } from './dto/search-profile.dto';
 import { SubmitSensitiveDataDto } from './dto/submit-sensitive-data.dto';
+import { UpdateInterestFlagDto } from './dto/update-interest-flag.dto';
 import { ProfileView, PublicProfile } from './profile.types';
 
 const ALLOWED_AUDIO_TYPES = ['audio/mpeg', 'audio/ogg', 'audio/mp4', 'audio/wav', 'audio/webm'];
@@ -63,7 +65,7 @@ export class ProfileController {
 
     @Post('me/interests/:interestId')
     @UseGuards(JwtGuard)
-    addInterest(@Request() req: any, @Param('interestId') interestId: string) {
+    addInterest(@Request() req: any, @Param('interestId', ParseUUIDPipe) interestId: string) {
         return this.profileService.addInterest(req.user.sub, interestId);
     }
 
@@ -71,15 +73,15 @@ export class ProfileController {
     @UseGuards(JwtGuard)
     updateInterestFlag(
         @Request() req: any,
-        @Param('interestId') interestId: string,
-        @Body() body: { is_green: boolean },
+        @Param('interestId', ParseUUIDPipe) interestId: string,
+        @Body() body: UpdateInterestFlagDto,
     ) {
         return this.profileService.updateInterestFlag(req.user.sub, interestId, body.is_green);
     }
 
     @Delete('me/interests/:interestId')
     @UseGuards(JwtGuard)
-    removeInterest(@Request() req: any, @Param('interestId') interestId: string) {
+    removeInterest(@Request() req: any, @Param('interestId', ParseUUIDPipe) interestId: string) {
         return this.profileService.removeInterest(req.user.sub, interestId);
     }
 
@@ -159,25 +161,26 @@ export class ProfileController {
 
     @Post('me/block/:userId')
     @UseGuards(JwtGuard)
-    blockUser(@Request() req: any, @Param('userId') userId: string) {
+    blockUser(@Request() req: any, @Param('userId', ParseUUIDPipe) userId: string) {
         return this.profileService.blockUser(req.user.sub, userId);
     }
 
     @Delete('me/block/:userId')
     @UseGuards(JwtGuard)
-    unblockUser(@Request() req: any, @Param('userId') userId: string) {
+    unblockUser(@Request() req: any, @Param('userId', ParseUUIDPipe) userId: string) {
         return this.profileService.unblockUser(req.user.sub, userId);
     }
 
     @Get('user/:userId')
     @UseGuards(JwtGuard)
-    getProfileByUserId(@Param('userId') userId: string) {
-        return this.profileService.getProfileByUserId(userId);
+    getProfileByUserId(@Request() req: any, @Param('userId', ParseUUIDPipe) userId: string) {
+        return this.profileService.getProfileByUserId(userId, req.user.sub);
     }
 
     @Get(':nickname/interests')
-    getPublicProfileInterests(@Param('nickname') nickname: string) {
-        return this.profileService.getPublicProfileInterests(nickname);
+    @UseGuards(OptionalJwtGuard)
+    getPublicProfileInterests(@Request() req: any, @Param('nickname') nickname: string) {
+        return this.profileService.getPublicProfileInterests(nickname, req.user?.sub ?? null);
     }
 
     @Get(':nickname')

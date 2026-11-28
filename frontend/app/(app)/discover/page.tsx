@@ -24,7 +24,7 @@ interface SearchProfile {
   id: string
   user_id: string
   nickname: string
-  birthdate: string | null
+  age: number | null
   city: string | null
   bio: string | null
   photo_url: string | null
@@ -54,11 +54,6 @@ const DEFAULT_FILTERS = {
   max_age: '',
   online_only: false,
   connection_status: '',
-}
-
-function calcAge(birthdate: string | null | undefined): number | null {
-  if (!birthdate) return null
-  return Math.floor((Date.now() - new Date(birthdate).getTime()) / (365.25 * 24 * 60 * 60 * 1000))
 }
 
 function buildQuery(f: typeof DEFAULT_FILTERS): string {
@@ -133,7 +128,7 @@ function SearchProfileCard({
     }
   }
 
-  const age = calcAge(profile.birthdate)
+  const age = profile.age
 
   function renderAction() {
     const cs = conn.connectionStatus

@@ -16,7 +16,8 @@ export interface BoardPost {
   expires_at: string
   created_at: string
   author: { id: string; nickname: string; photo_url: string | null }
-  distance_m?: number | null
+  // Stufe vom Backend: '<5' | '<10' | '<25' | '<50' | '>50' (km)
+  distance?: string | null
   tears: number
   torn_by_me?: boolean
   mine?: boolean

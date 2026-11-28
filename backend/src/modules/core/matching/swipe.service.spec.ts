@@ -9,6 +9,7 @@ describe('SwipeService – Match-Pruefungen', () => {
     let matchRepo: { findOne: jest.Mock; create: jest.Mock; save: jest.Mock };
     let conversations: { getOrCreate: jest.Mock };
     let emit: jest.Mock;
+    let redisCount: string | null;
     let service: SwipeService;
 
     // Antworten auf dataSource.query nach SQL-Inhalt
@@ -26,11 +27,14 @@ describe('SwipeService – Match-Pruefungen', () => {
         matchRepo = { findOne: jest.fn().mockResolvedValue(null), create: jest.fn((x) => x), save: jest.fn() };
         conversations = { getOrCreate: jest.fn().mockResolvedValue({ id: 'c1' }) };
         emit = jest.fn();
+        redisCount = null;
+        const multi = { incr: jest.fn().mockReturnThis(), expire: jest.fn().mockReturnThis(), exec: jest.fn() };
+        const redis = { get: jest.fn(async () => redisCount), multi: () => multi, del: jest.fn() };
         service = new SwipeService(
             { findOne: jest.fn().mockResolvedValue({ id: 's1' }) } as any, matchRepo as any, conversations as any,
             { findOne: jest.fn().mockResolvedValue({ user_id: 'b' }) } as any,
             { findOne: jest.fn().mockResolvedValue(null) } as any,
-            { query } as any, {} as any, { emit } as any,
+            { query } as any, redis as any, { emit } as any,
         );
     });
 
@@ -59,5 +63,19 @@ describe('SwipeService – Match-Pruefungen', () => {
         answer(false, null);
         await expect(like()).resolves.toEqual({ matched: true, conversation_id: 'c1' });
         expect(matchRepo.save).toHaveBeenCalled();
+    });
+});
+
+// Zuruecksetzen loescht swipes-Zeilen, der Redis-Tageszaehler bleibt
+describe('SwipeService – Swipe-Limit', () => {
+    it('sperrt nach dem Limit auch, wenn die DB-Zeilen geloescht wurden', async () => {
+        const query = jest.fn(async (sql: string) => (sql.includes('FROM swipes') ? [{ count: 0 }] : []));
+        const redis = { get: jest.fn().mockResolvedValue('20') };
+        const service = new SwipeService(
+            {} as any, {} as any, {} as any, { findOne: jest.fn() } as any,
+            { findOne: jest.fn().mockResolvedValue(null) } as any,
+            { query } as any, redis as any, {} as any,
+        );
+        await expect(service.swipe('a', { target_user_id: 'b', action: 'skip' } as any)).rejects.toThrow('Swipe-Limit');
     });
 });

@@ -8,6 +8,8 @@ import { TypedEventBus, AppEvents } from '../../shared/events/app-events';
 import { CreateBoardPostDto } from './dto/create-board-post.dto';
 import { VISIBILITY_METERS } from './board.constants';
 import type { BoardKind, BoardRange, BoardVisibility } from './board.constants';
+import { distanceBucket, type DistanceBucket } from '../cities/distance-bucket';
+import { CONTACT_REQUESTS_PER_DAY } from '../chat/chat.service';
 
 export interface BoardPost {
     id: string;
@@ -19,7 +21,8 @@ export interface BoardPost {
     expires_at: string;
     created_at: string;
     author: { id: string; nickname: string; photo_url: string | null };
-    distance_m: number | null;
+    // Nur Stufe, nie bei oeffentlichen Aushaengen oder versteckter Stadt des Autors
+    distance: DistanceBucket | null;
     tears: number;
     torn_by_me: boolean;
     mine: boolean;
@@ -48,7 +51,7 @@ export class BoardService {
         const rows = await this.dataSource.query(
             `WITH me AS (SELECT location FROM profiles WHERE user_id = $1)
              SELECT bp.id, bp.kind, bp.title, bp.body, bp.street, bp.visibility, bp.expires_at, bp.created_at,
-                    bp.author_id, p.nickname, m.file_url AS photo_url,
+                    bp.author_id, p.nickname, p.show_city, m.file_url AS photo_url,
                     CASE WHEN bp.location IS NULL OR (SELECT location FROM me) IS NULL THEN NULL
                          ELSE round(ST_Distance(bp.location, (SELECT location FROM me)))::int END AS distance_m,
                     (SELECT count(*)::int FROM board_tears t WHERE t.post_id = bp.id) AS tears,
@@ -82,7 +85,7 @@ export class BoardService {
     }
 
     // Ohne Login: nur oeffentliche Aushaenge, ohne Entfernung und Autor-ID
-    async listPublic(limit = 6): Promise<Omit<BoardPost, 'distance_m' | 'torn_by_me' | 'mine'>[]> {
+    async listPublic(limit = 6): Promise<Omit<BoardPost, 'distance' | 'torn_by_me' | 'mine'>[]> {
         const rows = await this.dataSource.query(
             `SELECT bp.id, bp.kind, bp.title, bp.body, bp.street, bp.visibility, bp.expires_at, bp.created_at,
                     p.nickname,
@@ -183,6 +186,17 @@ export class BoardService {
                 `SELECT id FROM contact_requests WHERE sender_id = $1 AND receiver_id = $2 AND status = 'pending'`,
                 [userId, post.author.id],
             );
+            // Abreissen legt Kontaktanfragen an: gleiches Tageslimit wie ChatService.sendContactRequest
+            if (!open) {
+                const [sent] = await m.query(
+                    `SELECT count(*)::int AS count FROM contact_requests
+                      WHERE sender_id = $1 AND created_at > now() - interval '24 hours'`,
+                    [userId],
+                );
+                if (Number(sent?.count ?? 0) >= CONTACT_REQUESTS_PER_DAY) {
+                    throw new ForbiddenException('Tageslimit für Kontaktanfragen erreicht');
+                }
+            }
             const requestId: string = open?.id ?? (await m.query(
                 `INSERT INTO contact_requests (sender_id, receiver_id, message_preview) VALUES ($1, $2, $3) RETURNING id`,
                 [userId, post.author.id, preview],
@@ -209,7 +223,8 @@ export class BoardService {
             expires_at: r.expires_at,
             created_at: r.created_at,
             author: { id: r.author_id, nickname: r.nickname, photo_url: r.photo_url },
-            distance_m: r.distance_m,
+            distance: r.visibility === 'public' || !r.show_city || r.distance_m == null
+                ? null : distanceBucket(r.distance_m / 1000),
             tears: r.tears,
             torn_by_me: r.torn_by_me,
             mine: r.author_id === userId,

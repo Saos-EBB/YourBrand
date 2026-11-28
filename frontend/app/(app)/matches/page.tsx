@@ -28,7 +28,8 @@ interface DeckCandidate {
   gender: string | null
   looking_for: string | null
   bio: string | null
-  distance_km: number | null
+  // Stufe vom Backend: '<5' | '<10' | '<25' | '<50' | '>50'
+  distance: string | null
   match_score: number
   interests: DeckInterest[]
 }
@@ -116,8 +117,8 @@ function SwipeCard({ candidate }: { candidate: DeckCandidate }) {
               <MapPin className="h-3.5 w-3.5 text-white/70 flex-shrink-0" aria-hidden />
               <span className="text-white/80 text-sm">
                 {candidate.city}
-                {candidate.distance_km != null && (
-                  <span className="text-white/60"> · {candidate.distance_km} {t.discover.km}</span>
+                {candidate.distance != null && (
+                  <span className="text-white/60"> · {candidate.distance} {t.discover.km}</span>
                 )}
               </span>
             </div>

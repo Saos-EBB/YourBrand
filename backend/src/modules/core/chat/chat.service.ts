@@ -25,6 +25,8 @@ import { isModuleEnabled } from '../../../common/tenant/tenant-config.loader';
 const MESSAGES_PAGE = 50;
 // Nach einem Nein darf dieselbe Person erst nach dieser Frist wieder anfragen
 const DECLINE_COOLDOWN_DAYS = 14;
+// Gegen Massen-Anfragen: hoechstens so viele neue Anfragen je Absender in 24 Stunden
+export const CONTACT_REQUESTS_PER_DAY = 20;
 
 function encodeMessageCursor(t: string, id: string): string {
     return Buffer.from(JSON.stringify([t, id])).toString('base64url');
@@ -99,6 +101,15 @@ export class ChatService {
             [senderId, dto.receiver_id, DECLINE_COOLDOWN_DAYS],
         );
         if (recent) throw new ConflictException('Anfrage wurde kürzlich abgelehnt');
+
+        const [sent] = await this.contactRequestRepository.manager.query(
+            `SELECT count(*)::int AS count FROM contact_requests
+              WHERE sender_id = $1 AND created_at > now() - interval '24 hours'`,
+            [senderId],
+        );
+        if (Number(sent?.count ?? 0) >= CONTACT_REQUESTS_PER_DAY) {
+            throw new ForbiddenException('Tageslimit für Kontaktanfragen erreicht');
+        }
 
         const request = this.contactRequestRepository.create({
             sender_id: senderId,
@@ -305,7 +316,8 @@ export class ChatService {
                 last_message_sender_id: latest?.sender_id ?? null,
                 last_message_at: latest?.sent_at ?? null,
                 read_at: latest?.read_at ?? null,
-                partner_last_active_at: partner?.last_active_at ?? null,
+                // Unsichtbar-Modus: keine Zuletzt-aktiv-Zeit nach aussen
+                partner_last_active_at: partner?.status_visible ? partner.last_active_at : null,
                 partner_status_visible: partner?.status_visible ?? null,
                 partner_status_message: partner?.status_message ?? null,
                 partner_is_online: is_online,

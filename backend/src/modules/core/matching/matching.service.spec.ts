@@ -45,7 +45,7 @@ describe('MatchingService – Deck und Privatsphaere', () => {
             .mockResolvedValueOnce([{ user_id: 'x', name_de: 'Wandern', name_en: null, is_green: true }]);
         const [c] = await service.buildDeck('v');
         expect(c).toMatchObject({
-            bio: null, city: null, age: null, gender: null, looking_for: null, distance_km: null, interests: [],
+            bio: null, city: null, age: null, gender: null, looking_for: null, distance: null, interests: [],
         });
     });
 
@@ -55,7 +55,7 @@ describe('MatchingService – Deck und Privatsphaere', () => {
             .mockResolvedValueOnce([row()])
             .mockResolvedValueOnce([{ user_id: 'x', name_de: 'Wandern', name_en: null, is_green: true }]);
         const [c] = await service.buildDeck('v');
-        expect(c).toMatchObject({ bio: 'Hallo', city: 'Bonn', age: 30, gender: 'f', looking_for: 'm', distance_km: 4 });
+        expect(c).toMatchObject({ bio: 'Hallo', city: 'Bonn', age: 30, gender: 'f', looking_for: 'm', distance: '<5' });
         expect(c.interests).toHaveLength(1);
     });
 });

@@ -45,7 +45,8 @@ export interface PublicProfile {
     nickname: string;
     bio: string | null;
     city: string | null;
-    birthdate: string | null;
+    // Nur das Alter, nie das Geburtsdatum (null bei show_age = false)
+    age: number | null;
     gender: string | null;
     lookingFor: string | null;
     statusVisible: boolean;

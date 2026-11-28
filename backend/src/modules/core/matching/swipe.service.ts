@@ -12,6 +12,7 @@ import Redis from 'ioredis';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { REDIS_CLIENT } from '../../../common/redis/redis.constants';
 import { dropDeck } from './deck-cache';
+import { redisOr } from '../../../common/redis/redis-fail-open';
 import { Swipe, SwipeAction } from './entities/swipe.entity';
 import { Match } from './entities/match.entity';
 import { ConversationsService } from '../chat/conversations.service';
@@ -21,6 +22,10 @@ import { SwipeDto } from './dto/swipe.dto';
 import { isModuleEnabled } from '../../../common/tenant/tenant-config.loader';
 
 const FREE_SWIPE_LIMIT = 20;
+// Tageszaehler (UTC-Tag) in Redis: DELETE /discover/swipes loescht die Zeilen
+// in swipes, der Zaehler bleibt. Zaehlt also auch zurueckgesetzte Swipes.
+const SWIPE_COUNT_TTL_S = 2 * 24 * 60 * 60;
+const swipeCountKey = (userId: string) => `swipes:count:${userId}:${new Date().toISOString().slice(0, 10)}`;
 
 @Injectable()
 export class SwipeService {
@@ -65,6 +70,8 @@ export class SwipeService {
              DO UPDATE SET action = EXCLUDED.action, swiped_at = NOW()`,
             [swiperId, dto.target_user_id, dto.action],
         );
+        const countKey = swipeCountKey(swiperId);
+        await redisOr(() => this.redis.multi().incr(countKey).expire(countKey, SWIPE_COUNT_TTL_S).exec(), null);
 
         if (dto.action !== SwipeAction.LIKE) {
             return { matched: false, conversation_id: null };
@@ -162,8 +169,9 @@ export class SwipeService {
     }
 
     private async enforceSwipeLimit(userId: string): Promise<void> {
-        // Both queries run in parallel: subscription check and 24h swipe count.
-        const [isPremium, countResult] = await Promise.all([
+        // Parallel: Abo, Swipes der letzten 24 h in der DB und Redis-Tageszaehler.
+        // Es gilt der hoehere Wert; faellt Redis aus, bleibt die DB-Zaehlung.
+        const [isPremium, countResult, redisCount] = await Promise.all([
             this.subscriptionRepo.findOne({
                 where: [
                     { user_id: userId, status: 'active', expires_at: IsNull() },
@@ -178,11 +186,12 @@ export class SwipeService {
                    AND swiped_at > NOW() - INTERVAL '24 hours'`,
                 [userId],
             ),
+            redisOr(() => this.redis.get(swipeCountKey(userId)), null),
         ]);
         if (isPremium) return;
-        if (Number(countResult[0].count) >= FREE_SWIPE_LIMIT) {
+        if (Math.max(Number(countResult[0].count), Number(redisCount ?? 0)) >= FREE_SWIPE_LIMIT) {
             throw new ForbiddenException(
-                `Swipe-Limit erreicht (${FREE_SWIPE_LIMIT} pro 24 Stunden). Upgrade auf Premium für unlimitierte Swipes.`,
+                `Swipe-Limit erreicht (${FREE_SWIPE_LIMIT} pro Tag). Upgrade auf Premium für unlimitierte Swipes.`,
             );
         }
     }

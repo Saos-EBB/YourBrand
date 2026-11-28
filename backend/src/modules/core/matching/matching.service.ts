@@ -5,6 +5,7 @@ import Redis from 'ioredis';
 import { REDIS_CLIENT } from '../../../common/redis/redis.constants';
 import { redisOr } from '../../../common/redis/redis-fail-open';
 import { DECK_CACHE_S, DECK_POOL, deckKey } from './deck-cache';
+import { distanceBucket, type DistanceBucket } from '../cities/distance-bucket';
 
 export interface MatchListItem {
     match_id: string;
@@ -25,7 +26,7 @@ export interface DeckCandidate {
     gender: string | null;
     looking_for: string | null;
     bio: string | null;
-    distance_km: number | null;
+    distance: DistanceBucket | null;
     match_score: number;
     interests: { name_de: string; name_en: string | null; is_green: boolean }[];
 }
@@ -343,7 +344,7 @@ export class MatchingService {
             gender: r.show_gender ? (r.gender ?? null) : null,
             looking_for: r.show_gender ? (r.looking_for ?? null) : null,
             bio: r.show_bio ? (r.bio ?? null) : null,
-            distance_km: r.show_city && r.distance_km != null ? Number(r.distance_km) : null,
+            distance: r.show_city && r.distance_km != null ? distanceBucket(Number(r.distance_km)) : null,
             match_score: Number(r.match_score),
             interests: (r.show_interests ? (byUser.get(r.user_id) ?? []) : []).map(i => ({
                 name_de: i.name_de,

@@ -38,6 +38,17 @@ function encodeSearchCursor(t: string | null, id: string): string {
     return Buffer.from(JSON.stringify([t, id])).toString('base64url');
 }
 
+// Alter in ganzen Jahren; andere sehen nie das volle Geburtsdatum.
+function ageOf(birthdate: string | Date | null | undefined): number | null {
+    if (!birthdate) return null;
+    const b = new Date(birthdate);
+    const now = new Date();
+    const age = now.getUTCFullYear() - b.getUTCFullYear();
+    const beforeBirthday = now.getUTCMonth() < b.getUTCMonth()
+        || (now.getUTCMonth() === b.getUTCMonth() && now.getUTCDate() < b.getUTCDate());
+    return beforeBirthday ? age - 1 : age;
+}
+
 function decodeSearchCursor(cursor: string): { t: string | null; id: string } {
     try {
         const [t, id] = JSON.parse(Buffer.from(cursor, 'base64url').toString());
@@ -158,6 +169,7 @@ export class ProfileService {
 
     async updateOwnProfile(userId: string, dto: UpdateProfileDto): Promise<Profile> {
         const profile = await this.getOwnProfile(userId);
+        const previousCity = profile.city;
 
         const oneYearAgo = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000);
 
@@ -228,10 +240,22 @@ export class ProfileService {
 
         const saved = await this.profileRepo.save(profile);
 
-        if (dto.lat != null && dto.lng != null) {
+        // Standort ist immer der Mittelpunkt der Stadt aus cities, nie die
+        // Koordinaten des Clients (sonst liesse er sich frei setzen und andere
+        // per Entfernung trilaterieren). lat/lng waehlen nur unter gleichnamigen
+        // Staedten die naechste; unbekannte Stadt = kein Standort.
+        const hasCoords = dto.lat != null && dto.lng != null;
+        if (hasCoords || saved.city !== previousCity) {
             await this.profileRepo.manager.query(
-                `UPDATE profiles SET location = ST_SetSRID(ST_MakePoint($1, $2), 4326) WHERE user_id = $3`,
-                [dto.lng, dto.lat, userId],
+                `UPDATE profiles SET location = (
+                    SELECT ST_SetSRID(ST_MakePoint(c.lng, c.lat), 4326) FROM cities c
+                     WHERE LOWER(c.name) = LOWER($1)
+                     ORDER BY CASE WHEN $2::float8 IS NULL THEN 0
+                                   ELSE (c.lat - $2::float8) ^ 2 + (c.lng - $3::float8) ^ 2 END,
+                              c.population DESC NULLS LAST
+                     LIMIT 1)
+                  WHERE user_id = $4`,
+                [saved.city, hasCoords ? dto.lat : null, hasCoords ? dto.lng : null, userId],
             );
         }
 
@@ -321,6 +345,35 @@ export class ProfileService {
         return this.getUserInterests(userId);
     }
 
+    // Fremdes Profil fuer den Betrachter verborgen? Wie die Suche: gesperrt oder
+    // Blockierung in irgendeine Richtung immer; unveroeffentlicht, Schutz
+    // (enhanced_protection) oder Schutz-Markierung (vulnerable_flag) nur, solange
+    // es keine Unterhaltung oder Anfrage zwischen beiden gibt (Chat- und
+    // Anfragelisten laden Namen und Bild ueber diese Endpunkte). Eigenes Profil nie.
+    private async isHiddenFrom(viewerId: string | null, userId: string): Promise<boolean> {
+        if (viewerId === userId) return false;
+        const [row] = await this.profileRepo.manager.query<{ hidden: boolean }[]>(
+            `SELECT (
+                u.is_banned
+                OR EXISTS (SELECT 1 FROM blocks b
+                            WHERE (b.blocker_id = $1::uuid AND b.blocked_id = u.id)
+                               OR (b.blocker_id = u.id AND b.blocked_id = $1::uuid))
+                OR ((NOT p.is_published OR u.enhanced_protection OR u.vulnerable_flag)
+                    AND NOT EXISTS (SELECT 1 FROM conversations c
+                                     WHERE ((c.user_a_id = $1::uuid AND c.user_b_id = u.id)
+                                         OR (c.user_a_id = u.id AND c.user_b_id = $1::uuid))
+                                       AND c.purged_at IS NULL)
+                    AND NOT EXISTS (SELECT 1 FROM contact_requests cr
+                                     WHERE (cr.sender_id = $1::uuid AND cr.receiver_id = u.id)
+                                        OR (cr.sender_id = u.id AND cr.receiver_id = $1::uuid)))
+             ) AS hidden
+             FROM users u JOIN profiles p ON p.user_id = u.id
+             WHERE u.id = $2 AND u.deleted_at IS NULL`,
+            [viewerId, userId],
+        );
+        return row?.hidden ?? true;
+    }
+
     async getPublicProfile(nickname: string, viewerId: string | null = null): Promise<PublicProfile> {
         const profile = await this.profileRepo
             .createQueryBuilder('p')
@@ -333,11 +386,12 @@ export class ProfileService {
                 'p.show_interests', 'p.show_audio',
             ])
             .where('p.nickname = :nickname', { nickname })
-            .andWhere('p.is_published = true')
             .andWhere('u.deleted_at IS NULL')
             .getOne();
 
-        if (!profile) throw new NotFoundException('Profil nicht gefunden');
+        if (!profile || await this.isHiddenFrom(viewerId, profile.user_id)) {
+            throw new NotFoundException('Profil nicht gefunden');
+        }
 
         let photo_url: string | null = null;
         let photo_needs_review = false;
@@ -376,12 +430,9 @@ export class ProfileService {
 
         if (viewerId && viewerId !== profile.user_id) {
             const rows = await this.profileRepo.manager.query<ConnRow[]>(
+                // Blockierung fuehrt schon oben zu 404 (isHiddenFrom)
                 `SELECT
                    CASE
-                     WHEN EXISTS (
-                       SELECT 1 FROM blocks b
-                       WHERE b.blocker_id = $1 AND b.blocked_id = $2
-                     ) THEN 'BLOCKED'
                      WHEN EXISTS (
                        SELECT 1 FROM conversations c
                        WHERE ((c.user_a_id = $1 AND c.user_b_id = $2)
@@ -428,7 +479,7 @@ export class ProfileService {
             nickname: profile.nickname,
             bio: profile.show_bio ? profile.bio : null,
             city: profile.show_city ? profile.city : null,
-            birthdate: profile.show_age ? profile.birthdate : null,
+            age: profile.show_age ? ageOf(profile.birthdate) : null,
             gender: profile.show_gender ? profile.gender : null,
             // looking_for is intentionally gated behind show_gender —
             // hiding gender also hides looking_for to prevent reverse inference.
@@ -446,17 +497,18 @@ export class ProfileService {
         };
     }
 
-    async getPublicProfileInterests(nickname: string): Promise<UserInterest[]> {
+    async getPublicProfileInterests(nickname: string, viewerId: string | null = null): Promise<UserInterest[]> {
         const profile = await this.profileRepo
             .createQueryBuilder('p')
             .innerJoin('p.user', 'u')
             .select(['p.user_id', 'p.show_interests'])
             .where('p.nickname = :nickname', { nickname })
-            .andWhere('p.is_published = true')
             .andWhere('u.deleted_at IS NULL')
             .getOne();
 
-        if (!profile) throw new NotFoundException('Profil nicht gefunden');
+        if (!profile || await this.isHiddenFrom(viewerId, profile.user_id)) {
+            throw new NotFoundException('Profil nicht gefunden');
+        }
         if (!profile.show_interests) return [];
 
         return this.userInterestRepo.find({
@@ -467,7 +519,7 @@ export class ProfileService {
 
 
 
-    async getProfileByUserId(userId: string): Promise<{ nickname: string; photo_id: string | null; photo_url: string | null }> {
+    async getProfileByUserId(userId: string, viewerId: string): Promise<{ nickname: string; photo_id: string | null; photo_url: string | null }> {
         const profile = await this.profileRepo
             .createQueryBuilder('p')
             .innerJoin('p.user', 'u')
@@ -476,7 +528,9 @@ export class ProfileService {
             .andWhere('u.deleted_at IS NULL')
             .getOne();
 
-        if (!profile) throw new NotFoundException('Profil nicht gefunden');
+        if (!profile || await this.isHiddenFrom(viewerId, userId)) {
+            throw new NotFoundException('Profil nicht gefunden');
+        }
 
         let photo_url: string | null = null;
         if (profile.photo_id) {
@@ -508,7 +562,7 @@ export class ProfileService {
         lng?: number,
         radius?: number,
         cursor?: string,
-    ): Promise<{ nextCursor: string | null; data: (Partial<Profile> & { photo_url: string | null; photo_needs_review: boolean; is_online: boolean; interests: { id: string; name_de: string; category: string | null }[]; connection_status: 'NONE' | 'SENT' | 'RECEIVED' | 'CONNECTED'; conversation_id: string | null; request_id: string | null })[] }> {
+    ): Promise<{ nextCursor: string | null; data: (Partial<Profile> & { photo_url: string | null; photo_needs_review: boolean; is_online: boolean; age: number | null; interests: { id: string; name_de: string; category: string | null }[]; connection_status: 'NONE' | 'SENT' | 'RECEIVED' | 'CONNECTED'; conversation_id: string | null; request_id: string | null })[] }> {
         const qb = this.profileRepo
             .createQueryBuilder('p')
             .innerJoin('p.user', 'u')
@@ -536,7 +590,8 @@ export class ProfileService {
         if (lat != null && lng != null) {
             const radiusMeters = (radius ?? 50) * 1000;
             qb.andWhere(
-                `ST_DWithin(p.location::geography, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, :radiusMeters)`,
+                // Mittelpunkt wählt der Suchende frei: ohne show_city wäre die Radiussuche ein Orakel für die versteckte Stadt
+                `p.show_city = true AND ST_DWithin(p.location::geography, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, :radiusMeters)`,
                 { lat, lng, radiusMeters },
             );
         } else if (city) {
@@ -570,7 +625,8 @@ export class ProfileService {
         }
 
         if (onlineOnly) {
-            qb.andWhere("p.last_active_at > NOW() - INTERVAL '3 minutes'");
+            // Unsichtbar-Modus: wer seinen Status verbirgt, taucht hier nie auf
+            qb.andWhere("p.status_visible = true AND p.last_active_at > NOW() - INTERVAL '3 minutes'");
         }
 
         if (connectionStatus === 'CONNECTED') {
@@ -620,14 +676,17 @@ export class ProfileService {
         // Seitenweise: die zuletzt Aktiven zuerst, SEARCH_PAGE pro Seite, Keyset-Cursor statt OFFSET.
         // Vorher lud die Suche ohne LIMIT alle passenden Profile (2,7 MB bei 5.000 Usern) und blockierte damit
         // den Event-Loop der Instanz. date_trunc auf Millisekunden, damit der Cursor (JS-Date) exakt vergleicht.
-        const activity = "date_trunc('milliseconds', p.last_active_at)";
+        // Unsichtbare (status_visible = false) zaehlen als nie aktiv: weder Reihenfolge
+        // noch Cursor (base64-JSON, lesbar) verraten ihre letzte Aktivitaet.
+        const activeAt = '(CASE WHEN p.status_visible THEN p.last_active_at END)';
+        const activity = `date_trunc('milliseconds', ${activeAt})`;
         if (cursor) {
             const c = decodeSearchCursor(cursor);
             if (c.t === null) {
-                qb.andWhere('(p.last_active_at IS NULL AND p.id < :cursorId)', { cursorId: c.id });
+                qb.andWhere(`(${activeAt} IS NULL AND p.id < :cursorId)`, { cursorId: c.id });
             } else {
                 qb.andWhere(
-                    `(${activity} < :cursorT OR (${activity} = :cursorT AND p.id < :cursorId) OR p.last_active_at IS NULL)`,
+                    `(${activity} < :cursorT OR (${activity} = :cursorT AND p.id < :cursorId) OR ${activeAt} IS NULL)`,
                     { cursorT: c.t, cursorId: c.id },
                 );
             }
@@ -637,15 +696,17 @@ export class ProfileService {
         const profiles = page.slice(0, SEARCH_PAGE);
         const last = profiles[profiles.length - 1];
         const nextCursor = page.length > SEARCH_PAGE && last
-            ? encodeSearchCursor(last.last_active_at ? new Date(last.last_active_at).toISOString() : null, last.id)
+            ? encodeSearchCursor(last.status_visible && last.last_active_at ? new Date(last.last_active_at).toISOString() : null, last.id)
             : null;
         const onlineThreshold = new Date(Date.now() - 3 * 60 * 1000);
 
-        const maskedProfiles = profiles.map(p => ({
+        // Alter statt Geburtsdatum; last_active_at nur ohne Unsichtbar-Modus
+        const maskedProfiles = profiles.map(({ birthdate, ...p }) => ({
             ...p,
+            last_active_at: p.status_visible ? p.last_active_at : null,
+            age:         p.show_age     ? ageOf(birthdate) : null,
             bio:         p.show_bio     ? p.bio         : null,
             city:        p.show_city    ? p.city         : null,
-            birthdate:   p.show_age     ? p.birthdate    : (null as any),
             gender:      p.show_gender  ? p.gender       : null,
             // looking_for is intentionally gated behind show_gender —
             // hiding gender also hides looking_for to prevent reverse inference.
