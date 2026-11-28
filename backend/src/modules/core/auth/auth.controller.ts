@@ -44,6 +44,9 @@ export class AuthController {
 
     @RouteClass('auth')
     @Post('register')
+    // Streng (<= 5 pro 60 s): faellt bei Redis-Ausfall unter den In-Memory-Throttle (FailOpenThrottlerStorage),
+    // statt ungebremst Konten und Mails zu erzeugen
+    @Throttle({ default: { ttl: 60000, limit: 5 } })
     async register(@Body() dto: RegisterDto) {
         return this.authService.register(dto);
     }
