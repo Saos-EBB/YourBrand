@@ -11,11 +11,28 @@ import Redis from 'ioredis';
 import { REDIS_CLIENT } from '../../../common/redis/redis.constants';
 import { GameRegistry } from './games/game.registry';
 import { TicTacToeHandler } from './games/tictactoe.handler';
+import { redactMastermindBoard } from './games/mastermind.handler';
+import { GameHandler } from './games/game-handler.interface';
 import { BeefGame } from './entities/beef-game.entity';
 import { Beef, BeefStatus } from './entities/beef.entity';
 import { BeefStateMachineService, BeefEvent } from './beef-state-machine.service';
 import { SystemSettingsService } from '../../core/system-settings/system-settings.service';
 import { TypedEventBus, AppEvents } from '../../shared/events/app-events';
+
+// Zug-Timeout: Echtzeit-Spiele (hasActed) entscheidet, wer gehandelt hat. Genau eine Seite: sie gewinnt.
+// Keine oder beide: null = Unentschieden (gleicher Weg wie der Ready-Timeout). Rundenspiele: wer am Zug ist, verliert.
+export function moveTimeoutWinner(
+    handler: GameHandler, state: Record<string, any>, initiatorId: string, targetId: string,
+): string | null {
+    if (handler.hasActed) {
+        const i = handler.hasActed(state, 'initiator');
+        const t = handler.hasActed(state, 'target');
+        if (i === t) return null;
+        return i ? initiatorId : targetId;
+    }
+    const playerToMove = handler.getPlayerToMove(state, initiatorId, targetId);
+    return playerToMove === initiatorId ? targetId : initiatorId;
+}
 
 const GAME_DEADLINE_SECONDS = 30 * 60; // 30 minutes
 
@@ -147,10 +164,11 @@ export class BeefGameService {
         if (handler.realtime === false && playerToMove !== userId)
             throw new BadRequestException('Nicht dein Zug');
 
-        // Inject server-side timestamp for mastermind (prevents client time manipulation)
-        const sanitizedMove = beef.game_type === 'mastermind'
-            ? { ...move, submitted_at: Date.now() }
-            : move;
+        // Zeitstempel immer vom Server (Mastermind-Abgabe, Reaktionsklick), nie vom Client uebernehmen
+        const sanitizedMove =
+            beef.game_type === 'mastermind' ? { ...move, submitted_at: Date.now() } :
+            beef.game_type === 'reaction'   ? { received_at_ms: Date.now() } :
+            move;
 
         const { newState, finished } = handler.applyMove(game.state, sanitizedMove, role);
         game.state = newState;
@@ -208,7 +226,7 @@ export class BeefGameService {
         await this.applyMove(beefId, userId, { received_at_ms: receivedAtMs });
     }
 
-    async getGame(beefId: string): Promise<Record<string, any> | null> {
+    async getGame(beefId: string, viewerId: string): Promise<Record<string, any> | null> {
         const game = await this.gameRepo.findOne({ where: { beef_id: beefId } });
         if (!game) return null;
         const beef = await this.beefRepo.findOne({ where: { id: beefId } });
@@ -220,9 +238,12 @@ export class BeefGameService {
             'waiting';
 
         const handler = this.registry.get(game.game_type);
-        const board = game.state
+        let board = game.state
             ? handler.shapeBoardUpdate(game.state, beef.initiator_id, beef.target_id, state === 'finished')
             : {};
+        // Wie der Socket-Pfad: Spieler sehen die Tipps des Gegners nicht
+        if (game.game_type === 'mastermind' && game.state)
+            board = redactMastermindBoard(board, viewerId, beef.initiator_id, beef.target_id);
 
         return {
             state,
@@ -249,10 +270,9 @@ export class BeefGameService {
             return;
         }
 
-        // Other games: player who was supposed to move forfeits
+        // Echtzeit-Spiele: getPlayerToMove ist dort null, frueher gewann so immer der Initiator durch Nichtstun
         const handler = this.registry.get(beef.game_type);
-        const playerToMove = handler.getPlayerToMove(game.state, beef.initiator_id, beef.target_id);
-        const winnerId = playerToMove === beef.initiator_id ? beef.target_id : beef.initiator_id;
+        const winnerId = moveTimeoutWinner(handler, game.state, beef.initiator_id, beef.target_id);
 
         if (!(await this.claimExpiredMoveDeadline(beefId))) return;
         game.winner_id = winnerId;

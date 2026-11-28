@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import { RpsHandler } from './rps.handler';
 
 describe('RpsHandler (RPSLS)', () => {
@@ -7,8 +8,8 @@ describe('RpsHandler (RPSLS)', () => {
 
     function play(i: string, t: string) {
         let s: any = h.createInitialState(I, T);
-        ({ newState: s } = h.applyMove(s, { choice: i }, 'initiator'));
-        ({ newState: s } = h.applyMove(s, { choice: t }, 'target'));
+        ({ newState: s } = h.applyMove(s, { choice: i as any }, 'initiator'));
+        ({ newState: s } = h.applyMove(s, { choice: t as any }, 'target'));
         return h.getWinner(s, I, T);
     }
 
@@ -29,6 +30,17 @@ describe('RpsHandler (RPSLS)', () => {
         ({ newState: s } = h.applyMove(s, { choice: 'rock' }, 'initiator'));
         const { finished } = h.applyMove(s, { choice: 'scissors' }, 'target');
         expect(finished).toBe(true);
+    });
+
+    it.each([['banana'], ['constructor'], ['__proto__'], [undefined], [42]])(
+        'ungültige Wahl %p → BadRequest',
+        (choice) => expect(() => h.applyMove(h.createInitialState(I, T), { choice } as any, 'initiator')).toThrow(BadRequestException),
+    );
+
+    it('Timeout-Entscheidung: nur wer gewählt hat, hat gehandelt', () => {
+        const { newState } = h.applyMove(h.createInitialState(I, T), { choice: 'rock' }, 'target');
+        expect(h.hasActed(newState as any, 'target')).toBe(true);
+        expect(h.hasActed(newState as any, 'initiator')).toBe(false);
     });
 
     // ── 5 ties ───────────────────────────────────────────────────────────────

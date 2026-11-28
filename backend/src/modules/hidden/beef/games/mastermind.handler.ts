@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { GameHandler, MoveResult } from './game-handler.interface';
 
 const CODE_LENGTH = 4;
@@ -60,6 +60,13 @@ export class MastermindHandler implements GameHandler {
     // submitted_at is injected server-side by BeefGameService; optional for tests
     applyMove(state: MastermindState, move: { guess: Color[]; submitted_at?: number }, playerId: string): MoveResult {
         const role = playerId === 'initiator' ? 'initiator' : 'target';
+        const guessCode = move?.guess;
+        if (!Array.isArray(guessCode) || guessCode.length !== CODE_LENGTH || !guessCode.every(c => COLORS.includes(c)))
+            throw new BadRequestException('Ungültiger Tipp');
+        const own = role === 'initiator' ? state.initiator_guesses : state.target_guesses;
+        // Nach Loesung oder MAX_GUESSES ist Schluss, sonst raet man beliebig weiter
+        if (own.length >= MAX_GUESSES || own.some(g => g.exact === CODE_LENGTH))
+            throw new BadRequestException('Keine Versuche mehr');
         const next: MastermindState = {
             ...state,
             initiator_guesses: [...state.initiator_guesses],
@@ -110,6 +117,12 @@ export class MastermindHandler implements GameHandler {
         return null; // both move simultaneously
     }
 
+    // Fertig = geloest oder alle Versuche verbraucht; wer fertig ist und auf den Gegner wartet, gewinnt den Timeout
+    hasActed(state: MastermindState, role: 'initiator' | 'target'): boolean {
+        const guesses = role === 'initiator' ? state.initiator_guesses : state.target_guesses;
+        return guesses.length >= MAX_GUESSES || guesses.some(g => g.exact === CODE_LENGTH);
+    }
+
     shapeBoardUpdate(state: MastermindState, _initiatorId: string, _targetId: string, _finished: boolean): Record<string, any> {
         const toPlayerState = (guesses: Guess[]) => ({
             guesses: guesses.map(g => ({ guess: g.code, exact: g.exact, partial: g.partial })),
@@ -131,4 +144,15 @@ export class MastermindHandler implements GameHandler {
             round: state.round + 1,
         };
     }
+}
+
+// Spieler sehen nur die eigenen Tipps, vom Gegner nur Fortschritt; Zuschauer sehen alles.
+// Gemeinsam fuer Socket (beef.gateway) und REST (beef-game.service getGame).
+export function redactMastermindBoard(
+    board: Record<string, any>, viewerId: string | undefined, initiatorId: string, targetId: string,
+): Record<string, any> {
+    const hide = (p: { solved: boolean; attempts: number }) => ({ guesses: [], solved: p.solved, attempts: p.attempts, redacted: true });
+    if (viewerId === initiatorId) return { initiator: board.initiator, target: hide(board.target) };
+    if (viewerId === targetId) return { initiator: hide(board.initiator), target: board.target };
+    return { initiator: board.initiator, target: board.target };
 }

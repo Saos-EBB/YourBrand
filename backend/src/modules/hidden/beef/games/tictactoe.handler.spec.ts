@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import { TicTacToeHandler } from './tictactoe.handler';
 
 describe('TicTacToeHandler', () => {
@@ -41,6 +42,22 @@ describe('TicTacToeHandler', () => {
         const { state, finished } = playMoves(moves);
         expect(finished).toBe(true);
         expect(h.getWinner(state, I, T)).toBe(I);
+    });
+
+    it.each([[-1], [9], [1.5], ['0'], [null], [undefined]])('ungültiges Feld %p → BadRequest', (position) => {
+        expect(() => h.applyMove(h.createInitialState(I, T), { position } as any, 'initiator')).toThrow(BadRequestException);
+    });
+
+    it('belegtes Feld → BadRequest (kein Überschreiben des Gegners)', () => {
+        const { newState } = h.applyMove(h.createInitialState(I, T), { position: 4 }, 'initiator');
+        expect(() => h.applyMove(newState as any, { position: 4 }, 'target')).toThrow(BadRequestException);
+    });
+
+    it('kein Zug während das Rundenergebnis gezeigt wird', () => {
+        let s: any = h.createInitialState(I, T);
+        for (const idx of [0, 3, 1, 4, 2]) ({ newState: s } = h.applyMove(s, { position: idx }, 'x'));
+        expect(s.round_over).toBe(true);
+        expect(() => h.applyMove(s, { position: 8 }, 'target')).toThrow(BadRequestException);
     });
 
     it('draw resets board without awarding score', () => {

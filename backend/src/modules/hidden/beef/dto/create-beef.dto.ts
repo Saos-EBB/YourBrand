@@ -1,4 +1,4 @@
-import { IsString, IsUUID, MaxLength, MinLength, IsOptional, IsNumber, Min, Max, IsIn } from 'class-validator';
+import { IsString, IsUUID, MaxLength, MinLength, IsOptional, IsInt, Min, Max, IsIn } from 'class-validator';
 import { GameType } from '../entities/beef.entity';
 
 const VALID_GAME_TYPES = Object.values(GameType);
@@ -18,7 +18,7 @@ export class CreateBeefDto {
     chat_passage!: string;
 
     @IsOptional()
-    @IsNumber()
+    @IsInt()
     @Min(60) // TODO: DELETE BEFORE SHIPMENT — restore to Min(900)
     @Max(172800)
     duration_seconds?: number;

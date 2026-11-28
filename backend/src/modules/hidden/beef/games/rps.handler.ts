@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { GameHandler, MoveResult } from './game-handler.interface';
 
 type RpsChoice = 'rock' | 'paper' | 'scissors' | 'lizard' | 'spock';
@@ -28,6 +28,9 @@ export class RpsHandler implements GameHandler {
     }
 
     applyMove(state: RpsState, move: { choice: RpsChoice }, playerId: string): MoveResult {
+        // Nur bekannte Zeichen, sonst wirft getWinner auf BEATS[undefined] einen TypeError (500)
+        if (!Object.prototype.hasOwnProperty.call(BEATS, move?.choice))
+            throw new BadRequestException('Ungültige Wahl');
         const next = { ...state };
         if (playerId === 'initiator') next.initiator_choice = move.choice;
         else next.target_choice = move.choice;
@@ -47,6 +50,10 @@ export class RpsHandler implements GameHandler {
         if (!state.initiator_choice) return initiatorId;
         if (!state.target_choice) return targetId;
         return null;
+    }
+
+    hasActed(state: RpsState, role: 'initiator' | 'target'): boolean {
+        return (role === 'initiator' ? state.initiator_choice : state.target_choice) !== null;
     }
 
     shapeBoardUpdate(state: RpsState, initiatorId: string, targetId: string, _finished: boolean): Record<string, any> {

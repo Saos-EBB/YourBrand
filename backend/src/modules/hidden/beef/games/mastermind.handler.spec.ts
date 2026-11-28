@@ -1,4 +1,5 @@
-import { MastermindHandler } from './mastermind.handler';
+import { BadRequestException } from '@nestjs/common';
+import { MastermindHandler, redactMastermindBoard } from './mastermind.handler';
 
 describe('MastermindHandler', () => {
     const h = new MastermindHandler();
@@ -34,6 +35,46 @@ describe('MastermindHandler', () => {
         const { newState: sf, finished } = h.applyMove(s, { guess: code, submitted_at: 100 }, 'target');
         expect(finished).toBe(true);
         expect(h.getWinner(sf as any, I, T)).toBe(T);
+    });
+
+    it.each([
+        [['R', 'G', 'B']],
+        [['R', 'G', 'B', 'Y', 'P']],
+        [['R', 'G', 'B', 'X']],
+        ['RGBY'],
+        [undefined],
+    ])('ungültiger Tipp %p → BadRequest', (guess) => {
+        expect(() => h.applyMove(h.createInitialState(I, T), { guess } as any, 'initiator')).toThrow(BadRequestException);
+    });
+
+    it('nach MAX_GUESSES keine weiteren Tipps', () => {
+        let s: any = h.createInitialState(I, T);
+        s.secret_code = ['G', 'G', 'G', 'G'];
+        const wrong: any = ['R', 'R', 'R', 'R'];
+        for (let i = 0; i < 8; i++) ({ newState: s } = h.applyMove(s, { guess: wrong }, 'initiator'));
+        expect(() => h.applyMove(s, { guess: s.secret_code }, 'initiator')).toThrow(BadRequestException);
+    });
+
+    it('Timeout-Entscheidung: fertig = gelöst oder Versuche aufgebraucht', () => {
+        let s: any = h.createInitialState(I, T);
+        expect(h.hasActed(s, 'initiator')).toBe(false);
+        ({ newState: s } = h.applyMove(s, { guess: s.secret_code }, 'initiator'));
+        expect(h.hasActed(s, 'initiator')).toBe(true);
+        expect(h.hasActed(s, 'target')).toBe(false);
+    });
+
+    it('REST/Socket-Schwärzung: Spieler sehen die Tipps des Gegners nicht, Zuschauer alles', () => {
+        const board = {
+            initiator: { guesses: [{ guess: ['R'] }], solved: false, attempts: 1 },
+            target: { guesses: [{ guess: ['G'] }], solved: true, attempts: 2 },
+        };
+        const forI = redactMastermindBoard(board, I, I, T);
+        expect(forI.initiator.guesses).toHaveLength(1);
+        expect(forI.target).toEqual({ guesses: [], solved: true, attempts: 2, redacted: true });
+        const forT = redactMastermindBoard(board, T, I, T);
+        expect(forT.initiator.guesses).toHaveLength(0);
+        expect(forT.target.guesses).toHaveLength(1);
+        expect(redactMastermindBoard(board, 'zuschauer', I, T)).toEqual(board);
     });
 
     it('neither solves → new round (No-Draw Rule)', () => {

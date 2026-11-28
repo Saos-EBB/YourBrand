@@ -11,6 +11,7 @@ import { DataSource } from 'typeorm'
 import { AppEvents } from '../../shared/events/app-events'
 import type { BeefGameStateUpdateEvent, BeefGameFinishedEvent, BeefGameGoEvent, BeefGameBoardUpdateEvent } from '../../shared/events/app-events'
 import { BeefGameService } from './beef-game.service'
+import { redactMastermindBoard } from './games/mastermind.handler'
 import { getCorsOrigins } from '../../../common/config/cors-origins.helper'
 
 @WebSocketGateway({
@@ -138,23 +139,7 @@ export class HiddenBeefGateway implements OnGatewayConnection {
 
     for (const s of sockets) {
       const uid = (s.data as any).userId as string | undefined
-      let personalBoard: Record<string, any>
-
-      if (uid === initiatorId) {
-        personalBoard = {
-          initiator: board.initiator,
-          target: { guesses: [], solved: board.target.solved, attempts: board.target.attempts, redacted: true },
-        }
-      } else if (uid === targetId) {
-        personalBoard = {
-          initiator: { guesses: [], solved: board.initiator.solved, attempts: board.initiator.attempts, redacted: true },
-          target: board.target,
-        }
-      } else {
-        // Spectator: full visibility
-        personalBoard = { initiator: board.initiator, target: board.target }
-      }
-
+      const personalBoard = redactMastermindBoard(board, uid, initiatorId!, targetId!)
       s.emit('game:board_update', { game_type: 'mastermind', ...personalBoard })
     }
   }

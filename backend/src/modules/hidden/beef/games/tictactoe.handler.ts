@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { GameHandler, MoveResult } from './game-handler.interface';
 
 type Cell = 'X' | 'O' | null;
@@ -46,6 +46,11 @@ export class TicTacToeHandler implements GameHandler {
     }
 
     applyMove(state: TicTacToeState, move: { position: number }, _playerId: string): MoveResult {
+        // Feld serverseitig pruefen: sonst ueberschreibt ein Client gegnerische Felder oder schreibt neben das Brett
+        const pos = move?.position;
+        if (!Number.isInteger(pos) || pos < 0 || pos > 8 || state.board[pos] !== null)
+            throw new BadRequestException('Ungültiges Feld');
+        if (state.round_over) throw new BadRequestException('Runde ist vorbei');
         const next: TicTacToeState = {
             board: [...state.board],
             turn: state.turn === 'initiator' ? 'target' : 'initiator',
