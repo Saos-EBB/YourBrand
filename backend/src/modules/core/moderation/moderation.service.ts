@@ -1,6 +1,6 @@
 import { Injectable, BadRequestException, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { InjectRepository, InjectDataSource } from '@nestjs/typeorm';
-import { Repository, DataSource } from 'typeorm';
+import { Repository, DataSource, IsNull } from 'typeorm';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
 import { Report } from './entities/report.entity';
@@ -42,6 +42,13 @@ export class ModerationService {
         if (reporterId === dto.reported_user_id) {
             throw new BadRequestException('Eigene Person kann nicht gemeldet werden');
         }
+
+        // Eine offene Meldung je Paar: weitere Meldungen derselben Person
+        // erzeugen weder Ticket noch neuen Auto-Suspend-Lauf.
+        const open = await this.reportRepository.findOne({
+            where: { reporter_id: reporterId, reported_user_id: dto.reported_user_id, status: 'open', deleted_at: IsNull() },
+        });
+        if (open) return open;
 
         const report = this.reportRepository.create({
             reporter_id: reporterId,

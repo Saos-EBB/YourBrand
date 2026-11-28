@@ -5,7 +5,7 @@ import { InjectRepository, InjectDataSource } from '@nestjs/typeorm';
 import { Repository, DataSource } from 'typeorm';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Strike } from './entities/strike.entity';
-import { User } from '../auth/entities/user.entity';
+import { User, UserRole } from '../auth/entities/user.entity';
 import { StrikeType } from './dto/create-strike.dto';
 import { NotificationsService } from '../notifications/notifications.service';
 import { MailService } from '../../../common/mail/mail.service';
@@ -15,6 +15,9 @@ import { AUTO_SUSPEND_QUEUE } from '../../../common/queue/queue.constants';
 import { BanListService } from '../../../common/redis/ban-list.service';
 
 const SYSTEM_USER_ID = '00000000-0000-0000-0000-000000000000';
+// Automatisch nur auf Zeit sperren: Meldungen lassen sich mit Zweitkonten
+// sammeln, die endgueltige Entscheidung trifft ein Mensch (Admin-Bereich).
+const AUTO_SUSPEND_HOURS = 72;
 
 interface CheckAutoSuspendJob {
     reportedUserId: string;
@@ -65,30 +68,40 @@ export class AutoSuspendProcessor extends WorkerHost {
 
         const user = await this.userRepository.findOne({ where: { id: reportedUserId } });
         if (!user) return;
+        // Owner und Admins nie automatisch sperren (sonst sperren zehn
+        // Zweitkonten den einzigen Owner aus); die Meldungen bleiben offen
+        // in der Moderation.
+        if (user.role === UserRole.OWNER || user.role === UserRole.ADMIN) {
+            this.logger.warn(`Auto-Suspend fuer ${reportedUserId} uebersprungen (Rolle ${user.role}), bleibt fuer die Moderation`);
+            return;
+        }
+
+        // Bei Retry: dieselbe Sperre wiederverwenden statt die Frist zu verlaengern
+        let strike = await this.strikeRepository.findOne({
+            where: { report_id: reportId, issued_by: SYSTEM_USER_ID, type: StrikeType.TEMP },
+        });
+        const expiresAt = strike?.expires_at ?? new Date(Date.now() + AUTO_SUSPEND_HOURS * 3600 * 1000);
 
         if (!user.is_banned) {
             user.is_banned      = true;
             user.ban_reason     = `Automatische Sperre: ${threshold} unabhängige Meldungen eingegangen.`;
-            user.ban_expires_at = null;
+            user.ban_expires_at = expiresAt;
             await this.userRepository.save(user);
-            await this.banList.ban(reportedUserId, null);
+            await this.banList.ban(reportedUserId, expiresAt);
             this.eventEmitter.emit('user.banned', { userId: reportedUserId });
         }
 
         // Scoped to this report + SYSTEM_USER_ID so a retry doesn't skip the
         // strike just because an unrelated admin-issued strike already
         // exists for the same report.
-        let strike = await this.strikeRepository.findOne({
-            where: { report_id: reportId, issued_by: SYSTEM_USER_ID, type: StrikeType.PERMANENT },
-        });
         if (!strike) {
             strike = this.strikeRepository.create({
                 user_id:    reportedUserId,
                 report_id:  reportId,
                 issued_by:  SYSTEM_USER_ID,
-                type:       StrikeType.PERMANENT,
+                type:       StrikeType.TEMP,
                 reason:     `Auto-Suspend: ${threshold} offene Reports von verschiedenen Nutzern.`,
-                expires_at: null,
+                expires_at: expiresAt,
             });
             await this.strikeRepository.save(strike);
         }
@@ -97,7 +110,7 @@ export class AutoSuspendProcessor extends WorkerHost {
         // before) — a duplicate notification or email on retry is a minor
         // annoyance, not a correctness bug, unlike a missing ban or strike.
         try {
-            await this.notificationsService.notifyBanPermanent(reportedUserId, 'Auto-Suspend');
+            await this.notificationsService.notifyBanTemp(reportedUserId, 'Auto-Suspend', expiresAt);
         } catch (err) {
             this.logger.error(`Auto-Suspend-Notification an ${reportedUserId} fehlgeschlagen`, err);
         }
