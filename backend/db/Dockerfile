@@ -16,7 +16,7 @@
 # DROP ... IF EXISTS), safe to run again if a new migration re-baselines this
 # list later. Copied in ascending order on purpose — that's also the order
 # Postgres executes them in.
-FROM postgis/postgis:16-3.4
+FROM postgis/postgis:16-3.4@sha256:44126d872ac91993766c341e369c539e8196614321765d36a6f1bab0419a5fa5
 
 COPY migrations/001_baseline.sql                          /docker-entrypoint-initdb.d/000_schema.sql
 COPY migrations/002_seed_system_user.sql                  /docker-entrypoint-initdb.d/002_seed_system_user.sql

@@ -6,14 +6,14 @@
 #        Migrationen laufen ueber das DB-Image (db/Dockerfile), nicht hier.
 #        prod steht zuletzt, damit ein Build ohne --target nie Demo-Reset und Demo1234!-Nutzer startet.
 
-FROM node:20-alpine AS build
+FROM node:20.20.2-alpine3.23 AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:20-alpine AS dev
+FROM node:20.20.2-alpine3.23 AS dev
 WORKDIR /app
 COPY package*.json ./
 RUN npm install
@@ -29,7 +29,7 @@ EXPOSE 3000
 # faellt auf `node ./docker-entrypoint.sh` zurueck, was crasht.
 CMD ["sh", "./docker-entrypoint.sh"]
 
-FROM node:20-alpine AS prod
+FROM node:20.20.2-alpine3.23 AS prod
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package*.json ./
