@@ -44,4 +44,8 @@ describe('JwtGuard – Rolle nicht aus dem Token', () => {
         const user = await run('down', [{ role: 'user' }]);
         expect(user.role).toBe('user');
     });
+
+    it('Redis down: gebannter User wird ueber die DB abgewiesen', async () => {
+        await expect(run('down', [{ role: 'user', banned: true }])).rejects.toThrow(ForbiddenException);
+    });
 });

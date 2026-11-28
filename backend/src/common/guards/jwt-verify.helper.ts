@@ -42,10 +42,12 @@ export async function userStateCached(
     if (cached === '1' && role) return { status: 'ok', role };
 
     const rows = await dataSource.query(
-        'SELECT role FROM users WHERE id = $1 AND deleted_at IS NULL',
+        'SELECT role, (is_banned AND (ban_expires_at IS NULL OR ban_expires_at > NOW())) AS banned FROM users WHERE id = $1 AND deleted_at IS NULL',
         [userId],
     );
     const exists = rows.length > 0;
+    // Redis weg (Sperrliste nicht lesbar): der Bann kommt aus der DB (P4A-7)
+    if (exists && rows[0].banned === true) return { status: 'banned', role: null };
     const dbRole: string | null = exists ? String(rows[0].role) : null;
     await redisOr(async () => {
         await redis.set(cacheKey, exists ? '1' : '0', 'EX', USER_EXISTS_TTL_SECONDS);
