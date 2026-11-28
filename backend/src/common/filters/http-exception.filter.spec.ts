@@ -32,6 +32,11 @@ describe('HttpExceptionFilter', () => {
         expect(r.status).toBe(503);
         expect(r.headers['Retry-After']).toBe('2');
     });
+    it('ungueltige Eingabe (22P02) → 400 ohne DB-Details', () => {
+        const r = run(pgError('22P02'));
+        expect(r.status).toBe(400);
+        expect(r.body.message).toBe('Ungültige Eingabe');
+    });
     it('andere DB-Fehler bleiben 500', () => expect(run(pgError('42P01')).status).toBe(500));
     it('HttpException behaelt Status und Nachricht', () => {
         const r = run(new ConflictException('schon da'));

@@ -1,7 +1,6 @@
-import { Module, NestModule, MiddlewareConsumer, Type } from '@nestjs/common';
+import { Module, Type } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { RlsContextMiddleware } from './common/middleware/rls-context.middleware';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -159,10 +158,4 @@ const enabledFeatureModules = TENANT_MODULES.flatMap((m) => (isModuleEnabled(m) 
     { provide: APP_INTERCEPTOR, useClass: RouteClassGate },
   ],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer) {
-    // Apply globally — the middleware is cheap (decode-only, no DB call).
-    // Only withRls() callers in ProfileService actually use req.rlsUserId.
-    consumer.apply(RlsContextMiddleware).forRoutes('*');
-  }
-}
+export class AppModule {}
