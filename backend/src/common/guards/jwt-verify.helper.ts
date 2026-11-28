@@ -12,28 +12,52 @@ export function extractToken(request: Request): string | null {
     return auth.split(' ')[1];
 }
 
+export const roleKey = (userId: string) => `user:role:${userId}`;
+
+export type UserState = { status: 'ok' | 'missing' | 'banned'; role: string | null };
+
 /**
  * Cached against Redis with a 15 min TTL instead of a SELECT EXISTS on every
  * authenticated request — this sits on the hot path of ~27 files. Accepted
  * tradeoff: a deleted user can stay "valid" for up to 15 minutes. Banned users
  * are caught immediately via the ban list (BanListService), read in the same
  * round trip.
+ *
+ * Die Rolle kommt aus demselben Cache (bzw. der DB), nie aus dem Token (P4A-6):
+ * ein entzogenes Admin-Recht wirkt sofort, weil setUserRole den Eintrag loescht.
  */
+export async function userStateCached(
+    userId: string,
+    redis: Redis,
+    dataSource: DataSource,
+): Promise<UserState> {
+    const cacheKey = `user:exists:${userId}`;
+    // Redis ist hier nur Cache: faellt es aus, entscheidet die DB-Abfrage (fail-open, ohne Sperrliste).
+    const [cached, banned, role] = await redisOr(
+        () => redis.mget(cacheKey, bannedKey(userId), roleKey(userId)),
+        [null, null, null] as (string | null)[],
+    );
+    if (banned !== null) return { status: 'banned', role: null };
+    if (cached === '0') return { status: 'missing', role: null };
+    if (cached === '1' && role) return { status: 'ok', role };
+
+    const rows = await dataSource.query(
+        'SELECT role FROM users WHERE id = $1 AND deleted_at IS NULL',
+        [userId],
+    );
+    const exists = rows.length > 0;
+    const dbRole: string | null = exists ? String(rows[0].role) : null;
+    await redisOr(async () => {
+        await redis.set(cacheKey, exists ? '1' : '0', 'EX', USER_EXISTS_TTL_SECONDS);
+        if (dbRole) await redis.set(roleKey(userId), dbRole, 'EX', USER_EXISTS_TTL_SECONDS);
+    }, null);
+    return exists ? { status: 'ok', role: dbRole } : { status: 'missing', role: null };
+}
+
 export async function userStatusCached(
     userId: string,
     redis: Redis,
     dataSource: DataSource,
 ): Promise<'ok' | 'missing' | 'banned'> {
-    const cacheKey = `user:exists:${userId}`;
-    // Redis ist hier nur Cache: faellt es aus, entscheidet die DB-Abfrage (fail-open, ohne Sperrliste).
-    const [cached, banned] = await redisOr(() => redis.mget(cacheKey, bannedKey(userId)), [null, null]);
-    if (banned !== null) return 'banned';
-    if (cached !== null) return cached === '1' ? 'ok' : 'missing';
-
-    const [{ exists }] = await dataSource.query(
-        'SELECT EXISTS (SELECT 1 FROM users WHERE id = $1 AND deleted_at IS NULL) AS exists',
-        [userId],
-    );
-    await redisOr(() => redis.set(cacheKey, exists ? '1' : '0', 'EX', USER_EXISTS_TTL_SECONDS), null);
-    return exists ? 'ok' : 'missing';
+    return (await userStateCached(userId, redis, dataSource)).status;
 }

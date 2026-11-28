@@ -30,4 +30,10 @@ export class BanListService {
         await this.redis.del(bannedKey(userId))
             .catch((err) => this.logger.warn(`${userId}: Sperrliste nicht geloescht (${(err as Error).message})`));
     }
+
+    /** Rollenwechsel: Cache-Eintrag loeschen, die Guards lesen die neue Rolle aus der DB (P4A-6). */
+    async invalidateRole(userId: string): Promise<void> {
+        await this.redis.del(`user:role:${userId}`)
+            .catch((err) => this.logger.warn(`${userId}: Rollen-Cache nicht geloescht (${(err as Error).message})`));
+    }
 }

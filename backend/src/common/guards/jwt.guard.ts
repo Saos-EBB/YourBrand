@@ -5,7 +5,7 @@ import { DataSource } from 'typeorm';
 import { Request } from 'express';
 import Redis from 'ioredis';
 import { REDIS_CLIENT } from '../redis/redis.constants';
-import { extractToken, userStatusCached } from './jwt-verify.helper';
+import { extractToken, userStateCached } from './jwt-verify.helper';
 import { LastActiveService } from '../last-active/last-active.service';
 
 @Injectable()
@@ -32,11 +32,12 @@ export class JwtGuard {
             throw new UnauthorizedException('Token ungültig oder abgelaufen');
         }
 
-        const status = await userStatusCached(payload.sub, this.redis, this.dataSource);
+        const { status, role } = await userStateCached(payload.sub, this.redis, this.dataSource);
         if (status === 'missing') throw new UnauthorizedException('User nicht gefunden');
         if (status === 'banned') throw new ForbiddenException('Ihr Account ist gesperrt');
 
-        request['user'] = payload;
+        // Rolle aus Cache/DB, nicht aus dem Token (P4A-6)
+        request['user'] = { ...payload, role };
 
         this.lastActive.touch(payload.sub).catch(() => {});
 

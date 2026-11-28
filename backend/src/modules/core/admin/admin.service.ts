@@ -424,6 +424,7 @@ export class AdminService {
         const oldRole = user.role;
         user.role = dto.role as unknown as UserRole;
         await this.userRepo.save(user);
+        await this.banList.invalidateRole(userId);
         // ChatGateway trennt die Sockets (admin-Raum haengt an der Rolle)
         this.eventEmitter.emit('user.role_changed', { userId });
         await this.audit(requesterId, 'role_change', userId, { from: oldRole, to: dto.role });

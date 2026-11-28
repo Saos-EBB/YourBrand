@@ -48,7 +48,7 @@ describe('ChatGateway – Absicherung', () => {
             { verify: opts.verify ?? (() => ({ sub: 'a', role: 'user' })) } as any, {} as any, conversationRepo as any,
             messageRepo as any, { findOne: jest.fn().mockResolvedValue({ nickname: 'A' }) } as any,
             { check: () => false } as any, chatService as any,
-            opts.redis ?? { mget: jest.fn().mockResolvedValue(['1', null]) },
+            opts.redis ?? { mget: jest.fn().mockResolvedValue(['1', null, 'user']) },
         );
         const disconnectSockets = jest.fn();
         gateway.server = { to: () => ({ emit: jest.fn() }), in: jest.fn(() => ({ disconnectSockets })) } as any;
@@ -73,7 +73,7 @@ describe('ChatGateway – Absicherung', () => {
     });
 
     it('trennt gesperrte User beim Handshake', async () => {
-        const { gateway } = make({ redis: { mget: jest.fn().mockResolvedValue(['1', '1']) } });
+        const { gateway } = make({ redis: { mget: jest.fn().mockResolvedValue(['1', '1', 'user']) } });
         const client = socket({ auth: { token: 't' } });
         await gateway.handleConnection(client);
         expect(client.disconnect).toHaveBeenCalled();
