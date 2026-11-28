@@ -23,7 +23,8 @@ export class ShopRefundService {
     ) { }
 
     // Volle Erstattung sperrt alle noch nicht eingeloesten Keys/Codes, bei
-    // Teil-Erstattung nur auf Wunsch. Eingeloeste Codes bleiben (Coins sind gutgeschrieben).
+    // Teil-Erstattung nur auf Wunsch. Eingeloeste Codes holt die volle Erstattung
+    // zurueck, soweit das Modul es anbietet (revokeRedeemed, z. B. Coins).
     async refund(adminId: string, id: string, amountCents: number, note: string, revokeCodes = false) {
         note = note.trim();
         // in der Transaktion gesetzt (Objekt statt let: TS verfolgt Zuweisungen in Closures nicht)
@@ -93,17 +94,21 @@ export class ShopRefundService {
         }
         // Stornorechnung je Erstattung (Refund-ID macht es idempotent)
         if (refunded.refundId) await this.invoices.enqueue({ kind: 'credit_note', orderId: id, refundId: refunded.refundId, amountCents });
+        // Erstattet ist schon: scheitert das Zurueckholen, holt es der Webhook (applyExternal) nach
+        if (result.status === 'refunded') {
+            await this.revokeRedeemed(id).catch((err) => this.logger.error(`Zurueckholen fuer Bestellung ${id}: ${err?.message}`));
+        }
         return result;
     }
 
     // Erstattungen aus dem Stripe-Dashboard (Webhook). Eigene erkennt das Protokoll an der
     // Refund-ID — die Zeilensperre wartet, bis eine laufende eigene Erstattung committet ist.
     async applyExternal(orderId: string, refunds: { id: string; amountCents: number }[]): Promise<void> {
-        const created = await this.dataSource.transaction(async (m) => {
+        const { created, full } = await this.dataSource.transaction(async (m) => {
             const [order] = await m.query(
                 'SELECT status, total_cents, refunded_cents FROM shop_orders WHERE id = $1 FOR UPDATE', [orderId],
             );
-            if (!order || ![...REFUNDABLE, 'refunded'].includes(order.status)) return [];
+            if (!order || ![...REFUNDABLE, 'refunded'].includes(order.status)) return { created: [], full: false };
             const known = new Set((await m.query(
                 `SELECT data->>'refund_id' AS id FROM shop_order_events WHERE order_id = $1 AND type = 'refunded'`, [orderId],
             )).map((r: { id: string }) => r.id));
@@ -116,7 +121,8 @@ export class ShopRefundService {
                 refunded += amount;
                 fresh.push({ id: r.id, amountCents: amount });
             }
-            if (!fresh.length) return [];
+            // Schon voll erstattet (eigene Erstattung, Wiederholung): Zurueckholen trotzdem nachziehen
+            if (!fresh.length) return { created: [], full: order.status === 'refunded' };
             const full = refunded >= order.total_cents;
             await m.query(
                 'UPDATE shop_orders SET refunded_cents = $2, status = $3 WHERE id = $1', [orderId, refunded, full ? 'refunded' : 'partially_refunded'],
@@ -141,9 +147,28 @@ export class ShopRefundService {
                     })],
                 );
             }
-            return fresh;
+            return { created: fresh, full };
         });
         for (const r of created) await this.invoices.enqueue({ kind: 'credit_note', orderId, refundId: r.id, amountCents: r.amountCents });
+        // Wirft es, stellt Stripe erneut zu und es laeuft hier nochmal (je Code idempotent)
+        if (full) await this.revokeRedeemed(orderId);
+    }
+
+    // Eingeloeste Codes einer voll erstatteten Bestellung zurueckholen ("coins:500" -> "coins:revoke"),
+    // nur wenn das Modul das anbietet. Schluessel je Code: Admin-Erstattung und Webhook buchen nur einmal.
+    private async revokeRedeemed(orderId: string): Promise<void> {
+        const codes: { id: string; redeemed_by: string; unlock_target: string }[] = await this.dataSource.query(
+            `SELECT c.id, c.redeemed_by, p.unlock_target FROM shop_codes c
+               JOIN shop_products p ON p.id = c.product_id
+               JOIN shop_order_items i ON i.id = c.order_item_id
+              WHERE i.order_id = $1 AND c.redeemed_at IS NOT NULL AND c.redeemed_by IS NOT NULL AND p.unlock_target IS NOT NULL`,
+            [orderId],
+        );
+        for (const c of codes) {
+            const [kind, amountRaw] = String(c.unlock_target).split(':');
+            if (!this.broker.canUnlock(`${kind}:revoke`)) continue;
+            await this.broker.unlock(`${kind}:revoke`, { userId: c.redeemed_by, amount: Number(amountRaw), idempotencyKey: `shop-code-revoke-${c.id}` });
+        }
     }
 
     // Sperrt nur den Shop (nicht den Account). Nochmal sperren ersetzt die alte Sperre.

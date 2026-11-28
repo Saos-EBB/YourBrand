@@ -99,17 +99,18 @@ describe('ShopRefundService.refund', () => {
     });
 
     describe('applyExternal (Stripe-Dashboard)', () => {
-        function ext(order: { status: string; total_cents: number; refunded_cents: number }, known: string[] = [], revocable = 0) {
+        function ext(order: { status: string; total_cents: number; refunded_cents: number }, known: string[] = [], revocable = 0, redeemedCodes: unknown[] = [], broker: unknown = {}) {
             const calls: { sql: string; params: unknown[] }[] = [];
             const query = jest.fn(async (sql: string, params: unknown[] = []) => {
                 calls.push({ sql, params });
                 if (sql.startsWith('SELECT status')) return [order];
                 if (sql.includes(`data->>'refund_id'`)) return known.map((id) => ({ id }));
                 if (sql.startsWith('UPDATE shop_codes')) return [Array.from({ length: revocable }, (_, i) => ({ id: i })), revocable];
+                if (sql.startsWith('SELECT c.id, c.redeemed_by')) return redeemedCodes;
                 return [];
             });
             const invoices = { enqueue: jest.fn(async () => undefined) };
-            const service = new ShopRefundService({ query, transaction: (fn: (m: unknown) => unknown) => fn({ query }) } as any, {} as any, invoices as any);
+            const service = new ShopRefundService({ query, transaction: (fn: (m: unknown) => unknown) => fn({ query }) } as any, broker as any, invoices as any);
             return { service, calls, invoices };
         }
 
@@ -135,6 +136,30 @@ describe('ShopRefundService.refund', () => {
             expect(calls.find((c) => c.sql.startsWith('UPDATE shop_orders'))!.params).toEqual([ORDER, 5000, 'refunded']);
             const ev = calls.find((c) => c.sql.startsWith('INSERT INTO shop_order_events'))!;
             expect(JSON.parse(ev.params[1] as string)).toMatchObject({ amount_cents: 1000, refund_id: 're_2', revoked: 2 });
+        });
+
+        it('voll: eingeloeste Coin-Codes zurueckholen, auch bei Wiederholung des Webhooks (Schluessel je Code)', async () => {
+            const unlock = jest.fn(async () => undefined);
+            const broker = { canUnlock: (k: string) => k === 'coins:revoke', unlock };
+            const codes = [{ id: 'c1', redeemed_by: 'u1', unlock_target: 'coins:500' }, { id: 'c2', redeemed_by: 'u2', unlock_target: 'premium:30' }];
+            const { service } = ext({ status: 'fulfilled', total_cents: 5000, refunded_cents: 0 }, [], 0, codes, broker);
+            await service.applyExternal(ORDER, [{ id: 're_x', amountCents: 5000 }]);
+            // premium bietet kein "revoke" an: bleibt
+            expect(unlock).toHaveBeenCalledTimes(1);
+            expect(unlock).toHaveBeenCalledWith('coins:revoke', { userId: 'u1', amount: 500, idempotencyKey: 'shop-code-revoke-c1' });
+            // Wiederholung: Bestellung steht schon auf refunded, nichts Neues — Zurueckholen laeuft trotzdem (idempotent)
+            const again = ext({ status: 'refunded', total_cents: 5000, refunded_cents: 5000 }, ['re_x'], 0, codes, broker);
+            await again.service.applyExternal(ORDER, [{ id: 're_x', amountCents: 5000 }]);
+            expect(unlock).toHaveBeenCalledTimes(2);
+            expect(unlock).toHaveBeenLastCalledWith('coins:revoke', expect.objectContaining({ idempotencyKey: 'shop-code-revoke-c1' }));
+        });
+
+        it('teilweise: eingeloeste Codes bleiben', async () => {
+            const unlock = jest.fn(async () => undefined);
+            const { service } = ext({ status: 'fulfilled', total_cents: 5000, refunded_cents: 0 }, [], 0,
+                [{ id: 'c1', redeemed_by: 'u1', unlock_target: 'coins:500' }], { canUnlock: () => true, unlock });
+            await service.applyExternal(ORDER, [{ id: 're_x', amountCents: 1000 }]);
+            expect(unlock).not.toHaveBeenCalled();
         });
 
         it('nicht abgebucht (z. B. angehalten): ignorieren', async () => {

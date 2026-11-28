@@ -6,6 +6,7 @@ import * as crypto from 'crypto';
 import { ConfigService } from '@nestjs/config';
 import { UserCoinBalance } from './entities/user-coin-balance.entity';
 import { CoinTransaction } from './entities/coin-transaction.entity';
+import type { PaymentEvent } from '../../shared/broker/module-broker';
 
 const STARTING_COINS = 100;
 
@@ -120,8 +121,9 @@ export class CoinService {
     }
 
     async createCoinCheckout(userId: string, pkg: CoinPackage): Promise<{ url: string }> {
+        // hasOwn: "constructor", "__proto__" & Co. sind kein Paket
+        if (!Object.hasOwn(COIN_PACKAGES, pkg)) throw new BadRequestException('Unbekanntes Paket');
         const pack = COIN_PACKAGES[pkg];
-        if (!pack) throw new BadRequestException('Unbekanntes Paket');
         const stripe = this.getStripe();
         const session = await stripe.checkout.sessions.create({
             mode: 'payment',
@@ -137,6 +139,8 @@ export class CoinService {
             success_url: `${this.configService.get('STRIPE_RETURN_URL')?.replace('/settings', '')}/beef?coin_success=${pkg}&session_id={CHECKOUT_SESSION_ID}&uid=${userId}`,
             cancel_url: `${this.configService.get('STRIPE_RETURN_URL')?.replace('/settings', '')}/beef`,
             metadata: { userId, package: pkg, coins: String(pack.coins) },
+            // kind: Erstattungen/Chargebacks dieser Zahlung landen ueber den Broker bei handlePaymentEvent
+            payment_intent_data: { metadata: { kind: 'coin', userId } },
         });
         return { url: session.url! };
     }
@@ -149,9 +153,9 @@ export class CoinService {
         if (session.metadata?.userId !== userId)
             throw new ForbiddenException();
 
-        // Idempotency: abort if already credited
+        // Idempotency: abort if already credited — oder schon erstattet/zurueckgebucht (Marker aus clawBackCoins)
         const alreadyDone = await this.txRepo.findOne({
-            where: { idempotency_key: sessionId },
+            where: [{ idempotency_key: sessionId }, { idempotency_key: `coin-chargeback-${sessionId}` }],
         });
         if (alreadyDone) return { coins: 0 };
 
@@ -174,12 +178,48 @@ export class CoinService {
         return { coins };
     }
 
+    // Erstattung oder Chargeback eines direkten Coin-Kaufs: die gutgeschriebenen Coins zurueckholen.
+    // Die Zahlung kennt nur den PaymentIntent, die Gutschrift haengt an der Checkout-Session.
+    // Jede Erstattung holt den ganzen Kauf zurueck (Pakete werden nicht anteilig erstattet).
+    async handlePaymentEvent(e: PaymentEvent): Promise<void> {
+        if ((e.type !== 'refunded' && e.type !== 'dispute_opened') || !e.paymentIntentId) return;
+        const [session] = (await this.getStripe().checkout.sessions.list({ payment_intent: e.paymentIntentId, limit: 1 })).data;
+        const userId = session?.metadata?.userId;
+        if (!userId) return;
+        const credited = await this.txRepo.findOne({ where: { idempotency_key: session.id } });
+        // Auch ohne Gutschrift buchen (0): der Marker sperrt ein spaeteres confirmCoinPurchase
+        await this.clawBackCoins(userId, credited?.amount ?? 0, `coin-chargeback-${session.id}`);
+    }
+
+    // Zieht hoechstens den aktuellen Stand ab, nie ins Minus (chk_coin_balance_non_negative) —
+    // schon ausgegebene Coins sind weg. idempotencyKey: zweimal aufrufen bucht nur einmal zurueck.
+    async clawBackCoins(userId: string, amount: number, idempotencyKey: string): Promise<number> {
+        await this.ensureBalance(userId);
+        return this.dataSource.transaction(async (manager) => {
+            const existing = await manager.findOne(CoinTransaction, { where: { idempotency_key: idempotencyKey } });
+            if (existing) return 0;
+            const rows = await manager.query<{ balance: number }[]>(
+                `SELECT balance FROM user_coin_balance WHERE user_id = $1 FOR UPDATE`,
+                [userId]
+            );
+            const taken = Math.max(0, Math.min(rows[0]?.balance ?? 0, amount));
+            await manager.query(
+                `UPDATE user_coin_balance SET balance = balance - $1 WHERE user_id = $2`,
+                [taken, userId]
+            );
+            await manager.save(
+                manager.create(CoinTransaction, { user_id: userId, amount: -taken, type: 'purchase_clawback', beef_id: null, idempotency_key: idempotencyKey })
+            );
+            return taken;
+        });
+    }
+
     // Nur erreichbar wenn CoinTestPurchaseController gemountet ist (LOADTEST_MODE=true,
     // siehe CoinModule). Ruft denselben Schreibpfad wie confirmCoinPurchase auf
     // (addCoins -> Upsert user_coin_balance + Insert coin_transactions), ohne Stripe.
     async testPurchase(userId: string, pkg?: CoinPackage): Promise<{ coins: number; package: CoinPackage; idempotency_key: string }> {
         const packageKeys = Object.keys(COIN_PACKAGES) as CoinPackage[];
-        const selected = pkg && COIN_PACKAGES[pkg] ? pkg : packageKeys[Math.floor(Math.random() * packageKeys.length)];
+        const selected = pkg && Object.hasOwn(COIN_PACKAGES, pkg) ? pkg : packageKeys[Math.floor(Math.random() * packageKeys.length)];
         const coins = COIN_PACKAGES[selected].coins;
         const idempotencyKey = `loadtest_${crypto.randomUUID()}`;
 
