@@ -12,8 +12,6 @@ const GAME_TYPES = [
 ]
 
 export function DevQuickFight() {
-  if (process.env.NODE_ENV === 'production') return null
-
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [targetUserId, setTargetUserId] = useState('')
@@ -36,6 +34,9 @@ export function DevQuickFight() {
       setLoading(false)
     }
   }
+
+  // Nach allen Hooks (Rules of Hooks); die Route selbst gibt es nur mit ENABLE_DEV_ROUTES im Backend
+  if (process.env.NODE_ENV === 'production') return null
 
   return (
     <div className="fixed bottom-24 right-4 z-50 flex flex-col items-end gap-2">

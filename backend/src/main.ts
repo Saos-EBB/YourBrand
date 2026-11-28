@@ -83,7 +83,7 @@ async function bootstrap() {
 
   app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads' });
 
-  await app.getHttpAdapter().getInstance().set('trust proxy', 1);
+  app.getHttpAdapter().getInstance().set('trust proxy', 1);
 
   await app.listen(process.env.PORT ?? 3000);
   // Laenger als jeder Proxy davor seine Keep-Alive-Verbindungen offen haelt (nginx im Loadtest: 4 s,
@@ -93,4 +93,8 @@ async function bootstrap() {
   server.headersTimeout = 66_000;
   new Logger('Tenant').log(describeTenantInfra());
 }
-bootstrap();
+bootstrap().catch((err) => {
+  // Startfehler sauber loggen und mit Exit 1 beenden (Container-Restart), statt unhandled rejection
+  new Logger('Bootstrap').error(err instanceof Error ? err.stack ?? err.message : String(err));
+  process.exit(1);
+});

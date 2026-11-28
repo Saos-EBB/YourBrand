@@ -79,12 +79,12 @@ export class HiddenBeefGateway implements OnGatewayConnection {
     if (!beef) return
     const isParticipant = beef.initiator_id === userId || beef.target_id === userId
     if (beef.status === BeefStatus.PENDING_APPROVAL && !isParticipant) return
-    client.join(`beef:${beefId}`)
+    void client.join(`beef:${beefId}`)
   }
 
   @SubscribeMessage('leave_beef')
   handleLeave(@ConnectedSocket() client: Socket, @MessageBody() beefId: string) {
-    client.leave(`beef:${beefId}`)
+    void client.leave(`beef:${beefId}`)
   }
 
   // Reaction: component mounted and listener registered — mark this player ready-for-go

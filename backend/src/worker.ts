@@ -11,4 +11,7 @@ async function bootstrap() {
     new Logger('Tenant').log(describeTenantInfra());
 }
 
-bootstrap();
+bootstrap().catch((err) => {
+    new Logger('Worker').error(err instanceof Error ? err.stack ?? err.message : String(err));
+    process.exit(1);
+});
