@@ -5,7 +5,7 @@ jest.mock('../../../common/config/cors-origins.helper', () => ({ getCorsOrigins:
 
 // send_message nutzt dieselbe Pruefung wie REST (ChatService.assertCanChat)
 describe('ChatGateway – send_message', () => {
-    const client: any = { handshake: { auth: { token: 't' } } };
+    const client: any = { handshake: { auth: { token: 't' } }, data: {} };
     let messageRepo: { create: jest.Mock; save: jest.Mock };
     let chatService: { assertCanChat: jest.Mock };
     let emit: jest.Mock;
@@ -18,7 +18,7 @@ describe('ChatGateway – send_message', () => {
         gateway = new ChatGateway(
             { verify: () => ({ sub: 'a' }) } as any, {} as any, {} as any, messageRepo as any,
             { findOne: jest.fn().mockResolvedValue({ nickname: 'A' }) } as any, { check: () => false } as any,
-            chatService as any,
+            chatService as any, {} as any,
         );
         gateway.server = { to: () => ({ emit }) } as any;
     });
@@ -36,5 +36,73 @@ describe('ChatGateway – send_message', () => {
         await gateway.handleSendMessage(client, { conversationId: 'c1', content: 'hi' });
         expect(messageRepo.save).toHaveBeenCalled();
         expect(emit).toHaveBeenCalledWith('new_message', expect.objectContaining({ content: 'hi' }));
+    });
+});
+
+describe('ChatGateway – Absicherung', () => {
+    const make = (opts: { verify?: () => any; redis?: any } = {}) => {
+        const messageRepo = { create: jest.fn((x) => x), save: jest.fn((x) => ({ id: 'm1', ...x })) };
+        const chatService = { assertCanChat: jest.fn().mockResolvedValue({ id: 'c1' }) };
+        const conversationRepo = { find: jest.fn().mockResolvedValue([]) };
+        const gateway = new ChatGateway(
+            { verify: opts.verify ?? (() => ({ sub: 'a', role: 'user' })) } as any, {} as any, conversationRepo as any,
+            messageRepo as any, { findOne: jest.fn().mockResolvedValue({ nickname: 'A' }) } as any,
+            { check: () => false } as any, chatService as any,
+            opts.redis ?? { mget: jest.fn().mockResolvedValue(['1', null]) },
+        );
+        const disconnectSockets = jest.fn();
+        gateway.server = { to: () => ({ emit: jest.fn() }), in: jest.fn(() => ({ disconnectSockets })) } as any;
+        return { gateway, messageRepo, disconnectSockets };
+    };
+    const socket = (handshake: any) => ({ handshake: { headers: {}, ...handshake }, data: {}, join: jest.fn(), disconnect: jest.fn() }) as any;
+
+    it('lehnt Token aus der URL (query) ab', async () => {
+        const { gateway } = make();
+        const client = socket({ query: { token: 't' } });
+        await gateway.handleConnection(client);
+        expect(client.disconnect).toHaveBeenCalled();
+        expect(client.join).not.toHaveBeenCalled();
+    });
+
+    it('nimmt Bearer-Header an', async () => {
+        const { gateway } = make();
+        const client = socket({ headers: { authorization: 'Bearer t' } });
+        await gateway.handleConnection(client);
+        expect(client.disconnect).not.toHaveBeenCalled();
+        expect(client.join).toHaveBeenCalledWith('user:a');
+    });
+
+    it('trennt gesperrte User beim Handshake', async () => {
+        const { gateway } = make({ redis: { mget: jest.fn().mockResolvedValue(['1', '1']) } });
+        const client = socket({ auth: { token: 't' } });
+        await gateway.handleConnection(client);
+        expect(client.disconnect).toHaveBeenCalled();
+        expect(client.join).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        [{ conversationId: 'c1' }],
+        [{ conversationId: 'c1', content: '' }],
+        [{ conversationId: 'c1', content: 'x'.repeat(10001) }],
+        [{ conversationId: 'c1', content: 'hi', type: 'video' }],
+        [{ conversationId: 'c1', content: { $gt: '' } }],
+    ])('verwirft ungueltige Nachricht %j', async (data) => {
+        const { gateway, messageRepo } = make();
+        await gateway.handleSendMessage(socket({ auth: { token: 't' } }), data as any);
+        expect(messageRepo.save).not.toHaveBeenCalled();
+    });
+
+    it('begrenzt Nachrichten pro Socket', async () => {
+        const { gateway, messageRepo } = make();
+        const client = socket({ auth: { token: 't' } });
+        for (let i = 0; i < 25; i++) await gateway.handleSendMessage(client, { conversationId: 'c1', content: 'hi' });
+        expect(messageRepo.save).toHaveBeenCalledTimes(20);
+    });
+
+    it.each(['handleUserBanned', 'handleUserDeleted', 'handleUserRoleChanged'] as const)('%s trennt die Sockets des Users', (handler) => {
+        const { gateway, disconnectSockets } = make();
+        gateway[handler]({ userId: 'u1' });
+        expect(gateway.server.in).toHaveBeenCalledWith('user:u1');
+        expect(disconnectSockets).toHaveBeenCalledWith(true);
     });
 });

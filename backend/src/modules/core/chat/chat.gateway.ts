@@ -13,6 +13,10 @@ import { AppEvents, type ShopAlertEvent } from '../../shared/events/app-events';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository, IsNull, Not } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
+import { Inject } from '@nestjs/common';
+import Redis from 'ioredis';
+import { REDIS_CLIENT } from '../../../common/redis/redis.constants';
+import { userStatusCached } from '../../../common/guards/jwt-verify.helper';
 import { Conversation } from './entities/conversation.entity';
 import { Message, MessageType } from './entities/message.entity';
 import { Profile } from '../profile/entities/profile.entity';
@@ -21,7 +25,14 @@ import { ChatService } from './chat.service';
 import { getCorsOrigins } from '../../../common/config/cors-origins.helper';
 import { isModuleEnabled } from '../../../common/tenant/tenant-config.loader';
 
+// Pro Socket hoechstens so viele Nachrichten je Fenster; reicht fuer schnelles Tippen, nicht fuer Spam
+const MSG_LIMIT = 20;
+const MSG_WINDOW_MS = 10_000;
+const MESSAGE_TYPES = Object.values(MessageType) as string[];
+
 @WebSocketGateway({
+    // Groesste erlaubte Nachricht sind 10.000 Zeichen; Default waeren 1 MB pro Paket
+    maxHttpBufferSize: 16 * 1024,
     cors: {
         origin: getCorsOrigins('http://localhost:3001'),
         credentials: true,
@@ -44,40 +55,37 @@ export class ChatGateway implements OnGatewayConnection {
         private readonly profileRepo: Repository<Profile>,
         private readonly profanityService: ProfanityService,
         private readonly chatService: ChatService,
+        @Inject(REDIS_CLIENT)
+        private readonly redis: Redis,
     ) {}
 
-    private extractUserId(client: Socket): string | null {
+    // Token nur aus auth oder Authorization-Header: in der URL (query) landet es in Proxy- und Access-Logs
+    private verifyToken(client: Socket): { sub: string; role?: string } | null {
         try {
-            const token = (client.handshake.auth?.token ?? client.handshake.query?.token) as string;
-const payload = this.jwtService.verify<{ sub: string }>(token);
-            return payload.sub;
+            const header = client.handshake.headers?.authorization;
+            const token = client.handshake.auth?.token ?? (header?.startsWith('Bearer ') ? header.slice(7) : undefined);
+            if (typeof token !== 'string') return null;
+            return this.jwtService.verify<{ sub: string; role?: string }>(token);
         } catch {
             return null;
         }
     }
 
-    async handleConnection(client: Socket) {
-        const userId = this.extractUserId(client);
-        if (!userId) {
-            client.disconnect();
-            return;
-        }
+    private extractUserId(client: Socket): string | null {
+        return this.verifyToken(client)?.sub ?? null;
+    }
 
-        const [{ exists }] = await this.dataSource.query(
-            'SELECT EXISTS (SELECT 1 FROM users WHERE id = $1 AND deleted_at IS NULL) AS exists',
-            [userId],
-        );
-        if (!exists) {
-            client.disconnect();
+    async handleConnection(client: Socket) {
+        const payload = this.verifyToken(client);
+        // Wie JwtGuard: geloeschte und gesperrte User kommen nicht rein
+        if (!payload || await userStatusCached(payload.sub, this.redis, this.dataSource) !== 'ok') {
+            client.disconnect(true);
             return;
         }
+        const userId = payload.sub;
 
         // Admin clients join a shared room so ticket.new can be broadcast to all of them
-        try {
-            const token = (client.handshake.auth?.token ?? client.handshake.query?.token) as string;
-            const { role } = this.jwtService.verify<{ sub: string; role?: string }>(token);
-            if (role === 'admin' || role === 'owner') client.join('admin');
-        } catch { /* non-critical — client stays connected as regular user */ }
+        if (payload.role === 'admin' || payload.role === 'owner') client.join('admin');
 
         const conversations = await this.conversationRepo.find({
             where: [
@@ -119,9 +127,26 @@ for (const conv of conversations) {
         });
     }
 
+    // Bann, Loeschen, Rollenwechsel: offene Sockets trennen (Bann/Loeschen sperrt dann der Handshake,
+    // eine neue Rolle gilt fuer den admin-Raum erst nach Neuverbindung)
+    private disconnectUser(userId: string): void {
+        this.server.in(`user:${userId}`).disconnectSockets(true);
+    }
+
     @OnEvent('user.banned')
     handleUserBanned(payload: { userId: string }) {
         this.emitToUser(payload.userId, 'user.banned', {});
+        this.disconnectUser(payload.userId);
+    }
+
+    @OnEvent('user.deleted')
+    handleUserDeleted(payload: { userId: string }) {
+        this.disconnectUser(payload.userId);
+    }
+
+    @OnEvent('user.role_changed')
+    handleUserRoleChanged(payload: { userId: string }) {
+        this.disconnectUser(payload.userId);
     }
 
     @OnEvent('user.unbanned')
@@ -179,6 +204,12 @@ for (const conv of conversations) {
         const userId = this.extractUserId(client);
         if (!userId || !isModuleEnabled('chat')) return;
 
+        // Wie SendMessageDto (REST), dort prueft das der ValidationPipe
+        if (typeof data?.conversationId !== 'string'
+            || typeof data.content !== 'string' || data.content.length < 1 || data.content.length > 10000
+            || (data.type !== undefined && !MESSAGE_TYPES.includes(data.type))) return;
+        if (this.rateLimited(client)) return;
+
         // Dieselbe Pruefung wie REST (Teilnehmer, geloescht, getrennt, Blockierung)
         const allowed = await this.chatService.assertCanChat(userId, data.conversationId).then(() => true, () => false);
         if (!allowed) return;
@@ -205,6 +236,17 @@ for (const conv of conversations) {
             ...message,
             sender_nickname: senderProfile?.nickname ?? 'Unbekannt',
         });
+    }
+
+    // Einfacher Zaehler pro Socket (festes Fenster), im Speicher: haengt ohnehin an der Verbindung
+    private rateLimited(client: Socket): boolean {
+        const now = Date.now();
+        const rl = client.data.msgRate as { start: number; count: number } | undefined;
+        if (!rl || now - rl.start > MSG_WINDOW_MS) {
+            client.data.msgRate = { start: now, count: 1 };
+            return false;
+        }
+        return ++rl.count > MSG_LIMIT;
     }
 
     @SubscribeMessage('typing')

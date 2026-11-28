@@ -8,6 +8,10 @@ import { OnEvent } from '@nestjs/event-emitter'
 import { JwtService } from '@nestjs/jwt'
 import { InjectDataSource } from '@nestjs/typeorm'
 import { DataSource } from 'typeorm'
+import { Inject } from '@nestjs/common'
+import Redis from 'ioredis'
+import { REDIS_CLIENT } from '../../../common/redis/redis.constants'
+import { userStatusCached } from '../../../common/guards/jwt-verify.helper'
 import { AppEvents } from '../../shared/events/app-events'
 import type { BeefGameStateUpdateEvent, BeefGameFinishedEvent, BeefGameGoEvent, BeefGameBoardUpdateEvent } from '../../shared/events/app-events'
 import { BeefGameService } from './beef-game.service'
@@ -16,6 +20,8 @@ import { getCorsOrigins } from '../../../common/config/cors-origins.helper'
 
 @WebSocketGateway({
   namespace: '/hidden-beef',
+  // gleicher Wert wie im Chat-Gateway: Nest nimmt die Optionen des Gateways, das den Server zuerst anlegt
+  maxHttpBufferSize: 16 * 1024,
   cors: {
     origin: getCorsOrigins('http://localhost:3001'),
     credentials: true,
@@ -31,11 +37,16 @@ export class HiddenBeefGateway implements OnGatewayConnection {
     private readonly jwtService: JwtService,
     @InjectDataSource()
     private readonly dataSource: DataSource,
+    @Inject(REDIS_CLIENT)
+    private readonly redis: Redis,
   ) {}
 
   private extractUserId(client: Socket): string | null {
     try {
-      const token = (client.handshake.auth?.token ?? client.handshake.query?.token) as string
+      // Nur auth oder Header, nicht query (Token in der URL landet in Logs)
+      const header = client.handshake.headers?.authorization
+      const token = client.handshake.auth?.token ?? (header?.startsWith('Bearer ') ? header.slice(7) : undefined)
+      if (typeof token !== 'string') return null
       const payload = this.jwtService.verify<{ sub: string }>(token)
       return payload.sub
     } catch {
@@ -47,11 +58,8 @@ export class HiddenBeefGateway implements OnGatewayConnection {
     const userId = this.extractUserId(client)
     if (!userId) { client.disconnect(); return }
 
-    const [{ exists }] = await this.dataSource.query(
-      'SELECT EXISTS (SELECT 1 FROM users WHERE id = $1 AND deleted_at IS NULL) AS exists',
-      [userId],
-    )
-    if (!exists) { client.disconnect(); return }
+    // Wie JwtGuard: geloeschte und gesperrte User kommen nicht rein
+    if (await userStatusCached(userId, this.redis, this.dataSource) !== 'ok') { client.disconnect(); return }
 
     client.data.userId = userId
   }
