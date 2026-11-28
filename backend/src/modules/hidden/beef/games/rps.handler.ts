@@ -31,6 +31,9 @@ export class RpsHandler implements GameHandler {
         // Nur bekannte Zeichen, sonst wirft getWinner auf BEATS[undefined] einen TypeError (500)
         if (!Object.prototype.hasOwnProperty.call(BEATS, move?.choice))
             throw new BadRequestException('Ungültige Wahl');
+        // Eine gesetzte Wahl bleibt: sonst liesse sich nach dem Blick auf die Runde umentscheiden
+        if ((playerId === 'initiator' ? state.initiator_choice : state.target_choice) !== null)
+            throw new BadRequestException('Wahl bereits getroffen');
         const next = { ...state };
         if (playerId === 'initiator') next.initiator_choice = move.choice;
         else next.target_choice = move.choice;

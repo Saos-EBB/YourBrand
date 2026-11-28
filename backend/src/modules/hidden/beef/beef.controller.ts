@@ -93,7 +93,8 @@ export class BeefController {
 
     @Post('dev/quick-fight')
     devQuickFight(@Request() req: any, @Body() body: { targetUserId: string; gameType?: string }) {
-        if (process.env.NODE_ENV === 'production') throw new NotFoundException();
+        // Nur mit ausdruecklichem Positiv-Flag und nie in Produktion, sonst 404 wie eine unbekannte Route
+        if (process.env.ENABLE_DEV_ROUTES !== 'true' || process.env.NODE_ENV === 'production') throw new NotFoundException();
         return this.beefService.devQuickFight(
             req.user.sub,
             body.targetUserId,
