@@ -22,6 +22,20 @@ export class MailService {
         });
     }
 
+    // Registrierung mit bereits bekannter Adresse: Hinweis statt 409, damit nicht erkennbar ist, ob ein Konto existiert
+    async sendAccountExistsEmail(to: string) {
+        await this.resend.emails.send({
+            from: mailFrom(),
+            to,
+            subject: `Registrierung – ${brand()}`,
+            html: `
+        <h2>Du hast dich schon bei ${brand()} registriert</h2>
+        <p>Für diese E-Mail-Adresse gibt es bereits ein Konto. Du kannst dich einfach anmelden, bei vergessenem Passwort nutzt du „Passwort vergessen“.</p>
+        <p>Warst du das nicht, kannst du diese Mail ignorieren.</p>
+      `,
+        });
+    }
+
     async sendPasswordResetEmail(to: string, token: string) {
         const link = `${process.env.APP_URL}/reset-password?token=${token}`;
 

@@ -13,7 +13,7 @@ jest.mock('../../../common/crypto/crypto.helper', () => ({ decryptField: () => '
 describe('AuthService – Refresh-Rotation und Bestätigung', () => {
     let tokens: { query: jest.Mock; findOne: jest.Mock; update: jest.Mock; create: jest.Mock; save: jest.Mock };
     let users: { findOne: jest.Mock; update: jest.Mock; save: jest.Mock };
-    let mail: { sendVerificationEmail: jest.Mock };
+    let mail: { sendVerificationEmail: jest.Mock; sendAccountExistsEmail: jest.Mock };
     let service: AuthService;
 
     beforeAll(() => { process.env.EMAIL_SALT = 'test-salt'; });
@@ -21,11 +21,19 @@ describe('AuthService – Refresh-Rotation und Bestätigung', () => {
     beforeEach(() => {
         tokens = { query: jest.fn(), findOne: jest.fn(), update: jest.fn(), create: jest.fn((x) => x), save: jest.fn() };
         users = { findOne: jest.fn(), update: jest.fn(), save: jest.fn() };
-        mail = { sendVerificationEmail: jest.fn() };
+        mail = { sendVerificationEmail: jest.fn(), sendAccountExistsEmail: jest.fn().mockResolvedValue(undefined) };
         service = new AuthService(
             users as any, tokens as any, { update: jest.fn() } as any, { find: jest.fn().mockResolvedValue([]) } as any,
             { find: jest.fn().mockResolvedValue([]) } as any, { sign: () => 'jwt' } as any, mail as any, { emit: jest.fn() } as any,
         );
+    });
+
+    it('Register mit bestehender Adresse: gleiche Antwort, Hinweismail, kein neues Konto', async () => {
+        users.findOne.mockResolvedValue({ id: 'u1' });
+        const res = await service.register({ email: 'a@b.de', password: 'pw' } as any);
+        expect(res).toEqual({ message: expect.any(String) });
+        expect(mail.sendAccountExistsEmail).toHaveBeenCalledWith('a@b.de');
+        expect(users.save).not.toHaveBeenCalled();
     });
 
     it('rotiert ein gültiges Token', async () => {

@@ -19,6 +19,8 @@ import { loadtestTokenTtlSeconds } from '../../../common/loadtest/loadtest-key';
 
 // Fester bcrypt-Hash (Kosten wie BCRYPT_ROUNDS) fuer unbekannte Logins: gleiche Laufzeit wie bei falschem
 // Passwort, sonst verraet die Antwortzeit, ob es das Konto gibt.
+// Antwort von register(): identisch für neue und bestehende Adresse
+const REGISTER_RESPONSE = { message: 'Wenn die Adresse gültig ist, haben wir dir eine E-Mail geschickt.' };
 const DUMMY_HASH = '$2b$10$1abNKu4gkSso8IwjNmh2/O/tmPODs8NI8P/v8BFQHuCyny9pcm58u';
 
 @Injectable()
@@ -79,12 +81,16 @@ export class AuthService {
     async register(dto: RegisterDto) {
         const emailHash = this.hashEmail(dto.email);
 
+        // Gleiche Antwort und ähnliche Dauer für neue und bestehende Adresse (keine Konto-Enumeration)
+        const passwordHash = await hashPassword(dto.password, BCRYPT_ROUNDS);
         const exists = await this.userRepository.findOne({
             where: { email_search_hash: emailHash },
         });
-        if (exists) throw new ConflictException('Email bereits registriert');
-
-        const passwordHash = await hashPassword(dto.password, BCRYPT_ROUNDS);
+        if (exists) {
+            await this.mailService.sendAccountExistsEmail(dto.email).catch((err) =>
+                this.logger.warn(`Hinweismail (Adresse existiert) fehlgeschlagen: ${(err as Error).message}`));
+            return REGISTER_RESPONSE;
+        }
 
         const user = this.userRepository.create({
             email_search_hash: emailHash,
@@ -111,8 +117,10 @@ export class AuthService {
         });
         await this.profileRepository.save(profile);
 
-        await this.sendVerificationEmail(user.id);
-        return { message: 'Registrierung erfolgreich' };
+        // Mailfehler dürfen nicht anders antworten als beim bestehenden Konto
+        await this.sendVerificationEmail(user.id).catch((err) =>
+            this.logger.warn(`Bestätigungsmail fehlgeschlagen: ${(err as Error).message}`));
+        return REGISTER_RESPONSE;
     }
 
     // loadtest: Request kam mit passendem Loadtest-Schluessel → langlebiges Access-Token.
