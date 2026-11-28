@@ -6,7 +6,7 @@ import {
     NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { EntityManager, Repository } from 'typeorm';
 import Redis from 'ioredis';
 import { REDIS_CLIENT } from '../../../common/redis/redis.constants';
 import { GameRegistry } from './games/game.registry';
@@ -61,49 +61,55 @@ export class BeefGameService {
     ) {}
 
     async pressReady(beefId: string, userId: string): Promise<void> {
-        const beef = await this.beefRepo.findOne({ where: { id: beefId } });
-        if (!beef) throw new NotFoundException('Beef nicht gefunden');
-        if (beef.status !== BeefStatus.GAME_PENDING)
-            throw new BadRequestException('Beef nicht im game_pending Status');
+        // Lesen-Aendern-Speichern unter Zeilensperre: zwei gleichzeitige Ready-Klicks ueberschreiben sich
+        // sonst gegenseitig (lost update), oder beide starten den Kampf. Events erst nach dem Commit.
+        const emit = await this.gameRepo.manager.transaction(async (m) => {
+            let game = await this.lockGame(m, beefId);
+            const beef = await m.findOne(Beef, { where: { id: beefId } });
+            if (!beef) throw new NotFoundException('Beef nicht gefunden');
+            if (beef.status !== BeefStatus.GAME_PENDING)
+                throw new BadRequestException('Beef nicht im game_pending Status');
 
-        const isInitiator = beef.initiator_id === userId;
-        const isTarget = beef.target_id === userId;
-        if (!isInitiator && !isTarget) throw new ForbiddenException();
+            const isInitiator = beef.initiator_id === userId;
+            const isTarget = beef.target_id === userId;
+            if (!isInitiator && !isTarget) throw new ForbiddenException();
 
-        let game = await this.gameRepo.findOne({ where: { beef_id: beefId } });
-        if (!game) throw new NotFoundException('Beef-Game nicht gefunden');
+            if (!game) throw new NotFoundException('Beef-Game nicht gefunden');
 
-        if (isInitiator) game.initiator_ready = true;
-        if (isTarget) game.target_ready = true;
+            if (isInitiator) game.initiator_ready = true;
+            if (isTarget) game.target_ready = true;
 
-        if (game.initiator_ready && game.target_ready) {
-            const timeoutSec = await this.systemSettings.getNumber('game.move_timeout_seconds', 180);
-            game.move_deadline_at = new Date(Date.now() + timeoutSec * 1000);
-            game = await this.gameRepo.save(game);
+            const bothReady = game.initiator_ready && game.target_ready;
+            if (bothReady) {
+                const timeoutSec = await this.systemSettings.getNumber('game.move_timeout_seconds', 180);
+                game.move_deadline_at = new Date(Date.now() + timeoutSec * 1000);
+                game = await m.save(game);
 
-            this.stateMachine.transition(beef, BeefEvent.BEGIN_FIGHT);
-            await this.beefRepo.save(beef);
+                this.stateMachine.transition(beef, BeefEvent.BEGIN_FIGHT);
+                await m.save(beef);
 
-            // For reaction: GO is NOT scheduled here. It fires via markReactionReady()
-            // once both ReactionGame components have mounted and registered their listeners.
-
-            this.eventBus.emit(AppEvents.beefGameStateUpdate, {
+                // For reaction: GO is NOT scheduled here. It fires via markReactionReady()
+                // once both ReactionGame components have mounted and registered their listeners.
+            } else {
+                await m.save(game);
+            }
+            return {
                 beefId,
-                state: 'in_game',
+                state: bothReady ? 'in_game' as const : 'waiting' as const,
                 gameType: game.game_type,
                 initiatorReady: game.initiator_ready,
                 targetReady: game.target_ready,
-            });
-        } else {
-            await this.gameRepo.save(game);
-            this.eventBus.emit(AppEvents.beefGameStateUpdate, {
-                beefId,
-                state: 'waiting',
-                gameType: game.game_type,
-                initiatorReady: game.initiator_ready,
-                targetReady: game.target_ready,
-            });
-        }
+            };
+        });
+        this.eventBus.emit(AppEvents.beefGameStateUpdate, emit);
+    }
+
+    // beef_games-Zeile bis zum Ende der Transaktion sperren (SELECT ... FOR UPDATE)
+    private lockGame(m: EntityManager, beefId: string): Promise<BeefGame | null> {
+        return m.getRepository(BeefGame).createQueryBuilder('g')
+            .setLock('pessimistic_write')
+            .where('g.beef_id = :beefId', { beefId })
+            .getOne();
     }
 
     async markReactionReady(beefId: string, userId: string): Promise<void> {
@@ -139,77 +145,83 @@ export class BeefGameService {
     }
 
     async applyMove(beefId: string, userId: string, move: Record<string, any>): Promise<BeefGame> {
-        const beef = await this.beefRepo.findOne({ where: { id: beefId } });
-        if (!beef) throw new NotFoundException('Beef nicht gefunden');
-        if (beef.status !== BeefStatus.IN_GAME)
-            throw new BadRequestException('Beef nicht in_game');
+        // Wie pressReady: Zug unter Zeilensperre anwenden, sonst geht bei gleichzeitigen Zuegen
+        // (Echtzeit-Spiele, Zufallszug-Timer) einer verloren. Events und Timer erst nach dem Commit.
+        const after: (() => void)[] = [];
+        const game = await this.gameRepo.manager.transaction(async (m) => {
+            const game = await this.lockGame(m, beefId);
+            const beef = await m.findOne(Beef, { where: { id: beefId } });
+            if (!beef) throw new NotFoundException('Beef nicht gefunden');
+            if (beef.status !== BeefStatus.IN_GAME)
+                throw new BadRequestException('Beef nicht in_game');
 
-        const isInitiator = beef.initiator_id === userId;
-        const isTarget = beef.target_id === userId;
-        if (!isInitiator && !isTarget) throw new ForbiddenException();
+            const isInitiator = beef.initiator_id === userId;
+            const isTarget = beef.target_id === userId;
+            if (!isInitiator && !isTarget) throw new ForbiddenException();
 
-        const game = await this.gameRepo.findOne({ where: { beef_id: beefId } });
-        if (!game) throw new NotFoundException('Game nicht gefunden');
+            if (!game) throw new NotFoundException('Game nicht gefunden');
 
-        if (game.move_deadline_at && game.move_deadline_at < new Date())
-            throw new BadRequestException('Move-Deadline abgelaufen');
+            if (game.move_deadline_at && game.move_deadline_at < new Date())
+                throw new BadRequestException('Move-Deadline abgelaufen');
 
-        // Cancel any pending auto-placement timer for this beef
-        if (beef.game_type === 'tictactoe') this.clearTttTimer(beefId);
+            // Cancel any pending auto-placement timer for this beef
+            if (beef.game_type === 'tictactoe') this.clearTttTimer(beefId);
 
-        const handler = this.registry.get(beef.game_type);
-        const role = isInitiator ? 'initiator' : 'target';
-        const playerToMove = handler.getPlayerToMove(game.state, beef.initiator_id, beef.target_id);
+            const handler = this.registry.get(beef.game_type);
+            const role = isInitiator ? 'initiator' : 'target';
+            const playerToMove = handler.getPlayerToMove(game.state, beef.initiator_id, beef.target_id);
 
-        if (handler.realtime === false && playerToMove !== userId)
-            throw new BadRequestException('Nicht dein Zug');
+            if (handler.realtime === false && playerToMove !== userId)
+                throw new BadRequestException('Nicht dein Zug');
 
-        // Zeitstempel immer vom Server (Mastermind-Abgabe, Reaktionsklick), nie vom Client uebernehmen
-        const sanitizedMove =
-            beef.game_type === 'mastermind' ? { ...move, submitted_at: Date.now() } :
-            beef.game_type === 'reaction'   ? { received_at_ms: Date.now() } :
-            move;
+            // Zeitstempel immer vom Server (Mastermind-Abgabe, Reaktionsklick), nie vom Client uebernehmen
+            const sanitizedMove =
+                beef.game_type === 'mastermind' ? { ...move, submitted_at: Date.now() } :
+                beef.game_type === 'reaction'   ? { received_at_ms: Date.now() } :
+                move;
 
-        const { newState, finished } = handler.applyMove(game.state, sanitizedMove, role);
-        game.state = newState;
+            const { newState, finished } = handler.applyMove(game.state, sanitizedMove, role);
+            game.state = newState;
 
-        const board = handler.shapeBoardUpdate(newState, beef.initiator_id, beef.target_id, finished);
-        this.eventBus.emit(AppEvents.beefGameBoardUpdate, {
-            beefId,
-            gameType: beef.game_type,
-            board,
-            finished,
-            // Mastermind needs player IDs so the gateway can redact per-socket
-            ...(beef.game_type === 'mastermind' && {
-                initiatorId: beef.initiator_id,
-                targetId: beef.target_id,
-            }),
-        });
+            const board = handler.shapeBoardUpdate(newState, beef.initiator_id, beef.target_id, finished);
+            after.push(() => this.eventBus.emit(AppEvents.beefGameBoardUpdate, {
+                beefId,
+                gameType: beef.game_type,
+                board,
+                finished,
+                // Mastermind needs player IDs so the gateway can redact per-socket
+                ...(beef.game_type === 'mastermind' && {
+                    initiatorId: beef.initiator_id,
+                    targetId: beef.target_id,
+                }),
+            }));
 
-        if (finished) {
-            const winnerId = handler.getWinner(newState, beef.initiator_id, beef.target_id);
-            game.winner_id = winnerId;
-            game.move_deadline_at = null;
-            await this.gameRepo.save(game);
-            this.eventBus.emit(AppEvents.beefGameFinished, { beefId, winnerId });
-        } else if (board.round_over) {
-            // Round ended, series continues — hold the winning board for 2.5 s then reset
-            game.move_deadline_at = null;
-            await this.gameRepo.save(game);
-            setTimeout(() => void this.advanceToNextRound(beefId, beef.initiator_id, beef.target_id), 2500);
-        } else {
-            // TicTacToe uses a 25 s in-memory timer for random placement on expiry.
-            // Other games use the configurable systemSettings timeout (backstop only for TicTacToe).
-            const timeoutSec = beef.game_type === 'tictactoe'
-                ? 25
-                : await this.systemSettings.getNumber('game.move_timeout_seconds', 180);
-            game.move_deadline_at = new Date(Date.now() + timeoutSec * 1000);
-            await this.gameRepo.save(game);
-            if (beef.game_type === 'tictactoe') {
-                this.scheduleTttTimer(beefId, beef.initiator_id, beef.target_id);
+            if (finished) {
+                const winnerId = handler.getWinner(newState, beef.initiator_id, beef.target_id);
+                game.winner_id = winnerId;
+                game.move_deadline_at = null;
+                await m.save(game);
+                after.push(() => this.eventBus.emit(AppEvents.beefGameFinished, { beefId, winnerId }));
+            } else if (board.round_over) {
+                // Round ended, series continues — hold the winning board for 2.5 s then reset
+                game.move_deadline_at = null;
+                await m.save(game);
+                after.push(() => setTimeout(() => void this.advanceToNextRound(beefId, beef.initiator_id, beef.target_id), 2500));
+            } else {
+                // TicTacToe uses a 25 s in-memory timer for random placement on expiry.
+                // Other games use the configurable systemSettings timeout (backstop only for TicTacToe).
+                const timeoutSec = beef.game_type === 'tictactoe'
+                    ? 25
+                    : await this.systemSettings.getNumber('game.move_timeout_seconds', 180);
+                game.move_deadline_at = new Date(Date.now() + timeoutSec * 1000);
+                await m.save(game);
+                if (beef.game_type === 'tictactoe') {
+                    after.push(() => this.scheduleTttTimer(beefId, beef.initiator_id, beef.target_id));
+                }
             }
-        }
-
+            return game;
+        });
+        for (const fn of after) fn();
         return game;
     }
 
