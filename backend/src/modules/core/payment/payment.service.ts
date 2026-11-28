@@ -18,6 +18,12 @@ const PRICE_IDS: Record<string, string> = {
     lifetime: 'price_1TRsTfCOHQFsQZnIqxccF4AY',
 };
 
+// Stripe liefert IDs mal als String, mal als expandiertes Objekt
+const idOf = (v: unknown): string | null => (typeof v === 'string' ? v : (v as { id?: string } | null)?.id ?? null);
+// Seit API 2025-03 steht das Abo unter parent.subscription_details statt invoice.subscription
+const invoiceSubscriptionId = (invoice: any): string | null =>
+    idOf(invoice.parent?.subscription_details?.subscription ?? invoice.subscription);
+
 @Injectable()
 export class PaymentService {
     constructor(
@@ -109,44 +115,52 @@ export class PaymentService {
         }
 
         switch (event.type) {
-            case 'checkout.session.completed': {
+            // SEPA & Co.: completed kommt vor dem Geld (payment_status 'unpaid'), freigeschaltet wird
+            // erst bei 'paid' — sofort oder spaeter mit async_payment_succeeded
+            case 'checkout.session.completed':
+            case 'checkout.session.async_payment_succeeded':
+                await this.activateCheckout(event.data.object);
+                break;
+
+            // Lastschrift geplatzt: nichts freigeschaltet, das Stripe-Abo nicht weiterlaufen lassen
+            case 'checkout.session.async_payment_failed': {
                 const session = event.data.object as any;
                 const userId = session.metadata?.userId;
-                const plan = session.metadata?.plan;
-
-                if (!userId || !plan) break;
-
-                const subscription = this.subscriptionRepository.create({
-                    user_id: userId,
-                    plan,
-                    status: 'active',
-                    payment_provider: 'stripe',
-                    provider_subscription_id: (session.subscription as string) ?? null,
-                    started_at: new Date(),
-                });
-                const savedSub = await this.subscriptionRepository.save(subscription);
-
-                const paymentLog = this.paymentLogRepository.create({
-                    user_id: userId,
-                    subscription_id: savedSub.id,
-                    amount: (session.amount_total ?? 0) / 100,
-                    currency: (session.currency ?? 'eur').toUpperCase(),
-                    status: 'success',
-                    provider_tx_id: (session.payment_intent as string) ?? (session.subscription as string) ?? 'unknown',
-                });
-                await this.paymentLogRepository.save(paymentLog);
-
-                await this.notificationsService.createNotification(userId, 'system', 'notifications.payment_success', undefined, undefined, {});
+                if (!userId || !session.metadata?.plan) break;
+                const subId = idOf(session.subscription);
+                if (subId) {
+                    try {
+                        await this.stripeService.stripe.subscriptions.cancel(subId);
+                    } catch (err: any) {
+                        console.error(`[PaymentService] Stripe cancel failed for sub ${subId}:`, err?.message);
+                    }
+                }
+                await this.notificationsService.createNotification(userId, 'system', 'notifications.payment_failed', undefined, undefined, {});
                 break;
             }
 
-            case 'invoice.payment_failed': {
-                const invoice = event.data.object as any;
-                const customerId = invoice.customer as string;
+            // Verlaengerung bezahlt: Laufzeit bis zum neuen Periodenende. Nach einer spaet bezahlten
+            // Rechnung (Cron hat schon auf expired gesetzt) wieder aktiv; gekuendigt bleibt gekuendigt.
+            case 'invoice.paid': {
+                const subId = invoiceSubscriptionId(event.data.object);
+                if (!subId) break;
+                const end = await this.periodEnd(subId);
+                if (!end) break;
+                await this.subscriptionRepository.query(
+                    `UPDATE subscriptions SET expires_at = GREATEST(expires_at, $2),
+                            status = CASE WHEN status = 'expired' THEN 'active'::subscription_status ELSE status END
+                      WHERE provider_subscription_id = $1 AND plan <> 'lifetime'`,
+                    [subId, end],
+                );
+                break;
+            }
 
-                const sub = await this.subscriptionRepository.findOne({
-                    where: { provider_subscription_id: invoice.subscription as string },
-                });
+            // Nur Hinweis: Premium endet von selbst mit expires_at, wenn keine Rechnung mehr bezahlt wird
+            case 'invoice.payment_failed': {
+                const subId = invoiceSubscriptionId(event.data.object);
+                const sub = subId ? await this.subscriptionRepository.findOne({
+                    where: { provider_subscription_id: subId },
+                }) : null;
                 if (sub) {
                     await this.notificationsService.createNotification(sub.user_id, 'system', 'notifications.payment_failed', undefined, undefined, {});
                 }
@@ -165,6 +179,48 @@ export class PaymentService {
         }
 
         return { received: true };
+    }
+
+    // Abo freischalten, nur wenn bezahlt. Je Checkout-Session genau eine Zeile (uq_sub_checkout_session):
+    // completed + async_payment_succeeded oder eine erneute Zustellung legen nichts doppelt an.
+    private async activateCheckout(session: any): Promise<void> {
+        const userId = session.metadata?.userId;
+        const plan = session.metadata?.plan;
+        if (!userId || !plan || session.payment_status !== 'paid') return;
+
+        const subId = idOf(session.subscription);
+        // Laufende Abos bis zum Periodenende (invoice.paid verlaengert), lifetime ohne Ende
+        const expiresAt = subId ? await this.periodEnd(subId) : null;
+
+        const created = await this.subscriptionRepository.manager.transaction(async (m) => {
+            const [row] = await m.query(
+                `INSERT INTO subscriptions (user_id, plan, status, payment_provider, provider_subscription_id, checkout_session_id, started_at, expires_at)
+                 VALUES ($1, $2, 'active', 'stripe', $3, $4, now(), $5)
+                 ON CONFLICT (checkout_session_id) DO NOTHING
+                 RETURNING id`,
+                [userId, plan, subId, session.id, expiresAt],
+            );
+            if (!row) return false;
+            await m.save(m.create(PaymentLog, {
+                user_id: userId,
+                subscription_id: row.id,
+                amount: (session.amount_total ?? 0) / 100,
+                currency: (session.currency ?? 'eur').toUpperCase(),
+                status: 'success',
+                provider_tx_id: idOf(session.payment_intent) ?? subId ?? 'unknown',
+            }));
+            return true;
+        });
+        if (created) {
+            await this.notificationsService.createNotification(userId, 'system', 'notifications.payment_success', undefined, undefined, {});
+        }
+    }
+
+    // Ende der laufenden Abrechnungsperiode (seit API 2025-03 an den Abo-Positionen)
+    private async periodEnd(subscriptionId: string): Promise<Date | null> {
+        const sub = await this.stripeService.stripe.subscriptions.retrieve(subscriptionId);
+        const ends = sub.items.data.map((i) => i.current_period_end);
+        return ends.length ? new Date(Math.max(...ends) * 1000) : null;
     }
 
     @Cron('0 8 * * *')

@@ -25,6 +25,10 @@ export class Subscription {
     @Column({ type: 'varchar', length: 255, nullable: true })
     provider_subscription_id!: string | null;
 
+    // Stripe-Checkout-Session, aus der das Abo entstand (eindeutig, 019)
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    checkout_session_id!: string | null;
+
     @Column({ type: 'timestamptz' })
     started_at!: Date;
 
