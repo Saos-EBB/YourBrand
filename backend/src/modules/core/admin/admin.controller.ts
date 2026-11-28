@@ -75,7 +75,7 @@ export class AdminController {
             is_banned: isBanned === 'true' ? true : isBanned === 'false' ? false : undefined,
             search,
             page:  Math.max(1, parseInt(page,  10) || 1),
-            limit: Math.min(100, parseInt(limit, 10) || 20),
+            limit: Math.min(100, Math.max(1, parseInt(limit, 10) || 20)),
         });
     }
 
@@ -143,7 +143,7 @@ export class AdminController {
         return this.adminService.getAdminReports({
             status,
             page:  Math.max(1, parseInt(page,  10) || 1),
-            limit: Math.min(100, parseInt(limit, 10) || 20),
+            limit: Math.min(100, Math.max(1, parseInt(limit, 10) || 20)),
         });
     }
 
@@ -165,7 +165,7 @@ export class AdminController {
     ) {
         return this.adminService.getAdminStrikes({
             page:  Math.max(1, parseInt(page,  10) || 1),
-            limit: Math.min(100, parseInt(limit, 10) || 20),
+            limit: Math.min(100, Math.max(1, parseInt(limit, 10) || 20)),
         });
     }
 
@@ -214,7 +214,7 @@ export class AdminController {
             type,
             status,
             page:  Math.max(1,   parseInt(page,  10) || 1),
-            limit: Math.min(100, parseInt(limit, 10) || 20),
+            limit: Math.min(100, Math.max(1, parseInt(limit, 10) || 20)),
         });
     }
 
@@ -265,7 +265,7 @@ export class AdminController {
     ) {
         return this.adminService.getAdmins({
             page:  Math.max(1,   parseInt(page,  10) || 1),
-            limit: Math.min(100, parseInt(limit, 10) || 20),
+            limit: Math.min(100, Math.max(1, parseInt(limit, 10) || 20)),
         });
     }
 
