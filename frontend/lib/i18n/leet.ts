@@ -129,6 +129,7 @@ export const leetspeak = {
     nicknamePlaceholder: 'Y0ur d15p14y n4m3',
     password: 'P455w0rd',
     passwordPlaceholder: '47 l3457 8 ch4r4c73r5',
+    token: '53tup t0k3n (.env, SETUP_TOKEN)',
     passwordConfirm: 'C0nf1rm p455w0rd',
     submit: 'C0mp1373 537up',
     submitting: '53771n6 up…',

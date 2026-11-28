@@ -139,6 +139,7 @@ export const de = {
     nicknamePlaceholder: 'Dein Anzeigename',
     password: 'Passwort',
     passwordPlaceholder: 'Mindestens 8 Zeichen',
+    token: 'Setup-Token (aus der .env, SETUP_TOKEN)',
     passwordConfirm: 'Passwort bestätigen',
     submit: 'Setup abschließen',
     submitting: 'Wird eingerichtet…',

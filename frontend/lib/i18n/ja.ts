@@ -137,6 +137,7 @@ export const ja = {
     nicknamePlaceholder: '表示名',
     password: 'パスワード',
     passwordPlaceholder: '8文字以上',
+    token: 'セットアップトークン（.env の SETUP_TOKEN）',
     passwordConfirm: 'パスワードの確認',
     submit: '設定を完了',
     submitting: '設定中…',

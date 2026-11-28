@@ -137,6 +137,7 @@ export const deEasy = {
     nicknamePlaceholder: 'Dein Name auf der Seite',
     password: 'Passwort',
     passwordPlaceholder: 'Mindestens 8 Zeichen',
+    token: 'Setup-Schlüssel (steht in der .env bei SETUP_TOKEN)',
     passwordConfirm: 'Passwort noch einmal eingeben',
     submit: 'Einrichtung fertig machen',
     submitting: 'Wird eingerichtet…',

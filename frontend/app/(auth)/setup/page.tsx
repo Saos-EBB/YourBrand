@@ -15,6 +15,7 @@ export default function SetupPage() {
   const [password, setPassword] = useState('')
   const [passwordConfirm, setPasswordConfirm] = useState('')
   const [nickname, setNickname] = useState('')
+  const [token, setToken] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -47,6 +48,7 @@ export default function SetupPage() {
     try {
       await fetchApi<{ message: string }>('/setup', {
         method: 'POST',
+        headers: { 'x-setup-token': token },
         body: JSON.stringify({ email, password, nickname }),
       })
       router.push('/login?setup=done')
@@ -138,6 +140,21 @@ export default function SetupPage() {
             required
             autoComplete="new-password"
             placeholder="••••••••"
+            className={inputClass}
+          />
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="setup-token" className="text-sm font-medium text-on-surface-variant">
+            {t.setup.token}
+          </label>
+          <input
+            id="setup-token"
+            type="password"
+            value={token}
+            onChange={(e) => setToken(e.target.value)}
+            required
+            autoComplete="off"
             className={inputClass}
           />
         </div>

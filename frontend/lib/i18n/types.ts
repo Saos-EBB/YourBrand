@@ -129,6 +129,7 @@ export interface Translations {
     nicknamePlaceholder: string
     password: string
     passwordPlaceholder: string
+    token: string
     passwordConfirm: string
     submit: string
     submitting: string

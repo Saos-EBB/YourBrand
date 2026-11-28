@@ -1,4 +1,5 @@
-import { Body, Controller, Get, Inject, Post, Req, ForbiddenException } from '@nestjs/common';
+import { Body, Controller, Get, Headers, Inject, Post, Req, ForbiddenException } from '@nestjs/common';
+import { createHash, timingSafeEqual } from 'crypto';
 import { SkipThrottle } from '@nestjs/throttler';
 import Redis from 'ioredis';
 import { REDIS_CLIENT } from '../../../common/redis/redis.constants';
@@ -6,6 +7,15 @@ import { SetupService } from './setup.service';
 import { CreateOwnerDto } from './dto/create-owner.dto';
 
 const SETUP_MAX_ATTEMPTS = 5;
+
+// SETUP_TOKEN kommt aus clients/<slug>/.env (mylib env), mylib admin schickt ihn mit.
+// Ohne Token in der Umgebung bleibt /setup zu. Hashen macht beide Seiten gleich lang für timingSafeEqual.
+const sha = (v: string) => createHash('sha256').update(v).digest();
+function setupTokenOk(given: string | undefined): boolean {
+    const expected = process.env.SETUP_TOKEN;
+    if (!expected || !given) return false;
+    return timingSafeEqual(sha(given), sha(expected));
+}
 
 @Controller('setup')
 @SkipThrottle()
@@ -21,10 +31,13 @@ export class SetupController {
     }
 
     @Post()
-    async createOwner(@Body() dto: CreateOwnerDto, @Req() req: any) {
-        const ip = (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim()
-            ?? req.socket?.remoteAddress
-            ?? 'unknown';
+    async createOwner(
+        @Body() dto: CreateOwnerDto,
+        @Req() req: any,
+        @Headers('x-setup-token') token: string | undefined,
+    ) {
+        // req.ip statt rohem X-Forwarded-For (fälschbar), trust proxy steht in main.ts
+        const ip = req.ip ?? 'unknown';
 
         // Permanent counter (no TTL) — same lifetime semantics as before, but now
         // shared across instances instead of reset on every process restart.
@@ -32,6 +45,7 @@ export class SetupController {
         if (attempts > SETUP_MAX_ATTEMPTS) {
             throw new ForbiddenException('Zu viele Setup-Versuche von dieser IP');
         }
+        if (!setupTokenOk(token)) throw new ForbiddenException('Setup-Token fehlt oder ist falsch');
 
         return this.setupService.createOwner(dto);
     }

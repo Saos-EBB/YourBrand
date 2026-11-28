@@ -137,6 +137,7 @@ export const ru = {
     nicknamePlaceholder: 'Ваше отображаемое имя',
     password: 'Пароль',
     passwordPlaceholder: 'Не менее 8 символов',
+    token: 'Токен настройки (из .env, SETUP_TOKEN)',
     passwordConfirm: 'Подтвердите пароль',
     submit: 'Завершить настройку',
     submitting: 'Настройка…',

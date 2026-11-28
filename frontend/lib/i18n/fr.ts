@@ -137,6 +137,7 @@ export const fr = {
     nicknamePlaceholder: 'Votre nom d’affichage',
     password: 'Mot de passe',
     passwordPlaceholder: 'Au moins 8 caractères',
+    token: "Jeton d'installation (dans .env, SETUP_TOKEN)",
     passwordConfirm: 'Confirmer le mot de passe',
     submit: 'Terminer la configuration',
     submitting: 'Configuration en cours…',

@@ -137,6 +137,7 @@ export const en = {
     nicknamePlaceholder: 'Your display name',
     password: 'Password',
     passwordPlaceholder: 'At least 8 characters',
+    token: 'Setup token (from .env, SETUP_TOKEN)',
     passwordConfirm: 'Confirm password',
     submit: 'Complete setup',
     submitting: 'Setting up…',
