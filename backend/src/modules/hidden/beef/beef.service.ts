@@ -82,6 +82,8 @@ export class BeefService {
             throw new ConflictException('Es läuft bereits ein Beef zwischen euch.');
         }
 
+        await this.assertPassageFromOwnChat(initiatorId, dto.target_id, dto.chat_passage);
+
         const gameType = dto.game_type ?? GameType.RPS;
         if (!this.gameRegistry.has(gameType))
             throw new BadRequestException(`Unbekannter Game-Typ: ${gameType}`);
@@ -110,6 +112,29 @@ export class BeefService {
                 throw new ConflictException('Es läuft bereits ein Beef zwischen euch.');
             throw err;
         }
+    }
+
+    /**
+     * P4B-8: Der Auszug muss aus der Konversation von Ersteller und Ziel stammen (Format des Clients:
+     * `[Nick]: Text`, je Nachricht eine Zeile). Jede Zeile muss in einer echten, nicht geloeschten
+     * Textnachricht dieser Konversation vorkommen; sonst liesse sich ueber den Auszug beliebiger Text
+     * (oder fremder Chat) in die oeffentliche Arena schleusen.
+     */
+    private async assertPassageFromOwnChat(initiatorId: string, targetId: string, passage: string): Promise<void> {
+        const rows: { content: string }[] = await this.dataSource.query(
+            `SELECT m.content
+               FROM messages m
+               JOIN conversations c ON c.id = m.conversation_id
+              WHERE ((c.user_a_id = $1 AND c.user_b_id = $2) OR (c.user_a_id = $2 AND c.user_b_id = $1))
+                AND c.purged_at IS NULL
+                AND m.is_deleted = false AND m.content IS NOT NULL
+              ORDER BY m.created_at DESC
+              LIMIT 1000`,
+            [initiatorId, targetId],
+        );
+        const lines = passage.split('\n').map((l) => l.replace(/^\[[^\]]*\]: /, '').trim()).filter(Boolean);
+        const ok = lines.length > 0 && lines.every((l) => rows.some((r) => r.content.includes(l)));
+        if (!ok) throw new BadRequestException('Der Chat-Auszug stammt nicht aus eurer Konversation.');
     }
 
     @OnEvent(AppEvents.beefGameFinished)
@@ -235,6 +260,13 @@ export class BeefService {
 
         if (!result) throw new NotFoundException('Beef nicht gefunden');
 
+        // P4B-8: Der Chat-Auszug ist privat, bis das Beef freigegeben ist: nur Beteiligte und Admins
+        const released = result.status !== BeefStatus.PENDING_APPROVAL;
+        if (!released) {
+            const participant = userId === result.initiator_id || userId === result.target_id;
+            if (!participant && !(await this.isAdmin(userId))) result.chat_passage = null;
+        }
+
         const votes = await this.voteRepo.find({ where: { beef_id: beefId } });
         const initiatorCoins = votes
             .filter(v => v.side === 'initiator')
@@ -251,6 +283,11 @@ export class BeefService {
             total_votes: votes.length,
             user_vote: userVote ? { side: userVote.side, coins_wagered: userVote.coins_wagered } : null,
         };
+    }
+
+    private async isAdmin(userId: string): Promise<boolean> {
+        const u = await this.userRepo.findOne({ where: { id: userId }, select: { id: true, role: true } });
+        return u?.role === 'admin' || u?.role === 'owner';
     }
 
     async getHighscore(): Promise<any[]> {
