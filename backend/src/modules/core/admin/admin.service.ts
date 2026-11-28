@@ -77,22 +77,37 @@ export class AdminService {
         return duration === 'permanent' ? null : new Date(Date.now() + ms[duration]);
     }
 
+    // Eine Zeile je Admin-Eingriff (migrations/018, kein Lese-Endpunkt). Schlaegt das Schreiben fehl
+    // (z. B. Migration auf altem Volume noch nicht eingespielt), bleibt die Aktion gueltig, der Fehler steht im Log.
+    private async audit(actorId: string, action: string, targetUserId: string | null, details?: Record<string, unknown>): Promise<void> {
+        try {
+            await this.dataSource.query(
+                'INSERT INTO admin_audit_log (actor_id, action, target_user_id, details) VALUES ($1, $2, $3, $4)',
+                [actorId, action, targetUserId, details ? JSON.stringify(details) : null],
+            );
+        } catch (err) {
+            this.logger.error(`Audit-Log ${action} (${actorId} → ${targetUserId}) nicht geschrieben`, err);
+        }
+    }
+
     // ── Existing ───────────────────────────────────────────────────────────────
 
-    async setVulnerableFlag(userId: string, flag: boolean): Promise<Partial<User>> {
+    async setVulnerableFlag(adminId: string, userId: string, flag: boolean): Promise<Partial<User>> {
         const user = await this.userRepo.findOne({ where: { id: userId } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
 
         user.vulnerable_flag = flag;
         await this.userRepo.save(user);
+        await this.audit(adminId, 'vulnerable_flag', userId, { vulnerable_flag: flag });
 
         const { password_hash, google_id_hash, email_search_hash, email, email_verification_token, password_reset_token, ...safe } = user;
         return safe;
     }
 
-    async exportUserData(userId: string) {
+    async exportUserData(adminId: string, userId: string) {
         const user = await this.userRepo.findOne({ where: { id: userId } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
+        await this.audit(adminId, 'user_export', userId);
 
         const {
             password_hash,
@@ -360,11 +375,12 @@ export class AdminService {
         }
 
         this.eventEmitter.emit('user.banned', { userId });
+        await this.audit(adminId, 'ban', userId, { duration: dto.duration, reason: dto.reason });
 
         return { success: true, ban_expires_at, type };
     }
 
-    async unbanUser(userId: string): Promise<void> {
+    async unbanUser(adminId: string, userId: string): Promise<void> {
         const user = await this.userRepo.findOne({ where: { id: userId } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
         if (!user.is_banned) throw new BadRequestException('Benutzer ist nicht gesperrt');
@@ -389,6 +405,7 @@ export class AdminService {
         await this.notificationsService.notifyBanRevoked(userId);
 
         this.eventEmitter.emit('user.unbanned', { userId });
+        await this.audit(adminId, 'unban', userId);
     }
 
     async setUserRole(requesterId: string, userId: string, dto: UpdateUserRoleDto): Promise<Partial<User>> {
@@ -401,8 +418,12 @@ export class AdminService {
 
         // AssignableRole is a hand-kept subset of UserRole (see its own doc
         // comment) — validated by @IsEnum(AssignableRole) on the DTO already.
+        const oldRole = user.role;
         user.role = dto.role as unknown as UserRole;
         await this.userRepo.save(user);
+        // ChatGateway trennt die Sockets (admin-Raum haengt an der Rolle)
+        this.eventEmitter.emit('user.role_changed', { userId });
+        await this.audit(requesterId, 'role_change', userId, { from: oldRole, to: dto.role });
 
         if (dto.role === 'admin') {
             await this.profileRepo.update({ user_id: userId }, { onboarding_completed: true });
@@ -454,7 +475,7 @@ export class AdminService {
         if (requesterRole !== 'owner' && target.role === 'admin') throw new ForbiddenException('Nur der Owner kann Admin-Konten ändern.');
     }
 
-    async sendPasswordReset(requesterRole: string, userId: string): Promise<{ message: string }> {
+    async sendPasswordReset(requesterId: string, requesterRole: string, userId: string): Promise<{ message: string }> {
         const user = await this.userRepo.findOne({ where: { id: userId } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
         this.assertMayTakeOver(requesterRole, user);
@@ -474,11 +495,12 @@ export class AdminService {
             } catch {
             }
         }
+        await this.audit(requesterId, 'password_reset_sent', userId);
 
         return { message: 'Passwort-Reset-Link wurde gesendet' };
     }
 
-    async updateUserEmail(requesterRole: string, userId: string, dto: UpdateUserEmailDto): Promise<{ message: string }> {
+    async updateUserEmail(requesterId: string, requesterRole: string, userId: string, dto: UpdateUserEmailDto): Promise<{ message: string }> {
         const user = await this.userRepo.findOne({ where: { id: userId } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
         this.assertMayTakeOver(requesterRole, user);
@@ -487,12 +509,24 @@ export class AdminService {
         const taken = await this.userRepo.findOne({ where: { email_search_hash: newEmailHash } });
         if (taken && taken.id !== userId) throw new ConflictException('Email bereits vergeben');
 
-        // TODO: set is_verified = false once Resend domain is verified
+        // Neue Adresse muss bestaetigt werden (Login erst danach); gleicher Ablauf wie AuthService.sendVerificationEmail
+        const token = crypto.randomBytes(32).toString('hex');
         user.email = encryptField(dto.new_email);
         user.email_search_hash = newEmailHash;
+        user.is_verified = false;
+        user.email_verified_at = null;
+        user.email_verification_token = crypto.createHash('sha256').update(token).digest('hex');
+        user.email_verification_expires_at = new Date(Date.now() + 24 * 60 * 60 * 1000);
         await this.userRepo.save(user);
+        await this.audit(requesterId, 'email_change', userId);
 
-        return { message: 'Email aktualisiert' };
+        try {
+            await this.mailService.sendVerificationEmail(dto.new_email, token);
+        } catch (err) {
+            this.logger.error(`Bestätigungs-Mail an ${userId} fehlgeschlagen`, err);
+        }
+
+        return { message: 'Email aktualisiert, Bestätigungslink an die neue Adresse gesendet' };
     }
 
     private async generatePublicId(): Promise<string> {
@@ -689,8 +723,10 @@ export class AdminService {
         return this.systemSettingsService.getAll();
     }
 
-    updateSetting(key: string, value: string, adminId: string) {
-        return this.systemSettingsService.set(key, value, adminId);
+    async updateSetting(key: string, value: string, adminId: string) {
+        const result = await this.systemSettingsService.set(key, value, adminId);
+        await this.audit(adminId, 'setting_change', null, { key, value });
+        return result;
     }
 
     // ── Dashboard stats (owner only) ───────────────────────────────────────────

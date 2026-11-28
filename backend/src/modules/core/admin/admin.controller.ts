@@ -89,8 +89,8 @@ export class AdminController {
     }
 
     @Patch('users/:id/unban')
-    unbanUser(@Param('id', ParseUUIDPipe) id: string) {
-        return this.adminService.unbanUser(id);
+    unbanUser(@Request() req: any, @Param('id', ParseUUIDPipe) id: string) {
+        return this.adminService.unbanUser(req.user.sub, id);
     }
 
     @Patch('users/:id/role')
@@ -105,21 +105,22 @@ export class AdminController {
 
     @Patch('users/:id/vulnerable-flag')
     setVulnerableFlag(
+        @Request() req: any,
         @Param('id') id: string,
         @Body() dto: SetVulnerableFlagDto,
     ) {
-        return this.adminService.setVulnerableFlag(id, dto.vulnerable_flag);
+        return this.adminService.setVulnerableFlag(req.user.sub, id, dto.vulnerable_flag);
     }
 
     @Get('users/:id/export')
-    exportUserData(@Param('id', ParseUUIDPipe) id: string) {
-        return this.adminService.exportUserData(id);
+    exportUserData(@Request() req: any, @Param('id', ParseUUIDPipe) id: string) {
+        return this.adminService.exportUserData(req.user.sub, id);
     }
 
     @Post('users/:id/send-password-reset')
     @HttpCode(HttpStatus.OK)
     sendPasswordReset(@Request() req: any, @Param('id', ParseUUIDPipe) id: string) {
-        return this.adminService.sendPasswordReset(req.user.role, id);
+        return this.adminService.sendPasswordReset(req.user.sub, req.user.role, id);
     }
 
     @Patch('users/:id/email')
@@ -128,7 +129,7 @@ export class AdminController {
         @Param('id', ParseUUIDPipe) id: string,
         @Body() dto: UpdateUserEmailDto,
     ) {
-        return this.adminService.updateUserEmail(req.user.role, id, dto);
+        return this.adminService.updateUserEmail(req.user.sub, req.user.role, id, dto);
     }
 
     // ── Reports ────────────────────────────────────────────────────────────────
