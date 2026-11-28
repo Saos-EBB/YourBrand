@@ -37,6 +37,11 @@ describe('HttpExceptionFilter', () => {
         expect(r.status).toBe(400);
         expect(r.body.message).toBe('Ungültige Eingabe');
     });
+    it('zu grosser Body (body-parser) → 413', () => {
+        const r = run(Object.assign(new Error('request entity too large'), { type: 'entity.too.large', status: 413 }));
+        expect(r.status).toBe(413);
+        expect(r.body.message).toBe('Anfrage zu groß');
+    });
     it('andere DB-Fehler bleiben 500', () => expect(run(pgError('42P01')).status).toBe(500));
     it('HttpException behaelt Status und Nachricht', () => {
         const r = run(new ConflictException('schon da'));

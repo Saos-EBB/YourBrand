@@ -1,4 +1,4 @@
-import { Injectable, BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
+import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { InjectRepository, InjectDataSource } from '@nestjs/typeorm';
 import { Repository, DataSource } from 'typeorm';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -119,11 +119,11 @@ export class NotificationsService {
 
     async markAsRead(userId: string, notificationId: string) {
         const notification = await this.notificationRepository.findOne({
-            where: { id: notificationId },
+            where: { id: notificationId, user_id: userId },
         });
 
+        // Fremde ID wie unbekannte ID: 404, damit sich Existenz nicht abfragen laesst
         if (!notification) throw new NotFoundException('Benachrichtigung nicht gefunden');
-        if (notification.user_id !== userId) throw new ForbiddenException('Keine Berechtigung');
 
         if (!notification.is_read) {
             notification.is_read = true;

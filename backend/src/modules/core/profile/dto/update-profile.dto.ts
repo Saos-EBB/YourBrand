@@ -11,9 +11,38 @@ import {
     MaxLength,
     Min,
     MinLength,
+    registerDecorator,
+    ValidationOptions,
 } from 'class-validator';
 import { Transform } from 'class-transformer';
 import { FontSizeOption, GenderOption, LookingForOption, StatusMessageOption } from '../entities/profile.entity';
+
+export const MIN_AGE_YEARS = 18;
+
+// Echtes Datum, nicht in der Zukunft, mindestens MIN_AGE_YEARS alt (die DB hat dafuer einen CHECK; ohne
+// diese Pruefung wurde daraus ein 500)
+export function IsAdultBirthdate(options?: ValidationOptions) {
+    return (object: object, propertyName: string) =>
+        registerDecorator({
+            name: 'isAdultBirthdate',
+            target: object.constructor,
+            propertyName,
+            options: { message: `Du musst mindestens ${MIN_AGE_YEARS} Jahre alt sein`, ...options },
+            validator: {
+                validate(value: unknown) {
+                    if (typeof value !== 'string') return false;
+                    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+                    if (!m) return false;
+                    const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+                    const date = new Date(Date.UTC(y, mo - 1, d));
+                    if (date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d) return false;
+                    const now = new Date();
+                    const limit = Date.UTC(now.getUTCFullYear() - MIN_AGE_YEARS, now.getUTCMonth(), now.getUTCDate());
+                    return date.getTime() <= limit;
+                },
+            },
+        });
+}
 
 export class UpdateProfileDto {
     @IsOptional()
@@ -69,6 +98,7 @@ export class UpdateProfileDto {
 
     @IsOptional()
     @IsDateString()
+    @IsAdultBirthdate()
     birthdate?: string;
 
     @IsOptional()

@@ -14,6 +14,10 @@ const PG_STATUS: Record<string, { status: HttpStatus; message: string }> = {
 };
 
 // Erwartbar unter Last und von Clients ausgeloest; im Log nur mit Level debug (main.ts schaltet debug aus).
+// body-parser (express) wirft zu grosse Bodys als http-error mit type 'entity.too.large', keine HttpException
+const isPayloadTooLarge = (e: unknown) =>
+    !(e instanceof HttpException) && (e as { type?: string })?.type === 'entity.too.large';
+
 const QUIET_STATUS = new Set([401, 403, 404, 429]);
 
 @Catch()
@@ -29,13 +33,14 @@ export class HttpExceptionFilter implements ExceptionFilter {
             ? PG_STATUS[(exception.driverError as { code?: string })?.code ?? '']
             : undefined;
 
+        const tooLarge = isPayloadTooLarge(exception);
         const status = exception instanceof HttpException
             ? exception.getStatus()
-            : pg?.status ?? HttpStatus.INTERNAL_SERVER_ERROR;
+            : tooLarge ? HttpStatus.PAYLOAD_TOO_LARGE : pg?.status ?? HttpStatus.INTERNAL_SERVER_ERROR;
 
         const exceptionResponse = exception instanceof HttpException
             ? exception.getResponse()
-            : pg?.message ?? null;
+            : tooLarge ? 'Anfrage zu groß' : pg?.message ?? null;
 
         // Rate-Limit: nicht den internen Klassennamen ("ThrottlerException: ...") nach aussen geben
         const message = status === HttpStatus.TOO_MANY_REQUESTS
