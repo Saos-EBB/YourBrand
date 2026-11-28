@@ -100,6 +100,7 @@ services:
   nestjs:
     build:
       context: ./backend
+      target: dev
     container_name: XXX_backend
     restart: unless-stopped
     environment:
@@ -147,6 +148,7 @@ services:
   worker:
     build:
       context: ./backend
+      target: dev
     container_name: XXX_worker
     restart: unless-stopped
     command: npm run start:worker:dev

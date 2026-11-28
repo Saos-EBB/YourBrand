@@ -1,6 +1,12 @@
 #!/bin/sh
 set -e
 
+# Nur fuer das dev-Ziel: loescht echte Nutzer und legt Demo-Konten mit bekanntem Passwort an
+if [ "$NODE_ENV" = "production" ]; then
+  echo "docker-entrypoint.sh (Demo-Reset + Seeds) verweigert: NODE_ENV=production" >&2
+  exit 1
+fi
+
 # Oeffentliche Demo mit offener Registrierung: jeder Neustart soll wieder der
 # kuratierte Ausgangszustand sein. Loescht jeden User ausserhalb von
 # demo-users.yaml (echte Registrierungen + alte seed_user_*), inkl. ihrer

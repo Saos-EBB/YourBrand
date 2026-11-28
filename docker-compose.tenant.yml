@@ -42,6 +42,7 @@ x-backend: &backend
   image: yb_backend:local
   build:
     context: ./backend
+    target: dev
   volumes:
     - ./backend:/app
     - /app/node_modules

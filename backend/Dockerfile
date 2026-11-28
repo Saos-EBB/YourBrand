@@ -1,9 +1,10 @@
 # Zwei Ziele aus einem Dockerfile:
-#   dev  (Default, letztes Ziel): wie bisher, docker-entrypoint.sh mit Full-Reset + Seeds, dann start:dev.
-#        Alle Compose-Dateien (Demo, Loadtest, Tenant) bauen ohne target und bekommen weiter dieses Ziel.
-#   prod (docker build --target prod): kompiliertes dist/, nur Laufzeit-Abhaengigkeiten, node dist/main,
+#   dev  (docker build --target dev): wie bisher, docker-entrypoint.sh mit Full-Reset + Seeds, dann start:dev.
+#        Alle Compose-Dateien (Demo, Loadtest, Tenant) setzen target: dev ausdruecklich.
+#   prod (Default, letztes Ziel): kompiliertes dist/, nur Laufzeit-Abhaengigkeiten, node dist/main,
 #        keine Seeds und kein Reset. Worker: dasselbe Image mit command ["node", "dist/worker"].
 #        Migrationen laufen ueber das DB-Image (db/Dockerfile), nicht hier.
+#        prod steht zuletzt, damit ein Build ohne --target nie Demo-Reset und Demo1234!-Nutzer startet.
 
 FROM node:20-alpine AS build
 WORKDIR /app
@@ -11,16 +12,6 @@ COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
-
-FROM node:20-alpine AS prod
-WORKDIR /app
-ENV NODE_ENV=production
-COPY package*.json ./
-RUN npm ci --omit=dev && npm cache clean --force
-COPY --from=build /app/dist ./dist
-USER node
-EXPOSE 3000
-CMD ["node", "dist/main"]
 
 FROM node:20-alpine AS dev
 WORKDIR /app
@@ -37,3 +28,13 @@ EXPOSE 3000
 # einen relativen Pfad wie "./docker-entrypoint.sh" nicht zuverlaessig und
 # faellt auf `node ./docker-entrypoint.sh` zurueck, was crasht.
 CMD ["sh", "./docker-entrypoint.sh"]
+
+FROM node:20-alpine AS prod
+WORKDIR /app
+ENV NODE_ENV=production
+COPY package*.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+COPY --from=build /app/dist ./dist
+USER node
+EXPOSE 3000
+CMD ["node", "dist/main"]

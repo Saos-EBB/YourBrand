@@ -110,6 +110,7 @@ services:
   XXX_backend_load:
     build:
       context: ./backend
+      target: dev
     image: xxx_backend_load:local
     container_name: XXX_backend_load
     restart: unless-stopped
@@ -305,6 +306,7 @@ services:
   XXX_worker_load:
     build:
       context: ./backend
+      target: dev
     image: xxx_worker_load:local
     container_name: XXX_worker_load
     restart: unless-stopped
