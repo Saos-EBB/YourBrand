@@ -598,12 +598,13 @@ export class ProfileService {
                 { lat, lng, radiusMeters },
             );
         } else if (city) {
-            qb.andWhere('LOWER(p.city) LIKE LOWER(:city)', { city: `%${city}%` });
+            // Filter nur auf Feldern, die das Profil freigibt (P4B-4): sonst waere die Suche ein Orakel fuer versteckte Werte
+            qb.andWhere('p.show_city = true AND LOWER(p.city) LIKE LOWER(:city)', { city: `%${city}%` });
         }
 
         if (interestIds && interestIds.length > 0) {
             qb.andWhere(`
-            EXISTS (
+            p.show_interests = true AND EXISTS (
                 SELECT 1 FROM user_interests ui
                 WHERE ui.user_id = p.user_id
                   AND ui.interest_id = ANY(:interestIds)
@@ -612,19 +613,20 @@ export class ProfileService {
         }
 
         if (gender) {
-            qb.andWhere('p.gender = :gender', { gender });
+            qb.andWhere('p.show_gender = true AND p.gender = :gender', { gender });
         }
 
         if (lookingFor) {
-            qb.andWhere('p.looking_for = :lookingFor', { lookingFor });
+            // looking_for haengt wie in der Ausgabe an show_gender
+            qb.andWhere('p.show_gender = true AND p.looking_for = :lookingFor', { lookingFor });
         }
 
         if (minAge !== undefined) {
-            qb.andWhere("EXTRACT(YEAR FROM AGE(p.birthdate::date)) >= :minAge", { minAge });
+            qb.andWhere("p.show_age = true AND EXTRACT(YEAR FROM AGE(p.birthdate::date)) >= :minAge", { minAge });
         }
 
         if (maxAge !== undefined) {
-            qb.andWhere("EXTRACT(YEAR FROM AGE(p.birthdate::date)) <= :maxAge", { maxAge });
+            qb.andWhere("p.show_age = true AND EXTRACT(YEAR FROM AGE(p.birthdate::date)) <= :maxAge", { maxAge });
         }
 
         if (onlineOnly) {

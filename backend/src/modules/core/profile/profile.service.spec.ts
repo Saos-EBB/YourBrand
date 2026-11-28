@@ -69,3 +69,28 @@ describe('ProfileService – Privatsphaere', () => {
         expect(query.mock.calls.some(([sql]) => sql.includes('AS hidden'))).toBe(false);
     });
 });
+
+// P4B-4: Suchfilter schliessen nur Profile ein, die das gefilterte Feld freigeben
+describe('ProfileService – Suchfilter und show_*', () => {
+    it('koppelt jeden Filter an die passende Freigabe', async () => {
+        const conds: string[] = [];
+        const b: any = {};
+        for (const m of ['innerJoin', 'select', 'where', 'orderBy', 'addOrderBy', 'limit']) b[m] = jest.fn(() => b);
+        b.andWhere = jest.fn((c: string) => { conds.push(c); return b; });
+        b.getMany = jest.fn().mockResolvedValue([]);
+        const profileRepo = { createQueryBuilder: jest.fn(() => b), manager: { query: jest.fn().mockResolvedValue([]) } };
+        const none = {} as any;
+        const service = new ProfileService(profileRepo as any, none, none, none, none, none, none, none, none, none, none);
+
+        await service.searchProfiles('me', 'Bonn', ['i1'], 'f', 'm', 20, 30);
+
+        const has = (needle: string, flag: string) =>
+            expect(conds.find((c) => c.includes(needle))).toContain(flag);
+        has('p.city', 'p.show_city = true');
+        has('user_interests', 'p.show_interests = true');
+        has('p.gender =', 'p.show_gender = true');
+        has('p.looking_for', 'p.show_gender = true');
+        has('>= :minAge', 'p.show_age = true');
+        has('<= :maxAge', 'p.show_age = true');
+    });
+});
