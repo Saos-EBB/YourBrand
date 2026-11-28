@@ -21,7 +21,7 @@ export interface DeckCandidate {
     nickname: string;
     photo_url: string | null;
     city: string | null;
-    age: number;
+    age: number | null;
     gender: string | null;
     looking_for: string | null;
     bio: string | null;
@@ -31,6 +31,21 @@ export interface DeckCandidate {
 }
 
 const DECK_SIZE = 6;
+
+// Wie die Suche (ProfileService.searchProfiles): keine Nutzer mit
+// enhanced_protection oder vulnerable_flag, keine Blockierung in irgendeine
+// Richtung. $1 ist immer der Betrachter. Vorher ignorierte das Deck beides.
+const DECK_EXCLUDE_SQL = `
+              AND u.enhanced_protection = false
+              AND u.vulnerable_flag = false
+              AND NOT EXISTS (
+                  SELECT 1 FROM blocks b
+                  WHERE (b.blocker_id = $1 AND b.blocked_id = p.user_id)
+                     OR (b.blocker_id = p.user_id AND b.blocked_id = $1)
+              )`;
+
+// Sichtbarkeits-Schalter fuer die Maske in attachInterests (wie die Suche)
+const SHOW_COLUMNS_SQL = 'p.show_bio, p.show_city, p.show_age, p.show_gender, p.show_interests,';
 
 @Injectable()
 export class MatchingService {
@@ -70,7 +85,7 @@ export class MatchingService {
                 AND u.is_banned = false
                 AND u.deleted_at IS NULL
             WHERE p.user_id = ANY($2::uuid[])
-              AND p.is_published = true
+              AND p.is_published = true${DECK_EXCLUDE_SQL}
               AND NOT EXISTS (
                   SELECT 1 FROM swipes s
                   WHERE s.swiper_id = $1
@@ -123,6 +138,7 @@ export class MatchingService {
                     p.bio,
                     p.gender,
                     p.looking_for,
+                    ${SHOW_COLUMNS_SQL}
                     DATE_PART('year', AGE(p.birthdate::date)) AS age,
                     CASE
                         WHEN p.location IS NOT NULL THEN
@@ -142,7 +158,7 @@ export class MatchingService {
                 LEFT JOIN media_uploads mu
                     ON mu.id = p.photo_id AND mu.moderation_status = 'approved'
                 WHERE p.user_id <> $1
-                  AND p.is_published = true
+                  AND p.is_published = true${DECK_EXCLUDE_SQL}
                   AND (
                       p.location IS NULL
                       OR ST_DWithin(
@@ -177,9 +193,10 @@ export class MatchingService {
             )
             SELECT
                 c.*,
-                COALESCE(iss.interest_score, 0) +
+                -- verborgene Interessen/Stadt fliessen nicht in den sichtbaren Score
+                CASE WHEN c.show_interests THEN COALESCE(iss.interest_score, 0) ELSE 0 END +
                 CASE
-                    WHEN c.distance_km IS NOT NULL THEN GREATEST(0, 10 - c.distance_km::float / 10)
+                    WHEN c.show_city AND c.distance_km IS NOT NULL THEN GREATEST(0, 10 - c.distance_km::float / 10)
                     ELSE 0
                 END AS match_score
             FROM candidates c
@@ -248,6 +265,7 @@ export class MatchingService {
                     p.bio,
                     p.gender,
                     p.looking_for,
+                    ${SHOW_COLUMNS_SQL}
                     DATE_PART('year', AGE(p.birthdate::date)) AS age,
                     NULL::int AS distance_km,
                     mu.file_url AS photo_url
@@ -258,7 +276,7 @@ export class MatchingService {
                 LEFT JOIN media_uploads mu
                     ON mu.id = p.photo_id AND mu.moderation_status = 'approved'
                 WHERE p.user_id <> $1
-                  AND p.is_published = true
+                  AND p.is_published = true${DECK_EXCLUDE_SQL}
                   AND NOT EXISTS (
                       SELECT 1 FROM swipes s
                       WHERE s.swiper_id = $1
@@ -284,7 +302,7 @@ export class MatchingService {
             )
             SELECT
                 c.*,
-                COALESCE(iss.interest_score, 0) AS match_score
+                CASE WHEN c.show_interests THEN COALESCE(iss.interest_score, 0) ELSE 0 END AS match_score
             FROM candidates c
             LEFT JOIN interest_scores iss ON iss.user_id = c.user_id
             ORDER BY match_score DESC
@@ -314,18 +332,20 @@ export class MatchingService {
             byUser.get(row.user_id)!.push(row);
         }
 
+        // Maske wie in der Suche; looking_for haengt an show_gender, die
+        // Entfernung an show_city (sonst liesse sich der Ort zurueckrechnen).
         return rows.map(r => ({
             user_id: r.user_id,
             nickname: r.nickname,
             photo_url: r.photo_url ?? null,
-            city: r.city ?? null,
-            age: Number(r.age),
-            gender: r.gender ?? null,
-            looking_for: r.looking_for ?? null,
-            bio: r.bio ?? null,
-            distance_km: r.distance_km != null ? Number(r.distance_km) : null,
+            city: r.show_city ? (r.city ?? null) : null,
+            age: r.show_age && r.age != null ? Number(r.age) : null,
+            gender: r.show_gender ? (r.gender ?? null) : null,
+            looking_for: r.show_gender ? (r.looking_for ?? null) : null,
+            bio: r.show_bio ? (r.bio ?? null) : null,
+            distance_km: r.show_city && r.distance_km != null ? Number(r.distance_km) : null,
             match_score: Number(r.match_score),
-            interests: (byUser.get(r.user_id) ?? []).map(i => ({
+            interests: (r.show_interests ? (byUser.get(r.user_id) ?? []) : []).map(i => ({
                 name_de: i.name_de,
                 name_en: i.name_en,
                 is_green: i.is_green,

@@ -9,6 +9,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource, IsNull, MoreThan, Repository } from 'typeorm';
 import Redis from 'ioredis';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { REDIS_CLIENT } from '../../../common/redis/redis.constants';
 import { dropDeck } from './deck-cache';
 import { Swipe, SwipeAction } from './entities/swipe.entity';
@@ -17,6 +18,7 @@ import { ConversationsService } from '../chat/conversations.service';
 import { Profile } from '../profile/entities/profile.entity';
 import { Subscription } from '../payment/entities/subscription.entity';
 import { SwipeDto } from './dto/swipe.dto';
+import { isModuleEnabled } from '../../../common/tenant/tenant-config.loader';
 
 const FREE_SWIPE_LIMIT = 20;
 
@@ -36,12 +38,13 @@ export class SwipeService {
         private readonly dataSource: DataSource,
         @Inject(REDIS_CLIENT)
         private readonly redis: Redis,
+        private readonly eventEmitter: EventEmitter2,
     ) {}
 
     async swipe(
         swiperId: string,
         dto: SwipeDto,
-    ): Promise<{ matched: boolean; conversation_id: string | null }> {
+    ): Promise<{ matched: boolean; conversation_id: string | null; pending_caretaker?: boolean }> {
         if (swiperId === dto.target_user_id) {
             throw new BadRequestException('Cannot swipe yourself.');
         }
@@ -79,6 +82,44 @@ export class SwipeService {
 
         if (!theyLikedMe) {
             return { matched: false, conversation_id: null };
+        }
+
+        // Blockierung in irgendeine Richtung: kein Match, keine Unterhaltung
+        const [blocked] = await this.dataSource.query(
+            `SELECT 1 FROM blocks
+              WHERE (blocker_id = $1 AND blocked_id = $2) OR (blocker_id = $2 AND blocked_id = $1)
+              LIMIT 1`,
+            [swiperId, dto.target_user_id],
+        );
+        if (blocked) return { matched: false, conversation_id: null };
+
+        // Betreuung (Modul caretaker), wie ChatService.acceptRequest: Ist eine
+        // Seite schutzbeduerftig mit aktiver Betreuung (can_set_protection),
+        // entsteht statt Match und Unterhaltung eine Anfrage an sie, deren Ja
+        // schon steht (gegenseitiges Like) und die die Betreuung freigibt
+        // (CareService.decide legt dann die Unterhaltung an).
+        if (isModuleEnabled('caretaker')) {
+            const [protectedRow] = await this.dataSource.query<{ user_id: string }[]>(
+                `SELECT ma.user_id FROM managed_accounts ma JOIN users u ON u.id = ma.user_id
+                  WHERE ma.user_id = ANY($1::uuid[]) AND u.vulnerable_flag AND ma.can_set_protection
+                    AND ma.accepted_at IS NOT NULL AND ma.revoked_at IS NULL
+                    AND (ma.expires_at IS NULL OR ma.expires_at > now())
+                  LIMIT 1`,
+                [[swiperId, dto.target_user_id]],
+            );
+            if (protectedRow) {
+                const receiverId = protectedRow.user_id;
+                const senderId = receiverId === swiperId ? dto.target_user_id : swiperId;
+                // DO NOTHING greift auch bei uq_contact_request_active (schon offen/angenommen)
+                await this.dataSource.query(
+                    `INSERT INTO contact_requests (sender_id, receiver_id, receiver_accepted_at, caretaker_status)
+                     VALUES ($1, $2, now(), 'pending')
+                     ON CONFLICT DO NOTHING`,
+                    [senderId, receiverId],
+                );
+                this.eventEmitter.emit('care.approval_needed', { receiverId });
+                return { matched: false, conversation_id: null, pending_caretaker: true };
+            }
         }
 
         // Ensure canonical pair order (smaller UUID first) for the UNIQUE constraint
