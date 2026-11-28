@@ -1,6 +1,7 @@
 import { Injectable, ConflictException, UnauthorizedException, ForbiddenException, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, IsNull, MoreThan, ILike } from 'typeorm';
+import { Repository, IsNull, MoreThan } from 'typeorm';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { JwtService } from '@nestjs/jwt';
 import * as crypto from 'crypto';
 import { hashPassword, comparePassword, needsRehash, BCRYPT_ROUNDS } from '../../../common/bcrypt/bcrypt-pool.helper';
@@ -15,6 +16,10 @@ import { ConsentLog } from '../profile/entities/consent-log.entity';
 import { MailService } from '../../../common/mail/mail.service';
 import { encryptField, decryptField } from '../../../common/crypto/crypto.helper';
 import { loadtestTokenTtlSeconds } from '../../../common/loadtest/loadtest-key';
+
+// Fester bcrypt-Hash (Kosten wie BCRYPT_ROUNDS) fuer unbekannte Logins: gleiche Laufzeit wie bei falschem
+// Passwort, sonst verraet die Antwortzeit, ob es das Konto gibt.
+const DUMMY_HASH = '$2b$10$1abNKu4gkSso8IwjNmh2/O/tmPODs8NI8P/v8BFQHuCyny9pcm58u';
 
 @Injectable()
 export class AuthService {
@@ -31,6 +36,7 @@ export class AuthService {
         private readonly consentLogRepository: Repository<ConsentLog>,
         private readonly jwtService: JwtService,
         private readonly mailService: MailService,
+        private readonly eventEmitter: EventEmitter2,
     ) { }
 
     private generateNickname(email: string): string {
@@ -117,15 +123,23 @@ export class AuthService {
                 where: { email_search_hash: emailHash },
             });
         } else {
-            const profile = await this.profileRepository.findOne({
-                where: { nickname: ILike(dto.identifier) },
-            });
+            // Exakt, nur ohne Gross/Klein: ILike las % und _ als Platzhalter
+            const profile = await this.profileRepository
+                .createQueryBuilder('p')
+                .where('LOWER(p.nickname) = LOWER(:nickname)', { nickname: dto.identifier })
+                .getOne();
             user = profile
                 ? await this.userRepository.findOne({ where: { id: profile.user_id } })
                 : null;
         }
 
-        if (!user) throw new UnauthorizedException('Ungültige Zugangsdaten');
+        if (!user) {
+            await comparePassword(dto.password, DUMMY_HASH);
+            throw new UnauthorizedException('Ungültige Zugangsdaten');
+        }
+
+        // Vergleich vor der Loesch-Pruefung, damit auch dieser Pfad gleich lange dauert
+        const passwordValid = await comparePassword(dto.password, user.password_hash ?? '');
 
         if (user.deleted_at) {
             const daysSinceDeletion = (Date.now() - user.deleted_at.getTime()) / (1000 * 60 * 60 * 24);
@@ -134,7 +148,6 @@ export class AuthService {
             }
         }
 
-        const passwordValid = await comparePassword(dto.password, user.password_hash ?? '');
         if (!passwordValid) throw new UnauthorizedException('Ungültige Zugangsdaten');
 
         // Gespeichert wird unten mit user.last_login.
@@ -160,6 +173,13 @@ export class AuthService {
                 const suffix = user.ban_expires_at ? ` bis ${user.ban_expires_at.toISOString()}` : '';
                 throw new ForbiddenException(`Ihr Account ist gesperrt${suffix}`);
             }
+        }
+
+        // Erst nach richtigem Passwort: neuer Link geht raus (es gibt keine eigene Route zum erneuten Senden,
+        // und der alte Link ist nach 24 h abgelaufen). Owner aus /setup, Admins und Seeds sind bestaetigt angelegt.
+        if (!user.is_verified) {
+            await this.sendVerificationEmail(user.id).catch(() => {});
+            throw new ForbiddenException('E-Mail-Adresse noch nicht bestätigt. Wir haben dir einen neuen Bestätigungslink geschickt.');
         }
 
         const payload = { sub: user.id, role: user.role };
@@ -194,22 +214,30 @@ export class AuthService {
     async refresh(rawToken: string) {
         const tokenHash = this.hashToken(rawToken);
 
-        const stored = await this.refreshTokenRepository.findOne({
-            where: { token_hash: tokenHash, is_revoked: false },
-        });
+        // Entwerten und Pruefen in einem Statement: zwei gleichzeitige Refreshes mit demselben Token
+        // bekommen nicht beide ein neues. query() liefert bei UPDATE [rows, rowCount].
+        const [rows] = await this.refreshTokenRepository.query(
+            `UPDATE refresh_tokens SET is_revoked = true
+             WHERE token_hash = $1 AND is_revoked = false AND expires_at > NOW()
+             RETURNING user_id`,
+            [tokenHash],
+        );
+        const userId: string | undefined = rows[0]?.user_id;
 
-        if (!stored) throw new UnauthorizedException('Ungültiger Token');
-        if (stored.expires_at < new Date()) throw new UnauthorizedException('Token abgelaufen');
+        if (!userId) {
+            // Schon entwertetes Token kommt wieder: vermutlich gestohlen → alle Sitzungen des Users beenden
+            const old = await this.refreshTokenRepository.findOne({ where: { token_hash: tokenHash } });
+            if (old?.is_revoked) await this.revokeAllRefreshTokens(old.user_id);
+            throw new UnauthorizedException('Ungültiger Token');
+        }
 
-        const user = await this.userRepository.findOne({ where: { id: stored.user_id, deleted_at: IsNull() } });
+        const user = await this.userRepository.findOne({ where: { id: userId, deleted_at: IsNull() } });
         if (!user) throw new UnauthorizedException('User nicht gefunden');
         // Gesperrt: kein neues Access-Token (vorher pruefte nur der Login, ein eingeloggter User blieb per Refresh drin).
         // Einen abgelaufenen Zeit-Bann hebt weiter nur der Login auf.
         if (user.is_banned && (!user.ban_expires_at || user.ban_expires_at > new Date())) {
             throw new ForbiddenException('Ihr Account ist gesperrt');
         }
-
-        await this.refreshTokenRepository.update({ token_hash: stored.token_hash }, { is_revoked: true });
 
         const newRawToken = this.generateRefreshToken();
         const newTokenHash = this.hashToken(newRawToken);
@@ -224,6 +252,10 @@ export class AuthService {
         const accessToken = this.jwtService.sign(payload, { expiresIn: '15m' });
 
         return { accessToken, rawRefreshToken: newRawToken };
+    }
+
+    private async revokeAllRefreshTokens(userId: string): Promise<void> {
+        await this.refreshTokenRepository.update({ user_id: userId, is_revoked: false }, { is_revoked: true });
     }
 
     async logout(rawToken: string) {
@@ -316,6 +348,7 @@ export class AuthService {
         user.password_reset_token = null;
         user.password_reset_expires_at = null;
         await this.userRepository.save(user);
+        await this.revokeAllRefreshTokens(user.id);
 
         return { message: 'Passwort erfolgreich geändert' };
     }
@@ -329,11 +362,9 @@ export class AuthService {
         if (!user) throw new NotFoundException('User nicht gefunden');
         if (user.deleted_at) throw new BadRequestException('Account bereits gelöscht');
         user.deleted_at = new Date();
-        await this.refreshTokenRepository.update(
-            { user_id: userId },
-            { is_revoked: true },
-        );
+        await this.revokeAllRefreshTokens(userId);
         await this.userRepository.save(user);
+        this.eventEmitter.emit('user.deleted', { userId });
         return { message: 'Account erfolgreich gelöscht' };
     }
 
@@ -349,6 +380,7 @@ export class AuthService {
 
         user.password_hash = await hashPassword(newPassword, BCRYPT_ROUNDS);
         await this.userRepository.save(user);
+        await this.revokeAllRefreshTokens(userId);
 
         return { message: 'Passwort erfolgreich geändert' };
     }
@@ -364,12 +396,16 @@ export class AuthService {
         const taken = await this.userRepository.findOne({ where: { email_search_hash: newEmailHash } });
         if (taken && taken.id !== userId) throw new ConflictException('Email bereits vergeben');
 
-        // TODO: set is_verified = false and send verification email once Resend domain is verified
+        // Neue Adresse gilt erst nach Bestaetigung; bis dahin kein Login, alle Sitzungen enden
         user.email = encryptField(newEmail);
         user.email_search_hash = newEmailHash;
+        user.is_verified = false;
+        user.email_verified_at = null;
         await this.userRepository.save(user);
+        await this.revokeAllRefreshTokens(userId);
+        await this.sendVerificationEmail(userId);
 
-        return { message: 'Email erfolgreich geändert' };
+        return { message: 'Email geändert. Bitte bestätige die neue Adresse über den Link in der Mail.' };
     }
 
     async createConsents(
