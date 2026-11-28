@@ -44,6 +44,12 @@ describe('HttpExceptionFilter', () => {
         expect(r.body.message).toBe('schon da');
     });
 
+    it('429 ohne internen Klassennamen im Text', () => {
+        const r = run(new HttpException('ThrottlerException: Too Many Requests', 429));
+        expect(r.status).toBe(429);
+        expect(JSON.stringify(r.body)).not.toContain('ThrottlerException');
+    });
+
     it('500 als ERROR mit Stack und Request-ID', () => {
         run(new Error('kaputt'));
         expect(error).toHaveBeenCalledWith(expect.stringContaining('req:abc-1'), expect.stringContaining('kaputt'));

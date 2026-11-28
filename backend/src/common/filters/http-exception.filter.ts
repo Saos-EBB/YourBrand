@@ -37,7 +37,10 @@ export class HttpExceptionFilter implements ExceptionFilter {
             ? exception.getResponse()
             : pg?.message ?? null;
 
-        const message = typeof exceptionResponse === 'object' && exceptionResponse !== null
+        // Rate-Limit: nicht den internen Klassennamen ("ThrottlerException: ...") nach aussen geben
+        const message = status === HttpStatus.TOO_MANY_REQUESTS
+            ? 'Zu viele Anfragen, bitte spaeter erneut versuchen'
+            : typeof exceptionResponse === 'object' && exceptionResponse !== null
             ? (exceptionResponse as any).message ?? 'Internal server error'
             : exceptionResponse ?? 'Internal server error';
 

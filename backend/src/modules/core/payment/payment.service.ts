@@ -103,7 +103,9 @@ export class PaymentService {
                 webhookSecret,
             );
         } catch (err: any) {
-            throw new BadRequestException(`Webhook-Fehler: ${err.message}`);
+            // Detail nur ins Log: der Text verriet sonst, welche Einstellung fehlt (z. B. STRIPE_WEBHOOK_SECRET)
+            console.error('[PaymentService] Webhook abgelehnt:', err?.message);
+            throw new BadRequestException('Webhook abgelehnt');
         }
 
         // Zahlungen anderer Module (metadata.kind, z. B. Shop) gehen neutral ueber den Broker.
