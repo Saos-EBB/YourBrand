@@ -12,6 +12,7 @@ import Redis from 'ioredis';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { REDIS_CLIENT } from '../../../common/redis/redis.constants';
 import { dropDeck } from './deck-cache';
+import { DECK_EXCLUDE_SQL } from './matching.service';
 import { redisOr } from '../../../common/redis/redis-fail-open';
 import { Swipe, SwipeAction } from './entities/swipe.entity';
 import { Match } from './entities/match.entity';
@@ -54,13 +55,19 @@ export class SwipeService {
             throw new BadRequestException('Cannot swipe yourself.');
         }
 
-        await this.enforceSwipeLimit(swiperId);
+        // Dieselbe Sichtbarkeit wie das Deck: veroeffentlicht, nicht gebannt/geloescht,
+        // kein enhanced_protection/vulnerable_flag, keine Blockierung ($1 = Betrachter)
+        const targetVisible = await this.dataSource.query(
+            `SELECT 1
+               FROM profiles p
+               JOIN users u ON u.id = p.user_id AND u.is_banned = false AND u.deleted_at IS NULL
+              WHERE p.user_id = $2 AND p.is_published = true${DECK_EXCLUDE_SQL}
+              LIMIT 1`,
+            [swiperId, dto.target_user_id],
+        );
+        if (!targetVisible.length) throw new NotFoundException('User not found.');
 
-        const targetExists = await this.profileRepo.findOne({
-            where: { user_id: dto.target_user_id, is_published: true },
-            select: { user_id: true },
-        });
-        if (!targetExists) throw new NotFoundException('User not found.');
+        await this.enforceSwipeLimit(swiperId);
 
         // Upsert the swipe (re-swiping overwrites previous decision)
         await this.dataSource.query(
@@ -70,9 +77,6 @@ export class SwipeService {
              DO UPDATE SET action = EXCLUDED.action, swiped_at = NOW()`,
             [swiperId, dto.target_user_id, dto.action],
         );
-        const countKey = swipeCountKey(swiperId);
-        await redisOr(() => this.redis.multi().incr(countKey).expire(countKey, SWIPE_COUNT_TTL_S).exec(), null);
-
         if (dto.action !== SwipeAction.LIKE) {
             return { matched: false, conversation_id: null };
         }
@@ -168,10 +172,12 @@ export class SwipeService {
         await dropDeck(this.redis, userId);
     }
 
+    // Atomar: der Redis-Zaehler wird zuerst erhoeht, erst dann wird entschieden (kein Pruefen-dann-Eintragen,
+    // das parallele Requests durchlaesst). Ueber dem Limit geht der Schritt zurueck. Faellt Redis aus,
+    // bleibt die DB-Zaehlung der letzten 24 h.
     private async enforceSwipeLimit(userId: string): Promise<void> {
-        // Parallel: Abo, Swipes der letzten 24 h in der DB und Redis-Tageszaehler.
-        // Es gilt der hoehere Wert; faellt Redis aus, bleibt die DB-Zaehlung.
-        const [isPremium, countResult, redisCount] = await Promise.all([
+        const countKey = swipeCountKey(userId);
+        const [isPremium, countResult, incr] = await Promise.all([
             this.subscriptionRepo.findOne({
                 where: [
                     { user_id: userId, status: 'active', expires_at: IsNull() },
@@ -186,10 +192,12 @@ export class SwipeService {
                    AND swiped_at > NOW() - INTERVAL '24 hours'`,
                 [userId],
             ),
-            redisOr(() => this.redis.get(swipeCountKey(userId)), null),
+            redisOr(() => this.redis.multi().incr(countKey).expire(countKey, SWIPE_COUNT_TTL_S).exec(), null),
         ]);
         if (isPremium) return;
-        if (Math.max(Number(countResult[0].count), Number(redisCount ?? 0)) >= FREE_SWIPE_LIMIT) {
+        const counted = Number(incr?.[0]?.[1] ?? 0); // inkl. dieses Swipes
+        if (Number(countResult[0].count) >= FREE_SWIPE_LIMIT || counted > FREE_SWIPE_LIMIT) {
+            if (counted) await redisOr(() => this.redis.decr(countKey), null);
             throw new ForbiddenException(
                 `Swipe-Limit erreicht (${FREE_SWIPE_LIMIT} pro Tag). Upgrade auf Premium für unlimitierte Swipes.`,
             );

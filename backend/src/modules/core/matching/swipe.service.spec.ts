@@ -10,11 +10,13 @@ describe('SwipeService – Match-Pruefungen', () => {
     let conversations: { getOrCreate: jest.Mock };
     let emit: jest.Mock;
     let redisCount: string | null;
+    let targetVisible: boolean;
     let service: SwipeService;
 
     // Antworten auf dataSource.query nach SQL-Inhalt
     const answer = (blocked: boolean, protectedId: string | null) =>
         query.mockImplementation((sql: string) => {
+            if (sql.includes('FROM profiles p')) return Promise.resolve(targetVisible ? [{ '?column?': 1 }] : []);
             if (sql.includes('FROM swipes')) return Promise.resolve([{ count: '0' }]);
             if (sql.includes('FROM blocks')) return Promise.resolve(blocked ? [{ '?column?': 1 }] : []);
             if (sql.includes('FROM managed_accounts')) return Promise.resolve(protectedId ? [{ user_id: protectedId }] : []);
@@ -23,6 +25,7 @@ describe('SwipeService – Match-Pruefungen', () => {
 
     beforeEach(() => {
         caretaker = false;
+        targetVisible = true;
         query = jest.fn();
         matchRepo = { findOne: jest.fn().mockResolvedValue(null), create: jest.fn((x) => x), save: jest.fn() };
         conversations = { getOrCreate: jest.fn().mockResolvedValue({ id: 'c1' }) };
@@ -39,6 +42,13 @@ describe('SwipeService – Match-Pruefungen', () => {
     });
 
     const like = () => service.swipe('a', { target_user_id: 'b', action: 'like' } as any);
+
+    it('Ziel nicht sichtbar (gebannt, geschuetzt, blockiert): 404 wie im Deck', async () => {
+        targetVisible = false;
+        answer(false, null);
+        await expect(like()).rejects.toThrow('User not found');
+        expect(query.mock.calls.some(([sql]) => sql.includes('INSERT INTO swipes'))).toBe(false);
+    });
 
     it('kein Match bei Blockierung', async () => {
         answer(true, null);
@@ -68,14 +78,17 @@ describe('SwipeService – Match-Pruefungen', () => {
 
 // Zuruecksetzen loescht swipes-Zeilen, der Redis-Tageszaehler bleibt
 describe('SwipeService – Swipe-Limit', () => {
-    it('sperrt nach dem Limit auch, wenn die DB-Zeilen geloescht wurden', async () => {
-        const query = jest.fn(async (sql: string) => (sql.includes('FROM swipes') ? [{ count: 0 }] : []));
-        const redis = { get: jest.fn().mockResolvedValue('20') };
+    it('sperrt nach dem Limit auch, wenn die DB-Zeilen geloescht wurden, und gibt den Schritt zurueck', async () => {
+        const query = jest.fn(async (sql: string) => (sql.includes('FROM swipes') ? [{ count: 0 }] : sql.includes('FROM profiles p') ? [{}] : []));
+        const exec = jest.fn().mockResolvedValue([[null, 21], [null, 1]]);
+        const decr = jest.fn();
+        const redis = { multi: () => ({ incr: jest.fn().mockReturnThis(), expire: jest.fn().mockReturnThis(), exec }), decr };
         const service = new SwipeService(
             {} as any, {} as any, {} as any, { findOne: jest.fn() } as any,
             { findOne: jest.fn().mockResolvedValue(null) } as any,
             { query } as any, redis as any, {} as any,
         );
         await expect(service.swipe('a', { target_user_id: 'b', action: 'skip' } as any)).rejects.toThrow('Swipe-Limit');
+        expect(decr).toHaveBeenCalled();
     });
 });

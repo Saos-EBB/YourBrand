@@ -36,7 +36,7 @@ const DECK_SIZE = 6;
 // Wie die Suche (ProfileService.searchProfiles): keine Nutzer mit
 // enhanced_protection oder vulnerable_flag, keine Blockierung in irgendeine
 // Richtung. $1 ist immer der Betrachter. Vorher ignorierte das Deck beides.
-const DECK_EXCLUDE_SQL = `
+export const DECK_EXCLUDE_SQL = `
               AND u.enhanced_protection = false
               AND u.vulnerable_flag = false
               AND NOT EXISTS (
