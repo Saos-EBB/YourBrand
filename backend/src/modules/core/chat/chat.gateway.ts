@@ -28,6 +28,8 @@ import { isModuleEnabled } from '../../../common/tenant/tenant-config.loader';
 // Pro Socket hoechstens so viele Nachrichten je Fenster; reicht fuer schnelles Tippen, nicht fuer Spam
 const MSG_LIMIT = 20;
 const MSG_WINDOW_MS = 10_000;
+// typing/read_messages: eigenes, groesseres Fenster (jeder Tastendruck kann ein Event sein)
+const EVT_LIMIT = 60;
 const MESSAGE_TYPES = Object.values(MessageType) as string[];
 
 @WebSocketGateway({
@@ -85,7 +87,7 @@ export class ChatGateway implements OnGatewayConnection {
         const userId = payload.sub;
 
         // Admin clients join a shared room so ticket.new can be broadcast to all of them
-        if (payload.role === 'admin' || payload.role === 'owner') client.join('admin');
+        if (payload.role === 'admin' || payload.role === 'owner') void client.join('admin');
 
         const conversations = await this.conversationRepo.find({
             where: [
@@ -95,11 +97,11 @@ export class ChatGateway implements OnGatewayConnection {
             select: ['id'],
         });
 
-for (const conv of conversations) {
-            client.join(conv.id);
+        for (const conv of conversations) {
+            void client.join(conv.id);
         }
 
-        client.join(`user:${userId}`);
+        void client.join(`user:${userId}`);
     }
 
     emitToUser(userId: string, event: string, data: unknown): void {
@@ -149,6 +151,15 @@ for (const conv of conversations) {
         this.disconnectUser(payload.userId);
     }
 
+    // Block, Konversation geloescht/getrennt: die Sockets der Betroffenen verlassen den Raum,
+    // sonst bekaemen sie weiter new_message/user_typing/messages_read
+    @OnEvent('chat.room_closed')
+    handleRoomClosed(payload: { conversationId: string; userIds: string[] }) {
+        for (const id of payload.userIds) {
+            this.server.in(`user:${id}`).socketsLeave(payload.conversationId);
+        }
+    }
+
     @OnEvent('user.unbanned')
     handleUserUnbanned(payload: { userId: string }) {
         this.emitToUser(payload.userId, 'user.unbanned', {});
@@ -179,6 +190,7 @@ for (const conv of conversations) {
         @ConnectedSocket() client: Socket,
         @MessageBody() conversationId: string,
     ) {
+        if (typeof conversationId !== 'string') return;
         conversationId = conversationId.replace(/^"|"$/g, '').trim();
         const userId = this.extractUserId(client);
         // Gateway bleibt fuer Notifications/Bans immer aktiv, nur die
@@ -193,7 +205,7 @@ for (const conv of conversations) {
         });
 
         if (!conversation) return;
-        client.join(conversationId);
+        void client.join(conversationId);
     }
 
     @SubscribeMessage('send_message')
@@ -239,14 +251,14 @@ for (const conv of conversations) {
     }
 
     // Einfacher Zaehler pro Socket (festes Fenster), im Speicher: haengt ohnehin an der Verbindung
-    private rateLimited(client: Socket): boolean {
+    private rateLimited(client: Socket, key: 'msgRate' | 'evtRate' = 'msgRate', limit = MSG_LIMIT): boolean {
         const now = Date.now();
-        const rl = client.data.msgRate as { start: number; count: number } | undefined;
+        const rl = client.data[key] as { start: number; count: number } | undefined;
         if (!rl || now - rl.start > MSG_WINDOW_MS) {
-            client.data.msgRate = { start: now, count: 1 };
+            client.data[key] = { start: now, count: 1 };
             return false;
         }
-        return ++rl.count > MSG_LIMIT;
+        return ++rl.count > limit;
     }
 
     @SubscribeMessage('typing')
@@ -254,8 +266,10 @@ for (const conv of conversations) {
         @ConnectedSocket() client: Socket,
         @MessageBody() conversationId: string,
     ) {
+        if (typeof conversationId !== 'string' || conversationId.length > 64) return;
         const userId = this.extractUserId(client);
         if (!userId || !isModuleEnabled('chat')) return;
+        if (this.rateLimited(client, 'evtRate', EVT_LIMIT)) return;
 
         const conversation = await this.conversationRepo.findOne({
             where: [
@@ -274,9 +288,11 @@ for (const conv of conversations) {
         @ConnectedSocket() client: Socket,
         @MessageBody() conversationId: string,
     ) {
+        if (typeof conversationId !== 'string' || conversationId.length > 80) return;
         conversationId = conversationId.replace(/^"|"$/g, '').trim();
         const userId = this.extractUserId(client);
         if (!userId || !isModuleEnabled('chat')) return;
+        if (this.rateLimited(client, 'evtRate', EVT_LIMIT)) return;
 
         const conversation = await this.conversationRepo.findOne({
             where: [

@@ -13,6 +13,7 @@ import { dropDeck } from '../matching/deck-cache';
 import { InjectRepository } from '@nestjs/typeorm';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { uploadObject } from '../../../common/storage/object-storage.helper';
 import { MediaUpload, FileType, FileContext, ModerationStatus } from '../media/entities/media-upload.entity';
 import { withRls } from '../../../common/database/rls.helper';
@@ -87,6 +88,7 @@ export class ProfileService {
         // Optional, damit Tests ohne Redis den Service bauen koennen.
         @Optional() @Inject(REDIS_CLIENT)
         private readonly redis?: Redis,
+        @Optional() private readonly eventEmitter?: EventEmitter2,
     ) { }
 
     async getOwnProfile(userId: string): Promise<Profile> {
@@ -944,6 +946,15 @@ export class ProfileService {
                 AND ((sender_id = $1 AND receiver_id = $2) OR (sender_id = $2 AND receiver_id = $1))`,
             [blockerId, blockedId],
         );
+        // Offene Sockets beider Seiten aus den gemeinsamen Konversationsraeumen nehmen
+        const convs: { id: string }[] = await this.blockRepo.manager.query(
+            `SELECT id FROM conversations
+              WHERE (user_a_id = $1 AND user_b_id = $2) OR (user_a_id = $2 AND user_b_id = $1)`,
+            [blockerId, blockedId],
+        );
+        for (const c of convs) {
+            this.eventEmitter?.emit('chat.room_closed', { conversationId: c.id, userIds: [blockerId, blockedId] });
+        }
     }
 
     async unblockUser(blockerId: string, blockedId: string): Promise<void> {

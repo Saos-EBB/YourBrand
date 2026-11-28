@@ -344,6 +344,7 @@ export class ChatService {
         }
 
         await this.conversationRepository.save(conversation);
+        this.eventEmitter.emit('chat.room_closed', { conversationId, userIds: [userId] });
         return { message: 'Konversation gelöscht' };
     }
 
@@ -485,6 +486,10 @@ export class ChatService {
             await this.contactRequestRepository.save({ ...contactRequest, status: ContactRequestStatus.DECLINED });
         }
 
+        this.eventEmitter.emit('chat.room_closed', {
+            conversationId: conversation.id,
+            userIds: [requestingUserId, targetUserId],
+        });
         return { message: 'Verbindung getrennt' };
     }
 

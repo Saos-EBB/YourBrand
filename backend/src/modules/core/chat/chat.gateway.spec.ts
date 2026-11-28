@@ -105,4 +105,26 @@ describe('ChatGateway – Absicherung', () => {
         expect(gateway.server.in).toHaveBeenCalledWith('user:u1');
         expect(disconnectSockets).toHaveBeenCalledWith(true);
     });
+
+    it('nimmt Sockets beim Schliessen der Konversation aus dem Raum', () => {
+        const { gateway } = make();
+        const socketsLeave = jest.fn();
+        const inFn = jest.fn(() => ({ socketsLeave }));
+        gateway.server = { in: inFn } as any;
+        gateway.handleRoomClosed({ conversationId: 'c1', userIds: ['a', 'b'] });
+        expect(inFn).toHaveBeenCalledWith('user:a');
+        expect(inFn).toHaveBeenCalledWith('user:b');
+        expect(socketsLeave).toHaveBeenCalledWith('c1');
+    });
+
+    it('typing/read_messages: Nicht-String wirft nicht, Limit greift', async () => {
+        const { gateway } = make();
+        const client = socket({ auth: { token: 't' } });
+        await expect(gateway.handleTyping(client, 123 as any)).resolves.toBeUndefined();
+        await expect(gateway.handleReadMessages(client, { x: 1 } as any)).resolves.toBeUndefined();
+        const findOne = jest.fn().mockResolvedValue(null);
+        (gateway as any).conversationRepo = { findOne };
+        for (let i = 0; i < 70; i++) await gateway.handleTyping(client, 'c1');
+        expect(findOne).toHaveBeenCalledTimes(60);
+    });
 });
