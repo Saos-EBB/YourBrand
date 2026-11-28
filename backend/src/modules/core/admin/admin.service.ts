@@ -493,15 +493,20 @@ export class AdminService {
         });
 
         const email = decryptEmail(user.email as Buffer | null);
+        let sent = false;
         if (email) {
             try {
                 await this.mailService.sendPasswordResetEmail(email, token);
-            } catch {
+                sent = true;
+            } catch (err) {
+                this.logger.warn(`Passwort-Reset-Mail an ${userId} fehlgeschlagen: ${(err as Error).message}`);
             }
+        } else {
+            this.logger.warn(`Passwort-Reset fuer ${userId}: keine Mail-Adresse hinterlegt`);
         }
-        await this.audit(requesterId, 'password_reset_sent', userId);
+        await this.audit(requesterId, sent ? 'password_reset_sent' : 'password_reset_failed', userId);
 
-        return { message: 'Passwort-Reset-Link wurde gesendet' };
+        return { message: sent ? 'Passwort-Reset-Link wurde gesendet' : 'Passwort-Reset-Link konnte nicht gesendet werden' };
     }
 
     async updateUserEmail(requesterId: string, requesterRole: string, userId: string, dto: UpdateUserEmailDto): Promise<{ message: string }> {

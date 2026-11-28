@@ -1,4 +1,4 @@
-import { Injectable, ConflictException, UnauthorizedException, ForbiddenException, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, Logger, ConflictException, UnauthorizedException, ForbiddenException, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, IsNull, MoreThan } from 'typeorm';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -23,6 +23,8 @@ const DUMMY_HASH = '$2b$10$1abNKu4gkSso8IwjNmh2/O/tmPODs8NI8P/v8BFQHuCyny9pcm58u
 
 @Injectable()
 export class AuthService {
+    private readonly logger = new Logger(AuthService.name);
+
     constructor(
         @InjectRepository(User)
         private readonly userRepository: Repository<User>,
@@ -327,7 +329,9 @@ export class AuthService {
         const contactEmail = decryptField(user.email as Buffer)!;
         try {
             await this.mailService.sendPasswordResetEmail(contactEmail, token);
-        } catch {
+        } catch (err) {
+            // Nur ins Log, die Antwort bleibt gleich (keine Konten-Enumeration)
+            this.logger.warn(`Passwort-Reset-Mail an ${user.id} fehlgeschlagen: ${(err as Error).message}`);
         }
         return { message: 'Falls die Email existiert, wurde eine Mail gesendet' };
     }

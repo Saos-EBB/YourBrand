@@ -93,3 +93,40 @@ describe('AdminService – E-Mail-Änderung und Audit-Log', () => {
             expect.stringContaining('INSERT INTO admin_audit_log'), ['a1', 'email_change', 't1', null]);
     });
 });
+
+// L-4a: Reset-Mail-Fehler werden geloggt, das Audit nennt das Ergebnis
+describe('AdminService – Reset-Mail Ergebnis', () => {
+    beforeAll(() => {
+        process.env.EMAIL_SALT = 'test-salt';
+        process.env.APP_ENCRYPTION_KEY = '0'.repeat(64);
+    });
+    const make = (sendOk: boolean) => {
+        const { encryptField } = require('../../../common/crypto/crypto.helper');
+        const userRepo: any = {
+            findOne: jest.fn().mockResolvedValue({ id: 't1', role: 'user', email: encryptField('a@b.de') }),
+            update: jest.fn(),
+        };
+        const mail: any = { sendPasswordResetEmail: jest.fn(sendOk ? async () => undefined : async () => { throw new Error('smtp down'); }) };
+        const dataSource: any = { query: jest.fn() };
+        const none = {} as any;
+        const service = new AdminService(userRepo, none, none, none, none, dataSource, none, mail, none, none, none, none, none);
+        const warn = jest.spyOn((service as any).logger, 'warn').mockImplementation(() => undefined);
+        return { service, dataSource, warn };
+    };
+    const action = (ds: { query: jest.Mock }) => ds.query.mock.calls[0][1][1];
+
+    it('Erfolg: Audit password_reset_sent', async () => {
+        const { service, dataSource, warn } = make(true);
+        await service.sendPasswordReset('a1', 'owner', 't1');
+        expect(action(dataSource)).toBe('password_reset_sent');
+        expect(warn).not.toHaveBeenCalled();
+    });
+
+    it('Fehler: geloggt, Audit password_reset_failed, Antwort nennt es', async () => {
+        const { service, dataSource, warn } = make(false);
+        const r = await service.sendPasswordReset('a1', 'owner', 't1');
+        expect(warn).toHaveBeenCalled();
+        expect(action(dataSource)).toBe('password_reset_failed');
+        expect(r.message).toMatch(/nicht gesendet/);
+    });
+});
