@@ -66,6 +66,9 @@ export class ChatService {
         if (senderId === dto.receiver_id) {
             throw new BadRequestException('Anfrage an sich selbst nicht erlaubt');
         }
+        if (dto.message_preview && this.profanityService.check(dto.message_preview)) {
+            throw new BadRequestException('Die Nachricht enthält Wörter, die hier nicht erlaubt sind');
+        }
 
         const [sender, receiver] = await Promise.all([
             this.userRepository.findOne({ where: { id: senderId } }),

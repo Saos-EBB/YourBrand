@@ -144,7 +144,8 @@ export class BoardService {
 
         const title = dto.title.trim();
         const body = dto.body.trim();
-        if (this.profanity.check(title) || this.profanity.check(body)) {
+        const street = dto.street?.trim() || null;
+        if (this.profanity.check(title) || this.profanity.check(body) || (street && this.profanity.check(street))) {
             throw new BadRequestException('Der Aushang enthält Wörter, die hier nicht erlaubt sind');
         }
 
@@ -152,7 +153,7 @@ export class BoardService {
             `INSERT INTO board_posts (author_id, kind, title, body, street, visibility, location)
              SELECT $1, $2, $3, $4, $5, $6, p.location FROM profiles p WHERE p.user_id = $1
              RETURNING id`,
-            [userId, dto.kind, title, body, dto.street?.trim() || null, dto.visibility],
+            [userId, dto.kind, title, body, street, dto.visibility],
         );
         return this.get(userId, row.id);
     }

@@ -1,4 +1,4 @@
-import { ConflictException, ForbiddenException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { ChatService } from './chat.service';
 
 jest.mock('../../../common/tenant/tenant-config.loader', () => ({ isModuleEnabled: () => false }));
@@ -11,12 +11,14 @@ describe('ChatService – Zugriff und Kontaktanfragen', () => {
     let userRepo: { findOne: jest.Mock };
     let contactRepo: { findOne: jest.Mock; create: jest.Mock; save: jest.Mock; manager: { query: jest.Mock } };
     let service: ChatService;
+    let profane = false;
 
     const conv = (over: Record<string, unknown> = {}) => ({
         id: 'c1', user_a_id: 'a', user_b_id: 'b', deleted_at_a: null, deleted_at_b: null, purged_at: null, ...over,
     });
 
     beforeEach(() => {
+        profane = false;
         conversationRepo = { findOne: jest.fn().mockResolvedValue(conv()) };
         blockRepo = { count: jest.fn().mockResolvedValue(0), findOne: jest.fn() };
         const qb: any = {
@@ -34,7 +36,7 @@ describe('ChatService – Zugriff und Kontaktanfragen', () => {
         const none = {} as any;
         service = new ChatService(
             userRepo as any, contactRepo as any, conversationRepo as any, none, messageRepo as any, none,
-            blockRepo as any, { check: () => false } as any, { notifyNewMessage: jest.fn().mockResolvedValue(undefined) } as any,
+            blockRepo as any, { check: () => profane } as any, { notifyNewMessage: jest.fn().mockResolvedValue(undefined) } as any,
             none, { emit: jest.fn() } as any,
         );
     });
@@ -90,6 +92,13 @@ describe('ChatService – Zugriff und Kontaktanfragen', () => {
             contactRepo.manager.query.mockResolvedValue([{ '?column?': 1 }]);
             await expect(service.sendContactRequest('a', { receiver_id: 'b' } as any)).rejects.toThrow(ConflictException);
             expect(contactRepo.manager.query.mock.calls[0][0]).toContain("status = 'declined'");
+            expect(contactRepo.save).not.toHaveBeenCalled();
+        });
+
+        it('lehnt anstoessige message_preview ab', async () => {
+            receiver();
+            profane = true;
+            await expect(service.sendContactRequest('a', { receiver_id: 'b', message_preview: 'x' } as any)).rejects.toThrow(BadRequestException);
             expect(contactRepo.save).not.toHaveBeenCalled();
         });
 
