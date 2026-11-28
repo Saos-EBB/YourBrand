@@ -23,6 +23,8 @@ import { ConversationsService } from './conversations.service';
 import { isModuleEnabled } from '../../../common/tenant/tenant-config.loader';
 
 const MESSAGES_PAGE = 50;
+// Nach einem Nein darf dieselbe Person erst nach dieser Frist wieder anfragen
+const DECLINE_COOLDOWN_DAYS = 14;
 
 function encodeMessageCursor(t: string, id: string): string {
     return Buffer.from(JSON.stringify([t, id])).toString('base64url');
@@ -72,10 +74,31 @@ export class ChatService {
             throw new ForbiddenException('Verbindungsanfragen mit Admin-Accounts sind nicht möglich');
         }
 
+        // Wie die Suche (ProfileService.searchProfiles): geschuetzte und als
+        // schutzbeduerftig markierte Nutzer und Blockierungen in beide
+        // Richtungen sind nicht anfragbar. Vorher prueften das nur UI und Suche.
+        if (receiver.enhanced_protection || receiver.vulnerable_flag) {
+            throw new ForbiddenException('Anfrage nicht möglich');
+        }
+        if (await this.isBlockedEitherWay(senderId, dto.receiver_id)) {
+            throw new ForbiddenException('Anfrage nicht möglich');
+        }
+
         const existing = await this.contactRequestRepository.findOne({
             where: { sender_id: senderId, receiver_id: dto.receiver_id, status: ContactRequestStatus.PENDING },
         });
         if (existing) throw new ConflictException('Anfrage bereits gesendet');
+
+        // responded_at steht nur in der Tabelle, nicht in der Entity; alte
+        // Absagen ohne responded_at zaehlen ab created_at.
+        const [recent] = await this.contactRequestRepository.manager.query(
+            `SELECT 1 FROM contact_requests
+              WHERE sender_id = $1 AND receiver_id = $2 AND status = 'declined'
+                AND COALESCE(responded_at, created_at) > now() - make_interval(days => $3)
+              LIMIT 1`,
+            [senderId, dto.receiver_id, DECLINE_COOLDOWN_DAYS],
+        );
+        if (recent) throw new ConflictException('Anfrage wurde kürzlich abgelehnt');
 
         const request = this.contactRequestRepository.create({
             sender_id: senderId,
@@ -198,7 +221,11 @@ export class ChatService {
             throw new ConflictException('Anfrage ist nicht mehr ausstehend');
         }
 
-        await this.contactRequestRepository.update(requestId, { status: ContactRequestStatus.DECLINED });
+        // responded_at ist der Startpunkt der Sperrfrist in sendContactRequest
+        await this.contactRequestRepository.manager.query(
+            `UPDATE contact_requests SET status = 'declined', responded_at = now() WHERE id = $1`,
+            [requestId],
+        );
         return { message: 'Anfrage abgelehnt' };
     }
 
@@ -349,10 +376,10 @@ export class ChatService {
         }
         qb.orderBy('msg.sent_at', 'DESC').addOrderBy('msg.id', 'DESC').limit(MESSAGES_PAGE + 1);
 
-        // Access check and messages fetch run in parallel. verifyConversationAccess
-        // throws NotFoundException if the user has no access — messages are then discarded.
+        // Access check and messages fetch run in parallel. assertCanChat
+        // throws if the user has no access — messages are then discarded.
         const [, { entities, raw }] = await Promise.all([
-            this.verifyConversationAccess(userId, conversationId),
+            this.assertCanChat(userId, conversationId),
             qb.getRawAndEntities<{ cursor_ts: string }>(),
         ]);
 
@@ -380,7 +407,7 @@ export class ChatService {
     }
 
     async sendMessage(userId: string, conversationId: string, dto: SendMessageDto) {
-        const conversation = await this.verifyConversationAccess(userId, conversationId);
+        const conversation = await this.assertCanChat(userId, conversationId);
 
         const message = this.messageRepository.create({
             conversation_id: conversationId,
@@ -447,6 +474,29 @@ export class ChatService {
         }
 
         return { message: 'Verbindung getrennt' };
+    }
+
+    // Eine Pruefung fuer Lesen und Schreiben, REST und Socket (ChatGateway):
+    // Teilnehmer, eigene Seite nicht geloescht, Unterhaltung nicht getrennt
+    // (purged_at) und keine Blockierung in irgendeine Richtung. Vorher
+    // blockierte nur die Oberflaeche.
+    async assertCanChat(userId: string, conversationId: string): Promise<Conversation> {
+        const conversation = await this.verifyConversationAccess(userId, conversationId);
+        const ownDeletedAt = conversation.user_a_id === userId ? conversation.deleted_at_a : conversation.deleted_at_b;
+        if (ownDeletedAt || conversation.purged_at) throw new NotFoundException('Konversation nicht gefunden');
+
+        const partnerId = conversation.user_a_id === userId ? conversation.user_b_id : conversation.user_a_id;
+        if (await this.isBlockedEitherWay(userId, partnerId)) {
+            throw new ForbiddenException('Unterhaltung ist blockiert');
+        }
+        return conversation;
+    }
+
+    private async isBlockedEitherWay(a: string, b: string): Promise<boolean> {
+        const n = await this.blockRepository.count({
+            where: [{ blocker_id: a, blocked_id: b }, { blocker_id: b, blocked_id: a }],
+        });
+        return n > 0;
     }
 
     private async verifyConversationAccess(userId: string, conversationId: string) {

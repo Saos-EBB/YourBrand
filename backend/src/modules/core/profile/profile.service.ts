@@ -870,6 +870,14 @@ export class ProfileService {
         if (existing) throw new ConflictException('Nutzer bereits blockiert');
 
         await this.blockRepo.save(this.blockRepo.create({ blocker_id: blockerId, blocked_id: blockedId }));
+        // Offene Anfragen in beide Richtungen fallen weg ('declined', das
+        // DB-Enum request_status kennt kein 'cancelled').
+        await this.blockRepo.manager.query(
+            `UPDATE contact_requests SET status = 'declined', responded_at = now()
+              WHERE status = 'pending'
+                AND ((sender_id = $1 AND receiver_id = $2) OR (sender_id = $2 AND receiver_id = $1))`,
+            [blockerId, blockedId],
+        );
     }
 
     async unblockUser(blockerId: string, blockedId: string): Promise<void> {

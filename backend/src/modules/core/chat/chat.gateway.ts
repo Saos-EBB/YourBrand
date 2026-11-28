@@ -17,6 +17,7 @@ import { Conversation } from './entities/conversation.entity';
 import { Message, MessageType } from './entities/message.entity';
 import { Profile } from '../profile/entities/profile.entity';
 import { ProfanityService } from '../moderation/profanity.service';
+import { ChatService } from './chat.service';
 import { getCorsOrigins } from '../../../common/config/cors-origins.helper';
 import { isModuleEnabled } from '../../../common/tenant/tenant-config.loader';
 
@@ -42,6 +43,7 @@ export class ChatGateway implements OnGatewayConnection {
         @InjectRepository(Profile)
         private readonly profileRepo: Repository<Profile>,
         private readonly profanityService: ProfanityService,
+        private readonly chatService: ChatService,
     ) {}
 
     private extractUserId(client: Socket): string | null {
@@ -177,14 +179,9 @@ for (const conv of conversations) {
         const userId = this.extractUserId(client);
         if (!userId || !isModuleEnabled('chat')) return;
 
-        const conversation = await this.conversationRepo.findOne({
-            where: [
-                { id: data.conversationId, user_a_id: userId, deleted_at_a: IsNull() },
-                { id: data.conversationId, user_b_id: userId, deleted_at_b: IsNull() },
-            ],
-        });
-
-        if (!conversation) return;
+        // Dieselbe Pruefung wie REST (Teilnehmer, geloescht, getrennt, Blockierung)
+        const allowed = await this.chatService.assertCanChat(userId, data.conversationId).then(() => true, () => false);
+        if (!allowed) return;
 
         const message = await this.messageRepo.save(
             this.messageRepo.create({
