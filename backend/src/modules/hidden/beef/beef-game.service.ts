@@ -69,6 +69,10 @@ export class BeefGameService {
             if (!beef) throw new NotFoundException('Beef nicht gefunden');
             if (beef.status !== BeefStatus.GAME_PENDING)
                 throw new BadRequestException('Beef nicht im game_pending Status');
+            // handleReadyTimeout loest die Frist unter derselben Sperre ein (setzt sie auf NULL): ein Klick, der
+            // auf die Sperre gewartet hat, darf den schon entschiedenen Beef nicht mehr starten.
+            if (!beef.game_deadline_at || beef.game_deadline_at <= new Date())
+                throw new BadRequestException('Bereit-Frist ist abgelaufen');
 
             const isInitiator = beef.initiator_id === userId;
             const isTarget = beef.target_id === userId;
@@ -134,11 +138,13 @@ export class BeefGameService {
                 const sentAt = Date.now();
                 // Persist go_sent_at BEFORE broadcasting so the handler can
                 // calculate reaction time on the first click that arrives.
-                const game = await this.gameRepo.findOne({ where: { beef_id: beefId } });
-                if (game) {
+                // Unter Zeilensperre wie applyMove, sonst ueberschreibt der Spielstand einen gleichzeitigen Klick
+                await this.gameRepo.manager.transaction(async (m) => {
+                    const game = await this.lockGame(m, beefId);
+                    if (!game) return;
                     game.state = { ...game.state, go_sent_at: sentAt };
-                    await this.gameRepo.save(game);
-                }
+                    await m.save(game);
+                });
                 this.eventBus.emit(AppEvents.beefGameGo, { beefId, sentAt });
             })(), delayMs);
         }
@@ -304,15 +310,19 @@ export class BeefGameService {
     }
 
     private async advanceToNextRound(beefId: string, initiatorId: string, targetId: string): Promise<void> {
-        const game = await this.gameRepo.findOne({ where: { beef_id: beefId } });
-        if (!game || !game.state?.round_over) return;
-
         const handler = this.registry.get('tictactoe') as TicTacToeHandler;
-        const nextState = handler.startNextRound(game.state as any);
-        game.state = nextState;
-        const timeoutSec = await this.systemSettings.getNumber('game.move_timeout_seconds', 180);
-        game.move_deadline_at = new Date(Date.now() + timeoutSec * 1000);
-        await this.gameRepo.save(game);
+        // Unter Zeilensperre: nur ein Lauf startet die naechste Runde. Event und Timer erst nach dem Commit.
+        const nextState = await this.gameRepo.manager.transaction(async (m) => {
+            const game = await this.lockGame(m, beefId);
+            if (!game || !game.state?.round_over) return null;
+            const next = handler.startNextRound(game.state as any);
+            game.state = next;
+            const timeoutSec = await this.systemSettings.getNumber('game.move_timeout_seconds', 180);
+            game.move_deadline_at = new Date(Date.now() + timeoutSec * 1000);
+            await m.save(game);
+            return next;
+        });
+        if (!nextState) return;
 
         const resetBoard = handler.shapeBoardUpdate(nextState, initiatorId, targetId, false);
         this.eventBus.emit(AppEvents.beefGameBoardUpdate, {
@@ -378,24 +388,27 @@ export class BeefGameService {
         if (!beef || beef.status !== BeefStatus.GAME_PENDING) return;
         if (!beef.game_deadline_at || beef.game_deadline_at > new Date()) return;
 
-        // Frist atomar einloesen, damit parallele Cron-Laeufe das Spiel nur einmal beenden.
-        const [, changed] = (await this.beefRepo.query(
-            `UPDATE beefs SET game_deadline_at = NULL
-             WHERE id = $1 AND status = $2 AND game_deadline_at IS NOT NULL AND game_deadline_at <= now()`,
-            [beefId, BeefStatus.GAME_PENDING],
-        )) as [unknown[], number];
-        if (!changed) return;
+        // Wie pressReady: Partie zuerst sperren (gleiche Reihenfolge), dann die Frist atomar einloesen, damit parallele
+        // Cron-Laeufe das Spiel nur einmal beenden und kein gleichzeitiger Ready-Klick verloren geht. Event nach dem Commit.
+        const result = await this.gameRepo.manager.transaction(async (m) => {
+            const game = await this.lockGame(m, beefId);
+            if (!game) return null;
+            const [, changed] = (await m.query(
+                `UPDATE beefs SET game_deadline_at = NULL
+                 WHERE id = $1 AND status = $2 AND game_deadline_at IS NOT NULL AND game_deadline_at <= now()`,
+                [beefId, BeefStatus.GAME_PENDING],
+            )) as [unknown[], number];
+            if (!changed) return null;
 
-        const game = await this.gameRepo.findOne({ where: { beef_id: beefId } });
-        if (!game) return;
+            let winnerId: string | null = null;
+            if (game.initiator_ready && !game.target_ready) winnerId = beef.initiator_id;
+            else if (game.target_ready && !game.initiator_ready) winnerId = beef.target_id;
+            // neither ready → null = tie
 
-        let winnerId: string | null = null;
-        if (game.initiator_ready && !game.target_ready) winnerId = beef.initiator_id;
-        else if (game.target_ready && !game.initiator_ready) winnerId = beef.target_id;
-        // neither ready → null = tie
-
-        game.winner_id = winnerId;
-        await this.gameRepo.save(game);
-        this.eventBus.emit(AppEvents.beefGameFinished, { beefId, winnerId });
+            game.winner_id = winnerId;
+            await m.save(game);
+            return { winnerId };
+        });
+        if (result) this.eventBus.emit(AppEvents.beefGameFinished, { beefId, winnerId: result.winnerId });
     }
 }

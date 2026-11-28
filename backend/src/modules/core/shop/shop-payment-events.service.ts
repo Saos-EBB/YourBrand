@@ -52,6 +52,9 @@ export class ShopPaymentEventsService implements OnModuleInit {
             case 'dispute_opened': {
                 const caseId = await this.cases.openDispute(orderId, e.disputeId, e.reason, e.amountCents);
                 if (caseId) await this.alerts.send('dispute', { orderId, caseId });
+                // Rueckbuchung wie Erstattung: eingeloeste Codes (z. B. Coins) zurueckholen. Je Code idempotent;
+                // wirft es, stellt Stripe erneut zu.
+                await this.refunds.revokeRedeemed(orderId);
                 return;
             }
             case 'dispute_closed': {

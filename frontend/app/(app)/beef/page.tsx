@@ -58,9 +58,8 @@ interface ChatMessage {
   sent_at: string
 }
 
-// TODO: DELETE BEFORE SHIPMENT — remove the first entry (60 s dev option)
+// Backend verlangt mindestens 900 s (create-beef.dto.ts)
 const DURATION_OPTIONS = [
-  { label: '1 Min (DEV)', value: 60 },
   { label: '15 Min',      value: 900 },
   { label: '1 Stunde',    value: 3600 },
   { label: '6 Stunden',   value: 21600 },

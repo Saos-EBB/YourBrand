@@ -98,11 +98,18 @@ export class BeefService {
             pot_coins: entryCost,
         });
         // Beef und Einsatz in einer Transaktion: kein Beef ohne Buchung, keine Buchung ohne Beef
-        return this.dataSource.transaction(async (manager) => {
-            const saved = await manager.save(beef);
-            await this.coinService.spendCoins(initiatorId, entryCost, 'spent_beef_open', saved.id, `beef:${saved.id}:open:${initiatorId}`, manager);
-            return saved;
-        });
+        try {
+            return await this.dataSource.transaction(async (manager) => {
+                const saved = await manager.save(beef);
+                await this.coinService.spendCoins(initiatorId, entryCost, 'spent_beef_open', saved.id, `beef:${saved.id}:open:${initiatorId}`, manager);
+                return saved;
+            });
+        } catch (err: any) {
+            // Zwei gleichzeitige Anfragen kommen beide an der Pruefung oben vorbei; der Index (Migration 020) laesst nur eine durch
+            if (err?.code === '23505' && err?.constraint === 'uq_beefs_active_pair')
+                throw new ConflictException('Es läuft bereits ein Beef zwischen euch.');
+            throw err;
+        }
     }
 
     @OnEvent(AppEvents.beefGameFinished)
@@ -321,6 +328,9 @@ export class BeefService {
         const beef = await this.beefRepo.findOne({ where: { id: beefId } });
         if (!beef || beef.status !== BeefStatus.ACTIVE)
             throw new BadRequestException('Beef nicht aktiv');
+        // Die Streitenden wetten nicht auf ihren eigenen Beef
+        if (beef.initiator_id === voterId || beef.target_id === voterId)
+            throw new ForbiddenException('Auf den eigenen Beef kann nicht gewettet werden');
         const existing = await this.voteRepo.findOne({
             where: { beef_id: beefId, voter_id: voterId },
         });
@@ -394,8 +404,14 @@ export class BeefService {
             .getRawMany();
     }
 
-    async getVotes(beefId: string): Promise<BeefVote[]> {
-        return this.voteRepo.find({ where: { beef_id: beefId } });
+    // Wer auf welche Seite gesetzt hat, erst nach dem Ende; solange laeuft, nur die Summen je Seite
+    async getVotes(beefId: string): Promise<BeefVote[] | { initiator_coins: number; target_coins: number; total_votes: number }> {
+        const beef = await this.beefRepo.findOne({ where: { id: beefId } });
+        if (!beef) throw new NotFoundException('Beef nicht gefunden');
+        const votes = await this.voteRepo.find({ where: { beef_id: beefId } });
+        if (beef.status === BeefStatus.CLOSED) return votes;
+        const sum = (side: string) => votes.filter(v => v.side === side).reduce((s, v) => s + v.coins_wagered, 0);
+        return { initiator_coins: sum('initiator'), target_coins: sum('target'), total_votes: votes.length };
     }
 
     async getIncoming(userId: string): Promise<Beef[]> {

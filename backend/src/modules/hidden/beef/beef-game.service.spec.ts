@@ -55,7 +55,7 @@ describe('BeefGameService — Zeilensperre gegen verlorene Updates', () => {
     });
 
     it('pressReady: der zweite Klick sieht den ersten (gesperrte Zeile) und startet den Kampf', async () => {
-        const beef = { id: 'b1', status: BeefStatus.GAME_PENDING, initiator_id: I, target_id: T, game_type: 'tictactoe' };
+        const beef = { id: 'b1', status: BeefStatus.GAME_PENDING, initiator_id: I, target_id: T, game_type: 'tictactoe', game_deadline_at: new Date(Date.now() + 60_000) };
         const game = { beef_id: 'b1', game_type: 'tictactoe', state: {}, initiator_ready: true, target_ready: false };
         const { svc, locks, saved, emitted } = setup(beef, game);
         await svc.pressReady('b1', T);

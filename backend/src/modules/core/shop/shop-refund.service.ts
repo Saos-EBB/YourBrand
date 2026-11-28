@@ -156,7 +156,7 @@ export class ShopRefundService {
 
     // Eingeloeste Codes einer voll erstatteten Bestellung zurueckholen ("coins:500" -> "coins:revoke"),
     // nur wenn das Modul das anbietet. Schluessel je Code: Admin-Erstattung und Webhook buchen nur einmal.
-    private async revokeRedeemed(orderId: string): Promise<void> {
+    async revokeRedeemed(orderId: string): Promise<void> {
         const codes: { id: string; redeemed_by: string; unlock_target: string }[] = await this.dataSource.query(
             `SELECT c.id, c.redeemed_by, p.unlock_target FROM shop_codes c
                JOIN shop_products p ON p.id = c.product_id

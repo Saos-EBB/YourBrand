@@ -37,3 +37,4 @@ COPY migrations/016_coin_tx_bet_win_and_beef_refund.sql    /docker-entrypoint-in
 COPY migrations/017_fix_pseudonymize_user.sql               /docker-entrypoint-initdb.d/017_fix_pseudonymize_user.sql
 COPY migrations/018_admin_audit_log.sql                   /docker-entrypoint-initdb.d/018_admin_audit_log.sql
 COPY migrations/019_payment_idempotency_and_coin_clawback.sql  /docker-entrypoint-initdb.d/019_payment_idempotency_and_coin_clawback.sql
+COPY migrations/020_beef_active_pair_unique.sql            /docker-entrypoint-initdb.d/020_beef_active_pair_unique.sql

@@ -19,7 +19,8 @@ export class CreateBeefDto {
 
     @IsOptional()
     @IsInt()
-    @Min(60) // TODO: DELETE BEFORE SHIPMENT — restore to Min(900)
+    // 15 Min bis 48 h, wie die Auswahl im Frontend
+    @Min(900)
     @Max(172800)
     duration_seconds?: number;
 

@@ -79,6 +79,18 @@ describe('csvToProducts', () => {
         expect(csvToProducts('').errors[0].message).toMatch(/leer/);
     });
 
+    it('Freischaltung wie im Formular: keine negativen oder Exponent-Mengen', () => {
+        const { products, errors } = csvToProducts([
+            HEAD,
+            'C-1;Coins minus;in-app;unlock;4,99;;;coins:-500;',
+            'C-2;Coins riesig;in-app;unlock;4,99;;;coins:1e9;',
+            'C-3;Coins viele;in-app;unlock;4,99;;;coins:1000000;',
+        ].join('\n'));
+        expect(products).toEqual([]);
+        expect(errors.map((e) => e.line)).toEqual([2, 3, 4]);
+        expect(errors.every((e) => e.message.startsWith('unlock_target:'))).toBe(true);
+    });
+
     it('Bild-URL nur https', () => {
         const { errors } = csvToProducts('sku;title;category;fulfillment;price;image_url\nA;Hoodie;merch;physical;9;javascript:alert(1)');
         expect(errors[0].message).toMatch(/https/);

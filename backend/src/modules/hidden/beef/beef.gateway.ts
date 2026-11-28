@@ -17,6 +17,9 @@ import type { BeefGameStateUpdateEvent, BeefGameFinishedEvent, BeefGameGoEvent, 
 import { BeefGameService } from './beef-game.service'
 import { redactMastermindBoard } from './games/mastermind.handler'
 import { getCorsOrigins } from '../../../common/config/cors-origins.helper'
+import { BeefStatus } from './entities/beef.entity'
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 @WebSocketGateway({
   namespace: '/hidden-beef',
@@ -64,8 +67,18 @@ export class HiddenBeefGateway implements OnGatewayConnection {
     client.data.userId = userId
   }
 
+  // Nur Raeume echter, freigegebener Beefs; den eigenen Beef duerfen die Beteiligten schon vor der Freigabe sehen
   @SubscribeMessage('join_beef')
-  handleJoin(@ConnectedSocket() client: Socket, @MessageBody() beefId: string) {
+  async handleJoin(@ConnectedSocket() client: Socket, @MessageBody() beefId: string) {
+    const userId = client.data.userId as string
+    if (!userId || typeof beefId !== 'string' || !UUID_RE.test(beefId)) return
+    const [beef] = await this.dataSource.query<{ status: string; initiator_id: string; target_id: string }[]>(
+      'SELECT status, initiator_id, target_id FROM beefs WHERE id = $1',
+      [beefId],
+    )
+    if (!beef) return
+    const isParticipant = beef.initiator_id === userId || beef.target_id === userId
+    if (beef.status === BeefStatus.PENDING_APPROVAL && !isParticipant) return
     client.join(`beef:${beefId}`)
   }
 

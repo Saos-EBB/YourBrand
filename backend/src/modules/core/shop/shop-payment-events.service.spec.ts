@@ -13,7 +13,7 @@ function setup(status: string | null) {
     const ds = { query, transaction: (fn: (m: unknown) => unknown) => fn({ query }) };
     const broker = { handlePaymentEvents: jest.fn() };
     const intake = { onAuthorized: jest.fn(async () => undefined) };
-    const refunds = { applyExternal: jest.fn(async () => undefined) };
+    const refunds = { applyExternal: jest.fn(async () => undefined), revokeRedeemed: jest.fn(async () => undefined) };
     const cases = { openDispute: jest.fn(async () => 'c1'), noteDisputeClosed: jest.fn(async () => 'c1') };
     const alerts = { send: jest.fn(async () => undefined) };
     const buyerMail = { declined: jest.fn(async () => undefined) };
@@ -64,6 +64,7 @@ describe('ShopPaymentEventsService', () => {
         expect(refunds.applyExternal).toHaveBeenCalledWith('o1', [{ id: 're_1', amountCents: 100 }]);
         await service.handle({ type: 'dispute_opened', paymentIntentId: 'pi_1', metadata: META, disputeId: 'dp_1', amountCents: 990, reason: 'fraudulent' });
         expect(cases.openDispute).toHaveBeenCalledWith('o1', 'dp_1', 'fraudulent', 990);
+        expect(refunds.revokeRedeemed).toHaveBeenCalledWith('o1');
         await service.handle({ type: 'dispute_closed', paymentIntentId: 'pi_1', metadata: META, disputeId: 'dp_1', status: 'won' });
         expect(cases.noteDisputeClosed).toHaveBeenCalledWith('dp_1', 'won');
         expect(alerts.send.mock.calls).toEqual([['dispute', { orderId: 'o1', caseId: 'c1' }], ['dispute', { orderId: 'o1', caseId: 'c1' }]]);

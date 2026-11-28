@@ -63,6 +63,8 @@ run('Beef-Zustandswechsel parallel (echtes Postgres)', () => {
     });
 
     const newBeef = async (status: BeefStatus): Promise<Beef> => {
+        // Ein laufender Beef je Paar (Migration 020): den vom vorigen Test erst schliessen
+        if (created.length) await ds.query(`UPDATE beefs SET status = 'closed' WHERE id = ANY($1)`, [created]);
         const [{ id }] = await ds.query(
             `INSERT INTO beefs (initiator_id, target_id, tldr, chat_passage, status, game_type, duration_seconds)
              VALUES ($1, $2, 'it', 'it', $3, 'tictactoe', 60) RETURNING id`,
