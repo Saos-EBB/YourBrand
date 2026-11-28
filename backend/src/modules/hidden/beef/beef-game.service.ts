@@ -150,11 +150,11 @@ export class BeefGameService {
         }
     }
 
-    async applyMove(beefId: string, userId: string, move: Record<string, any>): Promise<BeefGame> {
+    async applyMove(beefId: string, userId: string, move: Record<string, any>): Promise<Record<string, any>> {
         // Wie pressReady: Zug unter Zeilensperre anwenden, sonst geht bei gleichzeitigen Zuegen
         // (Echtzeit-Spiele, Zufallszug-Timer) einer verloren. Events und Timer erst nach dem Commit.
         const after: (() => void)[] = [];
-        const game = await this.gameRepo.manager.transaction(async (m) => {
+        const view = await this.gameRepo.manager.transaction(async (m) => {
             const game = await this.lockGame(m, beefId);
             const beef = await m.findOne(Beef, { where: { id: beefId } });
             if (!beef) throw new NotFoundException('Beef nicht gefunden');
@@ -225,10 +225,11 @@ export class BeefGameService {
                     after.push(() => this.scheduleTttTimer(beefId, beef.initiator_id, beef.target_id));
                 }
             }
-            return game;
+            // Antwort wie getGame: nie die Entitaet (state mit secret_code), Mastermind fuer den Anfragenden geschwaerzt
+            return this.buildGameView(game, beef.initiator_id, beef.target_id, userId, finished);
         });
         for (const fn of after) fn();
-        return game;
+        return view;
     }
 
     // Called by gateway for reaction test clicks — move.received_at_ms set by server
@@ -250,18 +251,25 @@ export class BeefGameService {
         const beef = await this.beefRepo.findOne({ where: { id: beefId } });
         if (!beef) return null;
 
+        return this.buildGameView(game, beef.initiator_id, beef.target_id, viewerId);
+    }
+
+    // Einzige Stelle, die eine Partie nach aussen formt (REST-Antworten); gibt nie game.state roh heraus
+    private buildGameView(
+        game: BeefGame, initiatorId: string, targetId: string, viewerId: string, finishedOverride = false,
+    ): Record<string, any> {
         const state: 'waiting' | 'in_game' | 'finished' =
-            game.winner_id !== null ? 'finished' :
+            game.winner_id !== null || finishedOverride ? 'finished' :
             (game.initiator_ready && game.target_ready) ? 'in_game' :
             'waiting';
 
         const handler = this.registry.get(game.game_type);
         let board = game.state
-            ? handler.shapeBoardUpdate(game.state, beef.initiator_id, beef.target_id, state === 'finished')
+            ? handler.shapeBoardUpdate(game.state, initiatorId, targetId, state === 'finished')
             : {};
-        // Wie der Socket-Pfad: Spieler sehen die Tipps des Gegners nicht
+        // Wie der Socket-Pfad: Spieler sehen die Tipps des Gegners nicht, Zuschauer bis Spielende gar keine
         if (game.game_type === 'mastermind' && game.state)
-            board = redactMastermindBoard(board, viewerId, beef.initiator_id, beef.target_id);
+            board = redactMastermindBoard(board, viewerId, initiatorId, targetId, state === 'finished');
 
         return {
             state,

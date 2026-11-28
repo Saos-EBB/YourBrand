@@ -74,7 +74,11 @@ describe('MastermindHandler', () => {
         const forT = redactMastermindBoard(board, T, I, T);
         expect(forT.initiator.guesses).toHaveLength(0);
         expect(forT.target.guesses).toHaveLength(1);
-        expect(redactMastermindBoard(board, 'zuschauer', I, T)).toEqual(board);
+        // Zuschauer: bis Spielende keine Tipps, danach alles
+        const spec = redactMastermindBoard(board, 'zuschauer', I, T);
+        expect(spec.initiator.guesses).toHaveLength(0);
+        expect(spec.target.guesses).toHaveLength(0);
+        expect(redactMastermindBoard(board, 'zuschauer', I, T, true)).toEqual(board);
     });
 
     it('neither solves → new round (No-Draw Rule)', () => {

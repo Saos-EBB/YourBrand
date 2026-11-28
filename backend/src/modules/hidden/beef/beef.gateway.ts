@@ -155,12 +155,12 @@ export class HiddenBeefGateway implements OnGatewayConnection {
 
     // Mastermind: emit role-specific payloads so each player cannot see the
     // opponent's guess rows or pin feedback over the wire.
-    const { initiatorId, targetId, board } = payload
+    const { initiatorId, targetId, board, finished } = payload
     const sockets = await this.server.in(`beef:${payload.beefId}`).fetchSockets()
 
     for (const s of sockets) {
       const uid = (s.data as any).userId as string | undefined
-      const personalBoard = redactMastermindBoard(board, uid, initiatorId!, targetId!)
+      const personalBoard = redactMastermindBoard(board, uid, initiatorId!, targetId!, finished)
       s.emit('game:board_update', { game_type: 'mastermind', ...personalBoard })
     }
   }

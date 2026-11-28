@@ -146,13 +146,15 @@ export class MastermindHandler implements GameHandler {
     }
 }
 
-// Spieler sehen nur die eigenen Tipps, vom Gegner nur Fortschritt; Zuschauer sehen alles.
+// Spieler sehen nur die eigenen Tipps, vom Gegner nur Fortschritt; Zuschauer sehen bis Spielende
+// von beiden nur den Fortschritt (sonst laesst sich der Code aus fremden Tipps ableiten).
 // Gemeinsam fuer Socket (beef.gateway) und REST (beef-game.service getGame).
 export function redactMastermindBoard(
-    board: Record<string, any>, viewerId: string | undefined, initiatorId: string, targetId: string,
+    board: Record<string, any>, viewerId: string | undefined, initiatorId: string, targetId: string, finished = false,
 ): Record<string, any> {
     const hide = (p: { solved: boolean; attempts: number }) => ({ guesses: [], solved: p.solved, attempts: p.attempts, redacted: true });
     if (viewerId === initiatorId) return { initiator: board.initiator, target: hide(board.target) };
     if (viewerId === targetId) return { initiator: hide(board.initiator), target: board.target };
-    return { initiator: board.initiator, target: board.target };
+    if (finished) return { initiator: board.initiator, target: board.target };
+    return { initiator: hide(board.initiator), target: hide(board.target) };
 }
