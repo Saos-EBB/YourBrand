@@ -224,6 +224,9 @@ export class AdminService {
     async approveMedia(adminId: string, mediaId: string): Promise<void> {
         const media = await this.mediaRepo.findOne({ where: { id: mediaId } });
         if (!media) throw new NotFoundException('Medium nicht gefunden');
+        // Abgelehnt heisst hier auch: Verarbeitung gescheitert oder durch ein neues Foto ersetzt
+        if (media.moderation_status === ModerationStatus.REJECTED)
+            throw new BadRequestException('Medium ist abgelehnt oder ersetzt');
 
         await this.mediaRepo.update(mediaId, {
             moderation_status: ModerationStatus.APPROVED,

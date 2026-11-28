@@ -227,7 +227,7 @@ async function saveLogo(slug: string, type: string, data: Buffer) {
     }
     let favicon: Buffer;
     try {
-        favicon = await sharp(data).resize(64, 64, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+        favicon = await sharp(data, { limitInputPixels: 25e6, failOn: 'error' }).resize(64, 64, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
     } catch (err) {
         return { error: `Kein lesbares Bild: ${(err as Error).message}` };
     }
