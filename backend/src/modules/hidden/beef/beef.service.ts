@@ -424,7 +424,17 @@ export class BeefService {
         if (!beef) throw new NotFoundException();
         if (beef.status !== BeefStatus.PENDING_APPROVAL)
             throw new BadRequestException('Nur pending Beefs können abgelehnt werden');
-        await this.beefRepo.delete(beefId);
+        await this.dataSource.transaction(async (manager) => {
+            // Atomar loeschen und den Einsatz des Initiators zurueckbuchen. Nur wer die Zeile wirklich loescht,
+            // bucht; der Idempotenz-Key faengt zusaetzlich doppelte Aufrufe ab.
+            const [rows] = (await manager.query(
+                `DELETE FROM beefs WHERE id = $1 AND status = $2 RETURNING pot_coins`,
+                [beefId, BeefStatus.PENDING_APPROVAL],
+            )) as [{ pot_coins: number }[], number];
+            if (!rows?.length) throw new BadRequestException('Nur pending Beefs können abgelehnt werden');
+            if (rows[0].pot_coins > 0)
+                await this.coinService.addCoins(beef.initiator_id, rows[0].pot_coins, 'refund_beef_open', undefined, `beef:${beefId}:refund:${beef.initiator_id}`, manager);
+        });
     }
 
     async leaveExile(userId: string): Promise<void> {

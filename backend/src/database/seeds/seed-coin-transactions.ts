@@ -44,11 +44,11 @@ const ds = new DataSource({
 const SEED_TX_PER_USER = parseInt(process.env.SEED_TX_PER_USER ?? '0', 10);
 const SEED_RESET = (process.env.SEED_RESET ?? 'false').toLowerCase() === 'true';
 
-// Muss exakt der CHECK-Constraint chk_coin_tx_type aus migrations/001_baseline.sql entsprechen.
+// Muss exakt der CHECK-Constraint chk_coin_tx_type aus migrations/016_coin_tx_bet_win_and_beef_refund.sql entsprechen.
 const COIN_TX_TYPES = [
-    'purchase', 'earned_beef_open', 'earned_comment', 'earned_win', 'earned_vote_win',
+    'purchase', 'earned_beef_open', 'earned_comment', 'earned_win', 'earned_vote_win', 'earned_bet_win',
     'spent_vote', 'house_cut', 'lottery_win', 'starting_bonus',
-    'spent_beef_open', 'spent_beef_accept',
+    'spent_beef_open', 'spent_beef_accept', 'refund_beef_open',
 ] as const;
 const NEGATIVE_TYPES = new Set(['spent_vote', 'house_cut', 'spent_beef_open', 'spent_beef_accept']);
 // Groessen der echten Coin-Packages (CoinService), fuer plausible 'purchase'-Betraege.

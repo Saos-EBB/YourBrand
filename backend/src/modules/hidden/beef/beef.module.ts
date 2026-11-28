@@ -13,6 +13,7 @@ import { TicTacToeHandler } from './games/tictactoe.handler';
 import { MastermindHandler } from './games/mastermind.handler';
 import { ReactionHandler } from './games/reaction.handler';
 import { JwtGuard } from '../../../common/guards/jwt.guard';
+import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Beef } from './entities/beef.entity';
 import { BeefVote } from './entities/beef-vote.entity';
 import { BeefComment } from './entities/beef-comment.entity';
@@ -45,6 +46,7 @@ import { SystemSettingsModule } from '../../core/system-settings/system-settings
         MastermindHandler,
         ReactionHandler,
         JwtGuard,
+        RolesGuard,
         {
             provide: 'GAME_HANDLER_REGISTRATION',
             useFactory: (

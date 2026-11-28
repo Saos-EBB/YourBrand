@@ -15,6 +15,8 @@ import { GameType } from './entities/beef.entity';
 import { BeefService } from './beef.service';
 import { BeefGameService } from './beef-game.service';
 import { JwtGuard } from '../../../common/guards/jwt.guard';
+import { RolesGuard } from '../../../common/guards/roles.guard';
+import { Roles } from '../../../common/decorators/roles.decorator';
 import { CreateBeefDto } from './dto/create-beef.dto';
 import { RespondBeefDto } from './dto/respond-beef.dto';
 import { VoteBeefDto } from './dto/vote-beef.dto';
@@ -46,11 +48,15 @@ export class BeefController {
     }
 
     @Delete(':id/reject')
+    @UseGuards(RolesGuard)
+    @Roles('admin')
     reject(@Param('id', ParseUUIDPipe) id: string) {
         return this.beefService.reject(id);
     }
 
     @Get('pending')
+    @UseGuards(RolesGuard)
+    @Roles('admin')
     getPending() {
         return this.beefService.getPending();
     }
@@ -115,8 +121,8 @@ export class BeefController {
     }
 
     @Get(':id/game')
-    getGame(@Param('id', ParseUUIDPipe) id: string) {
-        return this.beefGameService.getGame(id);
+    getGame(@Param('id', ParseUUIDPipe) id: string, @Request() req: any) {
+        return this.beefGameService.getGame(id, req.user.sub);
     }
 
     @Get()
@@ -153,6 +159,8 @@ export class BeefController {
     }
 
     @Patch(':id/approve')
+    @UseGuards(RolesGuard)
+    @Roles('admin')
     approve(@Param('id', ParseUUIDPipe) id: string) {
         return this.beefService.approve(id);
     }
