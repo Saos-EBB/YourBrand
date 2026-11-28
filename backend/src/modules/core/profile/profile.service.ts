@@ -52,7 +52,10 @@ function ageOf(birthdate: string | Date | null | undefined): number | null {
 function decodeSearchCursor(cursor: string): { t: string | null; id: string } {
     try {
         const [t, id] = JSON.parse(Buffer.from(cursor, 'base64url').toString());
-        if ((t === null || typeof t === 'string') && typeof id === 'string') return { t, id };
+        // Inhalt pruefen, sonst wird ein kaputter Zeitstempel/UUID erst in Postgres zur 500
+        const tOk = t === null || (typeof t === 'string' && !Number.isNaN(Date.parse(t)));
+        const idOk = typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+        if (tOk && idOk) return { t, id };
     } catch { /* faellt unten durch */ }
     throw new BadRequestException('Ungueltiger Cursor');
 }
@@ -948,6 +951,18 @@ export class ProfileService {
         await this.blockRepo.delete({ id: existing.id });
     }
 
+    // Erlaubte Audioformate (ALLOWED_AUDIO_TYPES im Controller) anhand der ersten Bytes.
+    private sniffAudioType(b: Buffer): string | null {
+        if (b.length < 12) return null;
+        const ascii = (from: number, to: number) => b.toString('latin1', from, to);
+        if (ascii(0, 3) === 'ID3' || (b[0] === 0xFF && (b[1] & 0xE0) === 0xE0 && (b[1] & 0x06) !== 0)) return 'audio/mpeg';
+        if (ascii(0, 4) === 'OggS') return 'audio/ogg';
+        if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WAVE') return 'audio/wav';
+        if (ascii(4, 8) === 'ftyp') return 'audio/mp4';
+        if (b[0] === 0x1A && b[1] === 0x45 && b[2] === 0xDF && b[3] === 0xA3) return 'audio/webm';
+        return null;
+    }
+
     async uploadProfileAudio(
         userId: string,
         file: Express.Multer.File,
@@ -956,7 +971,10 @@ export class ProfileService {
             throw new BadRequestException('Datei zu groß. Maximal 5 MB erlaubt.');
         }
 
-        const baseType = file.mimetype.split(';')[0].trim();
+        // Format aus den Magic Bytes, nicht aus dem MIME-Typ des Clients: die Endung bestimmt
+        // spaeter den ausgelieferten Content-Type (guessContentType).
+        const baseType = this.sniffAudioType(file.buffer);
+        if (!baseType) throw new BadRequestException('Ungültiges Dateiformat');
         const extMap: Record<string, string> = {
             'audio/mpeg': '.mp3',
             'audio/ogg': '.ogg',
@@ -964,7 +982,7 @@ export class ProfileService {
             'audio/wav': '.wav',
             'audio/webm': '.webm',
         };
-        const ext = extMap[baseType] ?? '.audio';
+        const ext = extMap[baseType];
         const filename = `${userId}-${Date.now()}${ext}`;
         const fileUrl = await uploadObject(`audio/${filename}`, file.buffer, baseType);
 

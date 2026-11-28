@@ -59,7 +59,7 @@ export class BoardService {
                FROM board_posts bp
                JOIN profiles p ON p.user_id = bp.author_id
                JOIN users u ON u.id = bp.author_id AND u.deleted_at IS NULL AND u.is_banned = false
-               LEFT JOIN media_uploads m ON m.id = p.photo_id AND m.needs_review = false
+               LEFT JOIN media_uploads m ON m.id = p.photo_id AND m.moderation_status = 'approved' AND m.deleted_at IS NULL
               WHERE bp.deleted_at IS NULL AND bp.expires_at > now()
                 AND ($3::text IS NULL OR bp.kind = $3)
                 AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.blocker_id = $1 AND b.blocked_id = bp.author_id)

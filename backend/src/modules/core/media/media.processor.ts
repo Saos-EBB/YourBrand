@@ -3,17 +3,22 @@ import { Job } from 'bullmq';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import sharp from 'sharp';
-import { downloadObject, uploadObject } from '../../../common/storage/object-storage.helper';
+import { deleteObject, downloadObject, uploadObject } from '../../../common/storage/object-storage.helper';
 import { MEDIA_PROCESSING_QUEUE } from '../../../common/queue/queue.constants';
-import { MediaUpload } from './entities/media-upload.entity';
+import { MediaUpload, ModerationStatus } from './entities/media-upload.entity';
 import { User } from '../auth/entities/user.entity';
 import { SystemSettingsService } from '../system-settings/system-settings.service';
 
 interface ResizeAndWatermarkJob {
     mediaId: string;
     storageKey: string;
+    rawKey?: string;
     userId: string;
 }
+
+// Hochgeladene Bilder sind nicht vertrauenswuerdig: Pixelgrenze gegen Dekompressionsbomben,
+// kaputte Dateien brechen ab statt halb dekodiert weiterzulaufen.
+const SHARP_INPUT = { limitInputPixels: 25e6, failOn: 'error' } as const;
 
 // Registered as a provider ONLY in WorkerModule — never in MediaModule,
 // which AppModule (and therefore the API process) also loads. See
@@ -57,35 +62,50 @@ export class MediaProcessor extends WorkerHost {
 
     async process(job: Job<ResizeAndWatermarkJob>): Promise<void> {
         const { mediaId, storageKey, userId } = job.data;
+        // Jobs von vor der Trennung hatten das Original direkt unter storageKey.
+        const rawKey = job.data.rawKey ?? storageKey;
 
-        const rawBuf = await downloadObject(storageKey);
-
-        const resizedBuf = await sharp(rawBuf)
-            .resize(800, 800, { fit: 'inside', withoutEnlargement: true })
-            .webp({ quality: 80 })
-            .toBuffer();
+        const rawBuf = await downloadObject(rawKey);
 
         const user = await this.userRepository.findOne({ where: { id: userId } });
         const publicId = user?.public_id;
+        const prefix = publicId ? await this.systemSettingsService.getString('watermark_prefix', 'ID') : '';
 
         let finalBuf: Buffer;
-        if (publicId) {
-            const prefix = await this.systemSettingsService.getString('watermark_prefix', 'ID');
-            const watermarkText = `#${prefix}-${publicId}`;
-            const { width = 800, height = 800 } = await sharp(resizedBuf).metadata();
-            const watermarkSvg = this.buildWatermarkSvg(watermarkText, width, height);
-            finalBuf = await sharp(resizedBuf)
-                .composite([{ input: watermarkSvg, top: 0, left: 0 }])
-                .toBuffer();
-        } else {
-            finalBuf = resizedBuf;
+        try {
+            finalBuf = await this.render(rawBuf, publicId ? `#${prefix}-${publicId}` : null);
+        } catch {
+            // Nicht dekodierbar oder zu gross: Original (mit EXIF) sofort weg, Medium abgelehnt.
+            // Kein erneuter Versuch, dasselbe Bild scheitert wieder.
+            await deleteObject(rawKey);
+            await this.mediaRepository.update(mediaId, {
+                moderation_status: ModerationStatus.REJECTED,
+                needs_review: false,
+                review_rejected_reason: 'Bild konnte nicht verarbeitet werden',
+            });
+            return;
         }
 
-        // Same key as the raw upload — overwrites it, file_url stays stable.
+        // Verarbeitetes Bild unter dem endgueltigen Key (= file_url), erst danach das Original loeschen.
         await uploadObject(storageKey, finalBuf, 'image/webp');
+        if (rawKey !== storageKey) await deleteObject(rawKey);
 
         await this.mediaRepository.update(mediaId, {
             file_size_kb: Math.ceil(finalBuf.length / 1024),
         });
+    }
+
+    private async render(rawBuf: Buffer, watermarkText: string | null): Promise<Buffer> {
+        const resizedBuf = await sharp(rawBuf, SHARP_INPUT)
+            .resize(800, 800, { fit: 'inside', withoutEnlargement: true })
+            .webp({ quality: 80 })
+            .toBuffer();
+        if (!watermarkText) return resizedBuf;
+
+        const { width = 800, height = 800 } = await sharp(resizedBuf, SHARP_INPUT).metadata();
+        const watermarkSvg = this.buildWatermarkSvg(watermarkText, width, height);
+        return sharp(resizedBuf, SHARP_INPUT)
+            .composite([{ input: watermarkSvg, top: 0, left: 0 }])
+            .toBuffer();
     }
 }

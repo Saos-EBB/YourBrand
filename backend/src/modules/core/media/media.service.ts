@@ -4,7 +4,7 @@ import { Repository } from 'typeorm';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
-import { uploadObject } from '../../../common/storage/object-storage.helper';
+import { publicUrlForKey, uploadObject } from '../../../common/storage/object-storage.helper';
 import { MEDIA_PROCESSING_QUEUE, MEDIA_TICKET_QUEUE } from '../../../common/queue/queue.constants';
 import { MediaUpload, FileType, FileContext, ModerationStatus } from './entities/media-upload.entity';
 import { Profile } from '../profile/entities/profile.entity';
@@ -58,11 +58,10 @@ export class MediaService {
         return row ? { public: row.approved, uploaded_by: row.uploaded_by } : null;
     }
 
-    // Uploads the raw file immediately under its final key so the response
-    // stays fast — resize/watermark happens in MediaProcessor (worker
-    // process), which overwrites this same object a few seconds later. No
-    // schema change: file_url is populated from the start, it just briefly
-    // points at the unprocessed image.
+    // Das Original (mit EXIF) liegt nur unter profiles/raw/, das kein file_url ist und vom
+    // Media-Proxy daher nie ausgeliefert wird. MediaProcessor (Worker) schreibt das
+    // verarbeitete Bild unter den endgueltigen Key und loescht das Original. Bis dahin
+    // liefert file_url 404.
     async uploadProfilePhoto(
         userId: string,
         file: Express.Multer.File,
@@ -77,7 +76,18 @@ export class MediaService {
 
         const filename = `${userId}-${Date.now()}.webp`;
         const storageKey = `profiles/${filename}`;
-        const fileUrl = await uploadObject(storageKey, file.buffer, file.mimetype);
+        const rawKey = `profiles/raw/${filename}`;
+        await uploadObject(rawKey, file.buffer, file.mimetype);
+        const fileUrl = publicUrlForKey(storageKey);
+
+        // Das bisherige Foto ist danach nicht mehr oeffentlich (fileAccess liefert nur approved aus).
+        const previous = await this.profileRepository.findOne({ where: { user_id: userId }, select: { photo_id: true } });
+        if (previous?.photo_id) {
+            await this.mediaRepository.update(previous.photo_id, {
+                moderation_status: ModerationStatus.REJECTED,
+                needs_review: false,
+            });
+        }
 
         const media = this.mediaRepository.create({
             uploaded_by: userId,
@@ -110,6 +120,7 @@ export class MediaService {
         await this.mediaQueue.add('resize-and-watermark', {
             mediaId: saved.id,
             storageKey,
+            rawKey,
             userId,
         });
 

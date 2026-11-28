@@ -6,9 +6,6 @@ import { Queue } from 'bullmq';
 import { Report } from './entities/report.entity';
 import { Strike } from './entities/strike.entity';
 import { User } from '../auth/entities/user.entity';
-import { FileType, MediaUpload } from '../media/entities/media-upload.entity';
-import { Profile } from '../profile/entities/profile.entity';
-import { NotificationsService } from '../notifications/notifications.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { CreateReportDto } from './dto/create-report.dto';
 import { CreateReviewDto } from './dto/create-review.dto';
@@ -25,13 +22,8 @@ export class ModerationService {
         private readonly strikeRepository: Repository<Strike>,
         @InjectRepository(User)
         private readonly userRepository: Repository<User>,
-        @InjectRepository(MediaUpload)
-        private readonly mediaUploadRepository: Repository<MediaUpload>,
-        @InjectRepository(Profile)
-        private readonly profileRepository: Repository<Profile>,
         @InjectDataSource()
         private readonly dataSource: DataSource,
-        private readonly notificationsService: NotificationsService,
         private readonly eventEmitter: EventEmitter2,
         @InjectQueue(AUTO_SUSPEND_QUEUE)
         private readonly autoSuspendQueue: Queue,
@@ -49,6 +41,19 @@ export class ModerationService {
             where: { reporter_id: reporterId, reported_user_id: dto.reported_user_id, status: 'open', deleted_at: IsNull() },
         });
         if (open) return open;
+
+        // Gemeldete Person muss existieren (sonst FK-Fehler = 500), die Nachricht
+        // aus einer Konversation des Melders stammen.
+        const reported = await this.userRepository.findOne({ where: { id: dto.reported_user_id }, select: { id: true } });
+        if (!reported) throw new NotFoundException('Benutzer nicht gefunden');
+        if (dto.message_id) {
+            const [msg] = await this.dataSource.query(
+                `SELECT 1 FROM messages m JOIN conversations c ON c.id = m.conversation_id
+                  WHERE m.id = $1 AND (c.user_a_id = $2 OR c.user_b_id = $2)`,
+                [dto.message_id, reporterId],
+            );
+            if (!msg) throw new NotFoundException('Nachricht nicht gefunden');
+        }
 
         const report = this.reportRepository.create({
             reporter_id: reporterId,
@@ -143,74 +148,5 @@ export class ModerationService {
         report.reviewed_at = new Date();
 
         return this.reportRepository.save(report);
-    }
-
-    async getMediaQueue(): Promise<{ id: string; file_url: string; uploaded_at: Date; uploaded_by: string; nickname: string | null }[]> {
-        return this.dataSource.query(
-            `SELECT m.id, m.file_url, m.uploaded_at, m.uploaded_by, p.nickname
-             FROM media_uploads m
-             LEFT JOIN profiles p ON p.user_id = m.uploaded_by
-             WHERE m.needs_review = true
-             ORDER BY m.uploaded_at ASC`,
-        );
-    }
-
-    async approveMedia(adminId: string, mediaId: string): Promise<void> {
-        const media = await this.mediaUploadRepository.findOne({ where: { id: mediaId } });
-        if (!media) throw new NotFoundException('Medium nicht gefunden');
-
-        await this.mediaUploadRepository.update(mediaId, {
-            needs_review: false,
-            reviewed_at: new Date(),
-            reviewed_by: adminId,
-        });
-
-        await this.dataSource.query(
-            `DELETE FROM admin_tickets WHERE type = 'image' AND status = 'open' AND context->>'media_id' = $1`,
-            [mediaId],
-        );
-
-        await this.notificationsService.createNotification(
-            media.uploaded_by,
-            'system',
-            media.file_type === FileType.AUDIO
-                ? 'notifications.media_approved_audio'
-                : 'notifications.media_approved_photo',
-            undefined,
-            undefined,
-            {},
-        );
-    }
-
-    async rejectMedia(adminId: string, mediaId: string, reason: string): Promise<void> {
-        const media = await this.mediaUploadRepository.findOne({ where: { id: mediaId } });
-        if (!media) throw new NotFoundException('Medium nicht gefunden');
-
-        await this.mediaUploadRepository.update(mediaId, {
-            reviewed_at: new Date(),
-            reviewed_by: adminId,
-            review_rejected_reason: reason,
-        });
-
-        await this.dataSource.query(
-            `DELETE FROM admin_tickets WHERE type = 'image' AND status = 'open' AND context->>'media_id' = $1`,
-            [mediaId],
-        );
-
-        await this.notificationsService.createNotification(
-            media.uploaded_by,
-            'system',
-            media.file_type === FileType.AUDIO
-                ? 'notifications.media_rejected_audio'
-                : 'notifications.media_rejected_photo',
-            undefined,
-            undefined,
-            { reason },
-        );
-
-        await this.profileRepository.update(
-            { user_id: media.uploaded_by, photo_id: mediaId },
-            { photo_id: null },
-        );
     }
 }
