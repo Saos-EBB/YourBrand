@@ -18,6 +18,9 @@ const SYSTEM_USER_ID = '00000000-0000-0000-0000-000000000000';
 // Automatisch nur auf Zeit sperren: Meldungen lassen sich mit Zweitkonten
 // sammeln, die endgueltige Entscheidung trifft ein Mensch (Admin-Bereich).
 const AUTO_SUSPEND_HOURS = 72;
+// Nur Meldungen von bestaetigten Konten ab diesem Alter zaehlen (P4B-3); ueberschreibbar ueber die
+// Systemeinstellung auto_suspend_min_reporter_age_days (wie auto_suspend_threshold).
+const MIN_REPORTER_AGE_DAYS = 7;
 
 interface CheckAutoSuspendJob {
     reportedUserId: string;
@@ -55,13 +58,19 @@ export class AutoSuspendProcessor extends WorkerHost {
 
         const threshold = await this.systemSettingsService.getNumber('auto_suspend_threshold', 10);
 
+        const minAgeDays = await this.systemSettingsService.getNumber('auto_suspend_min_reporter_age_days', MIN_REPORTER_AGE_DAYS);
+
         const result = await this.dataSource.query<[{ count: string }]>(
-            `SELECT COUNT(DISTINCT reporter_id) AS count
-             FROM reports
-             WHERE reported_user_id = $1
-               AND status = 'open'
-               AND deleted_at IS NULL`,
-            [reportedUserId],
+            `SELECT COUNT(DISTINCT r.reporter_id) AS count
+             FROM reports r
+             JOIN users ru ON ru.id = r.reporter_id
+             WHERE r.reported_user_id = $1
+               AND r.status = 'open'
+               AND r.deleted_at IS NULL
+               AND ru.deleted_at IS NULL
+               AND ru.is_verified = true
+               AND ru.created_at <= NOW() - make_interval(days => $2::int)`,
+            [reportedUserId, minAgeDays],
         );
 
         if (parseInt(result[0]?.count ?? '0', 10) < threshold) return;
