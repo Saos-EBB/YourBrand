@@ -448,9 +448,16 @@ export class AdminService {
         return { id: user.id, nickname: dto.nickname, public_id };
     }
 
-    async sendPasswordReset(userId: string): Promise<{ message: string }> {
+    // Mail und Passwort-Reset übernehmen ein Konto: Owner nie, Admins nur durch den Owner (wie banUser)
+    private assertMayTakeOver(requesterRole: string, target: User): void {
+        if (target.role === 'owner') throw new ForbiddenException('Owner-Konten können hier nicht geändert werden.');
+        if (requesterRole !== 'owner' && target.role === 'admin') throw new ForbiddenException('Nur der Owner kann Admin-Konten ändern.');
+    }
+
+    async sendPasswordReset(requesterRole: string, userId: string): Promise<{ message: string }> {
         const user = await this.userRepo.findOne({ where: { id: userId } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
+        this.assertMayTakeOver(requesterRole, user);
 
         const token = crypto.randomBytes(32).toString('hex');
         const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
@@ -471,9 +478,10 @@ export class AdminService {
         return { message: 'Passwort-Reset-Link wurde gesendet' };
     }
 
-    async updateUserEmail(userId: string, dto: UpdateUserEmailDto): Promise<{ message: string }> {
+    async updateUserEmail(requesterRole: string, userId: string, dto: UpdateUserEmailDto): Promise<{ message: string }> {
         const user = await this.userRepo.findOne({ where: { id: userId } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
+        this.assertMayTakeOver(requesterRole, user);
 
         const newEmailHash = hashEmail(dto.new_email);
         const taken = await this.userRepo.findOne({ where: { email_search_hash: newEmailHash } });

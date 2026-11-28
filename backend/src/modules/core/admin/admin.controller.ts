@@ -118,16 +118,17 @@ export class AdminController {
 
     @Post('users/:id/send-password-reset')
     @HttpCode(HttpStatus.OK)
-    sendPasswordReset(@Param('id', ParseUUIDPipe) id: string) {
-        return this.adminService.sendPasswordReset(id);
+    sendPasswordReset(@Request() req: any, @Param('id', ParseUUIDPipe) id: string) {
+        return this.adminService.sendPasswordReset(req.user.role, id);
     }
 
     @Patch('users/:id/email')
     updateUserEmail(
+        @Request() req: any,
         @Param('id', ParseUUIDPipe) id: string,
         @Body() dto: UpdateUserEmailDto,
     ) {
-        return this.adminService.updateUserEmail(id, dto);
+        return this.adminService.updateUserEmail(req.user.role, id, dto);
     }
 
     // ── Reports ────────────────────────────────────────────────────────────────
