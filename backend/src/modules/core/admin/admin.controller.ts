@@ -114,7 +114,7 @@ export class AdminController {
 
     @Get('users/:id/export')
     exportUserData(@Request() req: any, @Param('id', ParseUUIDPipe) id: string) {
-        return this.adminService.exportUserData(req.user.sub, id);
+        return this.adminService.exportUserData(req.user.sub, req.user.role, id);
     }
 
     @Post('users/:id/send-password-reset')

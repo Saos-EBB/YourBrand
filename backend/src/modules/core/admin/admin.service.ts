@@ -104,9 +104,10 @@ export class AdminService {
         return safe;
     }
 
-    async exportUserData(adminId: string, userId: string) {
+    async exportUserData(adminId: string, requesterRole: string, userId: string) {
         const user = await this.userRepo.findOne({ where: { id: userId } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
+        this.assertMayTakeOver(requesterRole, user);
         await this.audit(adminId, 'user_export', userId);
 
         const {

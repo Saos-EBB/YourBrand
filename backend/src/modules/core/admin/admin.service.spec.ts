@@ -64,6 +64,13 @@ describe('AdminService – Mail und Passwort-Reset fremder Konten', () => {
         expect(userRepo.update).toHaveBeenCalled();
         expect(userRepo.save).toHaveBeenCalled();
     });
+
+    it('Export von Owner/Admin-Konten nur wie bei Mail und Reset erlaubt', async () => {
+        target('owner');
+        await expect(service.exportUserData('a1', 'owner', 't1')).rejects.toThrow(ForbiddenException);
+        target('admin');
+        await expect(service.exportUserData('a1', 'admin', 't1')).rejects.toThrow(ForbiddenException);
+    });
 });
 
 describe('AdminService – E-Mail-Änderung und Audit-Log', () => {
