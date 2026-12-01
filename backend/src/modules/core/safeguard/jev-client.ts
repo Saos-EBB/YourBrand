@@ -22,7 +22,7 @@ export function jevOptionsFromEnv(env: NodeJS.ProcessEnv = process.env): JevOpti
     return {
         host: host.replace(/\/+$/, ''),
         model: env.SAFEGUARD_LLM_MODEL?.trim() || 'nimble-9b-vulkan',
-        timeoutMs: Number(env.SAFEGUARD_LLM_TIMEOUT_MS) > 0 ? Number(env.SAFEGUARD_LLM_TIMEOUT_MS) : 60_000,
+        timeoutMs: Number(env.SAFEGUARD_LLM_TIMEOUT_MS) > 0 ? Number(env.SAFEGUARD_LLM_TIMEOUT_MS) : 180_000,
     };
 }
 

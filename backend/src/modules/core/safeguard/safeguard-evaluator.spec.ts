@@ -32,7 +32,7 @@ describe('jev-client', () => {
 
     it('ohne SAFEGUARD_LLM_HOST kein JEV, sonst Defaults', () => {
         expect(jevOptionsFromEnv({})).toBeNull();
-        expect(jevOptionsFromEnv({ SAFEGUARD_LLM_HOST: 'http://x:8090/' })).toEqual({ host: 'http://x:8090', model: 'nimble-9b-vulkan', timeoutMs: 60_000 });
+        expect(jevOptionsFromEnv({ SAFEGUARD_LLM_HOST: 'http://x:8090/' })).toEqual({ host: 'http://x:8090', model: 'nimble-9b-vulkan', timeoutMs: 180_000 });
     });
 
     it('schickt temperature 0, max 4 Tokens und kein Thinking', async () => {

@@ -1,3 +1,20 @@
+## 2026-12-01 — feat(safeguard): Schutz-Moderation fuer Minderjaehrige und Schutzbeduerftige
+**Was:** Branch `feat/safeguard`, neues Modul `safeguard` (in keinem Tier Standard). Teile je Mandant einzeln
+schaltbar (`tenant.json` › `safeguard`): A = oeffentliche Texte (Profil-Freitexte, Aushaenge) beim Speichern
+gegen Flags pruefen; B = bei Meldungen der Chat-Ausschnitt ±15 Nachrichten (ueber `ModuleBroker.messageContext`)
+als Fall; E = Schutzhinweis im Chat, Abgleich nur im Browser der geschuetzten Person. Flags als JSON
+(`flags/*.json` + `tenants/<slug>/safeguard-flags.json`), mit Normalisierung gegen Leet/Doppelgaenger und
+Pflicht-Beispielen, die beim Start geprueft werden. JEV = Bespoke Nimble 9B ueber llama-server stuft 0–5 und
+Kategorie ein (BullMQ-Queue `safeguard-eval`, Worker). Mod-Queue im Admin (Tab „Schutz“): Liste ohne Inhalt,
+Oeffnen und Urteil im Audit-Log, Verwarnung = Strike, Ausschnitte nach `retentionDays` geloescht. Lernen:
+taeglich bis 8 Beispiele aus Mod-Urteilen im Praefix, Statistik je Flag, `npm run safeguard:bench`, JSONL-Export
+(Owner). Migration `022_safeguard.sql`. Geprueft: alle Migrationen in Wegwerf-Postgres, Integrationslauf
+(Fall aus Meldung/Profil, Queue, Urteil, Strike, Statistik, Export, Loeschlauf) gegen echte DB — fand Bug
+`UPDATE … RETURNING` ([rows, count]), behoben. JEV-Smoketest mit Nimble Q8: Grooming 4, harmloses „sag das
+niemandem“ 0, „14/88“ 2 (zu niedrig); 45–70 s pro Fall. Details: `docs/safeguard.md`.
+**Nicht gebaut:** Alarm bei Score 5, Auto-Schliessen 0–1, Stichproben ungemeldeter Chats (bewusst), Fine-Tuning
+selbst, Bilder/Audio, Pseudonymisierung von Namen im Text, Hinweis in Push-Vorschauen.
+
 ## 2026-12-01 — perf: 22.500 statt 7.000 gleichzeitige User auf einer Maschine
 **Was:** Branch `perf/scale-10k`. Chat-Gateway prueft Events nicht mehr gegen das Handshake-Token (Bug: nach 15 min
 still verworfen); Client nur WebSocket mit Reconnect-Backoff; `/health` nur bei Fehlern statt alle 30 s; Online-Status
