@@ -48,6 +48,15 @@ export type PaymentEventHandler = (event: PaymentEvent) => Promise<void>;
 // aufrufen schreibt nur einmal gut.
 export type UnlockHandler = (input: { userId: string; amount: number; idempotencyKey: string }) => Promise<void>;
 
+// Nachrichten um eine Nachricht herum, angeboten von "chat" (Auswertung von Meldungen).
+// Nur 1:1-Konversationen; text null = Medien ohne Text.
+export interface MessageContext {
+    conversationId: string;
+    participants: [string, string];
+    messages: { id: string; senderId: string; text: string | null; type: string; sentAt: Date }[];
+}
+export type MessageContextProvider = (messageId: string, around: number) => Promise<MessageContext | null>;
+
 export class ModuleUnavailableError extends Error {
     constructor(readonly capability: string) {
         super(`Kein Modul bietet "${capability}" an`);
@@ -59,6 +68,7 @@ export class ModuleBroker {
     private paymentGateway: PaymentGateway | null = null;
     private readonly unlocks = new Map<string, UnlockHandler>();
     private readonly paymentEventHandlers = new Map<string, PaymentEventHandler>();
+    private messageContextProvider: MessageContextProvider | null = null;
 
     providePayments(gateway: PaymentGateway): void {
         if (this.paymentGateway) throw new Error('payments ist schon angemeldet');
@@ -97,5 +107,16 @@ export class ModuleBroker {
         if (!handler) return false;
         await handler(event);
         return true;
+    }
+
+    provideMessageContext(provider: MessageContextProvider): void {
+        if (this.messageContextProvider) throw new Error('messageContext ist schon angemeldet');
+        this.messageContextProvider = provider;
+    }
+
+    // around = so viele Nachrichten davor und danach
+    async messageContext(messageId: string, around: number): Promise<MessageContext | null> {
+        if (!this.messageContextProvider) throw new ModuleUnavailableError('messageContext');
+        return this.messageContextProvider(messageId, around);
     }
 }

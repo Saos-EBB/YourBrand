@@ -41,6 +41,7 @@ import { BoardModule } from './modules/core/board/board.module';
 import { CareModule } from './modules/core/care/care.module';
 import { OrgModule } from './modules/core/care/org.module';
 import { ShopModule } from './modules/core/shop/shop.module';
+import { SafeguardModule } from './modules/core/safeguard/safeguard.module';
 import { TenantModule } from './common/tenant/tenant.module';
 import { FeatureGuard } from './common/tenant/feature.guard';
 import { isModuleEnabled } from './common/tenant/tenant-config.loader';
@@ -64,6 +65,7 @@ const FEATURE_MODULES: Record<TenantFeature, Type[]> = {
   caretaker: [CareModule],
   orgs: [OrgModule],
   shop: [ShopModule],
+  safeguard: [SafeguardModule],
 };
 const enabledFeatureModules = TENANT_MODULES.flatMap((m) => (isModuleEnabled(m) ? FEATURE_MODULES[m] : []));
 

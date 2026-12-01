@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS public.safeguard_cases (
     -- NULL, sobald die Aufbewahrungsfrist abgelaufen ist.
     snippet jsonb,
     hits jsonb NOT NULL DEFAULT '[]'::jsonb,
+    -- Was fuer die Einstufung zaehlt, ohne Namen: { subjectMinor, otherMinor, otherVulnerable, reportReason }
+    facts jsonb NOT NULL DEFAULT '{}'::jsonb,
     max_weight smallint NOT NULL DEFAULT 0,
     -- Einstufung durch JEV
     ai_status text NOT NULL DEFAULT 'pending' CHECK (ai_status IN ('pending', 'done', 'failed', 'skipped')),

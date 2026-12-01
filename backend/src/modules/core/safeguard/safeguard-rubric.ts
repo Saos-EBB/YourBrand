@@ -41,13 +41,21 @@ export interface SnippetLine {
     marked?: boolean;
 }
 
+export interface SnippetFacts {
+    subjectMinor?: boolean;
+    otherMinor?: boolean;
+    otherVulnerable?: boolean;
+    // Grund und Freitext der Meldung, gekuerzt
+    reportReason?: string;
+}
+
 export interface EvalInput {
     source: 'public' | 'report';
     surface: string;
     snippet: SnippetLine[];
     hits: FlagHit[];
     // Was ueber die Beteiligten fuer die Einstufung zaehlt, ohne Namen
-    facts: { subjectMinor?: boolean; otherMinor?: boolean; otherVulnerable?: boolean };
+    facts: SnippetFacts;
 }
 
 export interface LabelExample {
@@ -81,6 +89,7 @@ export function formatContext(input: EvalInput): string {
     if (input.facts.otherMinor) facts.push('Person B ist minderjährig');
     if (input.facts.otherVulnerable) facts.push('Person B ist als schutzbedürftig markiert');
     if (facts.length) lines.push(`Beteiligte: ${facts.join(', ')}`);
+    if (input.facts.reportReason) lines.push(`Meldegrund: ${input.facts.reportReason.replace(/\s+/g, ' ').slice(0, 300)}`);
     if (input.hits.length) {
         lines.push(`Flag-Treffer: ${input.hits.map((h) => `${h.category} («${h.match}»)`).join(', ')}`);
     }

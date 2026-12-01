@@ -12,6 +12,7 @@ import { CreateReviewDto } from './dto/create-review.dto';
 import { CreateStrikeDto, StrikeType } from './dto/create-strike.dto';
 import { AUTO_SUSPEND_QUEUE } from '../../../common/queue/queue.constants';
 import { BanListService } from '../../../common/redis/ban-list.service';
+import { AppEvents, ReportCreatedEvent } from '../../shared/events/app-events';
 
 @Injectable()
 export class ModerationService {
@@ -70,6 +71,15 @@ export class ModerationService {
         const saved = await this.reportRepository.save(report);
 
         this.eventEmitter.emit('ticket.new', {});
+        // safeguard (falls an) wertet die Meldung aus; ohne Zuhoerer passiert nichts
+        this.eventEmitter.emit(AppEvents.reportCreated, {
+            reportId: saved.id,
+            reporterId,
+            reportedUserId: dto.reported_user_id,
+            messageId: dto.message_id ?? null,
+            reason: dto.reason,
+            description: dto.description ?? null,
+        } satisfies ReportCreatedEvent);
 
         await this.autoSuspendQueue.add('check-auto-suspend', {
             reportedUserId: dto.reported_user_id,

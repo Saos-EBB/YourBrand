@@ -7,6 +7,7 @@ describe('ModerationService – createReport', () => {
     let userRepo: { findOne: jest.Mock };
     let ds: { query: jest.Mock };
     let queue: { add: jest.Mock };
+    let emitter: { emit: jest.Mock };
     let service: ModerationService;
 
     beforeEach(() => {
@@ -15,8 +16,9 @@ describe('ModerationService – createReport', () => {
         ds = { query: jest.fn().mockResolvedValue([{ '?column?': 1 }]) };
         queue = { add: jest.fn() };
         const none = {} as any;
+        emitter = { emit: jest.fn() };
         service = new ModerationService(
-            reportRepo as any, none, userRepo as any, ds as any, { emit: jest.fn() } as any, queue as any, none,
+            reportRepo as any, none, userRepo as any, ds as any, emitter as any, queue as any, none,
         );
     });
 
@@ -32,6 +34,10 @@ describe('ModerationService – createReport', () => {
         reportRepo.findOne.mockResolvedValue(null);
         await expect(service.createReport('a', { reported_user_id: 'b', reason: 'spam' } as any)).resolves.toMatchObject({ id: 'new' });
         expect(queue.add).toHaveBeenCalledWith('check-auto-suspend', { reportedUserId: 'b', reportId: 'new' });
+        // safeguard hoert mit, falls an
+        expect(emitter.emit).toHaveBeenCalledWith('moderation.report.created', {
+            reportId: 'new', reporterId: 'a', reportedUserId: 'b', messageId: null, reason: 'spam', description: null,
+        });
     });
 
     it('404 fuer unbekannte gemeldete Person', async () => {
