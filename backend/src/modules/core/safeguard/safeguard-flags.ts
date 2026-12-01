@@ -11,7 +11,7 @@ import { lowerText, normalizeText } from './safeguard-normalize';
 // Harmloses trifft, laesst den Start abbrechen, mit allen Fehlern auf einmal.
 
 export const SAFEGUARD_CATEGORIES = [
-    'grooming', 'plattformwechsel', 'hass', 'drohung', 'sexuell', 'selbstgefaehrdung', 'sonstiges',
+    'grooming', 'plattformwechsel', 'hass', 'extremismus', 'belaestigung', 'drohung', 'sexuell', 'selbstgefaehrdung', 'sonstiges',
 ] as const;
 export type SafeguardCategory = (typeof SAFEGUARD_CATEGORIES)[number];
 
@@ -46,6 +46,8 @@ export interface FlagHit {
     weight: number;
     // Die getroffene Stelle (aus der kleingeschriebenen bzw. normalisierten Fassung)
     match: string;
+    // Was das Muster bedeuten kann (aus "note"), damit JEV Codes einordnen kann, die es nicht kennt
+    note?: string;
 }
 
 export interface TenantFlagFile {
@@ -131,7 +133,7 @@ export function matchFlags(text: string, flags: CompiledFlag[], part?: Safeguard
     for (const flag of flags) {
         if (part && !flag.parts.includes(part)) continue;
         const match = matchFlag(flag, lower, normalized);
-        if (match !== null) hits.push({ flagId: flag.id, category: flag.category, weight: flag.weight, match });
+        if (match !== null) hits.push({ flagId: flag.id, category: flag.category, weight: flag.weight, match, note: flag.note });
     }
     return hits;
 }

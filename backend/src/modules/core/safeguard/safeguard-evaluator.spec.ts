@@ -59,6 +59,11 @@ describe('safeguard rubric', () => {
         expect(ctx).toContain('A: sag das niemandem   <<gemeldet>>');
     });
 
+    it('gibt JEV die moegliche Bedeutung eines Codes mit', () => {
+        const ctx = formatContext(input({ hits: [{ flagId: 'extremismus.1488', category: 'extremismus', weight: 4, match: '14/88', note: 'Neonazi-Code: 14 Words + 88 (Heil Hitler)' }] }));
+        expect(ctx).toContain('Flag-Treffer: extremismus («14/88» – kann bedeuten: Neonazi-Code: 14 Words + 88 (Heil Hitler))');
+    });
+
     it('kuerzt lange Verlaeufe von den Raendern her, die gemeldete Zeile bleibt', () => {
         const long = Array.from({ length: 60 }, (_, i) => ({ who: 'B' as const, text: `zeile ${i} ${'x'.repeat(200)}`, marked: i === 30 }));
         const ctx = formatContext(input({ snippet: long }));

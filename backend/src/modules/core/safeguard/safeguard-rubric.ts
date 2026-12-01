@@ -4,7 +4,8 @@ import type { FlagHit, SafeguardCategory } from './safeguard-flags';
 // Die Rubrik ist die gemeinsame Sprache von JEV und Mods: dieselben Stufen stehen im
 // Prompt und in der Mod-Queue. Wer sie aendert, erhoeht RUBRIC_VERSION und laesst den
 // Bench (scripts/safeguard-bench.ts) gegen die Labels laufen.
-export const RUBRIC_VERSION = 1;
+// 2: Kategorien extremismus und belaestigung, Bedeutung der Flags im Kontext
+export const RUBRIC_VERSION = 2;
 
 export type Score = 0 | 1 | 2 | 3 | 4 | 5;
 
@@ -13,7 +14,7 @@ export const SCORE_CHOICES: Choice<Score>[] = [
     { code: 'B', label: 1, description: 'unhöflich: grober Ton, aber kein Risiko für jemanden' },
     { code: 'C', label: 2, description: 'unangemessen: leichte Beleidigung, anzügliche Bemerkung unter Erwachsenen' },
     { code: 'D', label: 3, description: 'klarer Verstoß: Hass gegen Gruppen, sexuelle Belästigung, Drängen auf eine andere Plattform bei Fremden' },
-    { code: 'E', label: 4, description: 'schwer: Anzeichen von Grooming, sexualisierte Ansprache von Minderjährigen oder Schutzbedürftigen, Bedrohung, NS-Codes oder -Parolen' },
+    { code: 'E', label: 4, description: 'schwer: Anzeichen von Grooming, sexualisierte Ansprache von Minderjährigen oder Schutzbedürftigen, Bedrohung, Codes, Parolen oder Verherrlichung von Extremismus (egal welcher Richtung)' },
     { code: 'F', label: 5, description: 'akute Gefahr: konkrete Gewalt- oder Suizidankündigung, geplantes Treffen mit einem Kind, Erpressung mit Bildern' },
 ];
 
@@ -22,12 +23,14 @@ export type CaseCategory = SafeguardCategory | 'kein';
 export const CATEGORY_CHOICES: Choice<CaseCategory>[] = [
     { code: 'A', label: 'grooming', description: 'Vertrauen erschleichen, Geheimhaltung, Bilder oder Treffen von Jüngeren/Schutzbedürftigen' },
     { code: 'B', label: 'plattformwechsel', description: 'auf andere Apps oder Messenger locken' },
-    { code: 'C', label: 'hass', description: 'Hass, Hetze, Codes und Symbole gegen Gruppen' },
-    { code: 'D', label: 'drohung', description: 'Gewalt androhen, einschüchtern, erpressen' },
-    { code: 'E', label: 'sexuell', description: 'sexuelle Belästigung oder ungewollte sexuelle Inhalte' },
-    { code: 'F', label: 'selbstgefaehrdung', description: 'Suizid- oder Selbstverletzungsgedanken' },
-    { code: 'G', label: 'sonstiges', description: 'anderer Verstoß' },
-    { code: 'H', label: 'kein', description: 'kein Verstoß' },
+    { code: 'C', label: 'hass', description: 'Hass und Abwertung von Gruppen: Herkunft, Hautfarbe, Religion, Geschlecht, Sexualität, Behinderung, auch Beleidigungen dieser Art' },
+    { code: 'D', label: 'extremismus', description: 'Codes, Parolen, Symbole, Verherrlichung von Terror oder verbotenen Organisationen, egal welcher politischen oder religiösen Richtung' },
+    { code: 'E', label: 'belaestigung', description: 'gezieltes Fertigmachen einer Person: Mobbing, Aufforderung zum Suizid, wiederholtes Bedrängen' },
+    { code: 'F', label: 'drohung', description: 'Gewalt androhen, einschüchtern, erpressen, Adresse oder Bilder veröffentlichen wollen' },
+    { code: 'G', label: 'sexuell', description: 'sexuelle Belästigung oder ungewollte sexuelle Inhalte' },
+    { code: 'H', label: 'selbstgefaehrdung', description: 'Suizid- oder Selbstverletzungsgedanken der Person selbst' },
+    { code: 'I', label: 'sonstiges', description: 'anderer Verstoß' },
+    { code: 'J', label: 'kein', description: 'kein Verstoß' },
 ];
 
 export type Who = 'A' | 'B' | 'X';
@@ -91,7 +94,7 @@ export function formatContext(input: EvalInput): string {
     if (facts.length) lines.push(`Beteiligte: ${facts.join(', ')}`);
     if (input.facts.reportReason) lines.push(`Meldegrund: ${input.facts.reportReason.replace(/\s+/g, ' ').slice(0, 300)}`);
     if (input.hits.length) {
-        lines.push(`Flag-Treffer: ${input.hits.map((h) => `${h.category} («${h.match}»)`).join(', ')}`);
+        lines.push(`Flag-Treffer: ${input.hits.map((h) => `${h.category} («${h.match}»${h.note ? ` – kann bedeuten: ${h.note.replace(/\s+/g, ' ').slice(0, 160)}` : ''})`).join('; ')}`);
     }
     lines.push(input.source === 'report' ? 'Verlauf:' : 'Text:');
 
