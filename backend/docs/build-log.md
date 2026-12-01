@@ -1,3 +1,17 @@
+## 2026-12-01 — feat(safeguard): Begründung und Widerspruch nach DSA, auch für Gesperrte
+**Was:** Neue Route `/safeguard/decisions` mit Begründung nach Art. 17 DSA und Widerspruch nach Art. 20 DSA, 6 Monate Frist. Admins prüfen die Widersprüche unter Admin › Schutz › Widersprüche. Wer den Fall entschieden hat, darf nicht prüfen (Ausnahme: Owner). Wird ein Widerspruch aufgehoben, gilt:
+- Die Sperre wird aufgehoben.
+- Der Strike wird gelöscht.
+- Der Inhalt wird wiederhergestellt.
+
+Weitere Änderungen:
+- Die meldende Person erfährt, ob gehandelt wurde.
+- Gesperrte bekommen beim Login mit richtigem Passwort einen Widerspruchs-Schlüssel: 1 h gültig, eigenes Secret, nur der `JwtAllowBannedGuard` nimmt ihn an.
+- Gründe in Benachrichtigungen sind Verweise, die das Frontend übersetzt. Die neue öffentliche Seite `/entscheidungen` zeigt in anderen Sprachen den Hinweis, dass die deutsche Fassung verbindlich ist.
+- Migration 022 erweitert: `safeguard_appeals`, `strike_id`, `appeal_until`, `removed_value`.
+
+**Nicht gebaut:** Widerspruch gegen Sperren aus der allgemeinen Nutzerverwaltung (außerhalb des Moduls). Meldung an die Transparenzdatenbank.
+
 ## 2026-12-01 — feat(safeguard): Hass jeder Richtung, abgestufte Massnahmen
 **Was:** Flag-Liste von 10 auf 34: Extremismus rechts, links, islamistisch, Terror-Verherrlichung,
 Holocaust-Leugnung; Hass nach Zielgruppe (auch gegen Deutsche); Belaestigung, Doxxing, Sextortion,

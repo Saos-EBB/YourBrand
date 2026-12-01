@@ -245,6 +245,42 @@ Entwurf passt zu den Stufen oben. Bitte juristisch prüfen lassen, bevor er onli
 > und werten gemeldete Unterhaltungen in einem begrenzten Ausschnitt aus. Jede Maßnahme entscheidet
 > ein Mensch. Gegen eine Maßnahme kannst du über [Kontakt] Widerspruch einlegen.
 
+## Begründung und Widerspruch (DSA, DSGVO)
+
+Die Seite **`/entscheidungen`** ist eine öffentliche Route. Gesperrte Personen kommen an keine App-Seite heran, deshalb liegt sie nicht unter `(app)`. Sie ist nur aktiv, wenn das Modul `safeguard` für den Mandanten an ist.
+
+| Pflicht | Umsetzung |
+|---|---|
+| Begründung, Art. 17 DSA | `GET /safeguard/decisions(/:id)` liefert: Maßnahme, Dauer, ob Inhalt entfernt wurde, Grund (verbindlich auf Deutsch), Grundlage (Nutzungsbedingungen), wie erkannt (Meldung oder automatische Prüfung), dass automatische Mittel geholfen haben und ein Mensch entschieden hat, die eigenen betroffenen Inhalte, die Widerspruchsfrist und die anderen Rechtsbehelfe (Streitbeilegung nach Art. 21, Gericht). |
+| Widerspruch, Art. 20 DSA | `POST /safeguard/decisions/:id/appeal`: kostenlos, 6 Monate lang, einmal pro Entscheidung. Admins entscheiden unter Admin › Schutz › Widersprüche. Wer den Fall entschieden hat, darf den Widerspruch nicht prüfen (Ausnahme: Owner). Die Antwort an die Person ist Pflicht. |
+| Meldende Person, Art. 16 (5) DSA | Sie bekommt eine Benachrichtigung, ob gehandelt wurde. Den Namen der gemeldeten Person erfährt sie nicht. |
+| DSGVO | Die Person sieht nur ihre eigenen Inhalte, nichts vom Gegenüber. Der Ausschnitt bleibt erhalten, solange ein Widerspruch offen ist. Ein entfernter Profiltext wird nur bis zum Ende der Frist für eine Wiederherstellung aufbewahrt. Der Widerspruchstext wird `retentionDays` nach der Entscheidung gelöscht. |
+
+**Widerspruch erfolgreich (aufgehoben).** Dann passiert Folgendes:
+- Die Sperre wird aufgehoben.
+- Der Strike wird gelöscht und zählt nicht mehr für die Stufenleiter.
+- Der entfernte Inhalt wird wiederhergestellt:
+  - Chat und Aushang: weich gelöscht, deshalb wiederherstellbar.
+  - Bio und Ort: werden nur zurückgeschrieben, wenn das Feld noch leer ist.
+  - Nickname: wird nur zurückgeschrieben, wenn er noch frei ist.
+  - Wurde eine Chat-Nachricht inzwischen endgültig gelöscht, geht es nicht mehr; der Admin sieht einen Hinweis.
+- Optional bekommt der Fall eine korrigierte Stufe. Die fließt als Lernbeispiel an JEV.
+
+**Gesperrte Personen.** Login und Refresh bleiben für sie gesperrt. Mit richtigem Passwort liefert der Login trotzdem eine 403-Antwort, die zusätzlich einen `appealToken` enthält:
+- Gültig 1 Stunde.
+- Signiert mit einem eigenen Schlüssel (`JWT_SECRET + ':appeal'`).
+- Wird nur vom `JwtAllowBannedGuard` angenommen; der normale `JwtGuard` lehnt ihn ab.
+- Er öffnet ausschließlich die drei `decisions`-Routen.
+
+Die Login-Seite speichert das Token in `sessionStorage` und verlinkt auf `/entscheidungen`. Wer während einer Sitzung gesperrt wird, findet den Link auf dem Sperrbildschirm.
+
+**Sprachen.** Verbindlich ist die deutsche Fassung, alles andere ist eine Übersetzung. So ist das umgesetzt:
+- Auf `/entscheidungen` steht in jeder anderen Sprache ein Hinweis darauf. Ein Knopf blendet die deutsche Fassung ein.
+- Zusätzlich steht der deutsche Grund wörtlich neben dem übersetzten.
+- Benachrichtigungen speichern keinen deutschen Text, sondern Verweise (`i18n:safeguardReasons.hass`). Die App übersetzt sie in die gewählte Sprache.
+- Sperrgrund in der Nutzerverwaltung, Sperr-Mail und Antworten des Teams bleiben deutsch.
+- Die Rechtsseiten (AGB, Datenschutz, Impressum) gibt es nur auf Deutsch, deshalb brauchen sie keinen Hinweis.
+
 ## Datenschutz: Bausteine für DSFA und Datenschutzerklärung
 
 **Rechtsgrundlage.** Schutz Minderjähriger und Durchsetzung der Nutzungsbedingungen, Art. 6 (1) f
@@ -270,9 +306,8 @@ auf dem Server. Die Abwägung macht der Mandant als Verantwortlicher.
 
 ## Nicht gebaut
 
-- Widerspruch gegen eine Maßnahme im System. Bisher läuft er über den Support. Der DSA (Art. 20) verlangt
-  ein internes Beschwerdeverfahren, sobald die Plattform darunter fällt.
-- Benachrichtigungstexte für Maßnahmen sind übersetzt, der Grund steht aber auf Deutsch.
+- Sperren, die ein Admin direkt in der Nutzerverwaltung setzt, also außerhalb der Schutz-Moderation, haben keine Begründungsseite und keinen Widerspruch im System. Dafür bleibt der Support.
+- Meldung an die DSA-Transparenzdatenbank (Art. 24 (5)). Die gilt nur für Online-Plattformen ab einer bestimmten Größe; Kleinst- und Kleinunternehmen sind ausgenommen.
 - Alarm bei Score 5 an den Bereitschaftsdienst: Admin-Benachrichtigungen erreichen die Rolle `admin` bisher nicht.
 - Automatisches Schließen von Fällen mit Score 0–1. Bisher entscheidet jeder Fall ein Mensch.
 - Stichproben aus nicht gemeldeten Chats. Bewusst weggelassen, weil das gegen „nicht anlasslos lesen“ ginge.

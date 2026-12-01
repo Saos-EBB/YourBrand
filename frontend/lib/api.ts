@@ -40,6 +40,13 @@ export async function ensureSession(): Promise<boolean> {
   return useAuthStore.getState().accessToken ? true : tryRefresh()
 }
 
+// Fehler mit Status und Antwort-Body (z. B. appealToken beim gesperrten Login)
+export class ApiError extends Error {
+  constructor(message: string, readonly status: number, readonly body: Record<string, unknown>) {
+    super(message)
+  }
+}
+
 interface FetchApiOptions extends RequestInit {
   rawBody?: boolean
 }
@@ -92,8 +99,8 @@ async function request(path: string, options: FetchApiOptions = {}): Promise<Res
   }
 
   if (!res.ok) {
-    const body = await res.json().catch(() => ({})) as { message?: string }
-    throw new Error(body.message ?? 'Request failed')
+    const body = await res.json().catch(() => ({})) as { message?: string } & Record<string, unknown>
+    throw new ApiError(typeof body.message === 'string' ? body.message : 'Request failed', res.status, body)
   }
   return res
 }

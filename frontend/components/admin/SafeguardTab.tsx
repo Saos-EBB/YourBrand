@@ -106,7 +106,7 @@ interface Props {
 }
 
 export function SafeguardTab({ showToast, isOwner = false }: Props) {
-  const [status, setStatus] = useState<'open' | 'decided' | 'stats'>('open')
+  const [status, setStatus] = useState<'open' | 'decided' | 'appeals' | 'stats'>('open')
   const [stats, setStats] = useState<Stats | null>(null)
   const [cases, setCases] = useState<CaseItem[] | null>(null)
   const [loading, setLoading] = useState(true)
@@ -119,7 +119,10 @@ export function SafeguardTab({ showToast, isOwner = false }: Props) {
     let alive = true
     const fail = (msg: string) => (err: unknown) => { if (alive) showToast(err instanceof Error ? err.message : msg, false) }
     const done = () => { if (alive) setLoading(false) }
-    if (status === 'stats') {
+    if (status === 'appeals') {
+      // eigene Ansicht laedt selbst
+      done()
+    } else if (status === 'stats') {
       fetchApi<Stats>('/safeguard/stats').then((d) => { if (alive) setStats(d) }).catch(fail('Statistik konnte nicht geladen werden')).finally(done)
     } else {
       fetchApi<CaseItem[]>(`/safeguard/cases?status=${status}`).then((d) => { if (alive) setCases(d) }).catch(fail('Fälle konnten nicht geladen werden')).finally(done)
@@ -144,14 +147,14 @@ export function SafeguardTab({ showToast, isOwner = false }: Props) {
         <ShieldAlert className="h-5 w-5 text-on-surface-variant" aria-hidden="true" />
         <h2 id="safeguard-heading" className="text-lg font-semibold text-on-surface">Schutz-Moderation</h2>
         <div className="ml-auto flex gap-2" role="group" aria-label="Filter">
-          {(['open', 'decided', 'stats'] as const).map((s) => (
+          {(['open', 'decided', 'appeals', 'stats'] as const).map((s) => (
             <button
               key={s}
               onClick={() => { setOpenId(null); reload(s) }}
               aria-pressed={status === s}
               className={`min-h-[44px] px-4 rounded-xl text-sm font-semibold border ${status === s ? 'bg-on-surface text-background border-on-surface' : 'border-outline-variant text-on-surface'}`}
             >
-              {{ open: 'Offen', decided: 'Entschieden', stats: 'Treffsicherheit' }[s]}
+              {{ open: 'Offen', decided: 'Entschieden', appeals: 'Widersprüche', stats: 'Treffsicherheit' }[s]}
             </button>
           ))}
         </div>
@@ -165,13 +168,15 @@ export function SafeguardTab({ showToast, isOwner = false }: Props) {
         stats ? <StatsView stats={stats} isOwner={isOwner} showToast={showToast} /> : <Spinner />
       )}
 
-      {status !== 'stats' && loading && !cases && <Spinner />}
-      {status !== 'stats' && cases && cases.length === 0 && (
+      {status === 'appeals' && <AppealsView showToast={showToast} />}
+
+      {(status === 'open' || status === 'decided') && loading && !cases && <Spinner />}
+      {(status === 'open' || status === 'decided') && cases && cases.length === 0 && (
         <p className="text-sm text-on-surface-variant py-6 text-center">{status === 'open' ? 'Keine offenen Fälle.' : 'Noch nichts entschieden.'}</p>
       )}
 
       <ul className="space-y-2">
-        {status !== 'stats' && cases?.map((c) => (
+        {(status === 'open' || status === 'decided') && cases?.map((c) => (
           <li key={c.id} className="rounded-2xl border border-outline-variant bg-surface-container-low">
             <button
               onClick={() => setOpenId(openId === c.id ? null : c.id)}
@@ -469,5 +474,136 @@ function StatsView({ stats, isOwner, showToast }: { stats: Stats; isOwner: boole
         </button>
       )}
     </div>
+  )
+}
+
+interface AppealItem {
+  id: string
+  caseId: string
+  status: 'open' | 'upheld' | 'reversed'
+  text: string | null
+  createdAt: string
+  decidedAt: string | null
+  reply: string | null
+  subjectNickname: string | null
+  surface: string
+  source: 'public' | 'report'
+  modScore: number | null
+  modCategory: string | null
+  modAction: string | null
+  modDuration: string | null
+  modNote: string | null
+  contentRemoved: boolean
+  decidedByMe: boolean
+}
+
+// Widersprueche nach DSA Art. 20: ein anderer Mensch prueft (wer den Fall entschieden hat nicht,
+// ausser Owner), Antwort an die Person ist Pflicht und wird auf Deutsch geschrieben.
+function AppealsView({ showToast }: { showToast: Props['showToast'] }) {
+  const [filter, setFilter] = useState<'open' | 'decided'>('open')
+  const [items, setItems] = useState<AppealItem[] | null>(null)
+  const [reloadKey, setReloadKey] = useState(0)
+
+  useEffect(() => {
+    let alive = true
+    fetchApi<AppealItem[]>(`/safeguard/appeals?status=${filter}`)
+      .then((d) => { if (alive) setItems(d) })
+      .catch((err) => { if (alive) showToast(err instanceof Error ? err.message : 'Widersprüche konnten nicht geladen werden', false) })
+    return () => { alive = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filter, reloadKey])
+
+  return (
+    <div className="space-y-3">
+      <div className="flex gap-2" role="group" aria-label="Widersprüche filtern">
+        {(['open', 'decided'] as const).map((f) => (
+          <button key={f} onClick={() => { setItems(null); setFilter(f) }} aria-pressed={filter === f}
+            className={`min-h-[44px] px-4 rounded-xl text-sm font-semibold border ${filter === f ? 'bg-on-surface text-background border-on-surface' : 'border-outline-variant text-on-surface'}`}>
+            {f === 'open' ? 'Offen' : 'Entschieden'}
+          </button>
+        ))}
+      </div>
+      <p className="text-sm text-on-surface-variant">
+        Die Antwort geht wörtlich an die Person. Aufheben nimmt Sperre und Verwarnung zurück und stellt entfernte Inhalte wieder her, soweit möglich.
+      </p>
+      {!items && <Spinner />}
+      {items && items.length === 0 && <p className="text-sm text-on-surface-variant py-6 text-center">{filter === 'open' ? 'Keine offenen Widersprüche.' : 'Noch keine entschieden.'}</p>}
+      <ul className="space-y-2">
+        {items?.map((a) => (
+          <AppealCard key={a.id} a={a} showToast={showToast} onDecided={() => { setItems(null); setReloadKey((k) => k + 1) }} />
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function AppealCard({ a, showToast, onDecided }: { a: AppealItem; showToast: Props['showToast']; onDecided: () => void }) {
+  const [reply, setReply] = useState('')
+  const [score, setScore] = useState<number | null>(null)
+  const [saving, setSaving] = useState(false)
+
+  async function decide(outcome: 'upheld' | 'reversed') {
+    if (reply.trim().length < 10 || saving) return
+    setSaving(true)
+    try {
+      const r = await fetchApi<{ problems: string[] }>(`/safeguard/appeals/${a.id}/decision`, {
+        method: 'POST',
+        body: JSON.stringify({ outcome, reply: reply.trim(), ...(outcome === 'reversed' && score !== null ? { score } : {}) }),
+      })
+      showToast(r.problems.length ? `Entschieden, aber: ${r.problems.join('; ')}` : 'Widerspruch entschieden', r.problems.length === 0)
+      onDecided()
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Entscheidung fehlgeschlagen', false)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <li className="space-y-3 rounded-2xl border border-outline-variant bg-surface-container-low p-3">
+      <div className="flex flex-wrap items-center gap-3">
+        {a.modScore !== null && <span className={`inline-flex h-8 items-center rounded-lg px-2 text-xs font-semibold ${scoreClass(a.modScore)}`}>Mod {a.modScore}</span>}
+        <span className="text-sm font-semibold text-on-surface">{a.subjectNickname ?? 'gelöschtes Konto'}</span>
+        <span className="text-xs text-on-surface-variant">
+          {a.source === 'report' ? 'Meldung' : 'Öffentlich'} · {SURFACES[a.surface] ?? a.surface}
+          {a.modCategory ? ` · ${a.modCategory}` : ''} · {levelLabel(a.modAction, a.modDuration)}{a.contentRemoved ? ' · Inhalt entfernt' : ''}
+        </span>
+        <span className="ml-auto text-xs text-on-surface-variant">{fmtDate(a.decidedAt ?? a.createdAt)}</span>
+      </div>
+      {a.modNote && <p className="text-xs text-on-surface-variant">Notiz zur Entscheidung: {a.modNote}</p>}
+      <blockquote className="whitespace-pre-wrap break-words rounded-lg bg-surface-container-high px-3 py-2 text-sm text-on-surface">
+        {a.text ?? '(Text nach Löschfrist entfernt)'}
+      </blockquote>
+
+      {a.status !== 'open' ? (
+        <p className="text-sm text-on-surface">
+          <span className="font-semibold">{a.status === 'reversed' ? 'Aufgehoben' : 'Zurückgewiesen'}:</span> {a.reply}
+        </p>
+      ) : a.decidedByMe ? (
+        <p className="text-sm text-on-surface-variant">Du hast den Fall entschieden. Den Widerspruch muss jemand anderes prüfen.</p>
+      ) : (
+        <div className="space-y-2">
+          <label className="block text-sm text-on-surface">
+            Antwort an die Person (Pflicht, mind. 10 Zeichen)
+            <textarea value={reply} onChange={(e) => setReply(e.target.value)} maxLength={2000} rows={3}
+              className="mt-1 w-full rounded-xl border border-outline-variant bg-surface px-3 py-2 text-sm text-on-surface" />
+          </label>
+          <label className="flex flex-wrap items-center gap-2 text-sm text-on-surface">
+            Neue Stufe beim Aufheben (optional, Lernbeispiel für JEV)
+            <select value={score ?? ''} onChange={(e) => setScore(e.target.value === '' ? null : Number(e.target.value))}
+              className="min-h-[44px] rounded-xl border border-outline-variant bg-surface px-3 text-sm">
+              <option value="">unverändert</option>
+              {[0, 1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <button onClick={() => decide('reversed')} disabled={reply.trim().length < 10 || saving}
+              className="min-h-[44px] rounded-xl bg-on-surface px-4 text-sm font-semibold text-background disabled:opacity-50">Aufheben</button>
+            <button onClick={() => decide('upheld')} disabled={reply.trim().length < 10 || saving}
+              className="min-h-[44px] rounded-xl border border-outline-variant px-4 text-sm font-semibold text-on-surface disabled:opacity-50">Zurückweisen</button>
+          </div>
+        </div>
+      )}
+    </li>
   )
 }

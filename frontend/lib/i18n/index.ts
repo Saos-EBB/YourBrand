@@ -14,6 +14,11 @@ export type { UiLang as Locale } from '@/lib/store/languageStore'
 
 const translations = { de, en, fr, es, it, ru, ja, de_easy: deEasy, leet: leetspeak }
 
+// Feste Sprache, z. B. die verbindliche deutsche Fassung neben einer Uebersetzung
+export function translationsFor(lang: keyof typeof translations) {
+  return translations[lang] ?? de
+}
+
 export function useTranslation() {
   const uiLang = useLanguageStore((s) => s.uiLang)
   const t = translations[uiLang] ?? de

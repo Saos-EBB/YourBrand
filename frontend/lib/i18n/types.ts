@@ -102,6 +102,13 @@ export interface Translations {
     warning_title: string
     content_removed: string
     content_removed_title: string
+    appeal_upheld_title: string
+    appeal_upheld: string
+    appeal_reversed_title: string
+    appeal_reversed: string
+    report_reviewed_title: string
+    report_reviewed_action: string
+    report_reviewed_none: string
     media_approved_photo: string
     media_approved_audio: string
     media_rejected_photo: string
@@ -1270,5 +1277,67 @@ export interface Translations {
     help: string
     helpText: string
     dismiss: string
+  }
+  safeguardReasons: {
+    grooming: string
+    plattformwechsel: string
+    hass: string
+    extremismus: string
+    belaestigung: string
+    drohung: string
+    sexuell: string
+    sonstiges: string
+    prefix: string
+    what_chat: string
+    what_bio: string
+    what_nickname: string
+    what_city: string
+    what_board: string
+    what_other: string
+  }
+  safeguardDecisions: {
+    title: string
+    intro: string
+    none: string
+    translationNotice: string
+    showGerman: string
+    showTranslation: string
+    decidedAt: string
+    measure: string
+    action_warning: string
+    action_suspend: string
+    action_ban: string
+    action_none: string
+    duration_24h: string
+    duration_7d: string
+    duration_30d: string
+    contentRemoved: string
+    reason: string
+    reasonBinding: string
+    ground: string
+    detection_report: string
+    detection_automatic: string
+    automated: string
+    ownContent: string
+    ownContentGone: string
+    appealTitle: string
+    appealUntil: string
+    appealPlaceholder: string
+    appealSend: string
+    appealSending: string
+    appealSent: string
+    appealExpired: string
+    appealUpheld: string
+    appealReversed: string
+    appealReply: string
+    restoredNo: string
+    otherRemedies: string
+    loginNeeded: string
+    toLogin: string
+    unavailable: string
+    loginBannedLink: string
+    notificationLink: string
+    back: string
+    loadError: string
   }
 }

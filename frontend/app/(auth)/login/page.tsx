@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Loader2 } from 'lucide-react'
 import { useAuthStore } from '@/lib/store/authStore'
-import { fetchApi } from '@/lib/api'
+import { ApiError, fetchApi } from '@/lib/api'
+import { APPEAL_TOKEN_KEY } from '@/components/safeguard/DecisionsPanel'
 import ContactSupportModal from '@/components/ui/ContactSupportModal'
 import { PublicBoardPreview } from '@/components/board/PublicBoardPreview'
 import { useTranslation } from '@/lib/i18n'
@@ -50,6 +51,8 @@ export default function LoginPage() {
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
+  // Gesperrt: Login liefert nur einen Schluessel fuer Begruendung und Widerspruch (DSA)
+  const [appealLink, setAppealLink] = useState(false)
   const [loading, setLoading] = useState(false)
   const [showSupportModal, setShowSupportModal] = useState(false)
 
@@ -69,6 +72,10 @@ export default function LoginPage() {
       router.push(data.needsConsent ? '/consent' : '/dashboard')
     } catch (err) {
       setError(err instanceof Error ? err.message : t.login.failed)
+      if (err instanceof ApiError && err.status === 403 && typeof err.body.appealToken === 'string') {
+        try { sessionStorage.setItem(APPEAL_TOKEN_KEY, err.body.appealToken) } catch { /* ohne Storage */ }
+        setAppealLink(true)
+      }
     } finally {
       setLoading(false)
     }
@@ -132,6 +139,11 @@ export default function LoginPage() {
           <p role="alert" className="text-sm text-error">
             {error}
           </p>
+        )}
+        {appealLink && (
+          <Link href="/entscheidungen" className="flex min-h-[44px] items-center text-sm font-semibold text-on-surface underline">
+            {t.safeguardDecisions.loginBannedLink}
+          </Link>
         )}
 
         <button
