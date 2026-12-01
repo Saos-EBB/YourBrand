@@ -20,7 +20,7 @@ describe('SafeguardCasesService', () => {
 
     it('Urteil: Fall schliessen mit Frist, Lernbeispiel aus dem Kontext, Audit', async () => {
         const { service, query, moderation } = make();
-        query.mockResolvedValueOnce([decided]).mockResolvedValue([]);
+        query.mockResolvedValueOnce([[decided], 1]).mockResolvedValue([]);
         await service.decide('admin1', 'c1', { score: 5, category: 'grooming', action: 'none', flagsTooBroad: [] });
 
         const [updateSql, updateParams] = query.mock.calls[0];
@@ -39,31 +39,31 @@ describe('SafeguardCasesService', () => {
 
     it('Verwarnung bei Meldung = Strike "warning"; ohne Meldung nur vermerkt', async () => {
         const withReport = make();
-        withReport.query.mockResolvedValueOnce([decided]).mockResolvedValue([]);
+        withReport.query.mockResolvedValueOnce([[decided], 1]).mockResolvedValue([]);
         await withReport.service.decide('a', 'c1', { score: 3, action: 'warning', note: 'kurz' });
         expect(withReport.moderation.createStrike).toHaveBeenCalledWith('a', {
             user_id: 'u1', report_id: 'r1', type: 'warning', reason: 'Schutz-Moderation: Verwarnung (Stufe 3)',
         });
 
         const publicCase = make();
-        publicCase.query.mockResolvedValueOnce([{ ...decided, source: 'public', report_id: null }]).mockResolvedValue([]);
+        publicCase.query.mockResolvedValueOnce([[{ ...decided, source: 'public', report_id: null }], 1]).mockResolvedValue([]);
         await publicCase.service.decide('a', 'c1', { score: 3, action: 'warning' });
         expect(publicCase.moderation.createStrike).not.toHaveBeenCalled();
     });
 
     it('abgelaufener Ausschnitt: kein Lernbeispiel', async () => {
         const { service, query } = make();
-        query.mockResolvedValueOnce([{ ...decided, snippet: null }]).mockResolvedValue([]);
+        query.mockResolvedValueOnce([[{ ...decided, snippet: null }], 1]).mockResolvedValue([]);
         await service.decide('a', 'c1', { score: 0, action: 'none' });
         expect(query.mock.calls.some(([sql]) => sql.includes('safeguard_labels'))).toBe(false);
     });
 
     it('schon entschieden -> 409, unbekannt -> 404', async () => {
         const a = make();
-        a.query.mockResolvedValueOnce([]).mockResolvedValueOnce([{ status: 'decided' }]);
+        a.query.mockResolvedValueOnce([[], 0]).mockResolvedValueOnce([{ status: 'decided' }]);
         await expect(a.service.decide('a', 'c1', { score: 1, action: 'none' })).rejects.toBeInstanceOf(ConflictException);
         const b = make();
-        b.query.mockResolvedValue([]);
+        b.query.mockResolvedValueOnce([[], 0]).mockResolvedValue([]);
         await expect(b.service.decide('a', 'c1', { score: 1, action: 'none' })).rejects.toBeInstanceOf(NotFoundException);
     });
 

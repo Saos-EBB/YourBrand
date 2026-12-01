@@ -129,14 +129,14 @@ export class SafeguardCasesService {
     // Frontend ueber die Nutzerverwaltung aus (BanModal), hier wird es nur vermerkt.
     async decide(adminId: string, id: string, dto: DecideCaseDto): Promise<{ id: string; status: 'decided' }> {
         const retentionDays = loadTenantConfig().safeguard.retentionDays;
-        const [c] = await this.dataSource.query(
+        const c = updatedRows(await this.dataSource.query(
             `UPDATE safeguard_cases
                 SET status = 'decided', mod_score = $2, mod_category = $3, mod_action = $4, mod_note = $5,
                     flags_too_broad = $6, mod_id = $7, decided_at = now(), purge_at = now() + make_interval(days => $8)
               WHERE id = $1 AND status = 'open'
               RETURNING id, source, surface, report_id, subject_user_id, snippet, hits, facts, ai_score, ai_category`,
             [id, dto.score, dto.category ?? null, dto.action, dto.note?.trim() || null, dto.flagsTooBroad ?? [], adminId, retentionDays],
-        );
+        ))[0];
         if (!c) {
             const [exists] = await this.dataSource.query('SELECT status FROM safeguard_cases WHERE id = $1', [id]);
             if (!exists) throw new NotFoundException('Fall nicht gefunden');
@@ -216,9 +216,9 @@ export class SafeguardCasesService {
     @Cron('30 3 * * *')
     async purge(): Promise<void> {
         await this.cronLock.runOnce('safeguard:purge', 60 * 60_000, async () => {
-            const rows = await this.dataSource.query(
+            const rows = updatedRows(await this.dataSource.query(
                 `UPDATE safeguard_cases SET snippet = NULL WHERE purge_at < now() AND snippet IS NOT NULL RETURNING id`,
-            );
+            ));
             if (rows.length) this.logger.log(`${rows.length} Ausschnitt(e) nach Ablauf der Frist geloescht`);
         });
     }
@@ -235,3 +235,8 @@ export class SafeguardCasesService {
     }
 }
 
+// TypeORM (postgres) liefert bei UPDATE/DELETE ... RETURNING [rows, affectedCount] statt nur rows
+function updatedRows<T = any>(result: unknown): T[] {
+    if (Array.isArray(result) && result.length === 2 && Array.isArray(result[0]) && typeof result[1] === 'number') return result[0] as T[];
+    return (result as T[]) ?? [];
+}
