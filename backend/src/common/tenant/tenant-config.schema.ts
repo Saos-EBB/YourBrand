@@ -5,8 +5,8 @@ import {
     ArrayMinSize, IsArray, IsBoolean, IsEmail, IsIn, IsInt, IsNumber, IsObject, IsOptional,
     IsString, Length, Matches, Max, Min, ValidateNested,
 } from 'class-validator';
-import { LAYOUT_FONTS, LAYOUT_NAVS, LAYOUT_RADII, TENANT_LOCALES, TENANT_TIERS } from './tenant.types';
-import type { LayoutFont, LayoutNav, LayoutRadius, TenantLocale, TenantTier } from './tenant.types';
+import { LAYOUT_FONTS, LAYOUT_NAVS, LAYOUT_RADII, SAFEGUARD_EVALUATORS, TENANT_LOCALES, TENANT_TIERS } from './tenant.types';
+import type { LayoutFont, LayoutNav, LayoutRadius, SafeguardEvaluator, TenantLocale, TenantTier } from './tenant.types';
 
 // Rohform von tenants/<slug>/tenant.json. Wird mit whitelist +
 // forbidNonWhitelisted validiert: ein Tippfehler im Key (z.B. "modlues")
@@ -84,6 +84,15 @@ class ModulesSchema {
     @IsOptional() @IsBoolean() caretaker?: boolean;
     @IsOptional() @IsBoolean() orgs?: boolean;
     @IsOptional() @IsBoolean() shop?: boolean;
+    @IsOptional() @IsBoolean() safeguard?: boolean;
+}
+
+class SafeguardSchema {
+    @IsOptional() @IsBoolean() public?: boolean;
+    @IsOptional() @IsBoolean() reports?: boolean;
+    @IsOptional() @IsBoolean() nudge?: boolean;
+    @IsOptional() @IsIn(SAFEGUARD_EVALUATORS) evaluator?: SafeguardEvaluator;
+    @IsOptional() @IsInt() @Min(1) @Max(3650) retentionDays?: number;
 }
 
 class LegalSchema {
@@ -125,6 +134,9 @@ export class TenantConfigSchema {
 
     @ValidateNested() @Type(() => LegalSchema)
     legal!: LegalSchema;
+
+    @IsOptional() @ValidateNested() @Type(() => SafeguardSchema)
+    safeguard?: SafeguardSchema;
 
     @IsOptional() @Matches(/^[a-z][a-z0-9-]{1,30}$/)
     seed?: string;

@@ -3,7 +3,7 @@
 // Moderation, Admin, DSGVO, Media, Notifications, Support) ist Basis und
 // immer an. Das Abschalten selbst (Module gar nicht registrieren) kommt mit
 // dem Feature-Gating, hier ist nur die Config-Seite.
-export const TENANT_MODULES = ['chat', 'matching', 'payments', 'hidden', 'board', 'caretaker', 'orgs', 'shop'] as const;
+export const TENANT_MODULES = ['chat', 'matching', 'payments', 'hidden', 'board', 'caretaker', 'orgs', 'shop', 'safeguard'] as const;
 export type TenantModule = (typeof TENANT_MODULES)[number];
 
 export const TENANT_TIERS = ['core', 'connect', 'premium'] as const;
@@ -12,11 +12,11 @@ export type TenantTier = (typeof TENANT_TIERS)[number];
 // Defaults pro Tier, einzelne Module koennen in tenant.json per "modules"
 // explizit ueberschrieben werden. board (Schwarzes Brett), caretaker
 // (Betreuung), orgs (Organisationen) und shop sind in keinem Tier Default —
-// ein Mandant schaltet sie bewusst ein.
+// ein Mandant schaltet sie bewusst ein. safeguard (Schutz-Moderation) ebenso.
 export const TIER_MODULES: Record<TenantTier, Record<TenantModule, boolean>> = {
-    core:    { chat: true, matching: false, payments: true, hidden: false, board: false, caretaker: false, orgs: false, shop: false },
-    connect: { chat: true, matching: false, payments: true, hidden: false, board: false, caretaker: false, orgs: false, shop: false },
-    premium: { chat: true, matching: true,  payments: true, hidden: true,  board: false, caretaker: false, orgs: false, shop: false },
+    core:    { chat: true, matching: false, payments: true, hidden: false, board: false, caretaker: false, orgs: false, shop: false, safeguard: false },
+    connect: { chat: true, matching: false, payments: true, hidden: false, board: false, caretaker: false, orgs: false, shop: false, safeguard: false },
+    premium: { chat: true, matching: true,  payments: true, hidden: true,  board: false, caretaker: false, orgs: false, shop: false, safeguard: false },
 };
 
 // Layout pro Mandant (theme.layout). Alles optional, ohne Angabe sieht die
@@ -66,9 +66,26 @@ export interface TenantConfig {
     modules: Record<TenantModule, boolean>;
     // vatId / taxNumber: Pflichtangabe auf Shop-Rechnungen (§ 14 UStG)
     legal: { name: string; address: string; email: string; vatId?: string; taxNumber?: string };
+    // Schutz-Moderation, nur wirksam mit modules.safeguard (aufgeloest, immer vollstaendig)
+    safeguard: SafeguardConfig;
     seed?: string;
     seedAgeDays?: number;
 }
+
+// Teile von safeguard einzeln schaltbar: public = oeffentliche Inhalte, reports =
+// Meldungen, nudge = Schutzhinweis im Browser. evaluator: "jev" stuft Faelle mit dem
+// lokalen Klassifizierer ein (braucht SAFEGUARD_LLM_HOST), "none" nur Flags + Mods.
+export const SAFEGUARD_EVALUATORS = ['jev', 'none'] as const;
+export type SafeguardEvaluator = (typeof SAFEGUARD_EVALUATORS)[number];
+export interface SafeguardConfig {
+    public: boolean;
+    reports: boolean;
+    nudge: boolean;
+    evaluator: SafeguardEvaluator;
+    // Tage nach der Mod-Entscheidung, bis der Ausschnitt eines Falls geloescht wird
+    retentionDays: number;
+}
+export const SAFEGUARD_DEFAULTS: SafeguardConfig = { public: true, reports: true, nudge: false, evaluator: 'jev', retentionDays: 90 };
 
 // Was GET /tenant nach aussen gibt — ohne interne Felder (seed, seedAgeDays).
 export type PublicTenantConfig = Omit<TenantConfig, 'seed' | 'seedAgeDays'>;

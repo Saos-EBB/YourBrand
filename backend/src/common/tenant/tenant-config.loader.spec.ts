@@ -17,15 +17,27 @@ describe('parseTenantConfig', () => {
     it('loest Tier-Defaults auf', () => {
         const config = parseTenantConfig(valid(), 'kiez');
         expect(config.modules).toEqual({
-            chat: true, matching: false, payments: true, hidden: false, board: false, caretaker: false, orgs: false, shop: false,
+            chat: true, matching: false, payments: true, hidden: false, board: false, caretaker: false, orgs: false, shop: false, safeguard: false,
         });
     });
 
     it('Overrides in "modules" schlagen die Tier-Defaults', () => {
         const config = parseTenantConfig({ ...valid(), modules: { matching: true, payments: false } }, 'kiez');
         expect(config.modules).toEqual({
-            chat: true, matching: true, payments: false, hidden: false, board: false, caretaker: false, orgs: false, shop: false,
+            chat: true, matching: true, payments: false, hidden: false, board: false, caretaker: false, orgs: false, shop: false, safeguard: false,
         });
+    });
+
+    it('safeguard: Defaults ohne Block, einzelne Teile ueberschreibbar', () => {
+        expect(parseTenantConfig(valid(), 'kiez').safeguard).toEqual({ public: true, reports: true, nudge: false, evaluator: 'jev', retentionDays: 90 });
+        const config = parseTenantConfig({ ...valid(), modules: { safeguard: true }, safeguard: { public: false, nudge: true, evaluator: 'none' } }, 'kiez');
+        expect(config.modules.safeguard).toBe(true);
+        expect(config.safeguard).toEqual({ public: false, reports: true, nudge: true, evaluator: 'none', retentionDays: 90 });
+    });
+
+    it('safeguard: unbekannter Teil oder Evaluator bricht ab', () => {
+        expect(() => parseTenantConfig({ ...valid(), safeguard: { chats: true } }, 'kiez')).toThrow(/chats/);
+        expect(() => parseTenantConfig({ ...valid(), safeguard: { evaluator: 'gpt' } }, 'kiez')).toThrow(/evaluator/);
     });
 
     it('premium schaltet die Tier-Module an, board/caretaker/orgs/shop bleiben opt-in', () => {

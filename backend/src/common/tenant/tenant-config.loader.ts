@@ -3,7 +3,7 @@ import * as path from 'path';
 import { plainToInstance } from 'class-transformer';
 import { validateSync, ValidationError } from 'class-validator';
 import { TenantConfigSchema } from './tenant-config.schema';
-import { NAV_KEYS, TENANT_LOCALES, TENANT_MODULES, TIER_MODULES } from './tenant.types';
+import { NAV_KEYS, SAFEGUARD_DEFAULTS, TENANT_LOCALES, TENANT_MODULES, TIER_MODULES } from './tenant.types';
 import type { PublicTenantConfig, TenantConfig, TenantLayout, TenantModule } from './tenant.types';
 
 // Plain functions wie crypto.helper.ts, kein DI — auch von Seeds und vom
@@ -103,9 +103,15 @@ export function parseTenantConfig(raw: unknown, expectedSlug: string): TenantCon
         tier: schema.tier,
         modules,
         legal: { ...schema.legal },
+        safeguard: { ...SAFEGUARD_DEFAULTS, ...definedOnly(schema.safeguard) },
         ...(schema.seed ? { seed: schema.seed } : {}),
         ...(schema.seedAgeDays ? { seedAgeDays: schema.seedAgeDays } : {}),
     };
+}
+
+// Nur gesetzte Schluessel uebernehmen (class-transformer legt fehlende als undefined an)
+function definedOnly<T extends object>(obj: T | undefined): Partial<T> {
+    return Object.fromEntries(Object.entries(obj ?? {}).filter(([, v]) => v !== undefined)) as Partial<T>;
 }
 
 // Menuenamen landen als Text im Frontend (React escaped), trotzdem kurz und
