@@ -1,3 +1,12 @@
+## 2026-12-02 — feat(safeguard): Widerspruch auch gegen Sperren aus der Nutzerverwaltung
+**Was:** Strikes ohne Fall der Schutz-Moderation erscheinen auf `/entscheidungen` und sind anfechtbar. Das betrifft Strikes aus der Nutzerverwaltung, der Meldungs-Queue und der automatischen Sperre.
+- `safeguard_appeals` kann jetzt auf `strike_ref` zeigen und speichert eine Kopie der Entscheidung, damit sie nach dem Aufheben sichtbar bleibt.
+- Die Sperre wird nur aufgehoben, wenn sie noch die aktuelle ist.
+- Sperr- und Verwarnungs-Benachrichtigungen tragen die Entscheidung als `related_id` und verlinken auf die Begründung.
+- Verwarnungen aus Nutzerverwaltung und Meldungs-Queue benachrichtigen jetzt die Person. Die Schutz-Moderation unterdrückt das mit `notify: false`, weil sie eine eigene Benachrichtigung schickt.
+
+**Nicht gebaut:** Begründung und Widerspruch für abgelehnte Medien. Kein Widerspruch im System ohne Modul `safeguard`.
+
 ## 2026-12-01 — feat(safeguard): Begründung und Widerspruch nach DSA, auch für Gesperrte
 **Was:** Neue Route `/safeguard/decisions` mit Begründung nach Art. 17 DSA und Widerspruch nach Art. 20 DSA, 6 Monate Frist. Admins prüfen die Widersprüche unter Admin › Schutz › Widersprüche. Wer den Fall entschieden hat, darf nicht prüfen (Ausnahme: Owner). Wird ein Widerspruch aufgehoben, gilt:
 - Die Sperre wird aufgehoben.

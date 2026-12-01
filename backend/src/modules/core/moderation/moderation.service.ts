@@ -5,6 +5,7 @@ import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
 import { Report } from './entities/report.entity';
 import { Strike } from './entities/strike.entity';
+import { NotificationsService } from '../notifications/notifications.service';
 import { User } from '../auth/entities/user.entity';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { CreateReportDto } from './dto/create-report.dto';
@@ -29,6 +30,7 @@ export class ModerationService {
         @InjectQueue(AUTO_SUSPEND_QUEUE)
         private readonly autoSuspendQueue: Queue,
         private readonly banList: BanListService,
+        private readonly notifications: NotificationsService,
     ) { }
 
     async createReport(reporterId: string, dto: CreateReportDto) {
@@ -113,7 +115,8 @@ export class ModerationService {
     }
 
     // Ueber die API immer mit Meldung; intern (Schutz-Moderation bei oeffentlichen Inhalten) auch ohne
-    async createStrike(adminId: string, dto: Omit<CreateStrikeDto, 'report_id'> & { report_id?: string | null }) {
+    // notify: Person benachrichtigen (mit Link zur Begruendung). Die Schutz-Moderation schickt ihre eigene.
+    async createStrike(adminId: string, dto: Omit<CreateStrikeDto, 'report_id'> & { report_id?: string | null }, opts: { notify?: boolean } = {}) {
         const user = await this.userRepository.findOne({ where: { id: dto.user_id } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
 
@@ -145,6 +148,12 @@ export class ModerationService {
             user.ban_expires_at = dto.expires_at ?? null;
             await this.userRepository.save(user);
             await this.banList.ban(dto.user_id, user.ban_expires_at);
+        }
+
+        if (opts.notify !== false) {
+            if (dto.type === StrikeType.PERMANENT) await this.notifications.notifyBanPermanent(dto.user_id, dto.reason, strike.id);
+            else if (dto.type === StrikeType.TEMP) await this.notifications.notifyBanTemp(dto.user_id, dto.reason, new Date(dto.expires_at!), strike.id);
+            else await this.notifications.notifyWarning(dto.user_id, dto.reason, strike.id);
         }
 
         return strike;

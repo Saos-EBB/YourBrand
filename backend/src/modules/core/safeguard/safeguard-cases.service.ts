@@ -240,7 +240,7 @@ export class SafeguardCasesService {
         let strikeId: string | null = null;
         try {
             if (dto.action === 'warning') {
-                const strike = await this.moderation.createStrike(adminId, { user_id: c.subject_user_id, report_id: c.report_id, type: StrikeType.WARNING, reason });
+                const strike = await this.moderation.createStrike(adminId, { user_id: c.subject_user_id, report_id: c.report_id, type: StrikeType.WARNING, reason }, { notify: false });
                 strikeId = strike?.id ?? null;
                 await this.notifications.notifyWarning(c.subject_user_id, reasonRef, c.id);
             } else if (dto.action === 'suspend' || dto.action === 'ban') {
@@ -248,7 +248,7 @@ export class SafeguardCasesService {
                     duration: dto.action === 'ban' ? 'permanent' : dto.duration!,
                     reason,
                     ...(c.report_id ? { report_id: c.report_id } : {}),
-                }, reasonRef);
+                }, reasonRef, c.id);
                 // banUser gibt den Strike nicht zurueck: der juengste dieses Admins fuer die Person
                 const [s] = await this.dataSource.query(
                     `SELECT id FROM strikes WHERE user_id = $1 AND issued_by = $2 AND type <> 'warning' ORDER BY created_at DESC LIMIT 1`,

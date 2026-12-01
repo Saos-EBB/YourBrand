@@ -16,15 +16,18 @@ export const APPEAL_TOKEN_KEY = 'appealToken'
 
 interface Decision {
   id: string
+  // case: Schutz-Moderation, strike: Sperre/Verwarnung aus der Nutzerverwaltung
+  kind: 'case' | 'strike'
   decidedAt: string
   surface: string
-  detection: 'report' | 'automatic'
+  detection: 'report' | 'automatic' | 'staff'
   automatedMeans: boolean
   humanDecision: boolean
   category: string | null
   reasonDe: string
   action: 'none' | 'warning' | 'suspend' | 'ban'
   duration: '24h' | '7d' | '30d' | null
+  until: string | null
   contentRemoved: boolean
   ownContent: string[] | null
   appealUntil: string | null
@@ -127,9 +130,13 @@ function DecisionCard({ decision: x, s, locale, highlighted, showBinding, onChan
   const [error, setError] = useState<string | null>(null)
 
   const measure = x.action === 'warning' ? d.action_warning
+    : x.action === 'suspend' && !x.duration && x.until ? d.action_suspendUntil.replace('{date}', fmt(x.until, locale))
     : x.action === 'suspend' ? d.action_suspend.replace('{duration}', x.duration ? (d as Record<string, string>)[`duration_${x.duration}`] : '')
     : x.action === 'ban' ? d.action_ban : d.action_none
-  const reason = `${r.prefix}: ${r[x.category ?? 'sonstiges'] ?? r.sonstiges}`
+  // Strikes: Freitext des Teams, nur auf Deutsch; Faelle: uebersetzte Kategorie
+  const reason = x.kind === 'strike' ? x.reasonDe : `${r.prefix}: ${r[x.category ?? 'sonstiges'] ?? r.sonstiges}`
+  const detection = x.detection === 'report' ? d.detection_report : x.detection === 'staff' ? d.detection_staff : d.detection_automatic
+  const how = !x.humanDecision ? d.automatedNoHuman : x.automatedMeans ? d.automated : d.humanOnly
 
   async function submit() {
     if (text.trim().length < 10 || sending) return
@@ -157,17 +164,21 @@ function DecisionCard({ decision: x, s, locale, highlighted, showBinding, onChan
       <dl className="space-y-2 text-sm">
         <div>
           <dt className="font-semibold text-on-surface">{d.reason}</dt>
-          <dd className="text-on-surface">{reason}</dd>
-          {showBinding && <dd className="mt-1 text-xs text-on-surface-variant"><span lang="de">{d.reasonBinding} (Deutsch): {x.reasonDe}</span></dd>}
+          <dd className="text-on-surface" lang={x.kind === 'strike' ? 'de' : undefined}>{reason}</dd>
+          {showBinding && x.kind === 'strike' && <dd className="mt-1 text-xs text-on-surface-variant">{d.reasonOnlyGerman}</dd>}
+          {showBinding && x.kind === 'case' && <dd className="mt-1 text-xs text-on-surface-variant"><span lang="de">{d.reasonBinding} (Deutsch): {x.reasonDe}</span></dd>}
         </div>
         <dd className="text-on-surface-variant">{d.ground}</dd>
-        <dd className="text-on-surface-variant">{x.detection === 'report' ? d.detection_report : d.detection_automatic} {d.automated}</dd>
-        <div>
-          <dt className="font-semibold text-on-surface">{d.ownContent}</dt>
-          {x.ownContent && x.ownContent.length > 0
-            ? x.ownContent.map((c, i) => <dd key={i} className="mt-1 whitespace-pre-wrap break-words rounded-lg bg-surface-container-high px-3 py-2 text-on-surface">{c}</dd>)
-            : <dd className="text-on-surface-variant">{d.ownContentGone}</dd>}
-        </div>
+        <dd className="text-on-surface-variant">{detection} {how}</dd>
+        {/* Strikes ohne gemeldete Nachricht haben keinen Inhalt; nur Faelle sagen "geloescht" */}
+        {(x.kind === 'case' || (x.ownContent && x.ownContent.length > 0)) && (
+          <div>
+            <dt className="font-semibold text-on-surface">{d.ownContent}</dt>
+            {x.ownContent && x.ownContent.length > 0
+              ? x.ownContent.map((c, i) => <dd key={i} className="mt-1 whitespace-pre-wrap break-words rounded-lg bg-surface-container-high px-3 py-2 text-on-surface">{c}</dd>)
+              : <dd className="text-on-surface-variant">{d.ownContentGone}</dd>}
+          </div>
+        )}
       </dl>
 
       <section className="space-y-2 border-t border-outline-variant pt-3" aria-label={d.appealTitle}>

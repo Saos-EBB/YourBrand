@@ -1325,6 +1325,11 @@ export const ja = {
     loginBannedLink: "理由を確認して異議を申し立てる",
     notificationLink: "理由と異議申し立て",
     back: "戻る",
+    action_suspendUntil: "{date} まで利用停止",
+    detection_staff: "検出方法：モデレーションチーム。",
+    automatedNoHuman: "複数の報告があったため、この利用停止は自動的に行われました。異議については人間が判断します。",
+    humanOnly: "モデレーションチームの担当者が決定しました。",
+    reasonOnlyGerman: "この理由はチームが書いたもので、ドイツ語のみです。",
     loadError: "決定を読み込めませんでした。",
   },
 } satisfies Translations

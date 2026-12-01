@@ -79,9 +79,19 @@ CREATE INDEX IF NOT EXISTS idx_safeguard_labels_created ON public.safeguard_labe
 
 -- Widersprueche gegen Entscheidungen (DSA Art. 20). Einer pro Fall. Entscheidet ein Mensch,
 -- nicht derjenige, der den Fall entschieden hat (ausser Owner). text wird nach der Frist geloescht.
+-- Entweder gegen einen Fall der Schutz-Moderation (case_id) oder gegen eine Sperre/Verwarnung aus
+-- der Nutzerverwaltung (strike_ref). Bei Strikes eine Kopie der Entscheidung (s_*), weil ein
+-- aufgehobener Strike geloescht wird, die Begruendung aber sichtbar bleiben muss.
 CREATE TABLE IF NOT EXISTS public.safeguard_appeals (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    case_id uuid NOT NULL REFERENCES public.safeguard_cases(id) ON DELETE CASCADE,
+    case_id uuid REFERENCES public.safeguard_cases(id) ON DELETE CASCADE,
+    strike_ref uuid,
+    s_type text CHECK (s_type IS NULL OR s_type IN ('warning', 'temp', 'permanent')),
+    s_reason text,
+    s_issued_by uuid,
+    s_report_id uuid,
+    s_created_at timestamptz,
+    s_expires_at timestamptz,
     user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
     text text CHECK (text IS NULL OR char_length(text) BETWEEN 1 AND 2000),
     status text NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'upheld', 'reversed')),
@@ -91,7 +101,10 @@ CREATE TABLE IF NOT EXISTS public.safeguard_appeals (
     created_at timestamptz NOT NULL DEFAULT now(),
     decided_at timestamptz,
     purge_at timestamptz,
-    CONSTRAINT uq_safeguard_appeals_case UNIQUE (case_id)
+    CONSTRAINT uq_safeguard_appeals_case UNIQUE (case_id),
+    CONSTRAINT uq_safeguard_appeals_strike UNIQUE (strike_ref),
+    CONSTRAINT chk_safeguard_appeals_target CHECK ((case_id IS NULL) <> (strike_ref IS NULL)),
+    CONSTRAINT chk_safeguard_appeals_snapshot CHECK (strike_ref IS NULL OR (s_type IS NOT NULL AND s_reason IS NOT NULL AND s_created_at IS NOT NULL))
 );
 
 CREATE INDEX IF NOT EXISTS idx_safeguard_appeals_open ON public.safeguard_appeals (created_at) WHERE status = 'open';

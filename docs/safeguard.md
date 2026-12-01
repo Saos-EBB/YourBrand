@@ -256,6 +256,21 @@ Die Seite **`/entscheidungen`** ist eine öffentliche Route. Gesperrte Personen 
 | Meldende Person, Art. 16 (5) DSA | Sie bekommt eine Benachrichtigung, ob gehandelt wurde. Den Namen der gemeldeten Person erfährt sie nicht. |
 | DSGVO | Die Person sieht nur ihre eigenen Inhalte, nichts vom Gegenüber. Der Ausschnitt bleibt erhalten, solange ein Widerspruch offen ist. Ein entfernter Profiltext wird nur bis zum Ende der Frist für eine Wiederherstellung aufbewahrt. Der Widerspruchstext wird `retentionDays` nach der Entscheidung gelöscht. |
 
+**Auch Sperren und Verwarnungen außerhalb der Schutz-Moderation.** Gemeint sind Strikes aus:
+- der Nutzerverwaltung,
+- der Meldungs-Queue,
+- der automatischen Sperre nach mehreren Meldungen.
+
+Sie erscheinen ebenfalls auf `/entscheidungen`. Als Grund gilt der Freitext, den das Team eingegeben hat. Den gibt es nur auf Deutsch, darauf weist die Seite hin. Bei der automatischen Sperre steht ehrlich dabei, dass kein Mensch entschieden hat; über den Widerspruch entscheidet aber einer.
+
+Beim Widerspruch wird eine Kopie der Entscheidung im Widerspruch gespeichert (`s_*`-Spalten). So bleibt die Begründung sichtbar, auch wenn der Strike beim Aufheben gelöscht wird.
+
+Die Sperre wird nur aufgehoben, wenn genau dieser Strike die aktuelle Sperre ist. Ist die Person inzwischen aus anderem Grund gesperrt, bleibt die Sperre bestehen, und der Admin sieht einen Hinweis.
+
+Alle Sperr- und Verwarnungs-Benachrichtigungen verlinken jetzt auf die Begründung. Verwarnungen aus der Nutzerverwaltung und der Meldungs-Queue lösen jetzt überhaupt erst eine Benachrichtigung aus; vorher erfuhr die Person nichts davon.
+
+Voraussetzung: Das Modul `safeguard` ist für den Mandanten an. Ohne das Modul gibt es keine Seite und keinen Widerspruch im System.
+
 **Widerspruch erfolgreich (aufgehoben).** Dann passiert Folgendes:
 - Die Sperre wird aufgehoben.
 - Der Strike wird gelöscht und zählt nicht mehr für die Stufenleiter.
@@ -306,7 +321,8 @@ auf dem Server. Die Abwägung macht der Mandant als Verantwortlicher.
 
 ## Nicht gebaut
 
-- Sperren, die ein Admin direkt in der Nutzerverwaltung setzt, also außerhalb der Schutz-Moderation, haben keine Begründungsseite und keinen Widerspruch im System. Dafür bleibt der Support.
+- Ohne Modul `safeguard` gibt es keine Begründungsseite und keinen Widerspruch im System, auch nicht für Sperren aus der Nutzerverwaltung.
+- Abgelehnte Medien (Admin › Medien) sind auch eine Moderationsentscheidung, haben aber noch keine Begründung und keinen Widerspruch.
 - Meldung an die DSA-Transparenzdatenbank (Art. 24 (5)). Die gilt nur für Online-Plattformen ab einer bestimmten Größe; Kleinst- und Kleinunternehmen sind ausgenommen.
 - Alarm bei Score 5 an den Bereitschaftsdienst: Admin-Benachrichtigungen erreichen die Rolle `admin` bisher nicht.
 - Automatisches Schließen von Fällen mit Score 0–1. Bisher entscheidet jeder Fall ein Mensch.

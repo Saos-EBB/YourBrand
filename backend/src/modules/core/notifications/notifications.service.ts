@@ -54,12 +54,13 @@ export class NotificationsService {
         await this.createNotification(userId, 'message', 'notifications.new_message', 'Neue Nachricht', conversationId, {});
     }
 
-    async notifyBanTemp(userId: string, reason: string, expiresAt: Date): Promise<void> {
-        await this.createNotification(userId, 'ban', 'notifications.ban_temp', 'notifications.ban_temp_title', undefined, { reason, expires_at: expiresAt.toISOString() });
+    // relatedId: Entscheidung (Strike oder Fall der Schutz-Moderation) fuer den Link zur Begruendung
+    async notifyBanTemp(userId: string, reason: string, expiresAt: Date, relatedId?: string): Promise<void> {
+        await this.createNotification(userId, 'ban', 'notifications.ban_temp', 'notifications.ban_temp_title', relatedId, { reason, expires_at: expiresAt.toISOString() });
     }
 
-    async notifyBanPermanent(userId: string, reason: string): Promise<void> {
-        await this.createNotification(userId, 'ban', 'notifications.ban_permanent', 'notifications.ban_permanent_title', undefined, { reason });
+    async notifyBanPermanent(userId: string, reason: string, relatedId?: string): Promise<void> {
+        await this.createNotification(userId, 'ban', 'notifications.ban_permanent', 'notifications.ban_permanent_title', relatedId, { reason });
     }
 
     async notifyBanRevoked(userId: string): Promise<void> {

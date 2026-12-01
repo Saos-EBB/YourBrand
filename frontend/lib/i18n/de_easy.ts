@@ -1324,6 +1324,11 @@ export const deEasy = {
     loginBannedLink: "Warum bin ich gesperrt? Widerspruch einlegen",
     notificationLink: "Warum? Widerspruch",
     back: "Zurück",
+    action_suspendUntil: "Gesperrt bis {date}",
+    detection_staff: "Unser Team hat das gesehen.",
+    automatedNoHuman: "Ein Computer hat dich gesperrt, weil dich mehrere Leute gemeldet haben. Deinen Widerspruch liest ein Mensch.",
+    humanOnly: "Ein Mensch aus unserem Team hat entschieden.",
+    reasonOnlyGerman: "Diesen Text hat unser Team geschrieben.",
     loadError: "Das hat nicht geklappt.",
   },
 } satisfies Translations

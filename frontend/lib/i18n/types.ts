@@ -1338,6 +1338,11 @@ export interface Translations {
     loginBannedLink: string
     notificationLink: string
     back: string
+    action_suspendUntil: string
+    detection_staff: string
+    automatedNoHuman: string
+    humanOnly: string
+    reasonOnlyGerman: string
     loadError: string
   }
 }

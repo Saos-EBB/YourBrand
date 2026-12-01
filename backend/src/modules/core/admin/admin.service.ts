@@ -337,7 +337,8 @@ export class AdminService {
     }
 
     // notifyReason: Grund fuer die Benachrichtigung, falls anders als dto.reason (z. B. uebersetzbarer Verweis "i18n:...")
-    async banUser(adminId: string, requesterRole: string, userId: string, dto: BanUserDto, notifyReason?: string): Promise<{ success: true; ban_expires_at: Date | null; type: 'temp' | 'permanent' }> {
+    // relatedId: Entscheidung fuer den Link zur Begruendung (Standard: der Strike, Schutz-Moderation: der Fall)
+    async banUser(adminId: string, requesterRole: string, userId: string, dto: BanUserDto, notifyReason?: string, relatedId?: string): Promise<{ success: true; ban_expires_at: Date | null; type: 'temp' | 'permanent' }> {
         const user = await this.userRepo.findOne({ where: { id: userId } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
         if (userId === adminId) throw new BadRequestException('Du kannst deinen eigenen Account nicht sperren.');
@@ -365,9 +366,9 @@ export class AdminService {
         await this.strikeRepo.save(strike);
 
         if (ban_expires_at) {
-            await this.notificationsService.notifyBanTemp(userId, notifyReason ?? dto.reason, ban_expires_at);
+            await this.notificationsService.notifyBanTemp(userId, notifyReason ?? dto.reason, ban_expires_at, relatedId ?? strike.id);
         } else {
-            await this.notificationsService.notifyBanPermanent(userId, notifyReason ?? dto.reason);
+            await this.notificationsService.notifyBanPermanent(userId, notifyReason ?? dto.reason, relatedId ?? strike.id);
         }
 
         const email = decryptEmail(user.email as Buffer | null);
@@ -663,10 +664,13 @@ export class AdminService {
             await this.banList.ban(dto.user_id, user.ban_expires_at);
 
             if (dto.type === StrikeType.PERMANENT) {
-                await this.notificationsService.notifyBanPermanent(dto.user_id, dto.reason);
+                await this.notificationsService.notifyBanPermanent(dto.user_id, dto.reason, strike.id);
             } else {
-                await this.notificationsService.notifyBanTemp(dto.user_id, dto.reason, dto.expires_at!);
+                await this.notificationsService.notifyBanTemp(dto.user_id, dto.reason, dto.expires_at!, strike.id);
             }
+        } else {
+            // Verwarnung: Person erfaehrt davon, mit Link zu Begruendung und Widerspruch (DSA Art. 17)
+            await this.notificationsService.notifyWarning(dto.user_id, dto.reason, strike.id);
         }
 
         return strike;

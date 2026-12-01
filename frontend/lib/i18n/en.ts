@@ -1352,6 +1352,11 @@ export const en = {
     loginBannedLink: "View reasons and appeal",
     notificationLink: "Reasons and appeal",
     back: "Back",
+    action_suspendUntil: "Suspended until {date}",
+    detection_staff: "Detected by: our moderation team.",
+    automatedNoHuman: "This suspension was applied automatically after several reports. A human will decide on your appeal.",
+    humanOnly: "A human from our moderation team made the decision.",
+    reasonOnlyGerman: "Our team wrote this reason; it is only available in German.",
     loadError: "Decisions could not be loaded.",
   },
 } satisfies Translations

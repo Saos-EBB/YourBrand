@@ -1325,6 +1325,11 @@ export const it = {
     loginBannedLink: "Vedi motivazioni e presenta ricorso",
     notificationLink: "Motivazioni e ricorso",
     back: "Indietro",
+    action_suspendUntil: "Sospeso fino al {date}",
+    detection_staff: "Rilevato da: il nostro team di moderazione.",
+    automatedNoHuman: "Questa sospensione è stata applicata automaticamente dopo più segnalazioni. Sul tuo ricorso deciderà una persona.",
+    humanOnly: "Ha deciso una persona del nostro team di moderazione.",
+    reasonOnlyGerman: "Questa motivazione è stata scritta dal nostro team ed è disponibile solo in tedesco.",
     loadError: "Impossibile caricare le decisioni.",
   },
 } satisfies Translations

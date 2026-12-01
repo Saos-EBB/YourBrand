@@ -59,7 +59,7 @@ describe('SafeguardCasesService', () => {
         await withReport.service.decide('a', 'c1', { score: 3, category: 'hass', action: 'warning' });
         expect(withReport.moderation.createStrike).toHaveBeenCalledWith('a', {
             user_id: 'u1', report_id: 'r1', type: 'warning', reason: 'Verstoß gegen die Community-Regeln: Hass oder Abwertung von Gruppen',
-        });
+        }, { notify: false });
         // In der App uebersetzt: Verweis statt deutschem Text; Fall-id fuer den Link zur Begruendung
         expect(withReport.notifications.notifyWarning).toHaveBeenCalledWith('u1', 'i18n:safeguardReasons.hass', 'c1');
         // Strike gemerkt (Widerspruch kann ihn loeschen), Frist 6 Monate, Meldende Person informiert
@@ -68,7 +68,7 @@ describe('SafeguardCasesService', () => {
 
         const publicCase = make({ claimed: { ...decided, source: 'public', surface: 'profile.bio', report_id: null } });
         await publicCase.service.decide('a', 'c1', { score: 3, action: 'warning' });
-        expect(publicCase.moderation.createStrike).toHaveBeenCalledWith('a', expect.objectContaining({ report_id: null, type: 'warning' }));
+        expect(publicCase.moderation.createStrike).toHaveBeenCalledWith('a', expect.objectContaining({ report_id: null, type: 'warning' }), { notify: false });
     });
 
     it('Sperre und Bann laufen ueber die Nutzerverwaltung (Benachrichtigung, Mail, Audit dort)', async () => {
@@ -77,13 +77,13 @@ describe('SafeguardCasesService', () => {
         // Sperrgrund und Mail auf Deutsch (verbindlich), Benachrichtigung uebersetzbar
         expect(s.admin.banUser).toHaveBeenCalledWith('a', 'admin', 'u1', {
             duration: '7d', reason: 'Verstoß gegen die Community-Regeln: Drohung oder Einschüchterung', report_id: 'r1',
-        }, 'i18n:safeguardReasons.drohung');
+        }, 'i18n:safeguardReasons.drohung', 'c1');
         expect(s.sql('SET strike_id')![1]).toEqual(['c1', 'strike-ban', true]);
         expect(s.sql("SET status = 'decided'")![1][8]).toBe('7d');
 
         const b = make({ claimed: { ...decided, report_id: null } });
         await b.service.decide('a', 'c1', { score: 5, category: 'grooming', action: 'ban' }, 'owner');
-        expect(b.admin.banUser).toHaveBeenCalledWith('a', 'owner', 'u1', expect.objectContaining({ duration: 'permanent' }), 'i18n:safeguardReasons.grooming');
+        expect(b.admin.banUser).toHaveBeenCalledWith('a', 'owner', 'u1', expect.objectContaining({ duration: 'permanent' }), 'i18n:safeguardReasons.grooming', 'c1');
         expect(b.admin.banUser.mock.calls[0][3]).not.toHaveProperty('report_id');
     });
 

@@ -1363,6 +1363,11 @@ export const de = {
     loginBannedLink: "Begründung ansehen und Widerspruch einlegen",
     notificationLink: "Begründung und Widerspruch",
     back: "Zurück",
+    action_suspendUntil: "Sperre bis {date}",
+    detection_staff: "Erkannt durch: unser Moderationsteam.",
+    automatedNoHuman: "Diese Sperre wurde automatisch verhängt, weil mehrere Meldungen eingingen. Über deinen Widerspruch entscheidet ein Mensch.",
+    humanOnly: "Entschieden hat ein Mensch aus unserem Moderationsteam.",
+    reasonOnlyGerman: "Diese Begründung hat unser Team geschrieben und gibt es nur auf Deutsch.",
     loadError: "Entscheidungen konnten nicht geladen werden.",
   },
 } satisfies Translations

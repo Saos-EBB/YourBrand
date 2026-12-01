@@ -479,7 +479,9 @@ function StatsView({ stats, isOwner, showToast }: { stats: Stats; isOwner: boole
 
 interface AppealItem {
   id: string
-  caseId: string
+  // strike: Sperre/Verwarnung aus der Nutzerverwaltung
+  kind: 'case' | 'strike'
+  caseId: string | null
   status: 'open' | 'upheld' | 'reversed'
   text: string | null
   createdAt: string
@@ -487,7 +489,7 @@ interface AppealItem {
   reply: string | null
   subjectNickname: string | null
   surface: string
-  source: 'public' | 'report'
+  source: 'public' | 'report' | 'staff' | 'automatic'
   modScore: number | null
   modCategory: string | null
   modAction: string | null
@@ -565,12 +567,14 @@ function AppealCard({ a, showToast, onDecided }: { a: AppealItem; showToast: Pro
         {a.modScore !== null && <span className={`inline-flex h-8 items-center rounded-lg px-2 text-xs font-semibold ${scoreClass(a.modScore)}`}>Mod {a.modScore}</span>}
         <span className="text-sm font-semibold text-on-surface">{a.subjectNickname ?? 'gelöschtes Konto'}</span>
         <span className="text-xs text-on-surface-variant">
-          {a.source === 'report' ? 'Meldung' : 'Öffentlich'} · {SURFACES[a.surface] ?? a.surface}
+          {a.kind === 'strike'
+            ? `Nutzerverwaltung · ${{ report: 'nach Meldung', staff: 'vom Team', automatic: 'automatisch nach Meldungen', public: '' }[a.source]}`
+            : `${a.source === 'report' ? 'Meldung' : 'Öffentlich'} · ${SURFACES[a.surface] ?? a.surface}`}
           {a.modCategory ? ` · ${a.modCategory}` : ''} · {levelLabel(a.modAction, a.modDuration)}{a.contentRemoved ? ' · Inhalt entfernt' : ''}
         </span>
         <span className="ml-auto text-xs text-on-surface-variant">{fmtDate(a.decidedAt ?? a.createdAt)}</span>
       </div>
-      {a.modNote && <p className="text-xs text-on-surface-variant">Notiz zur Entscheidung: {a.modNote}</p>}
+      {a.modNote && <p className="text-xs text-on-surface-variant">{a.kind === 'strike' ? 'Begründung an die Person' : 'Notiz zur Entscheidung'}: {a.modNote}</p>}
       <blockquote className="whitespace-pre-wrap break-words rounded-lg bg-surface-container-high px-3 py-2 text-sm text-on-surface">
         {a.text ?? '(Text nach Löschfrist entfernt)'}
       </blockquote>
@@ -588,14 +592,14 @@ function AppealCard({ a, showToast, onDecided }: { a: AppealItem; showToast: Pro
             <textarea value={reply} onChange={(e) => setReply(e.target.value)} maxLength={2000} rows={3}
               className="mt-1 w-full rounded-xl border border-outline-variant bg-surface px-3 py-2 text-sm text-on-surface" />
           </label>
-          <label className="flex flex-wrap items-center gap-2 text-sm text-on-surface">
+          {a.kind === 'case' && <label className="flex flex-wrap items-center gap-2 text-sm text-on-surface">
             Neue Stufe beim Aufheben (optional, Lernbeispiel für JEV)
             <select value={score ?? ''} onChange={(e) => setScore(e.target.value === '' ? null : Number(e.target.value))}
               className="min-h-[44px] rounded-xl border border-outline-variant bg-surface px-3 text-sm">
               <option value="">unverändert</option>
               {[0, 1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
-          </label>
+          </label>}
           <div className="flex flex-wrap gap-2">
             <button onClick={() => decide('reversed')} disabled={reply.trim().length < 10 || saving}
               className="min-h-[44px] rounded-xl bg-on-surface px-4 text-sm font-semibold text-background disabled:opacity-50">Aufheben</button>

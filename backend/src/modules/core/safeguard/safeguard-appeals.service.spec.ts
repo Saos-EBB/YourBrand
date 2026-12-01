@@ -13,10 +13,13 @@ const caseRow = (over: Record<string, unknown> = {}) => ({
     a_status: null, ...over,
 });
 
-function make(rows: { decision?: object | null; appeal?: object | null; claimed?: boolean } = {}) {
+function make(rows: { decision?: object | null; appeal?: object | null; claimed?: boolean; strike?: object; latestStrike?: string } = {}) {
     const query = jest.fn(async (sql: string) => {
         if (sql.includes('FROM safeguard_cases c LEFT JOIN safeguard_appeals')) return rows.decision === null ? [] : [rows.decision ?? caseRow()];
-        if (sql.includes('FROM safeguard_appeals a JOIN safeguard_cases c')) return rows.appeal === null ? [] : [rows.appeal];
+        if (sql.includes('FROM safeguard_appeals a LEFT JOIN safeguard_cases c')) return rows.appeal === null ? [] : [rows.appeal];
+        if (sql.includes('FROM (') && sql.includes('FROM strikes s LEFT JOIN safeguard_appeals')) return rows.strike ? [rows.strike] : [];
+        if (sql.startsWith('INSERT INTO safeguard_appeals (strike_ref')) return [{ id: 'a2' }];
+        if (sql.includes('ban_lifted_at IS NULL ORDER BY')) return rows.latestStrike ? [{ id: rows.latestStrike }] : [];
         if (sql.startsWith('UPDATE safeguard_appeals SET status')) return [rows.claimed === false ? [] : [{ id: 'a1' }], 1];
         if (sql.includes('SELECT is_banned')) return [{ is_banned: true }];
         return [];
@@ -112,5 +115,57 @@ describe('Widerspruch entscheiden', () => {
         expect(r.restored).toBe(false);
         expect(r.problems).toHaveLength(1);
         expect(m.sql('SET content_removed = NOT $2')![1]).toEqual(['c1', false]);
+    });
+});
+
+describe('Sperren und Verwarnungen aus der Nutzerverwaltung', () => {
+    const strikeRow = (over: Record<string, unknown> = {}) => ({
+        id: 's9', type: 'temp', reason: 'Spam in mehreren Chats verschickt', created_at: new Date(), expires_at: future(),
+        report_id: null, issued_by: 'admin-a', own_message: null, a_status: null, ...over,
+    });
+
+    it('Begruendung: Freitext des Teams verbindlich, vom Team selbst, Mensch hat entschieden', async () => {
+        const d = await make({ decision: null, strike: strikeRow() }).service.myDecision('u1', 's9');
+        expect(d).toMatchObject({
+            kind: 'strike', detection: 'staff', automatedMeans: false, humanDecision: true,
+            reasonDe: 'Spam in mehreren Chats verschickt', action: 'suspend', canAppeal: true, contentRemoved: false,
+        });
+        expect(d.until).not.toBeNull();
+    });
+
+    it('automatische Sperre nach Meldungen: ohne Mensch entschieden, gemeldete eigene Nachricht', async () => {
+        const d = await make({ decision: null, strike: strikeRow({ issued_by: '00000000-0000-0000-0000-000000000000', report_id: 'r1', own_message: 'kauf hier' }) }).service.myDecision('u1', 's9');
+        expect(d).toMatchObject({ detection: 'automatic', automatedMeans: true, humanDecision: false, ownContent: ['kauf hier'] });
+    });
+
+    it('Widerspruch legt eine Kopie der Entscheidung an', async () => {
+        const m = make({ decision: null, strike: strikeRow() });
+        await m.service.appeal('u1', 's9', 'Ich habe nur einen Link geteilt.');
+        expect(m.sql('INSERT INTO safeguard_appeals (strike_ref')![1]).toEqual(['s9', 'u1', 'Ich habe nur einen Link geteilt.']);
+    });
+
+    const strikeAppeal = (over: Record<string, unknown> = {}) => ({
+        id: 'a2', status: 'open', case_id: null, strike_ref: 's9', s_type: 'temp', s_issued_by: 'admin-a', user_id: 'u1', ...over,
+    });
+
+    it('aufgehoben: Sperre weg, Strike geloescht, nichts wiederherzustellen', async () => {
+        const m = make({ appeal: strikeAppeal(), latestStrike: 's9' });
+        const r = await m.service.decide('admin-b', 'admin', 'a2', { outcome: 'reversed', reply: 'War ein Versehen, aufgehoben.' });
+        expect(r).toEqual({ id: 'a2', status: 'reversed', restored: null, problems: [] });
+        expect(m.admin.unbanUser).toHaveBeenCalledWith('admin-b', 'u1');
+        expect(m.sql('DELETE FROM strikes')![1]).toEqual(['s9']);
+        expect(m.restorer).not.toHaveBeenCalled();
+        expect(m.notifications.notifyAppealDecided).toHaveBeenCalledWith('u1', true, 's9');
+    });
+
+    it('inzwischen anders gesperrt: diese Sperre bleibt, Hinweis an den Admin', async () => {
+        const m = make({ appeal: strikeAppeal(), latestStrike: 's-neu' });
+        const r = await m.service.decide('admin-b', 'admin', 'a2', { outcome: 'reversed', reply: 'War ein Versehen, aufgehoben.' });
+        expect(m.admin.unbanUser).not.toHaveBeenCalled();
+        expect(r.problems[0]).toMatch(/anderen Grund/);
+    });
+
+    it('wer die Sperre verhaengt hat, prueft nicht selbst', async () => {
+        await expect(make({ appeal: strikeAppeal() }).service.decide('admin-a', 'admin', 'a2', { outcome: 'upheld', reply: 'bleibt so wie es ist' })).rejects.toBeInstanceOf(ForbiddenException);
     });
 });
