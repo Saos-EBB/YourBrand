@@ -51,9 +51,9 @@ describe('safeguard flags: Grundliste', () => {
     it('findet Treffer, filtert nach Teil und gibt die Stelle zurueck', () => {
         const hits = matchFlags('hey, schreib mir lieber auf snap', flags, 'nudge');
         expect(hits).toEqual([expect.objectContaining({ flagId: 'plattformwechsel.messenger', category: 'plattformwechsel', weight: 3 })]);
-        // hass.* ist nicht fuer den Schutzhinweis freigegeben
+        // extremismus.* ist nicht fuer den Schutzhinweis freigegeben
         expect(matchFlags('stolz 1488', flags, 'nudge')).toEqual([]);
-        expect(matchFlags('stolz 1488', flags, 'public')[0]).toMatchObject({ flagId: 'hass.1488', match: '1488' });
+        expect(matchFlags('stolz 1488', flags, 'public')[0]).toMatchObject({ flagId: 'extremismus.1488', match: '1488' });
     });
 
     it('trifft Harmloses nicht', () => {

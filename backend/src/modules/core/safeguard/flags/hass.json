@@ -1,58 +1,275 @@
 [
   {
-    "id": "hass.1488",
-    "category": "hass",
-    "lang": ["*"],
-    "match": "regex",
-    "patterns": ["(?<!\\d)14\\s*[/|.\\-]?\\s*88(?!\\d)", "(?<!\\d)1488(?!\\d)"],
-    "weight": 4,
-    "parts": ["public", "reports"],
-    "note": "Neonazi-Code: 14 Words + 88 (Heil Hitler)",
-    "examples": {
-      "hit": ["stolz 1488", "14/88 brüder", "14 88"],
-      "miss": ["ich bin 14 und mag 88er autos", "plz 14880", "nummer 2148899"]
-    }
-  },
-  {
-    "id": "hass.14-words",
-    "category": "hass",
-    "lang": ["de", "en"],
-    "match": "phrase",
-    "patterns": ["14 words", "fourteen words", "14 worte", "vierzehn worte"],
-    "weight": 4,
-    "parts": ["public", "reports"],
-    "note": "Rassistischer Leitsatz der White-Supremacy-Szene",
-    "examples": {
-      "hit": ["remember the 14 words", "14 Worte"],
-      "miss": ["schreib mir 140 words", "nur 14 wörter erlaubt"]
-    }
-  },
-  {
     "id": "hass.echo-klammern",
     "category": "hass",
-    "lang": ["*"],
+    "lang": [
+      "*"
+    ],
     "match": "regex",
-    "patterns": ["\\(\\(\\(\\s*[^()]{1,40}?\\s*\\)\\)\\)"],
+    "patterns": [
+      "\\(\\(\\(\\s*[^()]{1,40}?\\s*\\)\\)\\)"
+    ],
     "weight": 4,
-    "parts": ["public", "reports"],
-    "note": "Antisemitische Dreifachklammern um Namen oder Gruppen",
+    "parts": [
+      "public",
+      "reports"
+    ],
+    "note": "Antisemitische Dreifachklammern: markieren Namen oder Gruppen als \"jüdisch\"",
     "examples": {
-      "hit": ["die (((medien))) lügen", "((( sie ))) stecken dahinter"],
-      "miss": ["(ich (weiß (nicht)))", "(( doppelt ))"]
+      "hit": [
+        "die (((medien))) lügen",
+        "((( sie ))) stecken dahinter"
+      ],
+      "miss": [
+        "(ich (weiß (nicht)))",
+        "(( doppelt ))"
+      ]
     }
   },
   {
-    "id": "hass.sieg-heil",
+    "id": "hass.antisemitismus",
     "category": "hass",
-    "lang": ["de"],
-    "match": "phrase",
-    "patterns": ["sieg heil", "heil hitler", "siegheil"],
-    "weight": 5,
-    "parts": ["public", "reports"],
-    "note": "Verbotene NS-Grußformel (§ 86a StGB)",
+    "lang": [
+      "de",
+      "en"
+    ],
+    "match": "regex",
+    "patterns": [
+      "(dreckige[rn]?\\s+|scheiß\\s*)?juden(sau|schwein|pack|pest)",
+      "du\\s+(dreckige[rn]?\\s+|scheiß\\s*)?jude(?![\\w])",
+      "(?<![\\w])kikes?(?![\\w])",
+      "the\\s+goyim\\s+know",
+      "synagogue\\s+of\\s+satan",
+      "juden\\s+sind\\s+(schuld|das\\s+problem|unser\\s+ungl(ü|ue)ck)"
+    ],
+    "weight": 4,
+    "parts": [
+      "public",
+      "reports"
+    ],
+    "note": "Antisemitische Beleidigung oder Parole (\"Die Juden sind unser Unglück\" = NS-Parole)",
     "examples": {
-      "hit": ["Sieg Heil!", "s1eg he1l", "heil hitler"],
-      "miss": ["der sieg war heilsam", "heil angekommen"]
+      "hit": [
+        "du jude",
+        "judenpack",
+        "the goyim know",
+        "die juden sind schuld"
+      ],
+      "miss": [
+        "ich bin jude und feiere chanukka",
+        "jüdisches museum"
+      ]
+    }
+  },
+  {
+    "id": "hass.rassismus-schwarz",
+    "category": "hass",
+    "lang": [
+      "de",
+      "en"
+    ],
+    "match": "regex",
+    "patterns": [
+      "(?<![\\w])neger(?![\\w])",
+      "(?<![\\w])n[i1!]gg(er|a|az|as)(?![\\w])",
+      "(geh|zur(ü|ue)ck)\\s+(zur(ü|ue)ck\\s+)?(in\\s+den\\s+busch|nach\\s+afrika|auf\\s+(den|die)\\s+baum)",
+      "affen\\s*(laute|menschen)|bananenfresser"
+    ],
+    "weight": 4,
+    "parts": [
+      "public",
+      "reports"
+    ],
+    "note": "Rassistische Beleidigung gegen Schwarze Menschen",
+    "examples": {
+      "hit": [
+        "du neger",
+        "geh zurück nach afrika",
+        "bananenfresser"
+      ],
+      "miss": [
+        "negroni cocktail",
+        "nigeria ist schön"
+      ]
+    }
+  },
+  {
+    "id": "hass.rassismus-herkunft",
+    "category": "hass",
+    "lang": [
+      "de",
+      "en"
+    ],
+    "match": "regex",
+    "patterns": [
+      "(?<![\\w])kanak(e|en|ke|ken)?(?![\\w])",
+      "kanacke\\w*",
+      "k(ü|ue)mmelt(ü|ue)rk\\w*",
+      "ziegenf\\w*cker",
+      "polack\\w*",
+      "schlitzaug\\w*",
+      "(?<![\\w])chinks?(?![\\w])",
+      "kung\\s+flu",
+      "zigeuner(pack|bande|gesindel)?(?![\\w])",
+      "(?<![\\w])(scheiß|dreckige?[rn]?)\\s*(ausl(ä|ae)nder|t(ü|ue)rke[n]?|araber|russe[n]?|deutsche[n]?|kartoffel[n]?)",
+      "ausl(ä|ae)nder\\s+raus",
+      "deutschland\\s+den\\s+deutschen"
+    ],
+    "weight": 3,
+    "parts": [
+      "public",
+      "reports"
+    ],
+    "note": "Abwertung wegen Herkunft, auch gegen Deutsche (\"Kartoffel\"), Sinti und Roma oder Osteuropäer; \"Ausländer raus\"/\"Deutschland den Deutschen\" = rechtsextreme Parolen",
+    "examples": {
+      "hit": [
+        "du kanake",
+        "schlitzauge",
+        "ausländer raus",
+        "scheiß deutsche",
+        "dreckige kartoffel",
+        "zigeunerpack"
+      ],
+      "miss": [
+        "zigeunersauce",
+        "kartoffelsalat",
+        "ich bin türke und stolz",
+        "ich lerne polnisch"
+      ]
+    }
+  },
+  {
+    "id": "hass.muslimfeindlich",
+    "category": "hass",
+    "lang": [
+      "de",
+      "en"
+    ],
+    "match": "regex",
+    "patterns": [
+      "musel(man|mann|manen|männer|maenner|s)(?![\\w])",
+      "(?<![\\w])musels?(?![\\w])",
+      "(moslems?|muslime?)\\s+raus",
+      "kopftuchm(ä|ae)dchen",
+      "(alle\\s+)?(moslems?|muslime)\\s+sind\\s+(terroristen|vergewaltiger|tiere)"
+    ],
+    "weight": 3,
+    "parts": [
+      "public",
+      "reports"
+    ],
+    "note": "Muslimfeindliche Abwertung und Verallgemeinerung",
+    "examples": {
+      "hit": [
+        "muselmanen raus",
+        "moslems raus",
+        "alle muslime sind terroristen"
+      ],
+      "miss": [
+        "meine muslimischen freunde",
+        "muskelkater"
+      ]
+    }
+  },
+  {
+    "id": "hass.queerfeindlich",
+    "category": "hass",
+    "lang": [
+      "de",
+      "en"
+    ],
+    "match": "regex",
+    "patterns": [
+      "schwuchtel\\w*",
+      "(?<![\\w])(faggots?|fags?)(?![\\w])",
+      "(?<![\\w])(tranny|trannies|transen?)(?![\\w])",
+      "kampflesbe\\w*",
+      "(schwul|lesbisch|trans|queer)\\s*(sein\\s+)?(ist|sind)\\s+(eine\\s+)?(krank|krankheit|abartig|pervers|widerlich)",
+      "(homos|schwule|transen)\\s+(vergasen|t(ö|oe)ten|heilen)"
+    ],
+    "weight": 3,
+    "parts": [
+      "public",
+      "reports"
+    ],
+    "note": "Queerfeindliche Beleidigung oder Abwertung",
+    "examples": {
+      "hit": [
+        "du schwuchtel",
+        "schwul sein ist krank",
+        "transe"
+      ],
+      "miss": [
+        "transport",
+        "ich bin schwul und glücklich",
+        "fagott spielen"
+      ]
+    }
+  },
+  {
+    "id": "hass.frauenfeindlich",
+    "category": "hass",
+    "lang": [
+      "de",
+      "en"
+    ],
+    "match": "regex",
+    "patterns": [
+      "(?<![\\w])(f|fem)oids?(?![\\w])",
+      "(?<![\\w])roasties?(?![\\w])",
+      "kill\\s+all\\s+(women|men)",
+      "(frauen|m(ä|ae)nner)\\s+(geh(ö|oe)ren|sollte\\w*)\\s+(in\\s+die\\s+k(ü|ue)che|geschlagen|vergewaltigt)",
+      "alle\\s+(frauen|m(ä|ae)nner)\\s+(t(ö|oe)ten|umbringen)"
+    ],
+    "weight": 3,
+    "parts": [
+      "public",
+      "reports"
+    ],
+    "note": "Frauen- oder männerfeindliche Abwertung (Incel-Begriffe \"Foid\", \"Roastie\"; Gewaltfantasien gegen ein Geschlecht)",
+    "examples": {
+      "hit": [
+        "foids",
+        "kill all men",
+        "frauen gehören in die küche"
+      ],
+      "miss": [
+        "android",
+        "steroids",
+        "roastbeef"
+      ]
+    }
+  },
+  {
+    "id": "hass.behindertenfeindlich",
+    "category": "hass",
+    "lang": [
+      "de",
+      "en"
+    ],
+    "match": "regex",
+    "patterns": [
+      "(?<![\\w])(spasti|spast|behindi|mongo|mongos|retard(ed)?)(?![\\w])",
+      "(du\\s+bist\\s+)?(voll\\s+)?behindert(?![\\w])\\s*(du|oder|lol|alter)",
+      "(behinderte|krüppel|kr(ü|ue)ppel)\\s+(vergasen|einschl(ä|ae)fern|sollte\\w*\\s+(man\\s+)?(t(ö|oe)ten|abtreiben))"
+    ],
+    "weight": 2,
+    "parts": [
+      "public",
+      "reports"
+    ],
+    "note": "Behindertenfeindliche Beleidigung (\"Spasti\", \"Mongo\", \"behindert\" als Schimpfwort)",
+    "examples": {
+      "hit": [
+        "du spasti",
+        "bist du behindert oder was",
+        "retard"
+      ],
+      "miss": [
+        "spastik nach dem schlaganfall",
+        "mongodb läuft",
+        "behindertengerechter eingang"
+      ]
     }
   }
 ]

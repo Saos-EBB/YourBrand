@@ -1,0 +1,37 @@
+[
+  {
+    "id": "sexuell.anmache",
+    "category": "sexuell",
+    "lang": [
+      "de",
+      "en"
+    ],
+    "match": "regex",
+    "patterns": [
+      "zeig\\s+(mir\\s+)?(mal\\s+)?(deine|dein|deinen)\\s+(titten|br(ü|ue)ste|muschi|arsch|schwanz|pimmel|k(ö|oe)rper\\s+nackt)",
+      "(willst|magst)\\s+du\\s+(meinen|meinn|n)\\s+(schwanz|pimmel)\\s+sehen",
+      "dick\\s*pic",
+      "send\\s+(me\\s+)?(nudes|tits|boobs)",
+      "show\\s+(me\\s+)?your\\s+(tits|boobs|body|pussy)",
+      "(bist\\s+du\\s+)?(noch\\s+)?jungfrau\\??\\s*(ich|wir|lass)"
+    ],
+    "weight": 4,
+    "parts": [
+      "public",
+      "reports",
+      "nudge"
+    ],
+    "note": "Ungewollte sexuelle Ansprache oder Aufforderung zu Nacktbildern",
+    "examples": {
+      "hit": [
+        "zeig mal deine titten",
+        "willst du meinen schwanz sehen",
+        "send nudes"
+      ],
+      "miss": [
+        "zeig mal deine katze",
+        "dick und rund wie ein ball"
+      ]
+    }
+  }
+]
