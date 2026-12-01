@@ -3,15 +3,18 @@ import { useAuthStore } from './store/authStore'
 
 let socket: Socket | null = null
 
+// Callback statt festem Objekt: jeder (Re-)Connect liest das aktuelle Access-Token aus dem Store,
+// sonst schickt ein Reconnect nach dem Token-Refresh das abgelaufene Token und der Server lehnt ab.
+const currentAuth = (cb: (data: object) => void) => cb({ token: useAuthStore.getState().accessToken })
+
 export function connect(): Socket {
-  const token = useAuthStore.getState().accessToken
   if (socket?.connected) return socket
   if (socket) {
     socket.disconnect()
     socket = null
   }
   socket = io(process.env.NEXT_PUBLIC_WS_URL ?? 'http://localhost:3000', {
-    auth: { token },
+    auth: currentAuth,
   })
   return socket
 }
@@ -38,11 +41,10 @@ export function getSocket(): Socket | null {
 let hiddenBeefSocket: import('socket.io-client').Socket | null = null
 
 export function connectHiddenBeef(): import('socket.io-client').Socket {
-  const token = useAuthStore.getState().accessToken
   if (hiddenBeefSocket?.connected) return hiddenBeefSocket
   if (hiddenBeefSocket) { hiddenBeefSocket.disconnect(); hiddenBeefSocket = null }
   hiddenBeefSocket = io(`${process.env.NEXT_PUBLIC_WS_URL ?? 'http://localhost:3000'}/hidden-beef`, {
-    auth: { token },
+    auth: currentAuth,
   })
   return hiddenBeefSocket
 }

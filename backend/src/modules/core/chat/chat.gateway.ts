@@ -73,8 +73,10 @@ export class ChatGateway implements OnGatewayConnection {
         }
     }
 
+    // Gesetzt beim Handshake: Events pruefen das Token nicht erneut, sonst verwirft der Server nach Ablauf
+    // des Access-Tokens (15 min) jedes Event, obwohl der Socket offen bleibt. Bann/Loeschen trennen den Socket.
     private extractUserId(client: Socket): string | null {
-        return this.verifyToken(client)?.sub ?? null;
+        return (client.data?.userId as string | undefined) ?? null;
     }
 
     async handleConnection(client: Socket) {
@@ -85,6 +87,7 @@ export class ChatGateway implements OnGatewayConnection {
             return;
         }
         const userId = payload.sub;
+        client.data.userId = userId;
 
         // Admin clients join a shared room so ticket.new can be broadcast to all of them
         if (payload.role === 'admin' || payload.role === 'owner') void client.join('admin');

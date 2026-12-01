@@ -5,7 +5,7 @@ jest.mock('../../../common/config/cors-origins.helper', () => ({ getCorsOrigins:
 
 // send_message nutzt dieselbe Pruefung wie REST (ChatService.assertCanChat)
 describe('ChatGateway – send_message', () => {
-    const client: any = { handshake: { auth: { token: 't' } }, data: {} };
+    const client: any = { handshake: { auth: { token: 't' } }, data: { userId: 'a' } };
     let messageRepo: { create: jest.Mock; save: jest.Mock };
     let chatService: { assertCanChat: jest.Mock };
     let emit: jest.Mock;
@@ -54,7 +54,7 @@ describe('ChatGateway – Absicherung', () => {
         gateway.server = { to: () => ({ emit: jest.fn() }), in: jest.fn(() => ({ disconnectSockets })) } as any;
         return { gateway, messageRepo, disconnectSockets };
     };
-    const socket = (handshake: any) => ({ handshake: { headers: {}, ...handshake }, data: {}, join: jest.fn(), disconnect: jest.fn() }) as any;
+    const socket = (handshake: any) => ({ handshake: { headers: {}, ...handshake }, data: { userId: 'a' }, join: jest.fn(), disconnect: jest.fn() }) as any;
 
     it('lehnt Token aus der URL (query) ab', async () => {
         const { gateway } = make();
@@ -70,6 +70,27 @@ describe('ChatGateway – Absicherung', () => {
         await gateway.handleConnection(client);
         expect(client.disconnect).not.toHaveBeenCalled();
         expect(client.join).toHaveBeenCalledWith('user:a');
+    });
+
+    it('Events gelten nach Ablauf des Access-Tokens weiter (userId vom Handshake)', async () => {
+        let expired = false;
+        const { gateway, messageRepo } = make({
+            verify: () => { if (expired) throw new Error('jwt expired'); return { sub: 'a', role: 'user' }; },
+        });
+        const client = socket({ auth: { token: 't' } });
+        client.data = {};
+        await gateway.handleConnection(client);
+        expired = true;
+        await gateway.handleSendMessage(client, { conversationId: 'c1', content: 'hi' });
+        expect(messageRepo.save).toHaveBeenCalled();
+    });
+
+    it('ohne Handshake keine Events', async () => {
+        const { gateway, messageRepo } = make();
+        const client = socket({ auth: { token: 't' } });
+        client.data = {};
+        await gateway.handleSendMessage(client, { conversationId: 'c1', content: 'hi' });
+        expect(messageRepo.save).not.toHaveBeenCalled();
     });
 
     it('trennt gesperrte User beim Handshake', async () => {
