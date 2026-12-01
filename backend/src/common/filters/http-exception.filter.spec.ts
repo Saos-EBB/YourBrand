@@ -1,4 +1,4 @@
-import { ArgumentsHost, BadRequestException, ConflictException, HttpException, Logger } from '@nestjs/common';
+import { ArgumentsHost, BadRequestException, ConflictException, ForbiddenException, HttpException, Logger } from '@nestjs/common';
 import { QueryFailedError } from 'typeorm';
 import { HttpExceptionFilter } from './http-exception.filter';
 
@@ -47,6 +47,12 @@ describe('HttpExceptionFilter', () => {
         const r = run(new ConflictException('schon da'));
         expect(r.status).toBe(409);
         expect(r.body.message).toBe('schon da');
+    });
+
+    it('Widerspruchs-Schluessel beim gesperrten Login wird durchgereicht, sonst nichts', () => {
+        const r = run(new ForbiddenException({ message: 'gesperrt', appealToken: 'tok', secret: 'nein' }));
+        expect(r.status).toBe(403);
+        expect(r.body).toEqual({ statusCode: 403, error: 'FORBIDDEN', message: 'gesperrt', appealToken: 'tok' });
     });
 
     it('429 ohne internen Klassennamen im Text', () => {

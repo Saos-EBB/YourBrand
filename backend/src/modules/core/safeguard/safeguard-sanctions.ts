@@ -65,3 +65,21 @@ export const CATEGORY_REASON: Record<string, string> = {
 export function sanctionReason(category: string | null | undefined): string {
     return `Verstoß gegen die Community-Regeln: ${CATEGORY_REASON[category ?? ''] ?? CATEGORY_REASON.sonstiges}`;
 }
+
+// Uebersetzbar in der App: Benachrichtigungen tragen Verweise auf frontend/lib/i18n
+// (safeguardReasons.*), die die App in der gewaehlten Sprache aufloest. Verbindlich ist die
+// deutsche Fassung (sanctionReason), die App zeigt den Hinweis darauf.
+export function sanctionReasonRef(category: string | null | undefined): string {
+    const key = category && CATEGORY_REASON[category] ? category : 'sonstiges';
+    return `i18n:safeguardReasons.${key}`;
+}
+
+const REMOVED_KEYS: Record<string, string> = {
+    chat: 'what_chat', 'profile.bio': 'what_bio', 'profile.nickname': 'what_nickname', 'profile.city': 'what_city', 'board.post': 'what_board',
+};
+export function removedRef(surface: string): string {
+    return `i18n:safeguardReasons.${REMOVED_KEYS[surface] ?? 'what_other'}`;
+}
+
+// Widerspruchsfrist (DSA Art. 20 Abs. 1: mindestens sechs Monate)
+export const APPEAL_MONTHS = 6;

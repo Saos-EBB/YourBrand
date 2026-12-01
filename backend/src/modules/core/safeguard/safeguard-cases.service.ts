@@ -9,7 +9,7 @@ import { StrikeType } from '../moderation/dto/create-strike.dto';
 import { AdminService } from '../admin/admin.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { ModuleBroker } from '../../shared/broker/module-broker';
-import { sanctionReason, suggestSanction, type SanctionHistory } from './safeguard-sanctions';
+import { APPEAL_MONTHS, removedRef, sanctionReason, sanctionReasonRef, suggestSanction, type SanctionHistory } from './safeguard-sanctions';
 import { formatContext, type EvalInput } from './safeguard-rubric';
 import type { DecideCaseDto } from './dto/decide-case.dto';
 import { agreement, toJsonl, type LabelRow } from './safeguard-learning';
@@ -47,14 +47,6 @@ export interface DecideResult {
     problems: string[];
 }
 
-// Was die betroffene Person in der Benachrichtigung liest
-const REMOVED_LABEL: Record<string, string> = {
-    chat: 'eine Nachricht',
-    'profile.bio': 'dein Profiltext',
-    'profile.nickname': 'dein Nickname',
-    'profile.city': 'deine Ortsangabe',
-    'board.post': 'dein Aushang',
-};
 
 // Mod-Queue fuer Admin/Owner. Die Liste zeigt keine Inhalte; den Ausschnitt gibt es
 // nur einzeln, und jedes Oeffnen und jede Entscheidung steht im admin_audit_log.
@@ -106,12 +98,13 @@ export class SafeguardCasesService {
         }));
     }
 
-    async openCount(): Promise<{ open: number; urgent: number }> {
+    async openCount(): Promise<{ open: number; urgent: number; appeals: number }> {
         const [r] = await this.dataSource.query(
-            `SELECT count(*)::int AS open, count(*) FILTER (WHERE ai_score >= 4 OR (ai_score IS NULL AND max_weight >= 4))::int AS urgent
+            `SELECT count(*)::int AS open, count(*) FILTER (WHERE ai_score >= 4 OR (ai_score IS NULL AND max_weight >= 4))::int AS urgent,
+                    (SELECT count(*)::int FROM safeguard_appeals WHERE status = 'open') AS appeals
                FROM safeguard_cases WHERE status = 'open'`,
         );
-        return { open: r?.open ?? 0, urgent: r?.urgent ?? 0 };
+        return { open: r?.open ?? 0, urgent: r?.urgent ?? 0, appeals: r?.appeals ?? 0 };
     }
 
     async get(adminId: string, id: string) {
@@ -171,7 +164,7 @@ export class SafeguardCasesService {
     }
 
     // Was beim Entfernen geloescht wird: bei Meldungen die gemeldete Nachricht, sonst der gespeicherte Text
-    private async removalTarget(c: { surface: string; ref_id: string | null; report_id: string | null }): Promise<{ surface: string; refId: string } | null> {
+    async removalTarget(c: { surface: string; ref_id: string | null; report_id: string | null }): Promise<{ surface: string; refId: string } | null> {
         if (c.surface === 'chat') {
             if (!c.report_id || !this.broker.canRemoveContent('chat')) return null;
             const [rep] = await this.dataSource.query('SELECT message_id FROM reports WHERE id = $1', [c.report_id]);
@@ -218,7 +211,9 @@ export class SafeguardCasesService {
             );
         }
 
+        // reason: Deutsch, verbindlich (Strike, Sperrgrund, Mail). reasonRef: Uebersetzung in der App.
         const reason = sanctionReason(dto.category);
+        const reasonRef = sanctionReasonRef(dto.category);
         const problems: string[] = [];
         let removed = false;
         if (dto.removeContent) {
@@ -227,10 +222,11 @@ export class SafeguardCasesService {
                 if (!target) {
                     problems.push('Inhalt lässt sich hier nicht entfernen');
                 } else {
-                    removed = await this.broker.removeContent(target.surface, target.refId);
+                    const result = await this.broker.removeContent(target.surface, target.refId);
+                    removed = result.removed;
                     if (removed) {
-                        await this.dataSource.query('UPDATE safeguard_cases SET content_removed = true WHERE id = $1', [c.id]);
-                        await this.notifications.notifyContentRemoved(c.subject_user_id, REMOVED_LABEL[c.surface] ?? 'Inhalt', reason);
+                        await this.dataSource.query('UPDATE safeguard_cases SET content_removed = true, removed_value = $2 WHERE id = $1', [c.id, result.previous ?? null]);
+                        await this.notifications.notifyContentRemoved(c.subject_user_id, removedRef(c.surface), reasonRef, c.id);
                     } else {
                         problems.push('Inhalt war schon entfernt');
                     }
@@ -241,20 +237,45 @@ export class SafeguardCasesService {
             }
         }
 
+        let strikeId: string | null = null;
         try {
             if (dto.action === 'warning') {
-                await this.moderation.createStrike(adminId, { user_id: c.subject_user_id, report_id: c.report_id, type: StrikeType.WARNING, reason });
-                await this.notifications.notifyWarning(c.subject_user_id, reason);
+                const strike = await this.moderation.createStrike(adminId, { user_id: c.subject_user_id, report_id: c.report_id, type: StrikeType.WARNING, reason });
+                strikeId = strike?.id ?? null;
+                await this.notifications.notifyWarning(c.subject_user_id, reasonRef, c.id);
             } else if (dto.action === 'suspend' || dto.action === 'ban') {
                 await this.admin.banUser(adminId, adminRole, c.subject_user_id, {
                     duration: dto.action === 'ban' ? 'permanent' : dto.duration!,
                     reason,
                     ...(c.report_id ? { report_id: c.report_id } : {}),
-                });
+                }, reasonRef);
+                // banUser gibt den Strike nicht zurueck: der juengste dieses Admins fuer die Person
+                const [s] = await this.dataSource.query(
+                    `SELECT id FROM strikes WHERE user_id = $1 AND issued_by = $2 AND type <> 'warning' ORDER BY created_at DESC LIMIT 1`,
+                    [c.subject_user_id, adminId],
+                );
+                strikeId = s?.id ?? null;
             }
         } catch (err) {
             this.logger.error(`Fall ${c.id}: Massnahme ${dto.action} fehlgeschlagen`, err as Error);
             problems.push(`Maßnahme fehlgeschlagen: ${(err as Error).message}`);
+        }
+
+        // Einschraenkung = Massnahme oder entfernter Inhalt: Begruendung abrufbar, Widerspruch 6 Monate (DSA Art. 17, 20)
+        const restricted = dto.action !== 'none' || removed;
+        await this.dataSource.query(
+            `UPDATE safeguard_cases SET strike_id = $2, appeal_until = CASE WHEN $3 THEN now() + interval '${APPEAL_MONTHS} months' END WHERE id = $1`,
+            [c.id, strikeId, restricted],
+        );
+
+        // Meldende Person erfaehrt das Ergebnis ihrer Meldung (DSA Art. 16 Abs. 5), ohne Details zur anderen Person
+        if (c.report_id) {
+            try {
+                const [rep] = await this.dataSource.query('SELECT reporter_id FROM reports WHERE id = $1', [c.report_id]);
+                if (rep?.reporter_id) await this.notifications.notifyReportReviewed(rep.reporter_id, restricted);
+            } catch (err) {
+                this.logger.error(`Fall ${c.id}: Meldende Person nicht benachrichtigt`, err as Error);
+            }
         }
 
         await this.audit(adminId, 'safeguard.case.decide', c.subject_user_id, {
@@ -330,14 +351,26 @@ export class SafeguardCasesService {
     @Cron('30 3 * * *')
     async purge(): Promise<void> {
         await this.cronLock.runOnce('safeguard:purge', 60 * 60_000, async () => {
+            // Ausschnitt nach der Frist weg, ausser ein Widerspruch laeuft noch (dann braucht ihn die Pruefung)
             const rows = updatedRows(await this.dataSource.query(
-                `UPDATE safeguard_cases SET snippet = NULL WHERE purge_at < now() AND snippet IS NOT NULL RETURNING id`,
+                `UPDATE safeguard_cases c SET snippet = NULL
+                  WHERE c.purge_at < now() AND c.snippet IS NOT NULL
+                    AND NOT EXISTS (SELECT 1 FROM safeguard_appeals a WHERE a.case_id = c.id AND a.status = 'open')
+              RETURNING c.id`,
             ));
             if (rows.length) this.logger.log(`${rows.length} Ausschnitt(e) nach Ablauf der Frist geloescht`);
+            // Entfernter Profiltext: nur fuer die Wiederherstellung, bis die Widerspruchsfrist vorbei ist
+            await this.dataSource.query(
+                `UPDATE safeguard_cases c SET removed_value = NULL
+                  WHERE c.removed_value IS NOT NULL AND (c.appeal_until IS NULL OR c.appeal_until < now())
+                    AND NOT EXISTS (SELECT 1 FROM safeguard_appeals a WHERE a.case_id = c.id AND a.status = 'open')`,
+            );
+            // Widerspruchstexte nach der Frist (die Entscheidung selbst bleibt fuer die Nachweispflicht)
+            await this.dataSource.query(`UPDATE safeguard_appeals SET text = NULL WHERE purge_at < now() AND text IS NOT NULL`);
         });
     }
 
-    private async audit(actorId: string, action: string, targetUserId: string | null, details: Record<string, unknown>): Promise<void> {
+    async audit(actorId: string, action: string, targetUserId: string | null, details: Record<string, unknown>): Promise<void> {
         try {
             await this.dataSource.query(
                 'INSERT INTO admin_audit_log (actor_id, action, target_user_id, details) VALUES ($1, $2, $3, $4)',
@@ -350,7 +383,7 @@ export class SafeguardCasesService {
 }
 
 // TypeORM (postgres) liefert bei UPDATE/DELETE ... RETURNING [rows, affectedCount] statt nur rows
-function updatedRows<T = any>(result: unknown): T[] {
+export function updatedRows<T = any>(result: unknown): T[] {
     if (Array.isArray(result) && result.length === 2 && Array.isArray(result[0]) && typeof result[1] === 'number') return result[0] as T[];
     return (result as T[]) ?? [];
 }

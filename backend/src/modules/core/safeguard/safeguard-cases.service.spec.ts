@@ -19,14 +19,16 @@ describe('SafeguardCasesService', () => {
             if (sql.startsWith('SELECT status FROM safeguard_cases')) return opts.status ? [{ status: opts.status }] : [];
             if (sql.includes('JOIN users u ON u.id = c.subject_user_id')) return [opts.subject ?? { id: 'u1', role: 'user', is_banned: false }];
             if (sql.includes('SELECT message_id FROM reports')) return [{ message_id: 'm1' }];
+            if (sql.includes('SELECT reporter_id FROM reports')) return [{ reporter_id: 'rep1' }];
+            if (sql.includes('SELECT id FROM strikes')) return [{ id: 'strike-ban' }];
             if (sql.includes('FROM strikes s')) return [opts.history ?? { warnings: 0, suspensions: 0, bans: 0, banned: false }];
             return [];
         });
-        const moderation = { createStrike: jest.fn() };
+        const moderation = { createStrike: jest.fn().mockResolvedValue({ id: 'strike-w' }) };
         const admin = { banUser: jest.fn() };
-        const notifications = { notifyWarning: jest.fn(), notifyContentRemoved: jest.fn() };
+        const notifications = { notifyWarning: jest.fn(), notifyContentRemoved: jest.fn(), notifyReportReviewed: jest.fn() };
         const broker = new ModuleBroker();
-        const remover = jest.fn().mockResolvedValue(true);
+        const remover = jest.fn().mockResolvedValue({ removed: true });
         broker.provideContentRemoval('chat', remover);
         const service = new SafeguardCasesService({ query } as any, moderation as any, { runOnce: jest.fn() } as any, admin as any, notifications as any, broker);
         jest.spyOn(loader, 'loadTenantConfig').mockReturnValue({ safeguard: { retentionDays: 30 } } as any);
@@ -35,7 +37,7 @@ describe('SafeguardCasesService', () => {
     }
 
     it('Urteil: Fall schliessen mit Frist, Lernbeispiel aus dem Kontext, Audit', async () => {
-        const { service, moderation, admin, sql } = make();
+        const { service, moderation, admin, sql, notifications } = make();
         const r = await service.decide('admin1', 'c1', { score: 5, category: 'grooming', action: 'none', flagsTooBroad: [] });
         expect(r).toEqual({ id: 'c1', status: 'decided', removed: false, problems: [] });
 
@@ -47,6 +49,9 @@ describe('SafeguardCasesService', () => {
         expect(sql('admin_audit_log')).toBeDefined();
         expect(moderation.createStrike).not.toHaveBeenCalled();
         expect(admin.banUser).not.toHaveBeenCalled();
+        // keine Einschraenkung: keine Widerspruchsfrist; Meldende Person: kein Verstoss festgestellt
+        expect(sql('SET strike_id')![1]).toEqual(['c1', null, false]);
+        expect(notifications.notifyReportReviewed).toHaveBeenCalledWith('rep1', false);
     });
 
     it('Verwarnung: Strike "warning" mit Grund, auch ohne Meldung, und Benachrichtigung', async () => {
@@ -55,7 +60,11 @@ describe('SafeguardCasesService', () => {
         expect(withReport.moderation.createStrike).toHaveBeenCalledWith('a', {
             user_id: 'u1', report_id: 'r1', type: 'warning', reason: 'Verstoß gegen die Community-Regeln: Hass oder Abwertung von Gruppen',
         });
-        expect(withReport.notifications.notifyWarning).toHaveBeenCalledWith('u1', expect.stringContaining('Hass'));
+        // In der App uebersetzt: Verweis statt deutschem Text; Fall-id fuer den Link zur Begruendung
+        expect(withReport.notifications.notifyWarning).toHaveBeenCalledWith('u1', 'i18n:safeguardReasons.hass', 'c1');
+        // Strike gemerkt (Widerspruch kann ihn loeschen), Frist 6 Monate, Meldende Person informiert
+        expect(withReport.sql('SET strike_id')![1]).toEqual(['c1', 'strike-w', true]);
+        expect(withReport.notifications.notifyReportReviewed).toHaveBeenCalledWith('rep1', true);
 
         const publicCase = make({ claimed: { ...decided, source: 'public', surface: 'profile.bio', report_id: null } });
         await publicCase.service.decide('a', 'c1', { score: 3, action: 'warning' });
@@ -65,14 +74,16 @@ describe('SafeguardCasesService', () => {
     it('Sperre und Bann laufen ueber die Nutzerverwaltung (Benachrichtigung, Mail, Audit dort)', async () => {
         const s = make();
         await s.service.decide('a', 'c1', { score: 4, category: 'drohung', action: 'suspend', duration: '7d' }, 'admin');
+        // Sperrgrund und Mail auf Deutsch (verbindlich), Benachrichtigung uebersetzbar
         expect(s.admin.banUser).toHaveBeenCalledWith('a', 'admin', 'u1', {
             duration: '7d', reason: 'Verstoß gegen die Community-Regeln: Drohung oder Einschüchterung', report_id: 'r1',
-        });
+        }, 'i18n:safeguardReasons.drohung');
+        expect(s.sql('SET strike_id')![1]).toEqual(['c1', 'strike-ban', true]);
         expect(s.sql("SET status = 'decided'")![1][8]).toBe('7d');
 
         const b = make({ claimed: { ...decided, report_id: null } });
         await b.service.decide('a', 'c1', { score: 5, category: 'grooming', action: 'ban' }, 'owner');
-        expect(b.admin.banUser).toHaveBeenCalledWith('a', 'owner', 'u1', expect.objectContaining({ duration: 'permanent' }));
+        expect(b.admin.banUser).toHaveBeenCalledWith('a', 'owner', 'u1', expect.objectContaining({ duration: 'permanent' }), 'i18n:safeguardReasons.grooming');
         expect(b.admin.banUser.mock.calls[0][3]).not.toHaveProperty('report_id');
     });
 
@@ -101,7 +112,7 @@ describe('SafeguardCasesService', () => {
         expect(s.remover).toHaveBeenCalledWith('m1');
         expect(r.removed).toBe(true);
         expect(s.sql('SET content_removed = true')).toBeDefined();
-        expect(s.notifications.notifyContentRemoved).toHaveBeenCalledWith('u1', 'eine Nachricht', expect.any(String));
+        expect(s.notifications.notifyContentRemoved).toHaveBeenCalledWith('u1', 'i18n:safeguardReasons.what_chat', 'i18n:safeguardReasons.hass', 'c1');
 
         // Aushang, aber Modul board aus: Fall trotzdem entschieden, Hinweis fuer den Mod
         const board = make({ claimed: { ...decided, source: 'public', surface: 'board.post', ref_id: 'p1', report_id: null } });

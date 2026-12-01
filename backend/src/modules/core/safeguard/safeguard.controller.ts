@@ -9,6 +9,9 @@ import { SafeguardCasesService } from './safeguard-cases.service';
 import { SafeguardFlagsService } from './safeguard-flags.service';
 import { CATEGORY_CHOICES, SCORE_CHOICES } from './safeguard-rubric';
 import { DecideCaseDto } from './dto/decide-case.dto';
+import { CreateAppealDto, DecideAppealDto } from './dto/appeal.dto';
+import { SafeguardAppealsService } from './safeguard-appeals.service';
+import { JwtAllowBannedGuard } from '../../../common/guards/jwt-allow-banned.guard';
 
 // Mod-Queue (Admin und Owner; RolesGuard laesst den Owner bei 'admin' durch) und die
 // Schutzhinweis-Flags fuer den Browser.
@@ -18,7 +21,45 @@ export class SafeguardController {
     constructor(
         private readonly cases: SafeguardCasesService,
         private readonly flags: SafeguardFlagsService,
+        private readonly appeals: SafeguardAppealsService,
     ) { }
+
+    // ---- Betroffene Person (DSA Art. 17 Begruendung, Art. 20 Widerspruch) ----
+    // Auch fuer Gesperrte: mit normalem Token oder dem Widerspruchs-Schluessel aus dem Login.
+
+    @UseGuards(JwtAllowBannedGuard)
+    @Get('decisions')
+    myDecisions(@Req() req: any) {
+        return this.appeals.myDecisions(req.user.sub);
+    }
+
+    @UseGuards(JwtAllowBannedGuard)
+    @Get('decisions/:id')
+    myDecision(@Req() req: any, @Param('id', ParseUUIDPipe) id: string) {
+        return this.appeals.myDecision(req.user.sub, id);
+    }
+
+    @UseGuards(JwtAllowBannedGuard)
+    @Post('decisions/:id/appeal')
+    appeal(@Req() req: any, @Param('id', ParseUUIDPipe) id: string, @Body() dto: CreateAppealDto) {
+        return this.appeals.appeal(req.user.sub, id, dto.text);
+    }
+
+    // ---- Widersprueche pruefen (Admin/Owner) ----
+
+    @UseGuards(JwtGuard, RolesGuard)
+    @Roles('admin')
+    @Get('appeals')
+    listAppeals(@Req() req: any, @Query('status') status?: string) {
+        return this.appeals.list(req.user.sub, status === 'decided' ? 'decided' : 'open');
+    }
+
+    @UseGuards(JwtGuard, RolesGuard)
+    @Roles('admin')
+    @Post('appeals/:id/decision')
+    decideAppeal(@Req() req: any, @Param('id', ParseUUIDPipe) id: string, @Body() dto: DecideAppealDto) {
+        return this.appeals.decide(req.user.sub, req.user.role, id, dto);
+    }
 
     // Teil E: Muster fuer den Schutzhinweis, nur wenn nudge an ist. Muster bekommen nur
     // Minderjaehrige und als schutzbeduerftig Markierte; alle anderen eine leere Liste.

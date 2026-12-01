@@ -336,7 +336,8 @@ export class AdminService {
         return { data: rows, total: parseInt(total, 10), page, limit };
     }
 
-    async banUser(adminId: string, requesterRole: string, userId: string, dto: BanUserDto): Promise<{ success: true; ban_expires_at: Date | null; type: 'temp' | 'permanent' }> {
+    // notifyReason: Grund fuer die Benachrichtigung, falls anders als dto.reason (z. B. uebersetzbarer Verweis "i18n:...")
+    async banUser(adminId: string, requesterRole: string, userId: string, dto: BanUserDto, notifyReason?: string): Promise<{ success: true; ban_expires_at: Date | null; type: 'temp' | 'permanent' }> {
         const user = await this.userRepo.findOne({ where: { id: userId } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
         if (userId === adminId) throw new BadRequestException('Du kannst deinen eigenen Account nicht sperren.');
@@ -364,9 +365,9 @@ export class AdminService {
         await this.strikeRepo.save(strike);
 
         if (ban_expires_at) {
-            await this.notificationsService.notifyBanTemp(userId, dto.reason, ban_expires_at);
+            await this.notificationsService.notifyBanTemp(userId, notifyReason ?? dto.reason, ban_expires_at);
         } else {
-            await this.notificationsService.notifyBanPermanent(userId, dto.reason);
+            await this.notificationsService.notifyBanPermanent(userId, notifyReason ?? dto.reason);
         }
 
         const email = decryptEmail(user.email as Buffer | null);

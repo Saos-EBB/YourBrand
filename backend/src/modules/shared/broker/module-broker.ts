@@ -58,8 +58,12 @@ export interface MessageContext {
 export type MessageContextProvider = (messageId: string, around: number) => Promise<MessageContext | null>;
 
 // Entfernt einen Inhalt nach einem Moderationsurteil (Nachricht, Profiltext, Aushang).
-// refId = die id, unter der der Inhalt gemeldet bzw. gespeichert wurde. true = entfernt.
-export type ContentRemover = (refId: string) => Promise<boolean>;
+// refId = die id, unter der der Inhalt gemeldet bzw. gespeichert wurde. previous = der
+// entfernte Text, falls er sonst verloren waere (Profiltexte), fuer die Wiederherstellung
+// nach einem erfolgreichen Widerspruch. Weiche Loeschungen (Chat, Aushang) brauchen ihn nicht.
+export interface RemovalResult { removed: boolean; previous?: string | null }
+export type ContentRemover = (refId: string) => Promise<RemovalResult>;
+export type ContentRestorer = (refId: string, previous: string | null) => Promise<boolean>;
 
 export class ModuleUnavailableError extends Error {
     constructor(readonly capability: string) {
@@ -74,6 +78,7 @@ export class ModuleBroker {
     private readonly paymentEventHandlers = new Map<string, PaymentEventHandler>();
     private messageContextProvider: MessageContextProvider | null = null;
     private readonly contentRemovers = new Map<string, ContentRemover>();
+    private readonly contentRestorers = new Map<string, ContentRestorer>();
 
     providePayments(gateway: PaymentGateway): void {
         if (this.paymentGateway) throw new Error('payments ist schon angemeldet');
@@ -126,18 +131,26 @@ export class ModuleBroker {
     }
 
     // surface wie in safeguard: 'chat', 'profile.bio', 'board.post' …
-    provideContentRemoval(surface: string, remover: ContentRemover): void {
+    provideContentRemoval(surface: string, remover: ContentRemover, restorer?: ContentRestorer): void {
         if (this.contentRemovers.has(surface)) throw new Error(`Entfernen fuer "${surface}" ist schon angemeldet`);
         this.contentRemovers.set(surface, remover);
+        if (restorer) this.contentRestorers.set(surface, restorer);
     }
 
     canRemoveContent(surface: string): boolean {
         return this.contentRemovers.has(surface);
     }
 
-    async removeContent(surface: string, refId: string): Promise<boolean> {
+    async removeContent(surface: string, refId: string): Promise<RemovalResult> {
         const remover = this.contentRemovers.get(surface);
         if (!remover) throw new ModuleUnavailableError(`removeContent:${surface}`);
         return remover(refId);
+    }
+
+    // false: nicht (mehr) moeglich, z. B. Nachricht schon endgueltig geloescht oder Nickname vergeben
+    async restoreContent(surface: string, refId: string, previous: string | null): Promise<boolean> {
+        const restorer = this.contentRestorers.get(surface);
+        if (!restorer) throw new ModuleUnavailableError(`restoreContent:${surface}`);
+        return restorer(refId, previous);
     }
 }

@@ -36,6 +36,13 @@ CREATE TABLE IF NOT EXISTS public.safeguard_cases (
     mod_action text CHECK (mod_action IN ('none', 'warning', 'suspend', 'ban')),
     mod_duration text CHECK (mod_duration IN ('24h', '7d', '30d')),
     content_removed boolean NOT NULL DEFAULT false,
+    -- Entfernter Profiltext (sonst verloren), fuer die Wiederherstellung nach Widerspruch;
+    -- wird mit dem Ausschnitt geloescht
+    removed_value text,
+    -- Strike dieser Entscheidung (Verwarnung/Sperre), wird bei aufgehobener Entscheidung geloescht
+    strike_id uuid REFERENCES public.strikes(id) ON DELETE SET NULL,
+    -- Widerspruch moeglich bis (DSA Art. 20: mindestens 6 Monate)
+    appeal_until timestamptz,
     mod_note text,
     mod_id uuid,
     -- Flag-ids, die der Mod als zu breit markiert hat
@@ -69,3 +76,23 @@ CREATE TABLE IF NOT EXISTS public.safeguard_labels (
 );
 
 CREATE INDEX IF NOT EXISTS idx_safeguard_labels_created ON public.safeguard_labels (created_at);
+
+-- Widersprueche gegen Entscheidungen (DSA Art. 20). Einer pro Fall. Entscheidet ein Mensch,
+-- nicht derjenige, der den Fall entschieden hat (ausser Owner). text wird nach der Frist geloescht.
+CREATE TABLE IF NOT EXISTS public.safeguard_appeals (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    case_id uuid NOT NULL REFERENCES public.safeguard_cases(id) ON DELETE CASCADE,
+    user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+    text text CHECK (text IS NULL OR char_length(text) BETWEEN 1 AND 2000),
+    status text NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'upheld', 'reversed')),
+    decided_by uuid REFERENCES public.users(id) ON DELETE SET NULL,
+    decision_note text,
+    restored boolean,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    decided_at timestamptz,
+    purge_at timestamptz,
+    CONSTRAINT uq_safeguard_appeals_case UNIQUE (case_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_safeguard_appeals_open ON public.safeguard_appeals (created_at) WHERE status = 'open';
+CREATE INDEX IF NOT EXISTS idx_safeguard_appeals_user ON public.safeguard_appeals (user_id);
