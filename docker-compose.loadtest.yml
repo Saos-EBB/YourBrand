@@ -107,6 +107,9 @@ services:
     networks:
       - XXX_load_network
 
+  # Baut dist/ (nest start --watch) und seedet beim Start, bedient aber KEINE Requests mehr: der dev-Modus kostete
+  # unter Last ~20 % mehr CPU und doppelte p95 (Lasttest 28.10.2026). nginx verteilt nur auf die prod-Replikas.
+  # Niedrige CPU-Prioritaet, damit der Watch-Compiler den Replikas unter Last nichts wegnimmt.
   XXX_backend_load:
     build:
       context: ./backend
@@ -114,6 +117,7 @@ services:
     image: xxx_backend_load:local
     container_name: XXX_backend_load
     restart: unless-stopped
+    cpu_shares: 128
     environment: &backend_load_env
       DB_HOST:     XXX_db_load
       DB_PORT:     5432
@@ -197,7 +201,8 @@ services:
     restart: unless-stopped
     command: ["node", "dist/main"]
     deploy:
-      replicas: ${BACKEND_REPLICAS:-3}
+      # 5 prod-Instanzen fuer schnelle Routen und Sockets (vorher 1 dev + 3..5 prod)
+      replicas: ${BACKEND_REPLICAS:-5}
     environment:
       <<: *backend_load_env
       SEED_USERS: 0
@@ -303,14 +308,15 @@ services:
     networks:
       - XXX_load_network
 
+  # prod-Ziel wie die Replikas (vorher ts-node im dev-Image); dist/ baut XXX_backend_load, daher dessen healthy abwarten
   XXX_worker_load:
     build:
       context: ./backend
-      target: dev
-    image: xxx_worker_load:local
+      target: prod
+    image: xxx_backend_load:prod
     container_name: XXX_worker_load
     restart: unless-stopped
-    command: npm run start:worker:dev
+    command: ["node", "dist/worker"]
     environment:
       DB_HOST:     XXX_db_load
       DB_PORT:     5432
@@ -329,12 +335,8 @@ services:
       TENANT:      ${TENANT:-default}
       TENANT_DIR:  /tenants
     depends_on:
-      XXX_db_load:
+      XXX_backend_load:
         condition: service_healthy
-      XXX_redis_load:
-        condition: service_healthy
-      minio-load-init:
-        condition: service_completed_successfully
     volumes:
       - ./backend:/app
       - /app/node_modules
