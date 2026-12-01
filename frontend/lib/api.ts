@@ -1,4 +1,5 @@
 import { useAuthStore } from './store/authStore'
+import { reportBackendTrouble } from './backendTrouble'
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000/api/v1'
 
@@ -50,6 +51,18 @@ function buildHeaders(token: string | null, init?: HeadersInit, rawBody?: boolea
   return headers
 }
 
+// fetch, das Netzwerkfehler und Gateway-Fehler an useBackendHealth meldet (statt Dauer-Poll auf /health)
+async function fetchReporting(url: string, init: RequestInit): Promise<Response> {
+  try {
+    const res = await fetch(url, init)
+    if (res.status === 502 || res.status === 503 || res.status === 504) reportBackendTrouble()
+    return res
+  } catch (err) {
+    if (!(err instanceof DOMException && err.name === 'AbortError')) reportBackendTrouble()
+    throw err
+  }
+}
+
 // Gemeinsamer Weg fuer JSON und Dateien: Token, einmal Refresh bei 401, Fehlertext aus dem Body
 async function request(path: string, options: FetchApiOptions = {}): Promise<Response> {
   const { rawBody, ...fetchOptions } = options
@@ -57,7 +70,7 @@ async function request(path: string, options: FetchApiOptions = {}): Promise<Res
   const skipContentType = rawBody || fetchOptions.body instanceof FormData
   const headers = buildHeaders(accessToken, fetchOptions.headers, skipContentType)
 
-  let res = await fetch(`${BASE_URL}${path}`, {
+  let res = await fetchReporting(`${BASE_URL}${path}`, {
     ...fetchOptions,
     credentials: 'include',
     headers,
@@ -71,7 +84,7 @@ async function request(path: string, options: FetchApiOptions = {}): Promise<Res
     }
     const newToken = useAuthStore.getState().accessToken
     const retryHeaders = buildHeaders(newToken, fetchOptions.headers, skipContentType)
-    res = await fetch(`${BASE_URL}${path}`, {
+    res = await fetchReporting(`${BASE_URL}${path}`, {
       ...fetchOptions,
       credentials: 'include',
       headers: retryHeaders,
