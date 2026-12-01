@@ -5,7 +5,7 @@ import {
     ArrayMinSize, IsArray, IsBoolean, IsEmail, IsIn, IsInt, IsNumber, IsObject, IsOptional,
     IsString, Length, Matches, Max, Min, ValidateNested,
 } from 'class-validator';
-import { LAYOUT_FONTS, LAYOUT_NAVS, LAYOUT_RADII, SAFEGUARD_EVALUATORS, TENANT_LOCALES, TENANT_TIERS } from './tenant.types';
+import { EEA_COUNTRIES, LAYOUT_FONTS, LAYOUT_NAVS, LAYOUT_RADII, SAFEGUARD_EVALUATORS, TENANT_LOCALES, TENANT_TIERS } from './tenant.types';
 import type { LayoutFont, LayoutNav, LayoutRadius, SafeguardEvaluator, TenantLocale, TenantTier } from './tenant.types';
 
 // Rohform von tenants/<slug>/tenant.json. Wird mit whitelist +
@@ -93,6 +93,8 @@ class SafeguardSchema {
     @IsOptional() @IsBoolean() nudge?: boolean;
     @IsOptional() @IsIn(SAFEGUARD_EVALUATORS) evaluator?: SafeguardEvaluator;
     @IsOptional() @IsInt() @Min(1) @Max(3650) retentionDays?: number;
+    @IsOptional() @IsBoolean() transparencyDb?: boolean;
+    @IsOptional() @IsArray() @ArrayMinSize(1) @IsIn(EEA_COUNTRIES, { each: true }) territorialScope?: string[];
 }
 
 class LegalSchema {

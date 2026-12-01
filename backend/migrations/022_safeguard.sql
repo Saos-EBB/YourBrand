@@ -109,3 +109,22 @@ CREATE TABLE IF NOT EXISTS public.safeguard_appeals (
 
 CREATE INDEX IF NOT EXISTS idx_safeguard_appeals_open ON public.safeguard_appeals (created_at) WHERE status = 'open';
 CREATE INDEX IF NOT EXISTS idx_safeguard_appeals_user ON public.safeguard_appeals (user_id);
+
+-- Meldungen an die DSA-Transparenzdatenbank (Art. 24 Abs. 5), nur wenn safeguard.transparencyDb an ist.
+-- payload enthaelt keine personenbezogenen Daten; puid ist "case-<id>" bzw. "strike-<id>".
+-- failed = von der Datenbank abgelehnt (Validierung), wird nicht wiederholt; pending mit Backoff.
+CREATE TABLE IF NOT EXISTS public.dsa_statements (
+    puid text PRIMARY KEY CHECK (puid ~ '^[A-Za-z0-9_-]+$' AND char_length(puid) <= 500),
+    kind text NOT NULL CHECK (kind IN ('case', 'strike')),
+    ref_id uuid NOT NULL,
+    payload jsonb NOT NULL,
+    status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'sent', 'failed')),
+    attempts integer NOT NULL DEFAULT 0,
+    next_attempt_at timestamptz NOT NULL DEFAULT now(),
+    last_error text,
+    sor_uuid text,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    sent_at timestamptz
+);
+
+CREATE INDEX IF NOT EXISTS idx_dsa_statements_pending ON public.dsa_statements (next_attempt_at) WHERE status = 'pending';

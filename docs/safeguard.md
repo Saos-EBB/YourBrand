@@ -296,6 +296,38 @@ Die Login-Seite speichert das Token in `sessionStorage` und verlinkt auf `/entsc
 - Sperrgrund in der Nutzerverwaltung, Sperr-Mail und Antworten des Teams bleiben deutsch.
 - Die Rechtsseiten (AGB, Datenschutz, Impressum) gibt es nur auf Deutsch, deshalb brauchen sie keinen Hinweis.
 
+## DSA-Transparenzdatenbank (Art. 24 Abs. 5)
+
+Online-Plattformen melden ihre Begründungen an die Datenbank der EU-Kommission. Kleinst- und Kleinunternehmen sind nach Art. 19 DSA davon ausgenommen. Deshalb ist die Meldung standardmäßig aus.
+
+**Einschalten:**
+1. Plattform bei der Kommission registrieren. Der Digital Services Coordinator (in Deutschland die Bundesnetzagentur) gibt zuerst Zugang zur Sandbox, später zur Produktion.
+2. In `tenants/<slug>/tenant.json` setzen: `"safeguard": { "transparencyDb": true, "territorialScope": ["DE", "AT"] }`.
+3. In `.env` den `DSA_TRANSPARENCY_TOKEN` eintragen, für die Sandbox zusätzlich `DSA_TRANSPARENCY_URL`.
+
+**Was gemeldet wird.** Alle 10 Minuten sammelt ein Job die neuen Entscheidungen der letzten 30 Tage:
+- Fälle der Schutz-Moderation mit Sperre oder entferntem Inhalt.
+- Sperren aus Nutzerverwaltung, Meldungs-Queue und automatischer Sperre.
+- Verwarnungen schränken nichts ein und werden nicht gemeldet.
+- Strikes erst nach 10 Minuten: Gehört der Strike zu einem Fall der Schutz-Moderation, meldet der Fall, nicht der Strike.
+
+**Keine Personendaten.** Die Meldung enthält:
+- Maßnahme mit Enddatum
+- Kategorie (z. B. Hass → `ILLEGAL_OR_HARMFUL_SPEECH` mit `KEYWORD_HATE_SPEECH`)
+- Grundlage: Nutzungsbedingungen, mit Link auf `/agb`
+- Daten von Inhalt und Entscheidung
+- Herkunft (Meldung nach Art. 16 oder freiwillig)
+- Automatisierung
+
+Sie enthält nicht: Namen, Nutzer-IDs, Inhalte oder den Freitext des Teams, denn der kann Namen enthalten. Kennung (`puid`) ist `case-<id>` bzw. `strike-<id>`.
+
+**Fehler.**
+- 401, 5xx oder Netzwerk: neuer Versuch mit wachsendem Abstand, höchstens 10-mal.
+- Inhaltlich abgelehnt (422): kein neuer Versuch. Der Owner sieht die Meldung unter Admin › Schutz › Treffsicherheit und kann sie nach einer Korrektur neu senden. Sie wird dann neu aufgebaut.
+- Schon vorhanden (doppelte `puid`): gilt als gesendet.
+
+Eine aufgehobene Entscheidung wird in der Datenbank nicht zurückgenommen. Die API bietet dafür nichts an.
+
 ## Datenschutz: Bausteine für DSFA und Datenschutzerklärung
 
 **Rechtsgrundlage.** Schutz Minderjähriger und Durchsetzung der Nutzungsbedingungen, Art. 6 (1) f
@@ -323,7 +355,6 @@ auf dem Server. Die Abwägung macht der Mandant als Verantwortlicher.
 
 - Ohne Modul `safeguard` gibt es keine Begründungsseite und keinen Widerspruch im System, auch nicht für Sperren aus der Nutzerverwaltung.
 - Abgelehnte Medien (Admin › Medien) sind auch eine Moderationsentscheidung, haben aber noch keine Begründung und keinen Widerspruch.
-- Meldung an die DSA-Transparenzdatenbank (Art. 24 (5)). Die gilt nur für Online-Plattformen ab einer bestimmten Größe; Kleinst- und Kleinunternehmen sind ausgenommen.
 - Alarm bei Score 5 an den Bereitschaftsdienst: Admin-Benachrichtigungen erreichen die Rolle `admin` bisher nicht.
 - Automatisches Schließen von Fällen mit Score 0–1. Bisher entscheidet jeder Fall ein Mensch.
 - Stichproben aus nicht gemeldeten Chats. Bewusst weggelassen, weil das gegen „nicht anlasslos lesen“ ginge.

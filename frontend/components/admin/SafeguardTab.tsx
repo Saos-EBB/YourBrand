@@ -473,7 +473,64 @@ function StatsView({ stats, isOwner, showToast }: { stats: Stats; isOwner: boole
           Lernbeispiele exportieren (JSONL)
         </button>
       )}
+
+      {isOwner && <TransparencyView showToast={showToast} />}
     </div>
+  )
+}
+
+interface TransparencyStatus {
+  enabled: boolean
+  configured: boolean
+  pending: number
+  sent: number
+  failed: { puid: string; error: string | null; createdAt: string }[]
+}
+
+// Meldungen an die DSA-Transparenzdatenbank (Art. 24 Abs. 5), nur fuer den Owner
+function TransparencyView({ showToast }: { showToast: Props['showToast'] }) {
+  const [st, setSt] = useState<TransparencyStatus | null>(null)
+  const [reloadKey, setReloadKey] = useState(0)
+
+  useEffect(() => {
+    let alive = true
+    fetchApi<TransparencyStatus>('/safeguard/transparency').then((d) => { if (alive) setSt(d) }).catch(() => {})
+    return () => { alive = false }
+  }, [reloadKey])
+
+  async function retry(puid: string) {
+    try {
+      await fetchApi(`/safeguard/transparency/${encodeURIComponent(puid)}/retry`, { method: 'POST' })
+      showToast('Wird beim nächsten Lauf neu aufgebaut und gesendet')
+      setReloadKey((k) => k + 1)
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Fehlgeschlagen', false)
+    }
+  }
+
+  if (!st) return null
+  return (
+    <section className="space-y-2 rounded-2xl border border-outline-variant bg-surface-container-low p-4" aria-labelledby="dsa-tdb-heading">
+      <h3 id="dsa-tdb-heading" className="text-sm font-semibold text-on-surface">DSA-Transparenzdatenbank</h3>
+      {!st.enabled ? (
+        <p className="text-sm text-on-surface-variant">Aus. Einschalten mit <code>safeguard.transparencyDb</code> in der tenant.json, Token in <code>DSA_TRANSPARENCY_TOKEN</code>.</p>
+      ) : !st.configured ? (
+        <p className="text-sm text-error">An, aber <code>DSA_TRANSPARENCY_TOKEN</code> fehlt. Es wird nichts gesendet.</p>
+      ) : (
+        <p className="text-sm text-on-surface">Gesendet: {st.sent} · Wartend: {st.pending} · Abgelehnt: {st.failed.length}</p>
+      )}
+      {st.failed.length > 0 && (
+        <ul className="space-y-2">
+          {st.failed.map((f) => (
+            <li key={f.puid} className="flex flex-wrap items-start gap-2 text-xs">
+              <code className="text-on-surface">{f.puid}</code>
+              <span className="flex-1 break-all text-on-surface-variant">{f.error}</span>
+              <button onClick={() => retry(f.puid)} className="min-h-[44px] rounded-xl border border-outline-variant px-3 font-semibold text-on-surface">Neu senden</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }
 

@@ -11,6 +11,7 @@ import { CATEGORY_CHOICES, SCORE_CHOICES } from './safeguard-rubric';
 import { DecideCaseDto } from './dto/decide-case.dto';
 import { CreateAppealDto, DecideAppealDto } from './dto/appeal.dto';
 import { SafeguardAppealsService } from './safeguard-appeals.service';
+import { SafeguardTransparencyService } from './safeguard-transparency.service';
 import { JwtAllowBannedGuard } from '../../../common/guards/jwt-allow-banned.guard';
 
 // Mod-Queue (Admin und Owner; RolesGuard laesst den Owner bei 'admin' durch) und die
@@ -22,6 +23,7 @@ export class SafeguardController {
         private readonly cases: SafeguardCasesService,
         private readonly flags: SafeguardFlagsService,
         private readonly appeals: SafeguardAppealsService,
+        private readonly transparency: SafeguardTransparencyService,
     ) { }
 
     // ---- Betroffene Person (DSA Art. 17 Begruendung, Art. 20 Widerspruch) ----
@@ -90,6 +92,20 @@ export class SafeguardController {
     }
 
     // Massen-Export von Gespraechsausschnitten: nur der Owner
+    // DSA-Transparenzdatenbank: Stand der Meldungen, abgelehnte erneut versuchen (Owner)
+    @UseGuards(JwtGuard, OwnerGuard)
+    @Get('transparency')
+    transparencyStatus() {
+        return this.transparency.status();
+    }
+
+    @UseGuards(JwtGuard, OwnerGuard)
+    @Post('transparency/:puid/retry')
+    async transparencyRetry(@Param('puid') puid: string) {
+        if (!(await this.transparency.retry(puid))) throw new NotFoundException('Keine abgelehnte Meldung mit dieser Kennung');
+        return { ok: true };
+    }
+
     @UseGuards(JwtGuard, OwnerGuard)
     @Get('labels/export')
     @Header('Content-Type', 'application/x-ndjson; charset=utf-8')

@@ -1,3 +1,17 @@
+## 2026-12-02 — feat(safeguard): Meldung an die DSA-Transparenzdatenbank
+**Was:** Job alle 10 Minuten, standardmäßig aus.
+- Einschalten mit `safeguard.transparencyDb` und `DSA_TRANSPARENCY_TOKEN`.
+- Sammelt Sperren und Inhaltsentfernungen der letzten 30 Tage (Fälle und Strikes ohne Fall).
+- Baut daraus Begründungen ohne Personendaten (`dsa-statement.ts`) und sendet sie einzeln an `POST /api/v1/statement`.
+- Tabelle `dsa_statements` mit Status pending/sent/failed und Backoff.
+- Owner-Ansicht mit „Neu senden“.
+- Gegen die Wegwerf-DB geprüft: Sammeln, keine Doppelten, frische Strikes warten, Neuaufbau.
+
+**Nicht gebaut:**
+- Kein Batch-Endpunkt (Mengen sind klein).
+- Keine Rücknahme aufgehobener Entscheidungen in der Datenbank (API bietet das nicht).
+- Gegen die echte Sandbox nicht getestet: kein Token vorhanden.
+
 ## 2026-12-02 — feat(safeguard): Widerspruch auch gegen Sperren aus der Nutzerverwaltung
 **Was:** Strikes ohne Fall der Schutz-Moderation erscheinen auf `/entscheidungen` und sind anfechtbar. Das betrifft Strikes aus der Nutzerverwaltung, der Meldungs-Queue und der automatischen Sperre.
 - `safeguard_appeals` kann jetzt auf `strike_ref` zeigen und speichert eine Kopie der Entscheidung, damit sie nach dem Aufheben sichtbar bleibt.

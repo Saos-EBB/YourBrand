@@ -42,7 +42,7 @@ den Einstellungen „Klassische Farben“ wählen, dann gelten die Standardfarbe
 | `locale.default` / `locale.available` | ja | Sprachen aus `frontend/lib/i18n` |
 | `tier` | ja | `core`, `connect` oder `premium` — setzt die Modul-Defaults |
 | `modules` | nein | überschreibt einzelne Module: `chat`, `matching`, `payments`, `hidden`, `board`, `caretaker`, `orgs`, `shop`, `safeguard` |
-| `safeguard` | nein | Teile der Schutz-Moderation: `public`, `reports`, `nudge` (je `true`/`false`), `evaluator` (`jev`/`none`), `retentionDays` (Ausschnitte löschen nach … Tagen). Nur wirksam mit `modules.safeguard: true`, Details in `docs/safeguard.md` |
+| `safeguard` | nein | Teile der Schutz-Moderation: `public`, `reports`, `nudge` (je `true`/`false`), `evaluator` (`jev`/`none`), `retentionDays` (Ausschnitte löschen nach … Tagen), `transparencyDb` (Begründungen an die DSA-Transparenzdatenbank melden, Standard `false`, braucht `DSA_TRANSPARENCY_TOKEN`), `territorialScope` (Länder, in denen Maßnahmen gelten, z. B. `["DE", "AT"]`, Standard `["DE"]`). Nur wirksam mit `modules.safeguard: true`, Details in `docs/safeguard.md` |
 | `legal` | ja | Impressum-Angaben (`name`, `address`, `email`), für den Shop zusätzlich `vatId` (USt-IdNr., `DE` + 9 Ziffern) oder `taxNumber` |
 | `seed` | nein | Demo-Datensatz aus `tenants/<seed>/seed/` (siehe unten), wird nicht öffentlich ausgegeben |
 | `seedAgeDays` | nein | Demo: so viele Tage „läuft“ der Mandant schon (siehe unten), wird nicht öffentlich ausgegeben |

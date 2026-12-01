@@ -29,10 +29,10 @@ describe('parseTenantConfig', () => {
     });
 
     it('safeguard: Defaults ohne Block, einzelne Teile ueberschreibbar', () => {
-        expect(parseTenantConfig(valid(), 'kiez').safeguard).toEqual({ public: true, reports: true, nudge: false, evaluator: 'jev', retentionDays: 90 });
+        expect(parseTenantConfig(valid(), 'kiez').safeguard).toEqual({ public: true, reports: true, nudge: false, evaluator: 'jev', retentionDays: 90, transparencyDb: false, territorialScope: ['DE'] });
         const config = parseTenantConfig({ ...valid(), modules: { safeguard: true }, safeguard: { public: false, nudge: true, evaluator: 'none' } }, 'kiez');
         expect(config.modules.safeguard).toBe(true);
-        expect(config.safeguard).toEqual({ public: false, reports: true, nudge: true, evaluator: 'none', retentionDays: 90 });
+        expect(config.safeguard).toEqual({ public: false, reports: true, nudge: true, evaluator: 'none', retentionDays: 90, transparencyDb: false, territorialScope: ['DE'] });
     });
 
     it('safeguard: unbekannter Teil oder Evaluator bricht ab', () => {

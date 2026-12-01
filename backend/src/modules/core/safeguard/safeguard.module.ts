@@ -13,6 +13,7 @@ import { RolesGuard } from '../../../common/guards/roles.guard';
 import { OwnerGuard } from '../../../common/guards/owner.guard';
 import { JwtAllowBannedGuard } from '../../../common/guards/jwt-allow-banned.guard';
 import { SafeguardAppealsService } from './safeguard-appeals.service';
+import { SafeguardTransparencyService } from './safeguard-transparency.service';
 
 // Schutz-Moderation, pro Mandant an/aus (modules.safeguard, Teile in tenant.json
 // "safeguard"). Kennt keine anderen Feature-Module: Meldungen und oeffentliche Inhalte
@@ -27,6 +28,6 @@ import { SafeguardAppealsService } from './safeguard-appeals.service';
         NotificationsModule,
     ],
     controllers: [SafeguardController],
-    providers: [SafeguardFlagsService, SafeguardIntakeService, SafeguardCasesService, SafeguardAppealsService, JwtGuard, JwtAllowBannedGuard, RolesGuard, OwnerGuard],
+    providers: [SafeguardFlagsService, SafeguardIntakeService, SafeguardCasesService, SafeguardAppealsService, SafeguardTransparencyService, JwtGuard, JwtAllowBannedGuard, RolesGuard, OwnerGuard],
 })
 export class SafeguardModule { }

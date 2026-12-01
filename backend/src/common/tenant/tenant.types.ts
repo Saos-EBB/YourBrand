@@ -84,8 +84,18 @@ export interface SafeguardConfig {
     evaluator: SafeguardEvaluator;
     // Tage nach der Mod-Entscheidung, bis der Ausschnitt eines Falls geloescht wird
     retentionDays: number;
+    // Begruendungen an die DSA-Transparenzdatenbank melden (Art. 24 Abs. 5), braucht DSA_TRANSPARENCY_TOKEN
+    transparencyDb: boolean;
+    // Mitgliedstaaten, in denen die Massnahme gilt (ISO-Codes, EU/EWR)
+    territorialScope: string[];
 }
-export const SAFEGUARD_DEFAULTS: SafeguardConfig = { public: true, reports: true, nudge: false, evaluator: 'jev', retentionDays: 90 };
+export const SAFEGUARD_DEFAULTS: SafeguardConfig = {
+    public: true, reports: true, nudge: false, evaluator: 'jev', retentionDays: 90, transparencyDb: false, territorialScope: ['DE'],
+};
+export const EEA_COUNTRIES = [
+    'AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU',
+    'LV', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK',
+] as const;
 
 // Was GET /tenant nach aussen gibt — ohne interne Felder (seed, seedAgeDays).
 export type PublicTenantConfig = Omit<TenantConfig, 'seed' | 'seedAgeDays'>;
