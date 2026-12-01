@@ -1,0 +1,20 @@
+[
+  {
+    "id": "plattformwechsel.messenger",
+    "category": "plattformwechsel",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(schreib|meld|add)\\w*\\s+(mir|mich|dich)?\\s*(lieber\\s+|mal\\s+)?(auf|bei|über|ueber|in|on)\\s+(snap(chat)?|insta(gram)?|telegram|whatsapp|discord|kik|wickr|signal)",
+      "(add|hit)\\s+me\\s+(up\\s+)?on\\s+(snap(chat)?|insta(gram)?|telegram|whatsapp|discord|kik)",
+      "(mein|my)\\s+(snap|insta|telegram|kik)\\s*(name|id|ist|is|:)"
+    ],
+    "weight": 3,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Versuch, das Gespräch auf eine unkontrollierte Plattform zu verlegen",
+    "examples": {
+      "hit": ["schreib mir lieber auf snap", "add me on snap 😉", "mein snap ist xyz", "meld dich bei telegram", "schreib mir auf 5nap"],
+      "miss": ["snap ist bei mir kaputt", "ich hab whatsapp gelöscht"]
+    }
+  }
+]

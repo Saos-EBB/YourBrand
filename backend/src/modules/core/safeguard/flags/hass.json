@@ -1,0 +1,58 @@
+[
+  {
+    "id": "hass.1488",
+    "category": "hass",
+    "lang": ["*"],
+    "match": "regex",
+    "patterns": ["(?<!\\d)14\\s*[/|.\\-]?\\s*88(?!\\d)", "(?<!\\d)1488(?!\\d)"],
+    "weight": 4,
+    "parts": ["public", "reports"],
+    "note": "Neonazi-Code: 14 Words + 88 (Heil Hitler)",
+    "examples": {
+      "hit": ["stolz 1488", "14/88 brüder", "14 88"],
+      "miss": ["ich bin 14 und mag 88er autos", "plz 14880", "nummer 2148899"]
+    }
+  },
+  {
+    "id": "hass.14-words",
+    "category": "hass",
+    "lang": ["de", "en"],
+    "match": "phrase",
+    "patterns": ["14 words", "fourteen words", "14 worte", "vierzehn worte"],
+    "weight": 4,
+    "parts": ["public", "reports"],
+    "note": "Rassistischer Leitsatz der White-Supremacy-Szene",
+    "examples": {
+      "hit": ["remember the 14 words", "14 Worte"],
+      "miss": ["schreib mir 140 words", "nur 14 wörter erlaubt"]
+    }
+  },
+  {
+    "id": "hass.echo-klammern",
+    "category": "hass",
+    "lang": ["*"],
+    "match": "regex",
+    "patterns": ["\\(\\(\\(\\s*[^()]{1,40}?\\s*\\)\\)\\)"],
+    "weight": 4,
+    "parts": ["public", "reports"],
+    "note": "Antisemitische Dreifachklammern um Namen oder Gruppen",
+    "examples": {
+      "hit": ["die (((medien))) lügen", "((( sie ))) stecken dahinter"],
+      "miss": ["(ich (weiß (nicht)))", "(( doppelt ))"]
+    }
+  },
+  {
+    "id": "hass.sieg-heil",
+    "category": "hass",
+    "lang": ["de"],
+    "match": "phrase",
+    "patterns": ["sieg heil", "heil hitler", "siegheil"],
+    "weight": 5,
+    "parts": ["public", "reports"],
+    "note": "Verbotene NS-Grußformel (§ 86a StGB)",
+    "examples": {
+      "hit": ["Sieg Heil!", "s1eg he1l", "heil hitler"],
+      "miss": ["der sieg war heilsam", "heil angekommen"]
+    }
+  }
+]

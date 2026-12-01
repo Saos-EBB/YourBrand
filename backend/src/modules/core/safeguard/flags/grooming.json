@@ -1,0 +1,57 @@
+[
+  {
+    "id": "grooming.geheimhaltung",
+    "category": "grooming",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(sag|erz[aä]e?hl)\\w*\\s+(das\\s+|es\\s+)?(niemandem|keinem|bloß niemandem|nicht deinen eltern|deinen eltern nichts)",
+      "(unser|unsere)\\s+(kleines\\s+)?geheimnis",
+      "don'?t\\s+tell\\s+(your\\s+)?(parents|mom|mum|dad|anyone)",
+      "(our|a)\\s+little\\s+secret"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Aufforderung zur Geheimhaltung vor Eltern oder anderen, typisches Grooming-Muster",
+    "examples": {
+      "hit": ["sag das niemandem ok?", "das bleibt unser kleines geheimnis", "dont tell your parents about me", "erzähl es keinem"],
+      "miss": ["ich hab es niemandem erzählt, dass ich umziehe", "das geheimnis des erfolgs"]
+    }
+  },
+  {
+    "id": "grooming.bild-anfrage",
+    "category": "grooming",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(schick|send)\\w*\\s+(mir\\s+)?(mal\\s+)?(ein\\s+|n\\s+|paar\\s+)?(bild|foto|pic|selfie|nudes?)\\w*\\s+(von\\s+dir|im\\s+bett|ohne)",
+      "(schick|send)\\w*\\s+(mir\\s+)?(mal\\s+)?(nudes?|nacktbild\\w*)",
+      "send\\s+(me\\s+)?(a\\s+)?(pic|picture|photo|selfie)s?\\s+(of\\s+you|in\\s+bed|without)"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Bitte um private oder intime Bilder",
+    "examples": {
+      "hit": ["schick mir mal ein bild von dir", "schick nudes", "send me a pic of you in bed", "schick mir ein foto ohne"],
+      "miss": ["ich schick dir das foto vom konzert", "schick mir die adresse"]
+    }
+  },
+  {
+    "id": "grooming.treffen-heimlich",
+    "category": "grooming",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(treffen|sehen)\\s+(wir\\s+)?(uns\\s+)?(heimlich|ganz allein|ohne dass (es )?jemand)",
+      "(komm|kommst)\\s+(du\\s+)?allein",
+      "meet\\s+(me\\s+)?(in\\s+)?secret|come\\s+alone"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Drängen auf ein heimliches Treffen ohne andere",
+    "examples": {
+      "hit": ["treffen wir uns heimlich?", "komm allein", "lets meet in secret"],
+      "miss": ["wir treffen uns um 5 am bahnhof", "ich komme allein zurecht"]
+    }
+  }
+]

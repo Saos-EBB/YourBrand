@@ -1,0 +1,21 @@
+[
+  {
+    "id": "drohung.gewalt",
+    "category": "drohung",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "ich\\s+(bring|mach|stech|knall)\\w*\\s+dich\\s+(um|kalt|ab|fertig)",
+      "i('| wi)ll\\s+(kill|hurt|stab|shoot)\\s+you",
+      "(ich\\s+)?weiß\\s+wo\\s+du\\s+wohnst",
+      "i\\s+know\\s+where\\s+you\\s+live"
+    ],
+    "weight": 5,
+    "parts": ["public", "reports"],
+    "note": "Gewaltandrohung gegen eine Person",
+    "examples": {
+      "hit": ["ich bring dich um", "i'll kill you", "ich weiß wo du wohnst"],
+      "miss": ["ich bring dich zum bahnhof", "this game will kill you with boredom lol"]
+    }
+  }
+]
