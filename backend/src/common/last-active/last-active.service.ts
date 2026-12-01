@@ -8,6 +8,7 @@ import { CronLockService } from '../redis/cron-lock.service';
 
 const DIRTY_SET_KEY = 'last_active:dirty';
 const TS_KEY_PREFIX = 'last_active:ts:';
+const FLUSHING_KEY = 'last_active:flushing';
 // Pro User und Instanz hoechstens ein touch() je Intervall: flush() schreibt ohnehin nur einmal pro Minute in die DB,
 // haeufigere Redis-Schreibvorgaenge aendern das Ergebnis nicht (vorher 2 Redis-Befehle bei jedem Request).
 const TOUCH_INTERVAL_MS = 60_000;
@@ -27,27 +28,60 @@ export class LastActiveService {
         private readonly cronLock: CronLockService,
     ) { }
 
+    // Insertion-Order der Map = LRU: bei jedem Schreiben ans Ende, bei Ueberlauf faellt der aelteste raus
+    // (vorher clear(): ab 50k aktiven Usern schrieb danach fast jeder Request wieder nach Redis)
     private readonly lastTouch = new Map<string, number>();
 
-    async touch(userId: string): Promise<void> {
-        const now = Date.now();
+    private due(userId: string, now: number): boolean {
         const last = this.lastTouch.get(userId);
-        if (last !== undefined && now - last < TOUCH_INTERVAL_MS) return;
-        if (this.lastTouch.size >= TOUCH_MEMORY_MAX) this.lastTouch.clear();
+        if (last !== undefined && now - last < TOUCH_INTERVAL_MS) return false;
+        this.lastTouch.delete(userId);
+        if (this.lastTouch.size >= TOUCH_MEMORY_MAX) {
+            const oldest = this.lastTouch.keys().next().value;
+            if (oldest !== undefined) this.lastTouch.delete(oldest);
+        }
         this.lastTouch.set(userId, now);
-        await this.redis.set(`${TS_KEY_PREFIX}${userId}`, now.toString());
-        await this.redis.sadd(DIRTY_SET_KEY, userId);
+        return true;
+    }
+
+    async touch(userId: string): Promise<void> {
+        await this.touchMany([userId]);
+    }
+
+    // Mehrere User in einem Redis-Roundtrip; der Chat-Socket meldet so alle verbundenen User auf einmal
+    async touchMany(userIds: Iterable<string>): Promise<void> {
+        const now = Date.now();
+        const pipeline = this.redis.pipeline();
+        let count = 0;
+        for (const id of userIds) {
+            if (!this.due(id, now)) continue;
+            pipeline.set(`${TS_KEY_PREFIX}${id}`, now.toString());
+            pipeline.sadd(DIRTY_SET_KEY, id);
+            count++;
+        }
+        if (count > 0) await pipeline.exec();
     }
 
     @Cron(CronExpression.EVERY_MINUTE)
     async flush(): Promise<void> {
         await this.cronLock.runOnce('last-active:flush', 50_000, async () => {
-            const userIds = await this.redis.smembers(DIRTY_SET_KEY);
-            if (userIds.length === 0) return;
+            // Dirty-Set atomar wegbenennen: ein touch() waehrend des Flushs landet im neuen Set statt
+            // von einem spaeteren srem mitgeloescht zu werden (vorher ging so ein Zeitstempel verloren).
+            // Bleibt FLUSHING_KEY nach einem Absturz stehen, wird es beim naechsten Lauf zuerst geschrieben.
+            if (!(await this.redis.exists(FLUSHING_KEY))) {
+                try {
+                    await this.redis.rename(DIRTY_SET_KEY, FLUSHING_KEY);
+                } catch {
+                    return; // kein Dirty-Set: nichts zu tun
+                }
+            }
+            const userIds = await this.redis.smembers(FLUSHING_KEY);
+            if (userIds.length === 0) {
+                await this.redis.del(FLUSHING_KEY);
+                return;
+            }
 
-            const timestamps = await Promise.all(
-                userIds.map((id) => this.redis.get(`${TS_KEY_PREFIX}${id}`)),
-            );
+            const timestamps = await this.redis.mget(userIds.map((id) => `${TS_KEY_PREFIX}${id}`));
 
             const ids: string[] = [];
             const dates: Date[] = [];
@@ -58,7 +92,10 @@ export class LastActiveService {
                     dates.push(new Date(parseInt(ts, 10)));
                 }
             });
-            if (ids.length === 0) return;
+            if (ids.length === 0) {
+                await this.redis.del(FLUSHING_KEY);
+                return;
+            }
 
             await this.dataSource.query(
                 `UPDATE profiles p SET last_active_at = v.ts
@@ -67,9 +104,7 @@ export class LastActiveService {
                 [ids, dates],
             );
 
-            // Only clear what we just flushed — a touch() landing between the
-            // smembers read and here just gets picked up on the next flush.
-            await this.redis.srem(DIRTY_SET_KEY, ...userIds);
+            await this.redis.del(FLUSHING_KEY);
         });
     }
 }
