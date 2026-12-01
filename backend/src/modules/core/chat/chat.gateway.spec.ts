@@ -18,7 +18,7 @@ describe('ChatGateway – send_message', () => {
         gateway = new ChatGateway(
             { verify: () => ({ sub: 'a' }) } as any, {} as any, {} as any, messageRepo as any,
             { findOne: jest.fn().mockResolvedValue({ nickname: 'A' }) } as any, { check: () => false } as any,
-            chatService as any, {} as any,
+            chatService as any, {} as any, { touch: jest.fn().mockResolvedValue(undefined) } as any,
         );
         gateway.server = { to: () => ({ emit }) } as any;
     });
@@ -40,6 +40,7 @@ describe('ChatGateway – send_message', () => {
 });
 
 describe('ChatGateway – Absicherung', () => {
+    const lastActive = { touch: jest.fn().mockResolvedValue(undefined), touchMany: jest.fn().mockResolvedValue(undefined) };
     const make = (opts: { verify?: () => any; redis?: any } = {}) => {
         const messageRepo = { create: jest.fn((x) => x), save: jest.fn((x) => ({ id: 'm1', ...x })) };
         const chatService = { assertCanChat: jest.fn().mockResolvedValue({ id: 'c1' }) };
@@ -49,6 +50,7 @@ describe('ChatGateway – Absicherung', () => {
             messageRepo as any, { findOne: jest.fn().mockResolvedValue({ nickname: 'A' }) } as any,
             { check: () => false } as any, chatService as any,
             opts.redis ?? { mget: jest.fn().mockResolvedValue(['1', null, 'user']) },
+            lastActive as any,
         );
         const disconnectSockets = jest.fn();
         gateway.server = { to: () => ({ emit: jest.fn() }), in: jest.fn(() => ({ disconnectSockets })) } as any;
@@ -91,6 +93,20 @@ describe('ChatGateway – Absicherung', () => {
         client.data = {};
         await gateway.handleSendMessage(client, { conversationId: 'c1', content: 'hi' });
         expect(messageRepo.save).not.toHaveBeenCalled();
+    });
+
+    it('meldet verbundene User als aktiv (Connect und minuetlich, je User einmal)', async () => {
+        const { gateway } = make();
+        const client = socket({ auth: { token: 't' } });
+        client.data = {};
+        await gateway.handleConnection(client);
+        expect(lastActive.touch).toHaveBeenCalledWith('a');
+        gateway.server = { sockets: { sockets: new Map<string, any>([
+            ['s1', { data: { userId: 'a' } }], ['s2', { data: { userId: 'a' } }],
+            ['s3', { data: { userId: 'b' } }], ['s4', { data: {} }],
+        ]) } } as any;
+        gateway.touchConnectedUsers();
+        expect(lastActive.touchMany).toHaveBeenCalledWith(new Set(['a', 'b']));
     });
 
     it('trennt gesperrte User beim Handshake', async () => {

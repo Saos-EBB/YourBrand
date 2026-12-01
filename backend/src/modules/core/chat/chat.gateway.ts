@@ -13,7 +13,7 @@ import { AppEvents, type ShopAlertEvent } from '../../shared/events/app-events';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository, IsNull, Not } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
-import { Inject } from '@nestjs/common';
+import { Inject, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import Redis from 'ioredis';
 import { REDIS_CLIENT } from '../../../common/redis/redis.constants';
 import { userStatusCached } from '../../../common/guards/jwt-verify.helper';
@@ -24,6 +24,7 @@ import { ProfanityService } from '../moderation/profanity.service';
 import { ChatService } from './chat.service';
 import { getCorsOrigins } from '../../../common/config/cors-origins.helper';
 import { isModuleEnabled } from '../../../common/tenant/tenant-config.loader';
+import { LastActiveService } from '../../../common/last-active/last-active.service';
 
 // Pro Socket hoechstens so viele Nachrichten je Fenster; reicht fuer schnelles Tippen, nicht fuer Spam
 const MSG_LIMIT = 20;
@@ -31,6 +32,9 @@ const MSG_WINDOW_MS = 10_000;
 // typing/read_messages: eigenes, groesseres Fenster (jeder Tastendruck kann ein Event sein)
 const EVT_LIMIT = 60;
 const MESSAGE_TYPES = Object.values(MessageType) as string[];
+// Offener Socket = User online: alle verbundenen User dieser Instanz einmal pro Minute als aktiv melden.
+// Ersetzt den HTTP-Heartbeat des Frontends (GET /profile/me alle 2 min pro Tab); Online-Schwelle ist 3 min.
+const PRESENCE_TOUCH_MS = 60_000;
 
 @WebSocketGateway({
     // Groesste erlaubte Nachricht sind 10.000 Zeichen; Default waeren 1 MB pro Paket
@@ -41,7 +45,7 @@ const MESSAGE_TYPES = Object.values(MessageType) as string[];
         allowedHeaders: ['Content-Type', 'Authorization'],
     },
 })
-export class ChatGateway implements OnGatewayConnection {
+export class ChatGateway implements OnGatewayConnection, OnModuleInit, OnModuleDestroy {
     @WebSocketServer()
     server!: Server;
 
@@ -59,7 +63,31 @@ export class ChatGateway implements OnGatewayConnection {
         private readonly chatService: ChatService,
         @Inject(REDIS_CLIENT)
         private readonly redis: Redis,
+        private readonly lastActive: LastActiveService,
     ) {}
+
+    private presenceTimer?: ReturnType<typeof setInterval>;
+
+    onModuleInit(): void {
+        this.presenceTimer = setInterval(() => this.touchConnectedUsers(), PRESENCE_TOUCH_MS);
+        this.presenceTimer.unref();
+    }
+
+    onModuleDestroy(): void {
+        clearInterval(this.presenceTimer);
+    }
+
+    // Nur die Sockets dieser Instanz (lokale Map, kein Adapter-Roundtrip); ein Redis-Roundtrip fuer alle
+    touchConnectedUsers(): void {
+        const sockets = this.server?.sockets?.sockets;
+        if (!sockets) return;
+        const ids = new Set<string>();
+        for (const socket of sockets.values()) {
+            const id = socket.data?.userId as string | undefined;
+            if (id) ids.add(id);
+        }
+        if (ids.size > 0) this.lastActive.touchMany(ids).catch(() => {});
+    }
 
     // Token nur aus auth oder Authorization-Header: in der URL (query) landet es in Proxy- und Access-Logs
     private verifyToken(client: Socket): { sub: string; role?: string } | null {
@@ -88,6 +116,7 @@ export class ChatGateway implements OnGatewayConnection {
         }
         const userId = payload.sub;
         client.data.userId = userId;
+        this.lastActive.touch(userId).catch(() => {});
 
         // Admin clients join a shared room so ticket.new can be broadcast to all of them
         if (payload.role === 'admin' || payload.role === 'owner') void client.join('admin');

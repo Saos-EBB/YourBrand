@@ -326,14 +326,14 @@ export default function ConversationPage() {
     load()
   }, [conversationId])
 
-  // ── Presence poll — re-check partner online state every 30 s ─────────────
-  // The backend derives is_online from last_active_at (updated on every request);
-  // there are no socket presence events, so polling is the only way to catch
-  // the partner going offline after the initial load snapshot.
+  // ── Presence poll — re-check partner online state ────────────────────────
+  // is_online kommt aus last_active_at (Schwelle 3 min, minuetlich geschrieben), feiner als 60 s
+  // aendert sich der Status also nicht. Nur im sichtbaren Tab; beim Zurueckkommen sofort einmal.
 
   useEffect(() => {
     if (!partnerNickname) return
-    const interval = setInterval(async () => {
+    const refresh = async () => {
+      if (document.hidden) return
       const pub = await fetchApi<{ isOnline: boolean; statusMessage: string | null }>(
         `/profile/${encodeURIComponent(partnerNickname)}`
       ).catch(() => null)
@@ -341,8 +341,14 @@ export default function ConversationPage() {
         setPartnerIsOnline(pub.isOnline)
         setPartnerStatusMessage(pub.statusMessage ?? null)
       }
-    }, 30_000)
-    return () => clearInterval(interval)
+    }
+    const interval = setInterval(refresh, 60_000)
+    const onVisible = () => { if (!document.hidden) void refresh() }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      clearInterval(interval)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [partnerNickname])
 
   // ── Socket — join room + mark read (listeners handled by useSocketBus) ─────
