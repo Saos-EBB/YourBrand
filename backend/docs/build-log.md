@@ -1,3 +1,21 @@
+## 2026-12-01 — perf: 22.500 statt 7.000 gleichzeitige User auf einer Maschine
+**Was:** Branch `perf/scale-10k`. Chat-Gateway prueft Events nicht mehr gegen das Handshake-Token (Bug: nach 15 min
+still verworfen); Client nur WebSocket mit Reconnect-Backoff; `/health` nur bei Fehlern statt alle 30 s; Online-Status
+ueber den Socket statt Heartbeat (`touchMany`); last-active mit Pipeline, LRU und atomarem Flush; `/tenant` im
+SSR 60 s gecacht; Loadtest-Stack: nur prod-Instanzen im LB, Worker prod, eigene nginx.conf (2 Worker x 65535,
+gzip), Sockets per `least_conn` statt IP-Hash, Postgres 4 GB `shared_buffers`, Redis `maxmemory`, Log-Rotation.
+Neu: k6-Szenario mit Socket.IO (`scripts/loadtest/k6/`), `sweetspot.sh`, `compare.sh`. Gemessen (k6 auf demselben
+Laptop, 80 % idle/20 % aktiv): vorher 7.000 bestanden, 8.000 bricht (nginx `worker_connections` 4.893x erschoepft,
+alle Sockets per IP-Hash auf einer Instanz); nachher 22.500 bestanden (p95 147 ms), 25.000 knapp durchgefallen
+(Maschine voll, Last ~41). 10.000: p95 20 ms, 0 % Fehler. Last pro User 3,9 -> 1,8 Requests/min. Dauer 18.000 x
+15 min ohne Fehler, kein Speicherwachstum; Neustart einer Replika: 1.000 Sockets nach 11 s wieder da. Details und
+Laien-Erklaerung: `docs/perf/2026-12-01-lasttest-gleichzeitige-user.md`. Tests 407/407, Typecheck Backend/Frontend gruen.
+**Nicht gebaut:** Cache fuer Bann/Rolle im JwtGuard (Bann wirkte sonst bis 5 s verzoegert, Entscheidung offen),
+Medien direkt ueber nginx/CDN, Throttler nach nginx, Express -> Fastify, echte Presence-Events (Chat pollt weiter alle
+60 s, nur sichtbarer Tab). Demo-/Tenant-Compose unveraendert (nur Loadtest-Stack). Kein Polling-Fallback mehr fuer
+Netze ohne WebSocket. Client- und Server-Effekt nicht getrennt gemessen (`WITH_NEU_POLLS=1`). Im Browser nicht
+durchgeklickt.
+
 ## 2026-10-27 — fix(admin): Moderations-Warteschlange seitenweise
 **Was:** Belastbarkeits-Audit (`docs/audit.html`). `GET /admin/media/pending` lud die ganze Warteschlange ohne `LIMIT`:
 mit 150.000 offenen Medien 1,9 s und 34 MB JSON pro Aufruf, bei 5 r/s 75 % Fehler, und ein Nachbar auf derselben
