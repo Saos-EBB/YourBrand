@@ -42,3 +42,20 @@ describe('SafeguardEvalProcessor', () => {
         }
     });
 });
+
+describe('SafeguardEvalProcessor – Beispiele aus Mod-Urteilen', () => {
+    it('laedt Beispiele hoechstens einmal am Tag in den JEV-Praefix', async () => {
+        const { JevEvaluator } = jest.requireActual('./safeguard-evaluator');
+        const query = jest.fn().mockResolvedValue([{ context: 'Text:\nschick nudes', ai_score: 1, mod_score: 4, mod_category: 'grooming', created_at: new Date() }]);
+        const p = new SafeguardEvalProcessor({ query } as any);
+        const ev = new JevEvaluator(jest.fn(), 'm');
+        const set = jest.spyOn(ev, 'setExamples');
+        p.evaluator = ev;
+        await p.refreshExamples(1_000_000_000);
+        await p.refreshExamples(1_000_000_000 + 60_000);
+        expect(query).toHaveBeenCalledTimes(1);
+        expect(set).toHaveBeenCalledWith([{ context: 'schick nudes', score: 4 }]);
+        await p.refreshExamples(1_000_000_000 + 25 * 3_600_000);
+        expect(query).toHaveBeenCalledTimes(2);
+    });
+});

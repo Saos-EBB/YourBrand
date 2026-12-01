@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { ChevronDown, ChevronRight, ShieldAlert } from 'lucide-react'
-import { fetchApi } from '@/lib/api'
+import { downloadApiFile, fetchApi } from '@/lib/api'
 import { Spinner } from './shared/Spinner'
 import { fmtDate, inputCls } from './shared/utils'
 import type { BanInfo } from './shared/types'
@@ -72,13 +72,22 @@ function aiLabel(c: CaseItem): string {
   return { pending: '…', failed: '?', skipped: '–', done: '–' }[c.aiStatus]
 }
 
+interface Stats {
+  agreement: { labels: number; withAi: number; exact: number | null; withinOne: number | null; meanAbsError: number | null }
+  flags: { flagId: string; cases: number; harmless: number; tooBroad: number; avgModScore: number | null; suggestDisarm: boolean }[]
+}
+
+const pct = (v: number | null) => (v === null ? '—' : `${Math.round(v * 100)} %`)
+
 interface Props {
   showToast: (msg: string, ok?: boolean) => void
   onBanOpen: (info: BanInfo) => void
+  isOwner?: boolean
 }
 
-export function SafeguardTab({ showToast, onBanOpen }: Props) {
-  const [status, setStatus] = useState<'open' | 'decided'>('open')
+export function SafeguardTab({ showToast, onBanOpen, isOwner = false }: Props) {
+  const [status, setStatus] = useState<'open' | 'decided' | 'stats'>('open')
+  const [stats, setStats] = useState<Stats | null>(null)
   const [cases, setCases] = useState<CaseItem[] | null>(null)
   const [loading, setLoading] = useState(false)
   const [openId, setOpenId] = useState<string | null>(null)
@@ -86,6 +95,16 @@ export function SafeguardTab({ showToast, onBanOpen }: Props) {
 
   async function load(s = status) {
     setLoading(true)
+    if (s === 'stats') {
+      try {
+        setStats(await fetchApi<Stats>('/safeguard/stats'))
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Statistik konnte nicht geladen werden', false)
+      } finally {
+        setLoading(false)
+      }
+      return
+    }
     try {
       setCases(await fetchApi<CaseItem[]>(`/safeguard/cases?status=${s}`))
     } catch (err) {
@@ -110,14 +129,14 @@ export function SafeguardTab({ showToast, onBanOpen }: Props) {
         <ShieldAlert className="h-5 w-5 text-on-surface-variant" aria-hidden="true" />
         <h2 id="safeguard-heading" className="text-lg font-semibold text-on-surface">Schutz-Moderation</h2>
         <div className="ml-auto flex gap-2" role="group" aria-label="Filter">
-          {(['open', 'decided'] as const).map((s) => (
+          {(['open', 'decided', 'stats'] as const).map((s) => (
             <button
               key={s}
               onClick={() => { setOpenId(null); setStatus(s) }}
               aria-pressed={status === s}
               className={`min-h-[44px] px-4 rounded-xl text-sm font-semibold border ${status === s ? 'bg-on-surface text-background border-on-surface' : 'border-outline-variant text-on-surface'}`}
             >
-              {s === 'open' ? 'Offen' : 'Entschieden'}
+              {{ open: 'Offen', decided: 'Entschieden', stats: 'Treffsicherheit' }[s]}
             </button>
           ))}
         </div>
@@ -127,13 +146,17 @@ export function SafeguardTab({ showToast, onBanOpen }: Props) {
         Deine Entscheidung wird ein Lernbeispiel für JEV.
       </p>
 
-      {loading && !cases && <Spinner />}
-      {cases && cases.length === 0 && (
+      {status === 'stats' && (
+        stats ? <StatsView stats={stats} isOwner={isOwner} showToast={showToast} /> : <Spinner />
+      )}
+
+      {status !== 'stats' && loading && !cases && <Spinner />}
+      {status !== 'stats' && cases && cases.length === 0 && (
         <p className="text-sm text-on-surface-variant py-6 text-center">{status === 'open' ? 'Keine offenen Fälle.' : 'Noch nichts entschieden.'}</p>
       )}
 
       <ul className="space-y-2">
-        {cases?.map((c) => (
+        {status !== 'stats' && cases?.map((c) => (
           <li key={c.id} className="rounded-2xl border border-outline-variant bg-surface-container-low">
             <button
               onClick={() => setOpenId(openId === c.id ? null : c.id)}
@@ -333,6 +356,74 @@ function CaseView({ id, rubric, showToast, onDecided }: {
             {saving ? 'Speichert…' : 'Entscheiden'}
           </button>
         </div>
+      )}
+    </div>
+  )
+}
+
+function StatsView({ stats, isOwner, showToast }: { stats: Stats; isOwner: boolean; showToast: Props['showToast'] }) {
+  const a = stats.agreement
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-3 sm:grid-cols-3">
+        {[
+          ['Genau gleich', pct(a.exact)],
+          ['Höchstens 1 daneben', pct(a.withinOne)],
+          ['Mittlere Abweichung', a.meanAbsError === null ? '—' : `${a.meanAbsError} Stufen`],
+        ].map(([label, value]) => (
+          <div key={label} className="rounded-2xl bg-surface-container-low border border-outline-variant p-4">
+            <p className="text-2xl font-bold text-on-surface">{value}</p>
+            <p className="text-sm text-on-surface-variant">{label}</p>
+          </div>
+        ))}
+      </div>
+      <p className="text-sm text-on-surface-variant">
+        JEV gegen eure Urteile, letzte 90 Tage: {a.withAi} von {a.labels} Urteilen hatten einen JEV-Score.
+        Die Fälle, bei denen JEV am weitesten danebenlag, gehen täglich als Beispiele in den Prompt.
+      </p>
+
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-on-surface-variant">
+              <th className="py-2 pr-3 font-semibold">Flag</th>
+              <th className="py-2 pr-3 font-semibold text-right">Fälle</th>
+              <th className="py-2 pr-3 font-semibold text-right">Stufe 0</th>
+              <th className="py-2 pr-3 font-semibold text-right">zu breit</th>
+              <th className="py-2 pr-3 font-semibold text-right">Ø Stufe</th>
+              <th className="py-2 font-semibold"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {stats.flags.length === 0 && (
+              <tr><td colSpan={6} className="py-4 text-center text-on-surface-variant">Noch keine entschiedenen Fälle mit Flags.</td></tr>
+            )}
+            {stats.flags.map((f) => (
+              <tr key={f.flagId} className="border-t border-outline-variant">
+                <td className="py-2 pr-3"><code className="text-xs">{f.flagId}</code></td>
+                <td className="py-2 pr-3 text-right tabular-nums">{f.cases}</td>
+                <td className="py-2 pr-3 text-right tabular-nums">{f.harmless}</td>
+                <td className="py-2 pr-3 text-right tabular-nums">{f.tooBroad}</td>
+                <td className="py-2 pr-3 text-right tabular-nums">{f.avgModScore ?? '—'}</td>
+                <td className="py-2 text-xs font-semibold text-error">{f.suggestDisarm ? 'entschärfen?' : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs text-on-surface-variant">
+        „entschärfen?“: ab 5 Fällen, davon mindestens 80 % harmlos oder als zu breit markiert. Flags ändert ihr in
+        backend/src/modules/core/safeguard/flags/*.json oder pro Mandant in tenants/&lt;slug&gt;/safeguard-flags.json.
+      </p>
+
+      {isOwner && (
+        <button
+          onClick={() => downloadApiFile('/safeguard/labels/export', 'safeguard-labels.jsonl').catch((err) =>
+            showToast(err instanceof Error ? err.message : 'Export fehlgeschlagen', false))}
+          className="min-h-[44px] px-4 rounded-xl border border-outline-variant text-sm font-semibold text-on-surface"
+        >
+          Lernbeispiele exportieren (JSONL)
+        </button>
       )}
     </div>
   )

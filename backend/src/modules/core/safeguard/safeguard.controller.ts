@@ -1,4 +1,5 @@
-import { Body, Controller, Get, NotFoundException, Param, ParseUUIDPipe, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Header, NotFoundException, Param, ParseUUIDPipe, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { OwnerGuard } from '../../../common/guards/owner.guard';
 import { JwtGuard } from '../../../common/guards/jwt.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Roles } from '../../../common/decorators/roles.decorator';
@@ -35,6 +36,22 @@ export class SafeguardController {
             scores: SCORE_CHOICES.map((c) => ({ score: c.label, description: c.description })),
             categories: CATEGORY_CHOICES.map((c) => ({ category: c.label, description: c.description })),
         };
+    }
+
+    @UseGuards(JwtGuard, RolesGuard)
+    @Roles('admin')
+    @Get('stats')
+    stats() {
+        return this.cases.stats();
+    }
+
+    // Massen-Export von Gespraechsausschnitten: nur der Owner
+    @UseGuards(JwtGuard, OwnerGuard)
+    @Get('labels/export')
+    @Header('Content-Type', 'application/x-ndjson; charset=utf-8')
+    @Header('Content-Disposition', 'attachment; filename="safeguard-labels.jsonl"')
+    exportLabels(@Req() req: any) {
+        return this.cases.exportLabels(req.user.sub);
     }
 
     @UseGuards(JwtGuard, RolesGuard)

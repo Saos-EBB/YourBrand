@@ -240,7 +240,7 @@ export default function AdminPage() {
           />
         )}
         {tabsReady && activeTab === 'coin-cash'  && <CoinCashTab showToast={showToast} />}
-        {tabsReady && activeTab === 'safeguard'  && <SafeguardTab showToast={showToast} onBanOpen={onBanOpen} />}
+        {tabsReady && activeTab === 'safeguard'  && <SafeguardTab showToast={showToast} onBanOpen={onBanOpen} isOwner={isOwner} />}
 
       </div>
 

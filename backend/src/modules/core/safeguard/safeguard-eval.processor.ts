@@ -7,6 +7,10 @@ import { SAFEGUARD_EVAL_QUEUE } from '../../../common/queue/queue.constants';
 import { httpAsk, jevOptionsFromEnv } from './jev-client';
 import { JevEvaluator, SafeguardEvaluator } from './safeguard-evaluator';
 import type { EvalInput } from './safeguard-rubric';
+import { selectExamples, type LabelRow } from './safeguard-learning';
+
+// Beispiele aus Mod-Urteilen einmal am Tag neu waehlen (Praefix bleibt dazwischen gleich, also im Cache)
+const EXAMPLES_REFRESH_MS = 24 * 60 * 60_000;
 
 interface EvaluateJob { caseId: string }
 
@@ -18,6 +22,7 @@ export class SafeguardEvalProcessor extends WorkerHost {
     private readonly logger = new Logger(SafeguardEvalProcessor.name);
     // Ohne SAFEGUARD_LLM_HOST null: Faelle bleiben ohne Score (Tests setzen einen eigenen)
     evaluator: SafeguardEvaluator | null;
+    private examplesAt = 0;
 
     constructor(@InjectDataSource() private readonly dataSource: DataSource) {
         super();
@@ -39,6 +44,7 @@ export class SafeguardEvalProcessor extends WorkerHost {
             return;
         }
 
+        await this.refreshExamples();
         const input: EvalInput = { source: row.source, surface: row.surface, snippet: row.snippet, hits: row.hits, facts: row.facts ?? {} };
         const result = await this.evaluator.evaluate(input);
         if (!result) {
@@ -54,5 +60,19 @@ export class SafeguardEvalProcessor extends WorkerHost {
               WHERE id = $1 AND status = 'open'`,
             [caseId, result.score, result.category, result.model],
         );
+    }
+
+    async refreshExamples(now = Date.now()): Promise<void> {
+        if (!(this.evaluator instanceof JevEvaluator) || now - this.examplesAt < EXAMPLES_REFRESH_MS) return;
+        this.examplesAt = now;
+        try {
+            const rows: LabelRow[] = await this.dataSource.query(
+                `SELECT context, ai_score, mod_score, mod_category, created_at FROM safeguard_labels
+                  ORDER BY created_at DESC LIMIT 500`,
+            );
+            this.evaluator.setExamples(selectExamples(rows));
+        } catch (err) {
+            this.logger.warn(`Beispiele nicht geladen: ${(err as Error).message}`);
+        }
     }
 }

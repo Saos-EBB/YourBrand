@@ -8,6 +8,11 @@ import { ModerationService } from '../moderation/moderation.service';
 import { StrikeType } from '../moderation/dto/create-strike.dto';
 import { formatContext, type EvalInput } from './safeguard-rubric';
 import type { DecideCaseDto } from './dto/decide-case.dto';
+import { agreement, toJsonl, type LabelRow } from './safeguard-learning';
+
+// Ab so vielen Entscheidungen und diesem Anteil Fehlalarm/zu breit wird ein Flag zum Entschaerfen vorgeschlagen
+const SUGGEST_MIN_CASES = 5;
+const SUGGEST_FALSE_RATE = 0.8;
 
 export interface CaseListItem {
     id: string;
@@ -156,6 +161,45 @@ export class SafeguardCasesService {
             caseId: id, score: dto.score, action: dto.action, aiScore: c.ai_score, flagsTooBroad: dto.flagsTooBroad ?? [],
         });
         return { id, status: 'decided' };
+    }
+
+    // Wie gut trifft JEV die Mods (letzte 90 Tage), und welche Flags schlagen grundlos an?
+    async stats() {
+        const pairs: { ai: number | null; mod: number }[] = await this.dataSource.query(
+            `SELECT ai_score AS ai, mod_score AS mod FROM safeguard_labels WHERE created_at > now() - interval '90 days'`,
+        );
+        const flags: { flag_id: string; cases: number; harmless: number; too_broad: number; avg_mod: string | null }[] = await this.dataSource.query(
+            `SELECT h->>'flagId' AS flag_id, count(*)::int AS cases,
+                    count(*) FILTER (WHERE c.mod_score = 0)::int AS harmless,
+                    count(*) FILTER (WHERE (h->>'flagId') = ANY(c.flags_too_broad))::int AS too_broad,
+                    round(avg(c.mod_score), 2)::text AS avg_mod
+               FROM safeguard_cases c CROSS JOIN LATERAL jsonb_array_elements(c.hits) h
+              WHERE c.status = 'decided'
+              GROUP BY 1 ORDER BY 3 DESC, 2 DESC`,
+        );
+        return {
+            agreement: agreement(pairs.map((p) => ({ ai: p.ai === null ? null : Number(p.ai), mod: Number(p.mod) }))),
+            flags: flags.map((f) => {
+                const falseRate = f.cases ? Math.max(f.harmless, f.too_broad) / f.cases : 0;
+                return {
+                    flagId: f.flag_id,
+                    cases: f.cases,
+                    harmless: f.harmless,
+                    tooBroad: f.too_broad,
+                    avgModScore: f.avg_mod === null ? null : Number(f.avg_mod),
+                    suggestDisarm: f.cases >= SUGGEST_MIN_CASES && falseRate >= SUGGEST_FALSE_RATE,
+                };
+            }),
+        };
+    }
+
+    // Alle Lernbeispiele als JSONL (Prompt im Betriebsformat + richtiger Buchstabe), fuer Fine-Tuning
+    async exportLabels(ownerId: string): Promise<string> {
+        const rows: LabelRow[] = await this.dataSource.query(
+            'SELECT context, ai_score, mod_score, mod_category, created_at FROM safeguard_labels ORDER BY created_at',
+        );
+        await this.audit(ownerId, 'safeguard.labels.export', null, { count: rows.length });
+        return toJsonl(rows);
     }
 
     // Ausschnitte nach Ablauf der Frist loeschen (Fall und Urteil bleiben fuer die Statistik)

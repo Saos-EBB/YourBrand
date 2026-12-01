@@ -23,7 +23,8 @@
     "seed:cities": "ts-node -r tsconfig-paths/register src/database/seeds/seed-cities.ts",
     "migration:run": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d src/database/data-source.ts",
     "backfill:locations": "ts-node -r tsconfig-paths/register src/database/seeds/backfill-profile-locations.ts",
-    "console": "ts-node -r tsconfig-paths/register src/console/server.ts"
+    "console": "ts-node -r tsconfig-paths/register src/console/server.ts",
+    "safeguard:bench": "ts-node -r tsconfig-paths/register src/modules/core/safeguard/safeguard-bench.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1129.0",

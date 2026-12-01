@@ -8,6 +8,7 @@ import { SafeguardController } from './safeguard.controller';
 import { ModerationModule } from '../moderation/moderation.module';
 import { JwtGuard } from '../../../common/guards/jwt.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
+import { OwnerGuard } from '../../../common/guards/owner.guard';
 
 // Schutz-Moderation, pro Mandant an/aus (modules.safeguard, Teile in tenant.json
 // "safeguard"). Kennt keine anderen Feature-Module: Meldungen und oeffentliche Inhalte
@@ -20,6 +21,6 @@ import { RolesGuard } from '../../../common/guards/roles.guard';
         ModerationModule,
     ],
     controllers: [SafeguardController],
-    providers: [SafeguardFlagsService, SafeguardIntakeService, SafeguardCasesService, JwtGuard, RolesGuard],
+    providers: [SafeguardFlagsService, SafeguardIntakeService, SafeguardCasesService, JwtGuard, RolesGuard, OwnerGuard],
 })
 export class SafeguardModule { }
