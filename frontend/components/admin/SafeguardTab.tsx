@@ -89,35 +89,30 @@ export function SafeguardTab({ showToast, onBanOpen, isOwner = false }: Props) {
   const [status, setStatus] = useState<'open' | 'decided' | 'stats'>('open')
   const [stats, setStats] = useState<Stats | null>(null)
   const [cases, setCases] = useState<CaseItem[] | null>(null)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [openId, setOpenId] = useState<string | null>(null)
   const [rubric, setRubric] = useState<Rubric | null>(null)
 
-  async function load(s = status) {
-    setLoading(true)
-    if (s === 'stats') {
-      try {
-        setStats(await fetchApi<Stats>('/safeguard/stats'))
-      } catch (err) {
-        showToast(err instanceof Error ? err.message : 'Statistik konnte nicht geladen werden', false)
-      } finally {
-        setLoading(false)
-      }
-      return
-    }
-    try {
-      setCases(await fetchApi<CaseItem[]>(`/safeguard/cases?status=${s}`))
-    } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Fälle konnten nicht geladen werden', false)
-    } finally {
-      setLoading(false)
-    }
-  }
-
+  // Laden nur in Callbacks (kein setState direkt im Effekt); reloadKey laedt nach einer Entscheidung neu
+  const [reloadKey, setReloadKey] = useState(0)
   useEffect(() => {
-    load(status)
+    let alive = true
+    const fail = (msg: string) => (err: unknown) => { if (alive) showToast(err instanceof Error ? err.message : msg, false) }
+    const done = () => { if (alive) setLoading(false) }
+    if (status === 'stats') {
+      fetchApi<Stats>('/safeguard/stats').then((d) => { if (alive) setStats(d) }).catch(fail('Statistik konnte nicht geladen werden')).finally(done)
+    } else {
+      fetchApi<CaseItem[]>(`/safeguard/cases?status=${status}`).then((d) => { if (alive) setCases(d) }).catch(fail('Fälle konnten nicht geladen werden')).finally(done)
+    }
+    return () => { alive = false }
+    // showToast wechselt bei jedem Render des Admin-Bereichs
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status])
+  }, [status, reloadKey])
+
+  function reload(next = status) {
+    setLoading(true)
+    if (next !== status) { setCases(null); setStatus(next) } else setReloadKey((k) => k + 1)
+  }
 
   useEffect(() => {
     fetchApi<Rubric>('/safeguard/rubric').then(setRubric).catch(() => {})
@@ -132,7 +127,7 @@ export function SafeguardTab({ showToast, onBanOpen, isOwner = false }: Props) {
           {(['open', 'decided', 'stats'] as const).map((s) => (
             <button
               key={s}
-              onClick={() => { setOpenId(null); setStatus(s) }}
+              onClick={() => { setOpenId(null); reload(s) }}
               aria-pressed={status === s}
               className={`min-h-[44px] px-4 rounded-xl text-sm font-semibold border ${status === s ? 'bg-on-surface text-background border-on-surface' : 'border-outline-variant text-on-surface'}`}
             >
@@ -189,7 +184,7 @@ export function SafeguardTab({ showToast, onBanOpen, isOwner = false }: Props) {
                 showToast={showToast}
                 onDecided={(action, detail) => {
                   setOpenId(null)
-                  load()
+                  reload()
                   if (action === 'ban') {
                     onBanOpen({ userId: detail.subjectUserId, nickname: detail.subjectNickname ?? '', reportId: detail.reportId ?? undefined })
                   }

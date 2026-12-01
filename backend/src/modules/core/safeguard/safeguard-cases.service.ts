@@ -163,6 +163,16 @@ export class SafeguardCasesService {
         return { id, status: 'decided' };
     }
 
+    // Minderjaehrig oder als schutzbeduerftig markiert (bekommt den Schutzhinweis)
+    async isProtected(userId: string): Promise<boolean> {
+        const [r] = await this.dataSource.query(
+            `SELECT u.vulnerable_flag OR COALESCE(p.birthdate > (now() - interval '18 years')::date, false) AS protected
+               FROM users u LEFT JOIN profiles p ON p.user_id = u.id WHERE u.id = $1`,
+            [userId],
+        );
+        return !!r?.protected;
+    }
+
     // Wie gut trifft JEV die Mods (letzte 90 Tage), und welche Flags schlagen grundlos an?
     async stats() {
         const pairs: { ai: number | null; mod: number }[] = await this.dataSource.query(

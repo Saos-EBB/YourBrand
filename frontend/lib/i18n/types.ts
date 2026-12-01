@@ -1256,4 +1256,15 @@ export interface Translations {
     replyPlaceholder: string
     problemSent: string
   }
+  // Schutzhinweis im Chat (safeguard Teil E)
+  safeguardNudge: {
+    title: string
+    grooming: string
+    platformSwitch: string
+    other: string
+    report: string
+    help: string
+    helpText: string
+    dismiss: string
+  }
 }

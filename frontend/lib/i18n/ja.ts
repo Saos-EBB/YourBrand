@@ -1242,4 +1242,14 @@ export const ja = {
     replyPlaceholder: "返信 …",
     problemSent: "ありがとうございます。ここでご連絡します。",
   },
+  safeguardNudge: {
+    title: "自分を守ってください",
+    grooming: "秘密にすること、写真を送ること、二人きりで会うことを求められています。従う必要はありません。そうしたことを求める人は悪意を持っていることが多いです。",
+    platformSwitch: "別のアプリでやり取りを続けようとしています。そこではあなたを守れません。移る必要はありません。",
+    other: "このメッセージは問題があるようです。返信する必要はありません。",
+    report: "報告する",
+    help: "助けを求める",
+    helpText: "無料・匿名：Nummer gegen Kummer 116 111（DE）、Rat auf Draht 147（AT）、Pro Juventute 147（CH）。",
+    dismiss: "閉じる",
+  },
 } satisfies Translations

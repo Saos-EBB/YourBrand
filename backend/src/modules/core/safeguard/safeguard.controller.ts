@@ -20,12 +20,15 @@ export class SafeguardController {
         private readonly flags: SafeguardFlagsService,
     ) { }
 
-    // Teil E: Muster fuer den Schutzhinweis. Nur fuer eingeloggte User, nur wenn nudge an ist.
+    // Teil E: Muster fuer den Schutzhinweis, nur wenn nudge an ist. Muster bekommen nur
+    // Minderjaehrige und als schutzbeduerftig Markierte; alle anderen eine leere Liste.
+    // Der Abgleich laeuft im Browser, der Server erfaehrt keine Treffer.
     @UseGuards(JwtGuard)
     @Get('nudge-flags')
-    nudgeFlags() {
+    async nudgeFlags(@Req() req: any) {
         if (!loadTenantConfig().safeguard.nudge) throw new NotFoundException();
-        return { flags: this.flags.nudgeFlags() };
+        const protectedUser = await this.cases.isProtected(req.user.sub);
+        return { flags: protectedUser ? this.flags.nudgeFlags() : [] };
     }
 
     @UseGuards(JwtGuard, RolesGuard)

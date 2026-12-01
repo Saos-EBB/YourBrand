@@ -1280,4 +1280,14 @@ export const de = {
     replyPlaceholder: "Antworten …",
     problemSent: "Danke! Wir melden uns hier bei dir.",
   },
+  safeguardNudge: {
+    title: "Pass auf dich auf",
+    grooming: "Jemand bittet dich, etwas geheim zu halten, Bilder zu schicken oder dich allein zu treffen. Das musst du nicht. Wer so etwas will, meint es oft nicht gut mit dir.",
+    platformSwitch: "Jemand möchte, dass du in einer anderen App weiterschreibst. Dort können wir dich nicht schützen. Du musst nicht wechseln.",
+    other: "Diese Nachricht wirkt nicht in Ordnung. Du musst nicht antworten.",
+    report: "Melden",
+    help: "Hilfe holen",
+    helpText: "Kostenlos und anonym: Nummer gegen Kummer 116 111 (DE), Rat auf Draht 147 (AT), Pro Juventute 147 (CH).",
+    dismiss: "Hinweis ausblenden",
+  },
 } satisfies Translations

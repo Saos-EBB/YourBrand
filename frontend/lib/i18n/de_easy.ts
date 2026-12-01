@@ -1241,4 +1241,14 @@ export const deEasy = {
     replyPlaceholder: "Antworten …",
     problemSent: "Danke! Wir schreiben dir hier.",
   },
+  safeguardNudge: {
+    title: "Pass auf dich auf",
+    grooming: "Jemand will ein Geheimnis mit dir. Oder Bilder von dir. Oder dich allein treffen. Das musst du nicht. Das ist oft gefährlich.",
+    platformSwitch: "Jemand will in einer anderen App schreiben. Dort können wir dich nicht schützen. Du musst das nicht.",
+    other: "Diese Nachricht ist nicht in Ordnung. Du musst nicht antworten.",
+    report: "Melden",
+    help: "Hilfe holen",
+    helpText: "Kostenlos und ohne Namen: Nummer gegen Kummer 116 111 (DE), Rat auf Draht 147 (AT), Pro Juventute 147 (CH).",
+    dismiss: "Hinweis ausblenden",
+  },
 } satisfies Translations

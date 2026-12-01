@@ -1242,4 +1242,14 @@ export const it = {
     replyPlaceholder: "Rispondi …",
     problemSent: "Grazie! Ti risponderemo qui.",
   },
+  safeguardNudge: {
+    title: "Abbi cura di te",
+    grooming: "Qualcuno ti chiede di mantenere un segreto, mandare foto o vedervi da soli. Non sei obbligato/a. Chi vuole queste cose spesso non ha buone intenzioni.",
+    platformSwitch: "Qualcuno vuole continuare su un'altra app. Lì non possiamo proteggerti. Non sei obbligato/a a cambiare.",
+    other: "Questo messaggio non sembra a posto. Non sei obbligato/a a rispondere.",
+    report: "Segnala",
+    help: "Chiedi aiuto",
+    helpText: "Gratuito e anonimo: Nummer gegen Kummer 116 111 (DE), Rat auf Draht 147 (AT), Pro Juventute 147 (CH).",
+    dismiss: "Nascondi avviso",
+  },
 } satisfies Translations

@@ -1269,4 +1269,14 @@ export const en = {
     replyPlaceholder: "Reply …",
     problemSent: "Thanks! We'll get back to you here.",
   },
+  safeguardNudge: {
+    title: "Look after yourself",
+    grooming: "Someone is asking you to keep a secret, send pictures or meet them alone. You don't have to. People who want that often don't mean well.",
+    platformSwitch: "Someone wants you to continue in another app. We can't protect you there. You don't have to switch.",
+    other: "This message doesn't seem okay. You don't have to reply.",
+    report: "Report",
+    help: "Get help",
+    helpText: "Free and anonymous: Nummer gegen Kummer 116 111 (DE), Rat auf Draht 147 (AT), Pro Juventute 147 (CH).",
+    dismiss: "Hide notice",
+  },
 } satisfies Translations

@@ -1252,4 +1252,14 @@ export const leetspeak = {
     replyPlaceholder: "R3PLY …",
     problemSent: "7HX! W3'LL R3PLY H3R3.",
   },
+  safeguardNudge: {
+    title: "L00k 4ft3r y0urs3lf",
+    grooming: "Someone is asking you to keep a secret, send pictures or meet them alone. You don't have to. People who want that often don't mean well.",
+    platformSwitch: "Someone wants you to continue in another app. We can't protect you there. You don't have to switch.",
+    other: "This message doesn't seem okay. You don't have to reply.",
+    report: "R3p0rt",
+    help: "G3t h3lp",
+    helpText: "Free and anonymous: Nummer gegen Kummer 116 111 (DE), Rat auf Draht 147 (AT), Pro Juventute 147 (CH).",
+    dismiss: "H1d3 n0t1c3",
+  },
 }
