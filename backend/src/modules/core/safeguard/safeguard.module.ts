@@ -6,6 +6,8 @@ import { SafeguardIntakeService } from './safeguard-intake.service';
 import { SafeguardCasesService } from './safeguard-cases.service';
 import { SafeguardController } from './safeguard.controller';
 import { ModerationModule } from '../moderation/moderation.module';
+import { AdminModule } from '../admin/admin.module';
+import { NotificationsModule } from '../notifications/notifications.module';
 import { JwtGuard } from '../../../common/guards/jwt.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { OwnerGuard } from '../../../common/guards/owner.guard';
@@ -17,8 +19,10 @@ import { OwnerGuard } from '../../../common/guards/owner.guard';
 @Module({
     imports: [
         BullModule.registerQueue({ name: SAFEGUARD_EVAL_QUEUE, defaultJobOptions: DEFAULT_JOB_OPTIONS }),
-        // Basis-Modul (immer an): Verwarnungen als Strike
+        // Basis-Module (immer an): Strikes, Sperren, Benachrichtigungen
         ModerationModule,
+        AdminModule,
+        NotificationsModule,
     ],
     controllers: [SafeguardController],
     providers: [SafeguardFlagsService, SafeguardIntakeService, SafeguardCasesService, JwtGuard, RolesGuard, OwnerGuard],

@@ -98,6 +98,10 @@ export interface Translations {
     ban_permanent_title: string
     ban_revoked: string
     ban_revoked_title: string
+    warning: string
+    warning_title: string
+    content_removed: string
+    content_removed_title: string
     media_approved_photo: string
     media_approved_audio: string
     media_rejected_photo: string

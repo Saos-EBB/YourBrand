@@ -66,6 +66,15 @@ export class NotificationsService {
         await this.createNotification(userId, 'ban', 'notifications.ban_revoked', 'notifications.ban_revoked_title', undefined, {});
     }
 
+    // Schutz-Moderation: Verwarnung mit Grund, entfernter Inhalt (what = z. B. "Nachricht", "Profiltext")
+    async notifyWarning(userId: string, reason: string): Promise<void> {
+        await this.createNotification(userId, 'system', 'notifications.warning', 'notifications.warning_title', undefined, { reason });
+    }
+
+    async notifyContentRemoved(userId: string, what: string, reason: string): Promise<void> {
+        await this.createNotification(userId, 'system', 'notifications.content_removed', 'notifications.content_removed_title', undefined, { what, reason });
+    }
+
     async createNotification(
         userId: string,
         type: NotificationType,

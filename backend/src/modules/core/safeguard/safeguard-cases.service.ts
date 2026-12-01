@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
 import { Cron } from '@nestjs/schedule';
@@ -6,6 +6,10 @@ import { CronLockService } from '../../../common/redis/cron-lock.service';
 import { loadTenantConfig } from '../../../common/tenant/tenant-config.loader';
 import { ModerationService } from '../moderation/moderation.service';
 import { StrikeType } from '../moderation/dto/create-strike.dto';
+import { AdminService } from '../admin/admin.service';
+import { NotificationsService } from '../notifications/notifications.service';
+import { ModuleBroker } from '../../shared/broker/module-broker';
+import { sanctionReason, suggestSanction, type SanctionHistory } from './safeguard-sanctions';
 import { formatContext, type EvalInput } from './safeguard-rubric';
 import type { DecideCaseDto } from './dto/decide-case.dto';
 import { agreement, toJsonl, type LabelRow } from './safeguard-learning';
@@ -35,6 +39,23 @@ export interface CaseListItem {
 
 const LIST_LIMIT = 100;
 
+export interface DecideResult {
+    id: string;
+    status: 'decided';
+    removed: boolean;
+    // Schritte nach dem Schliessen, die nicht geklappt haben (fuer den Toast im Admin)
+    problems: string[];
+}
+
+// Was die betroffene Person in der Benachrichtigung liest
+const REMOVED_LABEL: Record<string, string> = {
+    chat: 'eine Nachricht',
+    'profile.bio': 'dein Profiltext',
+    'profile.nickname': 'dein Nickname',
+    'profile.city': 'deine Ortsangabe',
+    'board.post': 'dein Aushang',
+};
+
 // Mod-Queue fuer Admin/Owner. Die Liste zeigt keine Inhalte; den Ausschnitt gibt es
 // nur einzeln, und jedes Oeffnen und jede Entscheidung steht im admin_audit_log.
 @Injectable()
@@ -45,6 +66,9 @@ export class SafeguardCasesService {
         @InjectDataSource() private readonly dataSource: DataSource,
         private readonly moderation: ModerationService,
         private readonly cronLock: CronLockService,
+        private readonly admin: AdminService,
+        private readonly notifications: NotificationsService,
+        private readonly broker: ModuleBroker,
     ) { }
 
     // Offene: hoechster Score zuerst, Faelle ohne Score (JEV laeuft noch oder aus) oben,
@@ -97,6 +121,9 @@ export class SafeguardCasesService {
         );
         if (!r) throw new NotFoundException('Fall nicht gefunden');
         await this.audit(adminId, 'safeguard.case.view', r.subject_user_id, { caseId: id });
+        const history = await this.history(r.subject_user_id);
+        const removable = (await this.removalTarget(r)) !== null;
+        const score = r.ai_score ?? null;
         return {
             id: r.id,
             source: r.source,
@@ -118,24 +145,63 @@ export class SafeguardCasesService {
             modCategory: r.mod_category,
             modAction: r.mod_action,
             modNote: r.mod_note,
+            modDuration: r.mod_duration,
+            contentRemoved: r.content_removed,
             flagsTooBroad: r.flags_too_broad,
             createdAt: new Date(r.created_at).toISOString(),
             decidedAt: r.decided_at ? new Date(r.decided_at).toISOString() : null,
+            // Fuer die Stufen-Auswahl: Vorgeschichte, ob der Inhalt entfernbar ist, Vorschlag nach JEV-Score
+            history,
+            removable,
+            suggestion: score === null ? null : suggestSanction(score, r.ai_category, history, removable),
         };
     }
 
-    // Urteil speichern: Fall schliessen, Loeschfrist setzen, Lernbeispiel anlegen.
-    // warning bei Meldungen = Strike "warning" im bestehenden System. ban fuehrt das
-    // Frontend ueber die Nutzerverwaltung aus (BanModal), hier wird es nur vermerkt.
-    async decide(adminId: string, id: string, dto: DecideCaseDto): Promise<{ id: string; status: 'decided' }> {
+    // Strikes der letzten 12 Monate (Verwarnungen, Sperren), dauerhafte Banns jemals; ist gerade gesperrt?
+    async history(userId: string): Promise<SanctionHistory & { banned: boolean }> {
+        const [h] = await this.dataSource.query(
+            `SELECT count(*) FILTER (WHERE s.type = 'warning' AND s.created_at > now() - interval '12 months')::int AS warnings,
+                    count(*) FILTER (WHERE s.type = 'temp' AND s.created_at > now() - interval '12 months')::int AS suspensions,
+                    count(*) FILTER (WHERE s.type = 'permanent')::int AS bans,
+                    (SELECT is_banned FROM users WHERE id = $1) AS banned
+               FROM strikes s WHERE s.user_id = $1`,
+            [userId],
+        );
+        return { warnings: h?.warnings ?? 0, suspensions: h?.suspensions ?? 0, bans: h?.bans ?? 0, banned: !!h?.banned };
+    }
+
+    // Was beim Entfernen geloescht wird: bei Meldungen die gemeldete Nachricht, sonst der gespeicherte Text
+    private async removalTarget(c: { surface: string; ref_id: string | null; report_id: string | null }): Promise<{ surface: string; refId: string } | null> {
+        if (c.surface === 'chat') {
+            if (!c.report_id || !this.broker.canRemoveContent('chat')) return null;
+            const [rep] = await this.dataSource.query('SELECT message_id FROM reports WHERE id = $1', [c.report_id]);
+            return rep?.message_id ? { surface: 'chat', refId: rep.message_id } : null;
+        }
+        if (!c.ref_id || !this.broker.canRemoveContent(c.surface)) return null;
+        return { surface: c.surface, refId: c.ref_id };
+    }
+
+    // Urteil speichern: Fall schliessen, Loeschfrist setzen, Lernbeispiel anlegen, dann die
+    // Massnahme ausfuehren (Stufen siehe safeguard-sanctions.ts). Sperren laufen ueber denselben
+    // Weg wie in der Nutzerverwaltung (Benachrichtigung, Mail, Audit). Klappt ein Schritt nach dem
+    // Schliessen nicht, steht er in problems, der Fall bleibt entschieden.
+    async decide(adminId: string, id: string, dto: DecideCaseDto, adminRole = 'admin'): Promise<DecideResult> {
+        if (dto.action === 'suspend' && !dto.duration) throw new BadRequestException('Dauer der Sperre fehlt');
+        if (dto.category === 'selbstgefaehrdung' && dto.action !== 'none') {
+            throw new BadRequestException('Selbstgefährdung wird nicht bestraft – bitte Hilfe anbieten statt Maßnahme');
+        }
+        if (dto.action === 'suspend' || dto.action === 'ban') await this.assertCanSuspend(id, adminId, adminRole);
+
         const retentionDays = loadTenantConfig().safeguard.retentionDays;
         const c = updatedRows(await this.dataSource.query(
             `UPDATE safeguard_cases
                 SET status = 'decided', mod_score = $2, mod_category = $3, mod_action = $4, mod_note = $5,
-                    flags_too_broad = $6, mod_id = $7, decided_at = now(), purge_at = now() + make_interval(days => $8)
+                    flags_too_broad = $6, mod_id = $7, decided_at = now(), purge_at = now() + make_interval(days => $8),
+                    mod_duration = $9
               WHERE id = $1 AND status = 'open'
-              RETURNING id, source, surface, report_id, subject_user_id, snippet, hits, facts, ai_score, ai_category`,
-            [id, dto.score, dto.category ?? null, dto.action, dto.note?.trim() || null, dto.flagsTooBroad ?? [], adminId, retentionDays],
+              RETURNING id, source, surface, ref_id, report_id, subject_user_id, snippet, hits, facts, ai_score, ai_category`,
+            [id, dto.score, dto.category ?? null, dto.action, dto.note?.trim() || null, dto.flagsTooBroad ?? [], adminId, retentionDays,
+                dto.action === 'suspend' ? dto.duration : null],
         ))[0];
         if (!c) {
             const [exists] = await this.dataSource.query('SELECT status FROM safeguard_cases WHERE id = $1', [id]);
@@ -152,15 +218,63 @@ export class SafeguardCasesService {
             );
         }
 
-        if (dto.action === 'warning' && c.report_id) {
-            const reason = dto.note?.trim() && dto.note.trim().length >= 10 ? dto.note.trim() : `Schutz-Moderation: Verwarnung (Stufe ${dto.score})`;
-            await this.moderation.createStrike(adminId, { user_id: c.subject_user_id, report_id: c.report_id, type: StrikeType.WARNING, reason });
+        const reason = sanctionReason(dto.category);
+        const problems: string[] = [];
+        let removed = false;
+        if (dto.removeContent) {
+            try {
+                const target = await this.removalTarget(c);
+                if (!target) {
+                    problems.push('Inhalt lässt sich hier nicht entfernen');
+                } else {
+                    removed = await this.broker.removeContent(target.surface, target.refId);
+                    if (removed) {
+                        await this.dataSource.query('UPDATE safeguard_cases SET content_removed = true WHERE id = $1', [c.id]);
+                        await this.notifications.notifyContentRemoved(c.subject_user_id, REMOVED_LABEL[c.surface] ?? 'Inhalt', reason);
+                    } else {
+                        problems.push('Inhalt war schon entfernt');
+                    }
+                }
+            } catch (err) {
+                this.logger.error(`Fall ${c.id}: Inhalt nicht entfernt`, err as Error);
+                problems.push('Inhalt konnte nicht entfernt werden');
+            }
+        }
+
+        try {
+            if (dto.action === 'warning') {
+                await this.moderation.createStrike(adminId, { user_id: c.subject_user_id, report_id: c.report_id, type: StrikeType.WARNING, reason });
+                await this.notifications.notifyWarning(c.subject_user_id, reason);
+            } else if (dto.action === 'suspend' || dto.action === 'ban') {
+                await this.admin.banUser(adminId, adminRole, c.subject_user_id, {
+                    duration: dto.action === 'ban' ? 'permanent' : dto.duration!,
+                    reason,
+                    ...(c.report_id ? { report_id: c.report_id } : {}),
+                });
+            }
+        } catch (err) {
+            this.logger.error(`Fall ${c.id}: Massnahme ${dto.action} fehlgeschlagen`, err as Error);
+            problems.push(`Maßnahme fehlgeschlagen: ${(err as Error).message}`);
         }
 
         await this.audit(adminId, 'safeguard.case.decide', c.subject_user_id, {
-            caseId: id, score: dto.score, action: dto.action, aiScore: c.ai_score, flagsTooBroad: dto.flagsTooBroad ?? [],
+            caseId: id, score: dto.score, action: dto.action, duration: dto.duration ?? null, removeContent: !!dto.removeContent,
+            removed, aiScore: c.ai_score, flagsTooBroad: dto.flagsTooBroad ?? [],
         });
-        return { id, status: 'decided' };
+        return { id, status: 'decided', removed, problems };
+    }
+
+    // Vor dem Schliessen pruefen, damit ein Fall nicht entschieden ist, ohne dass die Sperre greift
+    private async assertCanSuspend(caseId: string, adminId: string, adminRole: string): Promise<void> {
+        const [u] = await this.dataSource.query(
+            `SELECT u.id, u.role, u.is_banned FROM safeguard_cases c JOIN users u ON u.id = c.subject_user_id WHERE c.id = $1`,
+            [caseId],
+        );
+        if (!u) return; // unbekannter Fall: 404 kommt beim Schliessen
+        if (u.id === adminId) throw new BadRequestException('Du kannst dich nicht selbst sperren');
+        if (u.role === 'owner') throw new ForbiddenException('Owner-Konten können nicht gesperrt werden');
+        if (u.role === 'admin' && adminRole !== 'owner') throw new ForbiddenException('Admins können keine anderen Admins sperren');
+        if (u.is_banned) throw new BadRequestException('Die Person ist bereits gesperrt');
     }
 
     // Minderjaehrig oder als schutzbeduerftig markiert (bekommt den Schutzhinweis)

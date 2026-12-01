@@ -56,8 +56,42 @@ Kopplung: Moderation und Profil/Aushang senden Events (`moderation.report.create
 | 4 | schwerer Verstoß, Sperre prüfen |
 | 5 | akute Gefahr für eine Person, sofort handeln |
 
-Kategorien: grooming, plattformwechsel, hass, drohung, sexuell, selbstgefaehrdung, sonstiges, kein.
+Kategorien:
+
+| Kategorie | Bedeutung |
+|---|---|
+| `grooming` | Annäherung an Minderjährige |
+| `plattformwechsel` | Drängen auf andere Apps |
+| `hass` | Abwertung von Gruppen: Herkunft, Hautfarbe, Religion, Geschlecht, Sexualität, Behinderung, auch gegen Deutsche |
+| `extremismus` | Codes, Parolen, Terror-Verherrlichung, **egal welcher Richtung**: rechts, links, islamistisch |
+| `belaestigung` | Mobbing, Aufforderung zum Suizid |
+| `drohung` | inklusive Doxxing und Sextortion |
+| `sexuell` | sexuelle Belästigung |
+| `selbstgefaehrdung` | wird nie bestraft |
+| `sonstiges` | anderer Verstoß |
+| `kein` | kein Verstoß |
+
+Hinter jedem Treffer bekommt JEV die Bedeutung des Flags mit („kann bedeuten: …“). So kann es auch
+Codes einordnen, die es nicht kennt.
 Den genauen Wortlaut liefert `GET /safeguard/rubric`, Quelle ist `safeguard-rubric.ts`.
+
+## Mitgelieferte Flag-Liste
+
+34 Flags in `flags/*.json`. Quellen:
+[KAS – Rechtsextreme Codes](https://www.kas.de/de/web/extremismus/rechtsextremismus/rechtsextreme-codes),
+[bpb – Zahlencodes](https://www.bpb.de/themen/rechtsextremismus/dossier-rechtsextremismus/500822/zahlencodes/),
+Verfassungsschutz-Broschüren (Sachsen-Anhalt 4. Aufl. 2026, Rheinland-Pfalz, Bund 2022) und die
+[ADL Hate Symbols Database](https://www.adl.org/resources/hate-symbols/search). Zum Testen, ob Flags
+zu breit sind, eignet sich der Datensatz
+[Silent Signals](https://huggingface.co/datasets/SALT-NLP/silent_signals) (CC-BY-SA 4.0).
+
+Mehrdeutige Codes wie `88`, `18` oder `100 %` sind nie allein ein Flag. Sie zählen nur zusammen mit
+einem Gruß („Grüße 88“). Preise, Uhrzeiten, Höhenangaben und Hausnummern sind ausgenommen. Das prüft
+`safeguard-flags-corpus.spec.ts`:
+- 22 Umgehungsversuche (Leetspeak, Sperrschrift, kyrillische Buchstaben) müssen treffen.
+- 48 Alltagssätze dürfen nicht treffen.
+- Drei Grenzfälle treffen absichtlich, etwa „ACAB hab ich gesehen, was heißt das?“. Dort entscheidet
+  JEV bzw. der Mod im Kontext.
 
 ## Flags erweitern
 
@@ -143,11 +177,73 @@ Admins und Owner sehen die Queue, nur der Owner exportiert Labels.
   (`safeguard.case.decide`) und Export (`safeguard.labels.export`).
 - Im Ausschnitt heißt die gemeldete Person „A“, das Gegenüber „B“, Dritte „X“. Namen, die im
   Nachrichtentext stehen, bleiben stehen.
-- Das Urteil besteht aus Score, Kategorie, Maßnahme, Notiz und „Flag zu breit“:
-  - „Verwarnung“ bei Meldungen erzeugt einen normalen Strike.
-  - „Sperre“ öffnet den bekannten Bann-Dialog.
+- Das Urteil besteht aus Score, Kategorie, Maßnahme, Inhalt entfernen, Notiz und „Flag zu breit“.
+  Die Maßnahmen stehen im nächsten Abschnitt.
 - Nach dem Urteil wird der Ausschnitt nach `retentionDays` gelöscht (Cron 03:30). Das Lernbeispiel
   (Kontexttext plus Urteil) bleibt.
+
+## Maßnahmen: abgestuft statt sofort sperren
+
+Code: `safeguard-sanctions.ts`. Der Mod wählt eine Stufe. Das Modul schlägt eine vor, abhängig von
+der JEV-Stufe und der Vorgeschichte der Person.
+
+| Stufe | Maßnahme | Vorgeschlagen ab |
+|---|---|---|
+| 0 | Verwarnung (Strike, Benachrichtigung mit Grund) | Score 2–3 beim ersten Mal |
+| 1 | Sperre 24 Stunden | |
+| 2 | Sperre 7 Tage | Score 4 beim ersten Mal |
+| 3 | Sperre 30 Tage | |
+| 4 | dauerhafte Sperre | Score 5 (Grooming, Sextortion, akute Drohung) |
+
+- **Vorgeschichte:** Jede Verwarnung oder Sperre der letzten 12 Monate hebt den Vorschlag um eine
+  Stufe. Ein früherer dauerhafter Bann zählt doppelt.
+- **Inhalt entfernen** ist unabhängig von der Stufe:
+  - Chat-Nachricht ausblenden, für beide Seiten.
+  - Bio oder Ortsangabe leeren.
+  - Nickname durch „nutzer-xxxxxxxx“ ersetzen.
+  - Aushang löschen.
+
+  Das läuft über den Vermittler (`ModuleBroker.removeContent`). Ist ein Modul aus, steht der Hinweis
+  im Ergebnis.
+- **Benachrichtigung:** Die Person erfährt Maßnahme und Grund aus der Kategorie, zum Beispiel
+  „Verstoß gegen die Community-Regeln: Hass oder Abwertung von Gruppen“. Stufe und Mod-Notiz sieht sie
+  nicht.
+  - Sperren laufen über die Nutzerverwaltung, mit Benachrichtigung, Mail und Audit.
+  - Der Grund steht auf Deutsch, auch in den anderen Sprachen der App.
+- **Selbstgefährdung wird nie bestraft.** Statt der Stufen zeigt der Tab Hilfenummern, das Backend
+  lehnt Maßnahmen ab.
+- **Prüfung vor dem Speichern:** Ist die Person schon gesperrt, ist sie Owner, oder versucht ein Admin
+  einen anderen Admin zu sperren, wird der Fall gar nicht erst geschlossen.
+
+### Vorschlag für die AGB: Umgangsregeln
+
+Die AGB (`frontend/app/(public)/agb/page.tsx`) enthalten bisher keine Verhaltensregeln. Der folgende
+Entwurf passt zu den Stufen oben. Bitte juristisch prüfen lassen, bevor er online geht.
+
+> **§ X Umgang miteinander**
+>
+> (1) Wir stehen für einen respektvollen Umgang und den Schutz aller Nutzerinnen und Nutzer,
+> besonders von Kindern, Jugendlichen und schutzbedürftigen Menschen.
+>
+> (2) Nicht erlaubt sind insbesondere:
+> a) Hass und Abwertung von Menschen wegen Herkunft, Hautfarbe, Religion, Geschlecht, sexueller
+> Orientierung, Behinderung oder Weltanschauung;
+> b) extremistische Inhalte jeder politischen oder religiösen Richtung, darunter Kennzeichen
+> verbotener Organisationen, Codes und Parolen sowie die Verherrlichung von Gewalt oder Terror;
+> c) Beleidigung, Mobbing, Bedrohung, Einschüchterung und die Aufforderung zur Selbstverletzung;
+> d) das Veröffentlichen oder Androhen der Veröffentlichung persönlicher Daten oder intimer Bilder;
+> e) sexuelle Belästigung und jede sexualisierte Ansprache von Minderjährigen;
+> f) Versuche, Minderjährige zur Geheimhaltung, zu Treffen, zum Senden von Bildern oder zum Wechsel
+> auf andere Dienste zu bewegen.
+>
+> (3) Bei Verstößen können wir Inhalte entfernen und je nach Schwere und Wiederholung eine
+> Verwarnung aussprechen oder das Konto für 24 Stunden, 7 Tage, 30 Tage oder dauerhaft sperren.
+> Schwere Verstöße, insbesondere gegen Minderjährige, führen ohne vorherige Verwarnung zur
+> dauerhaften Sperre. Strafbare Inhalte können wir den Behörden melden.
+>
+> (4) Zur Durchsetzung prüfen wir öffentlich sichtbare Inhalte automatisch auf Hinweise auf Verstöße
+> und werten gemeldete Unterhaltungen in einem begrenzten Ausschnitt aus. Jede Maßnahme entscheidet
+> ein Mensch. Gegen eine Maßnahme kannst du über [Kontakt] Widerspruch einlegen.
 
 ## Datenschutz: Bausteine für DSFA und Datenschutzerklärung
 
@@ -174,6 +270,9 @@ auf dem Server. Die Abwägung macht der Mandant als Verantwortlicher.
 
 ## Nicht gebaut
 
+- Widerspruch gegen eine Maßnahme im System. Bisher läuft er über den Support. Der DSA (Art. 20) verlangt
+  ein internes Beschwerdeverfahren, sobald die Plattform darunter fällt.
+- Benachrichtigungstexte für Maßnahmen sind übersetzt, der Grund steht aber auf Deutsch.
 - Alarm bei Score 5 an den Bereitschaftsdienst: Admin-Benachrichtigungen erreichen die Rolle `admin` bisher nicht.
 - Automatisches Schließen von Fällen mit Score 0–1. Bisher entscheidet jeder Fall ein Mensch.
 - Stichproben aus nicht gemeldeten Chats. Bewusst weggelassen, weil das gegen „nicht anlasslos lesen“ ginge.

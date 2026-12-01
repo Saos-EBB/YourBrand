@@ -32,7 +32,10 @@ CREATE TABLE IF NOT EXISTS public.safeguard_cases (
     mod_score smallint CHECK (mod_score BETWEEN 0 AND 5),
     mod_category text,
     -- none = nichts, warning = Verwarnung (Strike-Eintrag bei Meldungen), ban = Sperre (ueber die Nutzerverwaltung)
-    mod_action text CHECK (mod_action IN ('none', 'warning', 'ban')),
+    -- Stufen: Verwarnung, Sperre (mod_duration 24h/7d/30d), dauerhafter Bann
+    mod_action text CHECK (mod_action IN ('none', 'warning', 'suspend', 'ban')),
+    mod_duration text CHECK (mod_duration IN ('24h', '7d', '30d')),
+    content_removed boolean NOT NULL DEFAULT false,
     mod_note text,
     mod_id uuid,
     -- Flag-ids, die der Mod als zu breit markiert hat

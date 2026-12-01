@@ -82,6 +82,6 @@ export class SafeguardController {
     @Roles('admin')
     @Post('cases/:id/decision')
     decide(@Req() req: any, @Param('id', ParseUUIDPipe) id: string, @Body() dto: DecideCaseDto) {
-        return this.cases.decide(req.user.sub, id, dto);
+        return this.cases.decide(req.user.sub, id, dto, req.user.role);
     }
 }

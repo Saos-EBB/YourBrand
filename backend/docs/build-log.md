@@ -1,3 +1,16 @@
+## 2026-12-01 — feat(safeguard): Hass jeder Richtung, abgestufte Massnahmen
+**Was:** Flag-Liste von 10 auf 34: Extremismus rechts, links, islamistisch, Terror-Verherrlichung,
+Holocaust-Leugnung; Hass nach Zielgruppe (auch gegen Deutsche); Belaestigung, Doxxing, Sextortion,
+sexuelle Anmache, weitere Grooming-Muster. Quellen: KAS, bpb, Verfassungsschutz, ADL. Korpus-Test: 22
+Umgehungsversuche treffen, 48 Alltagssaetze nicht. JEV bekommt die Bedeutung des Flags im Kontext.
+Massnahmen jetzt in Stufen statt nur Verwarnung/Bann: Verwarnung, Sperre 24 h, 7 Tage, 30 Tage, dauerhaft.
+Vorschlag nach JEV-Stufe und Vorgeschichte (12 Monate). Inhalt entfernen ueber den Vermittler (Chat,
+Profil, Aushang), Benachrichtigung mit Grund. Sperren ueber `AdminService.banUser`, Strikes auch ohne
+Meldung. Selbstgefaehrdung wird nie bestraft. Gegen echte DB geprueft (Entfernen, Vorschlag steigt,
+doppelte Sperre abgelehnt). AGB-Entwurf „Umgang miteinander“ in `docs/safeguard.md`.
+**Nicht gebaut:** Widerspruch im System, AGB selbst nicht geaendert (juristisch pruefen), Grund in der
+Benachrichtigung nur auf Deutsch.
+
 ## 2026-12-01 — feat(safeguard): Schutz-Moderation fuer Minderjaehrige und Schutzbeduerftige
 **Was:** Branch `feat/safeguard`, neues Modul `safeguard` (in keinem Tier Standard). Teile je Mandant einzeln
 schaltbar (`tenant.json` › `safeguard`): A = oeffentliche Texte (Profil-Freitexte, Aushaenge) beim Speichern

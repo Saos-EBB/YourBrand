@@ -112,12 +112,15 @@ export class ModerationService {
         });
     }
 
-    async createStrike(adminId: string, dto: CreateStrikeDto) {
+    // Ueber die API immer mit Meldung; intern (Schutz-Moderation bei oeffentlichen Inhalten) auch ohne
+    async createStrike(adminId: string, dto: Omit<CreateStrikeDto, 'report_id'> & { report_id?: string | null }) {
         const user = await this.userRepository.findOne({ where: { id: dto.user_id } });
         if (!user) throw new NotFoundException('Benutzer nicht gefunden');
 
-        const report = await this.reportRepository.findOne({ where: { id: dto.report_id } });
-        if (!report) throw new NotFoundException('Meldung nicht gefunden');
+        if (dto.report_id) {
+            const report = await this.reportRepository.findOne({ where: { id: dto.report_id } });
+            if (!report) throw new NotFoundException('Meldung nicht gefunden');
+        }
 
         if (dto.type === StrikeType.TEMP && !dto.expires_at) {
             throw new BadRequestException('expires_at ist erforderlich bei temporärem Strike');
@@ -128,7 +131,7 @@ export class ModerationService {
 
         const strike = this.strikeRepository.create({
             user_id: dto.user_id,
-            report_id: dto.report_id,
+            report_id: dto.report_id ?? null,
             issued_by: adminId,
             type: dto.type,
             reason: dto.reason,

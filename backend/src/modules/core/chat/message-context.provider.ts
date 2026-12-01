@@ -15,6 +15,15 @@ export class MessageContextProvider implements OnModuleInit {
 
     onModuleInit(): void {
         this.broker.provideMessageContext((messageId, around) => this.load(messageId, around));
+        // Nach einem Moderationsurteil: Nachricht fuer beide Seiten ausblenden (wie Loeschen durch den Absender)
+        this.broker.provideContentRemoval('chat', async (messageId) => {
+            const [rows] = await this.dataSource.query(
+                `UPDATE messages SET is_deleted = true, deleted_at = COALESCE(deleted_at, now())
+                  WHERE id = $1 AND is_deleted = false RETURNING id`,
+                [messageId],
+            );
+            return Array.isArray(rows) ? rows.length > 0 : !!rows;
+        });
     }
 
     async load(messageId: string, around: number): Promise<MessageContext | null> {

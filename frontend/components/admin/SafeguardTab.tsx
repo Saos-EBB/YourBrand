@@ -5,7 +5,6 @@ import { ChevronDown, ChevronRight, ShieldAlert } from 'lucide-react'
 import { downloadApiFile, fetchApi } from '@/lib/api'
 import { Spinner } from './shared/Spinner'
 import { fmtDate, inputCls } from './shared/utils'
-import type { BanInfo } from './shared/types'
 
 // Schutz-Moderation (Modul safeguard): Faelle aus Meldungen und oeffentlichen Inhalten,
 // von JEV vorab eingestuft (0-5). Die Liste zeigt keine Inhalte; den Ausschnitt laedt
@@ -29,6 +28,7 @@ interface CaseItem {
   aiCategory: string | null
   modScore: number | null
   modAction: string | null
+  modDuration?: string | null
   createdAt: string
   decidedAt: string | null
 }
@@ -40,6 +40,10 @@ interface CaseDetail extends CaseItem {
   modCategory: string | null
   modNote: string | null
   flagsTooBroad: string[]
+  contentRemoved: boolean
+  history: { warnings: number; suspensions: number; bans: number; banned: boolean }
+  removable: boolean
+  suggestion: { action: 'none' | 'warning' | 'suspend' | 'ban'; duration?: '24h' | '7d' | '30d'; removeContent: boolean } | null
 }
 
 interface Rubric {
@@ -47,18 +51,35 @@ interface Rubric {
   categories: { category: string; description: string }[]
 }
 
-type Action = 'none' | 'warning' | 'ban'
+// Stufen wie backend safeguard-sanctions.ts: Sperren gehen ueber die Nutzerverwaltung
+type Level = 'none' | 'warning' | '24h' | '7d' | '30d' | 'ban'
 
 const SURFACES: Record<string, string> = {
   chat: 'Chat', profile: 'Profil', 'profile.bio': 'Bio', 'profile.nickname': 'Nickname',
   'profile.city': 'Ort', 'board.post': 'Aushang',
 }
 const WHO: Record<Line['who'], string> = { A: 'Gemeldet / Verfasser', B: 'Gegenüber', X: '' }
-const ACTIONS: { key: Action; label: string }[] = [
-  { key: 'none', label: 'Nichts tun' },
+const LEVELS: { key: Level; label: string }[] = [
+  { key: 'none', label: 'Keine Maßnahme' },
   { key: 'warning', label: 'Verwarnen' },
-  { key: 'ban', label: 'Sperren' },
+  { key: '24h', label: 'Sperre 24 Std.' },
+  { key: '7d', label: 'Sperre 7 Tage' },
+  { key: '30d', label: 'Sperre 30 Tage' },
+  { key: 'ban', label: 'Dauerhaft sperren' },
 ]
+const REMOVE_LABEL: Record<string, string> = {
+  chat: 'Gemeldete Nachricht entfernen', 'profile.bio': 'Bio entfernen', 'profile.city': 'Ortsangabe entfernen',
+  'profile.nickname': 'Nickname ersetzen (nutzer-…)', 'board.post': 'Aushang entfernen',
+}
+
+function toLevel(action: string | null | undefined, duration?: string | null): Level {
+  if (action === 'suspend') return (duration as Level) ?? '24h'
+  return (action as Level) ?? 'none'
+}
+
+function levelLabel(action: string | null, duration?: string | null): string {
+  return LEVELS.find((l) => l.key === toLevel(action, duration))?.label ?? action ?? ''
+}
 
 function scoreClass(score: number | null): string {
   if (score === null) return 'bg-surface-container-highest text-on-surface-variant'
@@ -81,11 +102,10 @@ const pct = (v: number | null) => (v === null ? '—' : `${Math.round(v * 100)} 
 
 interface Props {
   showToast: (msg: string, ok?: boolean) => void
-  onBanOpen: (info: BanInfo) => void
   isOwner?: boolean
 }
 
-export function SafeguardTab({ showToast, onBanOpen, isOwner = false }: Props) {
+export function SafeguardTab({ showToast, isOwner = false }: Props) {
   const [status, setStatus] = useState<'open' | 'decided' | 'stats'>('open')
   const [stats, setStats] = useState<Stats | null>(null)
   const [cases, setCases] = useState<CaseItem[] | null>(null)
@@ -182,12 +202,9 @@ export function SafeguardTab({ showToast, onBanOpen, isOwner = false }: Props) {
                 id={c.id}
                 rubric={rubric}
                 showToast={showToast}
-                onDecided={(action, detail) => {
+                onDecided={() => {
                   setOpenId(null)
                   reload()
-                  if (action === 'ban') {
-                    onBanOpen({ userId: detail.subjectUserId, nickname: detail.subjectNickname ?? '', reportId: detail.reportId ?? undefined })
-                  }
                 }}
               />
             )}
@@ -202,12 +219,13 @@ function CaseView({ id, rubric, showToast, onDecided }: {
   id: string
   rubric: Rubric | null
   showToast: Props['showToast']
-  onDecided: (action: Action, detail: CaseDetail) => void
+  onDecided: () => void
 }) {
   const [c, setC] = useState<CaseDetail | null>(null)
   const [score, setScore] = useState<number | null>(null)
   const [category, setCategory] = useState('')
-  const [action, setAction] = useState<Action>('none')
+  const [level, setLevel] = useState<Level>('none')
+  const [removeContent, setRemoveContent] = useState(false)
   const [note, setNote] = useState('')
   const [tooBroad, setTooBroad] = useState<string[]>([])
   const [saving, setSaving] = useState(false)
@@ -218,6 +236,10 @@ function CaseView({ id, rubric, showToast, onDecided }: {
         setC(d)
         setScore(d.modScore ?? d.aiScore)
         setCategory(d.modCategory ?? (d.aiCategory && d.aiCategory !== 'kein' ? d.aiCategory : ''))
+        if (d.suggestion) {
+          setLevel(toLevel(d.suggestion.action, d.suggestion.duration))
+          setRemoveContent(d.suggestion.removeContent)
+        }
       })
       .catch((err) => showToast(err instanceof Error ? err.message : 'Fall konnte nicht geladen werden', false))
     // Nur je Fall einmal laden: jedes Laden steht im Audit-Log, showToast wechselt bei jedem Render
@@ -225,17 +247,26 @@ function CaseView({ id, rubric, showToast, onDecided }: {
   }, [id])
 
   if (!c) return <div className="p-4"><Spinner /></div>
+  // Selbstgefaehrdung wird nie bestraft (Backend lehnt es auch ab)
+  const selfHarm = category === 'selbstgefaehrdung'
 
   async function submit() {
     if (score === null || saving || !c) return
+    const sanction = selfHarm ? 'none' : level
+    if ((sanction === 'ban' || sanction === '30d') && !window.confirm(`${levelLabel(sanction === 'ban' ? 'ban' : 'suspend', sanction)}: ${c.subjectNickname ?? 'Person'} wirklich sperren?`)) return
     setSaving(true)
     try {
-      await fetchApi(`/safeguard/cases/${id}/decision`, {
+      const action = ['24h', '7d', '30d'].includes(sanction) ? 'suspend' : sanction
+      const r = await fetchApi<{ problems: string[] }>(`/safeguard/cases/${id}/decision`, {
         method: 'POST',
-        body: JSON.stringify({ score, category: category || undefined, action, note: note || undefined, flagsTooBroad: tooBroad }),
+        body: JSON.stringify({
+          score, category: category || undefined, action, duration: action === 'suspend' ? sanction : undefined,
+          removeContent: c.removable && removeContent, note: note || undefined, flagsTooBroad: tooBroad,
+        }),
       })
-      showToast(action === 'ban' ? 'Entschieden – jetzt Sperre festlegen' : 'Entschieden')
-      onDecided(action, c)
+      if (r.problems?.length) showToast(`Entschieden, aber: ${r.problems.join('; ')}`, false)
+      else showToast('Entschieden')
+      onDecided()
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Speichern fehlgeschlagen', false)
     } finally {
@@ -299,7 +330,8 @@ function CaseView({ id, rubric, showToast, onDecided }: {
 
       {decided ? (
         <p className="text-sm text-on-surface">
-          Entschieden: Stufe {c.modScore}, {ACTIONS.find((a) => a.key === c.modAction)?.label ?? c.modAction}
+          Entschieden: Stufe {c.modScore}, {levelLabel(c.modAction, c.modDuration)}
+          {c.contentRemoved ? ', Inhalt entfernt' : ''}
           {c.modNote ? ` – ${c.modNote}` : ''}
         </p>
       ) : (
@@ -325,17 +357,33 @@ function CaseView({ id, rubric, showToast, onDecided }: {
           </label>
 
           <fieldset>
-            <legend className="text-sm font-semibold text-on-surface mb-1">Folge</legend>
-            <div className="flex flex-wrap gap-2">
-              {ACTIONS.map((a) => (
-                <label key={a.key} className={`flex items-center gap-2 rounded-xl border px-3 text-sm min-h-[44px] cursor-pointer ${action === a.key ? 'border-on-surface bg-surface-container-high' : 'border-outline-variant'}`}>
-                  <input type="radio" name={`action-${id}`} checked={action === a.key} onChange={() => setAction(a.key)} />
-                  {a.label}
-                </label>
-              ))}
-            </div>
-            {action === 'warning' && !c.reportId && <p className="mt-1 text-xs text-on-surface-variant">Ohne Meldung wird die Verwarnung nur hier vermerkt.</p>}
-            {action === 'ban' && <p className="mt-1 text-xs text-on-surface-variant">Nach dem Speichern öffnet sich die Sperre (Dauer und Grund).</p>}
+            <legend className="text-sm font-semibold text-on-surface mb-1">Maßnahme</legend>
+            <p className="mb-2 text-xs text-on-surface-variant">
+              Vorgeschichte (12 Monate): {c.history.warnings} Verwarnung{c.history.warnings === 1 ? '' : 'en'}, {c.history.suspensions} Sperre{c.history.suspensions === 1 ? '' : 'n'}
+              {c.history.bans > 0 ? `, ${c.history.bans}× dauerhaft gesperrt` : ''}{c.history.banned ? ' · gerade gesperrt' : ''}
+              {c.suggestion && <> · Vorschlag: <span className="font-semibold">{levelLabel(c.suggestion.action, c.suggestion.duration)}</span></>}
+            </p>
+            {selfHarm ? (
+              <p className="rounded-xl bg-surface-container p-3 text-sm text-on-surface">
+                Selbstgefährdung wird nicht bestraft. Bitte Kontakt aufnehmen und Hilfe anbieten (z. B. Telefonseelsorge 0800 111 0 111, Nummer gegen Kummer 116 111).
+              </p>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {LEVELS.map((l) => (
+                  <label key={l.key} className={`flex items-center gap-2 rounded-xl border px-3 text-sm min-h-[44px] cursor-pointer ${level === l.key ? 'border-on-surface bg-surface-container-high' : 'border-outline-variant'}`}>
+                    <input type="radio" name={`level-${id}`} checked={level === l.key} onChange={() => setLevel(l.key)} disabled={l.key !== 'none' && l.key !== 'warning' && c.history.banned} />
+                    {l.label}
+                  </label>
+                ))}
+              </div>
+            )}
+            {c.removable && (
+              <label className="mt-2 flex items-center gap-2 text-sm text-on-surface min-h-[44px]">
+                <input type="checkbox" checked={removeContent} onChange={(e) => setRemoveContent(e.target.checked)} className="h-4 w-4" />
+                {REMOVE_LABEL[c.surface] ?? 'Inhalt entfernen'}
+              </label>
+            )}
+            <p className="mt-1 text-xs text-on-surface-variant">Die Person wird benachrichtigt, mit Grund nach Kategorie (ohne Stufe und Notiz).</p>
           </fieldset>
 
           <label className="block text-sm font-semibold text-on-surface">

@@ -57,6 +57,10 @@ export interface MessageContext {
 }
 export type MessageContextProvider = (messageId: string, around: number) => Promise<MessageContext | null>;
 
+// Entfernt einen Inhalt nach einem Moderationsurteil (Nachricht, Profiltext, Aushang).
+// refId = die id, unter der der Inhalt gemeldet bzw. gespeichert wurde. true = entfernt.
+export type ContentRemover = (refId: string) => Promise<boolean>;
+
 export class ModuleUnavailableError extends Error {
     constructor(readonly capability: string) {
         super(`Kein Modul bietet "${capability}" an`);
@@ -69,6 +73,7 @@ export class ModuleBroker {
     private readonly unlocks = new Map<string, UnlockHandler>();
     private readonly paymentEventHandlers = new Map<string, PaymentEventHandler>();
     private messageContextProvider: MessageContextProvider | null = null;
+    private readonly contentRemovers = new Map<string, ContentRemover>();
 
     providePayments(gateway: PaymentGateway): void {
         if (this.paymentGateway) throw new Error('payments ist schon angemeldet');
@@ -118,5 +123,21 @@ export class ModuleBroker {
     async messageContext(messageId: string, around: number): Promise<MessageContext | null> {
         if (!this.messageContextProvider) throw new ModuleUnavailableError('messageContext');
         return this.messageContextProvider(messageId, around);
+    }
+
+    // surface wie in safeguard: 'chat', 'profile.bio', 'board.post' …
+    provideContentRemoval(surface: string, remover: ContentRemover): void {
+        if (this.contentRemovers.has(surface)) throw new Error(`Entfernen fuer "${surface}" ist schon angemeldet`);
+        this.contentRemovers.set(surface, remover);
+    }
+
+    canRemoveContent(surface: string): boolean {
+        return this.contentRemovers.has(surface);
+    }
+
+    async removeContent(surface: string, refId: string): Promise<boolean> {
+        const remover = this.contentRemovers.get(surface);
+        if (!remover) throw new ModuleUnavailableError(`removeContent:${surface}`);
+        return remover(refId);
     }
 }

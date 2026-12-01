@@ -28,5 +28,7 @@ import { ChatModule } from '../chat/chat.module';
     ],
     controllers: [AdminController],
     providers: [AdminService, JwtGuard, RolesGuard, OwnerGuard, PseudonymizationTask],
+    // Sperren mit Benachrichtigung, Mail und Audit (Schutz-Moderation nutzt denselben Weg)
+    exports: [AdminService],
 })
 export class AdminModule {}

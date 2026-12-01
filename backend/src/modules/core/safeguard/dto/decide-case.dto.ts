@@ -1,8 +1,6 @@
-import { ArrayMaxSize, IsArray, IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsBoolean, IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min, ValidateIf } from 'class-validator';
 import { CATEGORY_CHOICES } from '../safeguard-rubric';
-
-export const MOD_ACTIONS = ['none', 'warning', 'ban'] as const;
-export type ModAction = (typeof MOD_ACTIONS)[number];
+import { SANCTION_ACTIONS, SUSPEND_DURATIONS, type SanctionAction, type SuspendDuration } from '../safeguard-sanctions';
 
 export class DecideCaseDto {
     // Stufe nach der Rubrik (0 harmlos ... 5 akute Gefahr)
@@ -12,8 +10,17 @@ export class DecideCaseDto {
     @IsOptional() @IsIn(CATEGORY_CHOICES.map((c) => c.label))
     category?: string;
 
-    @IsIn(MOD_ACTIONS)
-    action!: ModAction;
+    // Stufen siehe safeguard-sanctions.ts
+    @IsIn(SANCTION_ACTIONS)
+    action!: SanctionAction;
+
+    // nur bei action = suspend
+    @ValidateIf((o) => o.action === 'suspend') @IsIn(SUSPEND_DURATIONS)
+    duration?: SuspendDuration;
+
+    // Nachricht, Profiltext oder Aushang entfernen
+    @IsOptional() @IsBoolean()
+    removeContent?: boolean;
 
     @IsOptional() @IsString() @MaxLength(2000)
     note?: string;
