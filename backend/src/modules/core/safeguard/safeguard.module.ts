@@ -3,13 +3,23 @@ import { BullModule } from '@nestjs/bullmq';
 import { SAFEGUARD_EVAL_QUEUE, DEFAULT_JOB_OPTIONS } from '../../../common/queue/queue.constants';
 import { SafeguardFlagsService } from './safeguard-flags.service';
 import { SafeguardIntakeService } from './safeguard-intake.service';
+import { SafeguardCasesService } from './safeguard-cases.service';
+import { SafeguardController } from './safeguard.controller';
+import { ModerationModule } from '../moderation/moderation.module';
+import { JwtGuard } from '../../../common/guards/jwt.guard';
+import { RolesGuard } from '../../../common/guards/roles.guard';
 
 // Schutz-Moderation, pro Mandant an/aus (modules.safeguard, Teile in tenant.json
 // "safeguard"). Kennt keine anderen Feature-Module: Meldungen und oeffentliche Inhalte
 // kommen als Events, den Chat-Ausschnitt liefert der Broker. Die Einstufung durch JEV
 // laeuft im Worker (SafeguardEvalProcessor, registriert in worker.module.ts).
 @Module({
-    imports: [BullModule.registerQueue({ name: SAFEGUARD_EVAL_QUEUE, defaultJobOptions: DEFAULT_JOB_OPTIONS })],
-    providers: [SafeguardFlagsService, SafeguardIntakeService],
+    imports: [
+        BullModule.registerQueue({ name: SAFEGUARD_EVAL_QUEUE, defaultJobOptions: DEFAULT_JOB_OPTIONS }),
+        // Basis-Modul (immer an): Verwarnungen als Strike
+        ModerationModule,
+    ],
+    controllers: [SafeguardController],
+    providers: [SafeguardFlagsService, SafeguardIntakeService, SafeguardCasesService, JwtGuard, RolesGuard],
 })
 export class SafeguardModule { }

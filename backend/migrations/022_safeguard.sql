@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS public.safeguard_cases (
     status text NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'decided')),
     mod_score smallint CHECK (mod_score BETWEEN 0 AND 5),
     mod_category text,
-    mod_action text CHECK (mod_action IN ('none', 'warning', 'strike', 'ban')),
+    -- none = nichts, warning = Verwarnung (Strike-Eintrag bei Meldungen), ban = Sperre (ueber die Nutzerverwaltung)
+    mod_action text CHECK (mod_action IN ('none', 'warning', 'ban')),
     mod_note text,
     mod_id uuid,
     -- Flag-ids, die der Mod als zu breit markiert hat

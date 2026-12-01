@@ -1,0 +1,67 @@
+import { Body, Controller, Get, NotFoundException, Param, ParseUUIDPipe, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { JwtGuard } from '../../../common/guards/jwt.guard';
+import { RolesGuard } from '../../../common/guards/roles.guard';
+import { Roles } from '../../../common/decorators/roles.decorator';
+import { RequiresModule } from '../../../common/tenant/requires-module.decorator';
+import { loadTenantConfig } from '../../../common/tenant/tenant-config.loader';
+import { SafeguardCasesService } from './safeguard-cases.service';
+import { SafeguardFlagsService } from './safeguard-flags.service';
+import { CATEGORY_CHOICES, SCORE_CHOICES } from './safeguard-rubric';
+import { DecideCaseDto } from './dto/decide-case.dto';
+
+// Mod-Queue (Admin und Owner; RolesGuard laesst den Owner bei 'admin' durch) und die
+// Schutzhinweis-Flags fuer den Browser.
+@RequiresModule('safeguard')
+@Controller('safeguard')
+export class SafeguardController {
+    constructor(
+        private readonly cases: SafeguardCasesService,
+        private readonly flags: SafeguardFlagsService,
+    ) { }
+
+    // Teil E: Muster fuer den Schutzhinweis. Nur fuer eingeloggte User, nur wenn nudge an ist.
+    @UseGuards(JwtGuard)
+    @Get('nudge-flags')
+    nudgeFlags() {
+        if (!loadTenantConfig().safeguard.nudge) throw new NotFoundException();
+        return { flags: this.flags.nudgeFlags() };
+    }
+
+    @UseGuards(JwtGuard, RolesGuard)
+    @Roles('admin')
+    @Get('rubric')
+    rubric() {
+        return {
+            scores: SCORE_CHOICES.map((c) => ({ score: c.label, description: c.description })),
+            categories: CATEGORY_CHOICES.map((c) => ({ category: c.label, description: c.description })),
+        };
+    }
+
+    @UseGuards(JwtGuard, RolesGuard)
+    @Roles('admin')
+    @Get('cases/count')
+    count() {
+        return this.cases.openCount();
+    }
+
+    @UseGuards(JwtGuard, RolesGuard)
+    @Roles('admin')
+    @Get('cases')
+    list(@Query('status') status?: string) {
+        return this.cases.list(status === 'decided' ? 'decided' : 'open');
+    }
+
+    @UseGuards(JwtGuard, RolesGuard)
+    @Roles('admin')
+    @Get('cases/:id')
+    get(@Req() req: any, @Param('id', ParseUUIDPipe) id: string) {
+        return this.cases.get(req.user.sub, id);
+    }
+
+    @UseGuards(JwtGuard, RolesGuard)
+    @Roles('admin')
+    @Post('cases/:id/decision')
+    decide(@Req() req: any, @Param('id', ParseUUIDPipe) id: string, @Body() dto: DecideCaseDto) {
+        return this.cases.decide(req.user.sub, id, dto);
+    }
+}

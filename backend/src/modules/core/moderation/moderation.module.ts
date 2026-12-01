@@ -25,6 +25,6 @@ import { AUTO_SUSPEND_QUEUE, DEFAULT_JOB_OPTIONS } from '../../../common/queue/q
     ],
     controllers: [ModerationController],
     providers: [ModerationService, ProfanityService, JwtGuard, RolesGuard],
-    exports: [ProfanityService],
+    exports: [ProfanityService, ModerationService],
 })
 export class ModerationModule { }
