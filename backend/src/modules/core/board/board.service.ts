@@ -155,6 +155,16 @@ export class BoardService {
              RETURNING id`,
             [userId, dto.kind, title, body, street, dto.visibility],
         );
+        // Aushaenge sind fuer andere sichtbar (auch "im Umkreis"): safeguard prueft sie, falls an
+        this.events.emit(AppEvents.publicContent, {
+            userId,
+            refId: row.id,
+            fields: [
+                { surface: 'board.title', text: title },
+                { surface: 'board.body', text: body },
+                ...(street ? [{ surface: 'board.street', text: street }] : []),
+            ],
+        });
         return this.get(userId, row.id);
     }
 

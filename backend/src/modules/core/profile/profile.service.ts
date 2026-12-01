@@ -31,6 +31,8 @@ import { SubmitSensitiveDataDto } from './dto/submit-sensitive-data.dto';
 import { ProfanityService } from '../moderation/profanity.service';
 import { encryptField } from '../../../common/crypto/crypto.helper';
 import { ProfileView, PublicProfile, ConnectionStatus } from './profile.types';
+import { AppEvents } from '../../shared/events/app-events';
+import type { PublicContentEvent } from '../../shared/events/app-events';
 
 const SEARCH_PAGE = 30;
 
@@ -175,6 +177,8 @@ export class ProfileService {
     async updateOwnProfile(userId: string, dto: UpdateProfileDto): Promise<Profile> {
         const profile = await this.getOwnProfile(userId);
         const previousCity = profile.city;
+        // Oeffentliche Freitexte vorher, fuer content.public.saved (PUBLIC_PROFILE_FIELDS)
+        const before = { nickname: profile.nickname, bio: profile.bio, city: profile.city };
 
         const oneYearAgo = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000);
 
@@ -244,6 +248,7 @@ export class ProfileService {
         }
 
         const saved = await this.profileRepo.save(profile);
+        this.emitPublicContent(userId, saved, before);
 
         // Standort ist immer der Mittelpunkt der Stadt aus cities, nie die
         // Koordinaten des Clients (sonst liesse er sich frei setzen und andere
@@ -333,6 +338,19 @@ export class ProfileService {
         await this.checkAndCompleteOnboarding(userId);
         await dropDeck(this.redis, userId);
         return this.getUserInterests(userId);
+    }
+
+    // Geaenderte oeffentliche Freitexte melden (safeguard prueft sie, falls an; sonst hoert niemand zu)
+    private emitPublicContent(userId: string, saved: Profile, before: { nickname: string; bio: string | null; city: string | null }): void {
+        const fields = ([
+            ['profile.nickname', saved.nickname, before.nickname],
+            ['profile.bio', saved.bio, before.bio],
+            ['profile.city', saved.city, before.city],
+        ] as const)
+            .filter(([, now, prev]) => typeof now === 'string' && now.trim() !== '' && now !== prev)
+            .map(([surface, text]) => ({ surface, text: text as string }));
+        if (fields.length === 0) return;
+        this.eventEmitter?.emit(AppEvents.publicContent, { userId, refId: saved.id, fields } satisfies PublicContentEvent);
     }
 
     async updateInterestFlag(userId: string, interestId: string, isGreen: boolean): Promise<UserInterest[]> {

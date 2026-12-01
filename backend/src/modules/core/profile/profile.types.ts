@@ -60,3 +60,28 @@ export interface PublicProfile {
     conversationId: string | null;
     publicId: string | null;
 }
+
+// Jedes Feld des oeffentlichen Profils eingeordnet: Freitext (vom Nutzer frei getippt,
+// fuer andere sichtbar) prueft safeguard (Teil A, Event content.public.saved aus
+// ProfileService.updateOwnProfile). Record ueber alle Schluessel: ein neues Feld in
+// PublicProfile laesst den Build scheitern, bis es hier eingeordnet ist.
+export const PUBLIC_PROFILE_FIELDS: Record<keyof PublicProfile, 'freitext' | 'kein-freitext'> = {
+    id: 'kein-freitext',
+    userId: 'kein-freitext',
+    nickname: 'freitext',
+    bio: 'freitext',
+    city: 'freitext',
+    age: 'kein-freitext',
+    gender: 'kein-freitext',
+    lookingFor: 'kein-freitext',
+    statusVisible: 'kein-freitext',
+    statusMessage: 'kein-freitext',
+    photoUrl: 'kein-freitext',
+    photoNeedsReview: 'kein-freitext',
+    audioUrl: 'kein-freitext',
+    isOnline: 'kein-freitext',
+    connectionStatus: 'kein-freitext',
+    requestId: 'kein-freitext',
+    conversationId: 'kein-freitext',
+    publicId: 'kein-freitext',
+};

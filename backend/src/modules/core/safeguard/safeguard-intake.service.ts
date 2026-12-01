@@ -170,9 +170,49 @@ export class SafeguardIntakeService {
         return row.id;
     }
 
-    // Teil A, gefuellt in Schritt 5
+    // Teil A: oeffentlich sichtbarer Text. Ein Fall nur bei Flag-Treffer, je Feld
+    // (profile.bio, profile.nickname, ...); die Teile eines Aushangs bilden einen Fall.
     @OnEvent(AppEvents.publicContent, { async: true })
-    async onPublicContent(_event: PublicContentEvent): Promise<void> {
-        return;
+    async onPublicContent(event: PublicContentEvent): Promise<void> {
+        if (!this.config().public) return;
+        try {
+            for (const c of await this.casesFromPublic(event)) await this.createCase(c);
+        } catch (err) {
+            this.logger.error(`Oeffentlicher Inhalt ${event.refId}: Fall nicht angelegt`, err as Error);
+        }
+    }
+
+    async casesFromPublic(event: PublicContentEvent): Promise<NewCase[]> {
+        const groups = new Map<string, SnippetLine[]>();
+        for (const f of event.fields) {
+            const surface = f.surface.startsWith('board.') ? 'board.post' : f.surface;
+            const label = PUBLIC_LABELS[f.surface] ?? f.surface;
+            groups.set(surface, [...(groups.get(surface) ?? []), { who: 'X', text: `${label}: ${f.text}` }]);
+        }
+        const found = [...groups.entries()]
+            .map(([surface, snippet]) => ({ surface, snippet, hits: this.hitsFor(snippet, 'public') }))
+            .filter((g) => g.hits.length > 0);
+        if (found.length === 0) return [];
+        const subject = (await this.people([event.userId])).get(event.userId);
+        return found.map((g) => ({
+            source: 'public' as const,
+            surface: g.surface,
+            refId: event.refId,
+            reportId: null,
+            subjectUserId: event.userId,
+            snippet: g.snippet,
+            hits: g.hits,
+            facts: this.facts(subject, undefined),
+        }));
     }
 }
+
+// Beschriftung der Zeilen im Ausschnitt (fuer JEV und Mods)
+const PUBLIC_LABELS: Record<string, string> = {
+    'profile.nickname': 'Nickname',
+    'profile.bio': 'Bio',
+    'profile.city': 'Ort',
+    'board.title': 'Aushang-Titel',
+    'board.body': 'Aushang-Text',
+    'board.street': 'Straße',
+};

@@ -101,3 +101,33 @@ describe('SafeguardIntakeService – Meldungen', () => {
         await expect(on.service.onReport(report())).resolves.toBeUndefined();
     });
 });
+
+describe('SafeguardIntakeService – oeffentliche Inhalte', () => {
+    const event = (fields: { surface: string; text: string }[]) => ({ userId: SUBJECT, refId: 'p1', fields });
+
+    it('Fall nur bei Treffer, je Profilfeld einer, Aushang-Teile zusammen', async () => {
+        const { service, query } = make();
+        query.mockResolvedValue([{ id: SUBJECT, vulnerable_flag: false, minor: true }]);
+        const cases = await service.casesFromPublic(event([
+            { surface: 'profile.nickname', text: 'harmlos' },
+            { surface: 'profile.bio', text: 'sag das niemandem' },
+            { surface: 'board.title', text: 'Suche Nachhilfe' },
+            { surface: 'board.body', text: 'aber sag es niemandem' },
+        ]));
+        expect(cases.map((c) => [c.surface, c.snippet.map((l) => l.text)])).toEqual([
+            ['profile.bio', ['Bio: sag das niemandem']],
+            ['board.post', ['Aushang-Titel: Suche Nachhilfe', 'Aushang-Text: aber sag es niemandem']],
+        ]);
+        expect(cases[0]).toMatchObject({ source: 'public', refId: 'p1', reportId: null, facts: { subjectMinor: true } });
+    });
+
+    it('ohne Treffer keine Abfrage, kein Fall; Teil "public" aus: nichts', async () => {
+        const { service, query } = make();
+        expect(await service.casesFromPublic(event([{ surface: 'profile.bio', text: 'Ich mag Katzen' }]))).toEqual([]);
+        expect(query).not.toHaveBeenCalled();
+
+        const off = make({ public: false });
+        await off.service.onPublicContent(event([{ surface: 'profile.bio', text: 'sag das niemandem' }]));
+        expect(off.query).not.toHaveBeenCalled();
+    });
+});
