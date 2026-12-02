@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import {
   LIGHT_FEATURES, DARK_FEATURES, TIERS, TECH_ROWS,
+  TENANTS, TENANT_SECTION, MODULE_LABELS, MODULE_ORDER,
   type FeatureDef, type TierDef, type TierContent, type TierKey,
 } from '@/lib/portfolio/b2b-content'
 import { useLanguageStore, type UiLang } from '@/lib/store/languageStore'
@@ -36,6 +37,12 @@ const TIER_ICON_CLASS: Record<TierKey, string> = {
   core:    'text-on-surface-variant',
   connect: 'text-primary-fixed-dim',
   premium: 'text-tertiary-fixed-dim',
+}
+
+const TIER_BADGE_CLASS: Record<TierKey, string> = {
+  core:    'border-outline-variant text-on-surface-variant',
+  connect: 'border-primary-fixed-dim/50 text-primary-fixed-dim',
+  premium: 'border-tertiary-fixed-dim/50 text-tertiary-fixed-dim',
 }
 
 function isIncludeLine(item: string) {
@@ -223,6 +230,7 @@ export default function B2BPage() {
   const removeWord = (w: string) => setCustomWords(p => p.filter(x => x !== w))
 
   const techRows  = TECH_ROWS[uiLang]
+  const tenantCopy = TENANT_SECTION[uiLang]
 
   const features            = isDark ? DARK_FEATURES : LIGHT_FEATURES
   const selectedFeatDef     = selectedFeature !== null
@@ -297,6 +305,9 @@ export default function B2BPage() {
             </a>
             <a href="#tiers" className="px-3 py-1.5 rounded-lg text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
               {t.b2b.nav.licensing}
+            </a>
+            <a href="#tenants" className="px-3 py-1.5 rounded-lg text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+              {tenantCopy.nav}
             </a>
             <a href="#contact" className="px-3 py-1.5 rounded-lg text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
               {t.b2b.nav.contact}
@@ -412,12 +423,12 @@ export default function B2BPage() {
 
             {/* Module blocks */}
             <div className="flex flex-col items-center gap-1.5">
-              <div className="flex flex-wrap gap-1.5 max-w-[220px] sm:max-w-none justify-center">
-                {(['Chat', 'Coins', 'Leaderboard', 'Hidden Zone'].map((mod) => (
+              <div className="flex flex-wrap gap-1.5 max-w-[220px] sm:max-w-[360px] justify-center">
+                {MODULE_ORDER.map((mod) => (
                   <span key={mod} className="rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 text-xs font-medium text-on-surface-variant">
-                    {tr(mod)}
+                    {MODULE_LABELS[mod][uiLang]}
                   </span>
-                )))}
+                ))}
               </div>
               <span className="text-[10px] text-on-surface-variant font-medium uppercase tracking-wide">{t.b2b.modules.modules}</span>
             </div>
@@ -565,6 +576,72 @@ export default function B2BPage() {
               )
             })}
           </div>
+        </div>
+      </section>
+
+      {/* ── Tenants (one tenant.json each) ───────────────────────────── */}
+      <section id="tenants" className="mx-auto max-w-screen-lg px-6 py-20">
+        <div className="text-center mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold text-on-surface">{tenantCopy.heading}</h2>
+          <p className="mt-3 text-sm text-on-surface-variant max-w-2xl mx-auto leading-relaxed">{tenantCopy.sub}</p>
+        </div>
+
+        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
+          {tenantCopy.facts.map(({ value, label }) => (
+            <div key={label} className="rounded-2xl border border-outline-variant bg-surface-container-low px-4 py-5 text-center">
+              <dd className="text-2xl font-bold text-primary-fixed-dim">{value}</dd>
+              <dt className="mt-1 text-xs text-on-surface-variant">{label}</dt>
+            </div>
+          ))}
+        </dl>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {TENANTS.map((tenant) => (
+            <div key={tenant.slug} className="rounded-2xl border border-outline-variant bg-surface-container-low p-5 flex flex-col">
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span
+                    className="h-3 w-3 flex-shrink-0 rounded-full"
+                    style={{ background: isDark ? tenant.color.dark : tenant.color.light }}
+                    aria-hidden
+                  />
+                  <h3 className="text-sm font-semibold text-on-surface truncate">{tenant.name}</h3>
+                </div>
+                <span className={`flex-shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${TIER_BADGE_CLASS[tenant.tier]}`}>
+                  {tenant.tier}
+                </span>
+              </div>
+
+              <ul className="flex flex-wrap gap-1.5 mb-4" aria-label={tr('Module')}>
+                {MODULE_ORDER.map((mod) => {
+                  const on = tenant.modules.includes(mod)
+                  return (
+                    <li
+                      key={mod}
+                      className={`rounded-lg border px-2 py-1 text-[11px] font-medium ${
+                        on
+                          ? 'border-primary-fixed-dim/40 bg-primary-fixed-dim/10 text-on-surface'
+                          : 'border-outline-variant text-on-surface-variant/60 line-through'
+                      }`}
+                    >
+                      {MODULE_LABELS[mod][uiLang]}
+                    </li>
+                  )
+                })}
+              </ul>
+
+              <dl className="mt-auto space-y-1.5 text-[11px]">
+                <div className="flex gap-2">
+                  <dt className="w-20 flex-shrink-0 text-on-surface-variant">{tenantCopy.layout}</dt>
+                  <dd className="font-mono text-on-surface">{tenant.layout}</dd>
+                </div>
+                <div className="flex gap-2">
+                  <dt className="w-20 flex-shrink-0 text-on-surface-variant">{tenantCopy.langs}</dt>
+                  <dd className="font-mono text-on-surface">{tenant.langs}</dd>
+                </div>
+              </dl>
+            </div>
+          ))}
         </div>
       </section>
 

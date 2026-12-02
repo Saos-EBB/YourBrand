@@ -167,6 +167,7 @@ const STRINGS = {
   "Demo — {label}": { en: "Demo: {label}", ru: "Демо: {label}", ja: "デモ: {label}" },
   "Coins": { en: "Coins", ru: "Монеты", ja: "コイン" },
   "Leaderboard": { en: "Leaderboard", ru: "Рейтинг", ja: "ランキング" },
+  "Module": { en: "Modules", ru: "Модули", ja: "モジュール" },
   "click me": { en: "click me", ru: "нажми", ja: "クリック" },
   "B2B-Navigation": { en: "B2B navigation", ru: "Навигация B2B", ja: "B2Bナビゲーション" },
   "Sprache wechseln": { en: "Change language", ru: "Сменить язык", ja: "言語を切り替え" },
