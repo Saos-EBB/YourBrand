@@ -60,7 +60,7 @@ NestJS REST API + WebSocket gateway for the XXX platform.
 | Database | PostgreSQL 16 + PostGIS |
 | Cache / shared state | Redis (ioredis) — rate limits, JWT user-exists cache, system settings cache, beef game state |
 | Job queue | BullMQ (`@nestjs/bullmq`) + a separate worker process |
-| Object storage | S3-compatible (`@aws-sdk/client-s3`) — MinIO locally |
+| Object storage | S3-compatible (`@aws-sdk/client-s3`) — RustFS locally |
 | Auth | JWT (access + refresh), bcrypt in a piscina worker-thread pool |
 | Encryption | AES-256-CBC (field-level), SHA-256 (hashing) |
 | Email | Resend |
@@ -193,8 +193,8 @@ One codebase, one process per tenant (silo model). The backend loads exactly one
 | GDPR export | Builds the Art. 15 PDF and mails it as an attachment |
 
 ### Object Storage
-- Profile photos and audio live in S3-compatible storage (`common/storage/object-storage.helper.ts`, plain functions so seed scripts can use them too) — MinIO locally, one bucket per tenant
-- MinIO is never public: `GET /api/v1/media/file/*` streams objects through the backend, and `S3_PUBLIC_URL_BASE` points there
+- Profile photos and audio live in S3-compatible storage (`common/storage/object-storage.helper.ts`, plain functions so seed scripts can use them too) — RustFS locally, one bucket per tenant
+- The object store is never public: `GET /api/v1/media/file/*` streams objects through the backend, and `S3_PUBLIC_URL_BASE` points there
 - Uploads return right away; processing happens in the worker (see above)
 - Photos are only delivered when `moderation_status = 'approved'` — same hard gate on every path (public profile, search, user lookup, block list)
 
@@ -252,7 +252,7 @@ All protected routes require `Authorization: Bearer <accessToken>`.
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | POST | `/media/upload/profile-photo` | JWT | Upload a profile photo. Accepts `multipart/form-data` with field `file` (JPEG, PNG, WebP, max 5 MB). Stores the raw file in object storage, saves a `MediaUpload` record, updates `profile.photo_id` and returns `{ file_url, id }` right away. Resize/WebP conversion and the moderation ticket (`admin_tickets`, type `image`) happen in the worker. |
-| GET | `/media/file/*` | — | Streams an object from storage (MinIO is not public). Not rate-limited. |
+| GET | `/media/file/*` | — | Streams an object from storage (the object store is not public). Not rate-limited. |
 
 ---
 
@@ -680,9 +680,9 @@ Copy `.env.example` to `.env` and fill in all values.
 | `DB_PASSWORD` | Database password |
 | `DB_POOL_MAX` | Postgres connection pool size (default `10`, node-postgres' own default) — the loadtest stack sets it higher in `docker-compose.loadtest.yml` |
 | `REDIS_HOST` / `REDIS_PORT` | Redis (rate limits, caches, BullMQ) |
-| `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | S3-compatible storage (MinIO locally) |
+| `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | S3-compatible storage (RustFS locally; `S3_REGION` must match `RUSTFS_REGION`, both `auto`) |
 | `S3_BUCKET` | Bucket name — only used by tenant `default`, others get `<slug>-media` |
-| `S3_PUBLIC_URL_BASE` | Base for `media_uploads.file_url` — must point at `<backend>/api/v1/media/file`, not at MinIO |
+| `S3_PUBLIC_URL_BASE` | Base for `media_uploads.file_url` — must point at `<backend>/api/v1/media/file`, not at the object store |
 | `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` | MinIO credentials (also the S3 keys locally) |
 | `TENANT` / `TENANT_DIR` | Which tenant to load and where `tenants/` is (default `default`, `../tenants`) |
 | `JWT_SECRET` | Secret for signing JWTs |
@@ -714,7 +714,7 @@ Tenants other than `default` don't use `backend/.env` — `scripts/tenant.sh` ge
 
 ## Running Locally
 
-Via Docker — see [`../docker-compose.yml`](../docker-compose.yml) and the [root README](../README.md#running-locally). This is the recommended path: `./demo -up` starts the default stack, all tenants and the console (flags: [`../docs/demo-cli.txt`](../docs/demo-cli.txt)). The `default` stack runs Postgres+PostGIS, Redis, MinIO (+ a one-shot bucket init), pgAdmin, the API (`XXX_backend`), the worker (`XXX_worker`) and the frontend.
+Via Docker — see [`../docker-compose.yml`](../docker-compose.yml) and the [root README](../README.md#running-locally). This is the recommended path: `./demo -up` starts the default stack, all tenants and the console (flags: [`../docs/demo-cli.txt`](../docs/demo-cli.txt)). The `default` stack runs Postgres+PostGIS, Redis, RustFS (+ a one-shot bucket init), pgAdmin, the API (`XXX_backend`), the worker (`XXX_worker`) and the frontend.
 
 On every container start `docker-entrypoint.sh` runs, in order:
 
@@ -768,11 +768,11 @@ Handoff notes: [`../docs/console-uebergabe.md`](../docs/console-uebergabe.md).
 
 ## Load Testing
 
-`backend/scripts/loadtest/` — a self-contained load-testing suite plus a live web dashboard, running against its **own** isolated stack (`docker-compose.loadtest.yml`: own Postgres, Redis, MinIO, worker and Docker network) — never the demo stack or demo DB.
+`backend/scripts/loadtest/` — a self-contained load-testing suite plus a live web dashboard, running against its **own** isolated stack (`docker-compose.loadtest.yml`: own Postgres, Redis, RustFS, worker and Docker network) — never the demo stack or demo DB.
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.loadtest.yml up -d \
-  XXX_db_load XXX_redis_load minio-load minio-load-init XXX_worker_load \
+  XXX_db_load XXX_redis_load rustfs-load rustfs-load-init XXX_worker_load \
   XXX_backend_load XXX_backend_load_replica XXX_backend_load_heavy XXX_lb_load
 cd backend/scripts/loadtest/dashboard && node server.js   # http://127.0.0.1:4300
 ```
@@ -833,6 +833,11 @@ Findings:
 ---
 
 ## Changelog
+
+### 2026-12-02 — MinIO → RustFS
+- chore(storage): `minio/minio` and `minio/mc` are archived — both stacks now run `rustfs/rustfs:1.0.7` (pinned by digest), bucket init via its bundled `rc` CLI; services renamed `rustfs`/`rustfs-init`/`rustfs-load`/`rustfs-load-init`, credentials still from `MINIO_ROOT_USER`/`MINIO_ROOT_PASSWORD`
+- fix(storage): anonymous access limited to `s3:GetObject` (no bucket listing), S3 port bound to `127.0.0.1`
+- note: new volumes (`XXX_rustfs_data`, `XXX_load_rustfs_data`) — existing MinIO media is not carried over, demo media is re-seeded
 
 ### 2026-10-27 — Resilience Audit, Paginated Media Queue
 - fix(admin): `GET /admin/media/pending` returns one page (`limit` default 50, max 100, cursor `after`) instead of the whole queue; partial index `idx_media_uploads_pending_queue` (migration 013)

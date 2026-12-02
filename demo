@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Demo-CLI: YourBrand (Mandant "default", Haupt-Stack aus docker-compose.yml),
 # alle Mandanten aus tenants/ (ueber scripts/tenant.sh) und die Mandanten-
-# Console, auf derselben geteilten Infra (Postgres/Redis/MinIO).
+# Console, auf derselben geteilten Infra (Postgres/Redis/RustFS).
 # Bedienung und Regeln: docs/demo-cli.txt (wird auch als Hilfe ausgegeben).
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
@@ -32,7 +32,7 @@ MINIO_ROOT_PASSWORD=$(openssl rand -hex 16)
 BACKEND_URL=http://localhost:3000
 TENANT=default
 EOF
-  echo ".env angelegt (DB/MinIO/pgAdmin-Zugangsdaten + JWT_SECRET generiert)"
+  echo ".env angelegt (DB/RustFS/pgAdmin-Zugangsdaten + JWT_SECRET generiert)"
 }
 
 # EMAIL_SALT/APP_ENCRYPTION_KEY werden nur hier generiert (nicht in .env) —
@@ -97,7 +97,7 @@ ENABLE_DEV_ROUTES=true
 DEMO_MEDIA_PATH=
 TENANT=default
 EOF
-  echo "backend/.env angelegt (DB/JWT/MinIO wie .env, eigenes EMAIL_SALT/APP_ENCRYPTION_KEY generiert)"
+  echo "backend/.env angelegt (DB/JWT/RustFS wie .env, eigenes EMAIL_SALT/APP_ENCRYPTION_KEY generiert)"
 }
 
 ensure_frontend_env() {
@@ -232,9 +232,9 @@ cmd_up() {
   echo "== Laufende Ziele stoppen (frischer Start)"
   stop_targets || echo "  (Stoppen teilweise fehlgeschlagen, starte trotzdem)"
   echo "== Geteilte Infra"
-  docker compose up -d --wait XXX_db redis minio
-  # minio-init ist ein Einmal-Container (exit 0 = Erfolg), darum ohne --wait
-  docker compose up -d minio-init
+  docker compose up -d --wait XXX_db redis rustfs
+  # rustfs-init ist ein Einmal-Container (exit 0 = Erfolg), darum ohne --wait
+  docker compose up -d rustfs-init
   if [[ " ${stacks[*]} " == *" yourbrand "* ]]; then
     echo "== YourBrand (default)"
     # -V: anonyme /app/node_modules-Volumes neu anlegen, sonst verdeckt der
@@ -278,7 +278,7 @@ cmd_down() {
     return
   fi
   stop_targets
-  echo "Infra (Postgres/Redis/MinIO) laeuft weiter — alles stoppen: ./demo -down"
+  echo "Infra (Postgres/Redis/RustFS) laeuft weiter — alles stoppen: ./demo -down"
 }
 
 cmd_ls() {
@@ -295,7 +295,7 @@ cmd_ls() {
   console_running && state=an || state=aus
   printf '%-14s %-6s %s\n' console "$state" http://localhost:3099
   running XXX_db && state=an || state=aus
-  printf '%-14s %-6s %s\n' infra "$state" "Postgres/Redis/MinIO"
+  printf '%-14s %-6s %s\n' infra "$state" "Postgres/Redis/RustFS"
 }
 
 cmd_logs() {

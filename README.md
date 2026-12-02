@@ -50,7 +50,7 @@ Food (pickup/delivery), merch, license keys and unlock codes. Stripe only reserv
 - **Frontend** — Next.js 16, React, Tailwind
 - **Database** — PostgreSQL 16 + PostGIS 3.4
 - **Cache & queues** — Redis (rate limits, caches, BullMQ)
-- **Object storage** — S3-compatible, MinIO locally
+- **Object storage** — S3-compatible, RustFS locally
 - **Multi-tenant** — silo model: one stack, database, bucket and Redis prefix per tenant
 - **Real-time** — Socket.io WebSockets (Redis adapter, works across several instances)
 - **Payments** — Stripe (subscriptions + webhooks)
@@ -92,11 +92,11 @@ For environment variables and architecture details, see:
                       # every backend answers
 ./demo -up -kiez      # only kiez (+ shared infra); any tenants/ folder is a flag
 ./demo -ls            # what is running, with URLs
-./demo -down          # stop everything incl. the console, data stays in Postgres/MinIO
+./demo -down          # stop everything incl. the console, data stays in Postgres/RustFS
 ```
 
 First run generates `.env`, `backend/.env` and `frontend/.env` with real random secrets
-(`JWT_SECRET`, `EMAIL_SALT`, `APP_ENCRYPTION_KEY`, DB/MinIO/pgAdmin credentials) — no manual
+(`JWT_SECRET`, `EMAIL_SALT`, `APP_ENCRYPTION_KEY`, DB/RustFS/pgAdmin credentials) — no manual
 editing needed to get a working demo. Stripe/Resend keys stay as inert placeholders (the seeds
 never call those APIs). Re-running `-up` is idempotent — existing env files are
 left alone. All flags and rules (targets, what `-down -<target>` leaves running, ports) are in
@@ -114,7 +114,7 @@ cp frontend/.env.example frontend/.env
 docker compose up --build
 ```
 
-Starts Postgres+PostGIS (`XXX_db`, port 5432), Redis, MinIO (port 9000, plus a one-shot bucket init), pgAdmin (port 5050), the NestJS API (`XXX_backend`, port 3000), the background worker (`XXX_worker`) and the Next.js app (`XXX_frontend`, port 3001). The app containers run in dev mode with hot-reload via bind mounts, so source changes on the host are picked up immediately.
+Starts Postgres+PostGIS (`XXX_db`, port 5432), Redis, RustFS (S3, `127.0.0.1:9000`, plus a one-shot bucket init), pgAdmin (`127.0.0.1:5050`), the NestJS API (`XXX_backend`, port 3000), the background worker (`XXX_worker`) and the Next.js app (`XXX_frontend`, port 3001). The app containers run in dev mode with hot-reload via bind mounts, so source changes on the host are picked up immediately.
 
 `.env` (root) and `backend/.env` both define `DB_NAME`/`DB_USER`/`DB_PASSWORD`/`JWT_SECRET` — keep them in sync, the root copy is what `docker-compose.yml` substitutes into the Postgres/pgAdmin/backend service definitions.
 
@@ -122,7 +122,7 @@ On a fresh volume the DB image applies the schema (`backend/migrations/001_basel
 
 ### Multiple tenants, by hand
 
-The same codebase runs as several branded tenants side by side — each with its own database, bucket, Redis namespace, JWT secret and feature set, on the shared Postgres/Redis/MinIO from `docker-compose.yml`:
+The same codebase runs as several branded tenants side by side — each with its own database, bucket, Redis namespace, JWT secret and feature set, on the shared Postgres/Redis/RustFS from `docker-compose.yml`:
 
 ```bash
 scripts/tenant.sh up all     # shared infra + every tenant in tenants/ (except default)
@@ -162,7 +162,7 @@ Details: [`docs/console-uebergabe.md`](./docs/console-uebergabe.md).
 
 ## Load Testing & Dashboard
 
-A second, fully isolated stack (`docker-compose.loadtest.yml`, own DB/Redis/MinIO/network, an nginx load balancer in front of several backend replicas plus separate instances for heavy routes) exists purely to stress-test the API — three modes (login-capacity ramp, mixed endpoint load, single-endpoint rate ramp for isolating a specific bottleneck), driven from a small live web dashboard with no dependencies of its own. Built to answer "how much can this actually take" with real numbers rather than guesses — see [`backend/README.md`'s Load Testing section](backend/README.md#load-testing) for how to run it.
+A second, fully isolated stack (`docker-compose.loadtest.yml`, own DB/Redis/RustFS/network, an nginx load balancer in front of several backend replicas plus separate instances for heavy routes) exists purely to stress-test the API — three modes (login-capacity ramp, mixed endpoint load, single-endpoint rate ramp for isolating a specific bottleneck), driven from a small live web dashboard with no dependencies of its own. Built to answer "how much can this actually take" with real numbers rather than guesses — see [`backend/README.md`'s Load Testing section](backend/README.md#load-testing) for how to run it.
 
 ---
 
