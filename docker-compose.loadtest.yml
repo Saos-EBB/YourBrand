@@ -64,7 +64,7 @@ services:
       - XXX_load_network
 
   XXX_redis_load:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     container_name: XXX_redis_load
     restart: unless-stopped
     healthcheck:
@@ -284,7 +284,7 @@ services:
   # Loadtest-Skripte und Dashboard bleiben unveraendert. Drei Upstreams (fast/auth/heavy),
   # Servicenamen werden alle 10 s neu aufgeloest (nginx-lb.conf).
   XXX_lb_load:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     container_name: XXX_lb_load
     restart: unless-stopped
     ports:
