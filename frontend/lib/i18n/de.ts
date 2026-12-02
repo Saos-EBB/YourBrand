@@ -1368,6 +1368,9 @@ export const de = {
     automatedNoHuman: "Diese Sperre wurde automatisch verhängt, weil mehrere Meldungen eingingen. Über deinen Widerspruch entscheidet ein Mensch.",
     humanOnly: "Entschieden hat ein Mensch aus unserem Moderationsteam.",
     reasonOnlyGerman: "Diese Begründung hat unser Team geschrieben und gibt es nur auf Deutsch.",
+    media_photo: "Bild nicht veröffentlicht",
+    media_audio: "Sprachaufnahme nicht veröffentlicht",
+    detection_premod: "Erkannt durch: Prüfung jedes hochgeladenen Mediums vor der Veröffentlichung.",
     loadError: "Entscheidungen konnten nicht geladen werden.",
   },
 } satisfies Translations

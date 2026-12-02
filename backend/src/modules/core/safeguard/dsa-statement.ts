@@ -132,3 +132,29 @@ export function strikeStatement(s: StrikeRow, ctx: DsaContext): DsaStatement | n
         automated_decision: s.automatic ? 'AUTOMATED_DECISION_FULLY' : 'AUTOMATED_DECISION_NOT_AUTOMATED',
     };
 }
+
+export interface MediaRow {
+    id: string;
+    file_type: string;
+    uploaded_at: Date | string;
+    reviewed_at: Date | string;
+}
+
+// Vom Team abgelehntes Bild/Sprachaufnahme (Vorab-Pruefung, nie veroeffentlicht). Grund-Freitext geht nicht mit.
+export function mediaStatement(m: MediaRow, ctx: DsaContext): DsaStatement {
+    const audio = m.file_type === 'audio';
+    return {
+        ...base(ctx, `media-${m.id}`),
+        decision_visibility: ['DECISION_VISIBILITY_CONTENT_REMOVED'],
+        decision_facts: `${audio ? 'Sprachaufnahme' : 'Bild'} nach Prüfung vor der Veröffentlichung abgelehnt und nicht veröffentlicht. `
+            + 'Jedes hochgeladene Medium wird von einem Menschen aus dem Moderationsteam geprüft.',
+        incompatible_content_explanation: 'Verstoß gegen die Nutzungsbedingungen; die Begründung im Einzelfall hat die betroffene Person erhalten.',
+        content_type: [audio ? 'CONTENT_TYPE_AUDIO' : 'CONTENT_TYPE_IMAGE'],
+        category: 'STATEMENT_CATEGORY_OTHER_VIOLATION_TC',
+        content_date: day(m.uploaded_at),
+        application_date: day(m.reviewed_at),
+        source_type: 'SOURCE_VOLUNTARY',
+        automated_detection: 'No',
+        automated_decision: 'AUTOMATED_DECISION_NOT_AUTOMATED',
+    };
+}

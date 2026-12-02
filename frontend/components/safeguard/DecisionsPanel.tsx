@@ -16,11 +16,11 @@ export const APPEAL_TOKEN_KEY = 'appealToken'
 
 interface Decision {
   id: string
-  // case: Schutz-Moderation, strike: Sperre/Verwarnung aus der Nutzerverwaltung
-  kind: 'case' | 'strike'
+  // case: Schutz-Moderation, strike: Sperre/Verwarnung aus der Nutzerverwaltung, media: abgelehntes Bild/Audio
+  kind: 'case' | 'strike' | 'media'
   decidedAt: string
   surface: string
-  detection: 'report' | 'automatic' | 'staff'
+  detection: 'report' | 'automatic' | 'staff' | 'premod'
   automatedMeans: boolean
   humanDecision: boolean
   category: string | null
@@ -129,13 +129,15 @@ function DecisionCard({ decision: x, s, locale, highlighted, showBinding, onChan
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const measure = x.action === 'warning' ? d.action_warning
+  const measure = x.kind === 'media' ? (x.surface === 'media.audio' ? d.media_audio : d.media_photo)
+    : x.action === 'warning' ? d.action_warning
     : x.action === 'suspend' && !x.duration && x.until ? d.action_suspendUntil.replace('{date}', fmt(x.until, locale))
     : x.action === 'suspend' ? d.action_suspend.replace('{duration}', x.duration ? (d as Record<string, string>)[`duration_${x.duration}`] : '')
     : x.action === 'ban' ? d.action_ban : d.action_none
-  // Strikes: Freitext des Teams, nur auf Deutsch; Faelle: uebersetzte Kategorie
-  const reason = x.kind === 'strike' ? x.reasonDe : `${r.prefix}: ${r[x.category ?? 'sonstiges'] ?? r.sonstiges}`
-  const detection = x.detection === 'report' ? d.detection_report : x.detection === 'staff' ? d.detection_staff : d.detection_automatic
+  // Strikes/Medien: Freitext des Teams, nur auf Deutsch; Faelle: uebersetzte Kategorie
+  const reason = x.kind !== 'case' ? x.reasonDe : `${r.prefix}: ${r[x.category ?? 'sonstiges'] ?? r.sonstiges}`
+  const detection = x.detection === 'report' ? d.detection_report : x.detection === 'staff' ? d.detection_staff
+    : x.detection === 'premod' ? d.detection_premod : d.detection_automatic
   const how = !x.humanDecision ? d.automatedNoHuman : x.automatedMeans ? d.automated : d.humanOnly
 
   async function submit() {
@@ -157,15 +159,15 @@ function DecisionCard({ decision: x, s, locale, highlighted, showBinding, onChan
   return (
     <article id={x.id} className={`space-y-3 rounded-2xl border bg-surface-container p-4 ${highlighted ? 'border-primary-fixed-dim ring-2 ring-primary-fixed-dim' : 'border-outline-variant'}`}>
       <header className="flex flex-wrap items-baseline gap-x-3">
-        <h2 className="text-base font-semibold text-on-surface">{measure}{x.contentRemoved ? ` · ${d.contentRemoved}` : ''}</h2>
+        <h2 className="text-base font-semibold text-on-surface">{measure}{x.contentRemoved && x.kind !== 'media' ? ` · ${d.contentRemoved}` : ''}</h2>
         <span className="text-xs text-on-surface-variant">{d.decidedAt.replace('{date}', fmt(x.decidedAt, locale))}</span>
       </header>
 
       <dl className="space-y-2 text-sm">
         <div>
           <dt className="font-semibold text-on-surface">{d.reason}</dt>
-          <dd className="text-on-surface" lang={x.kind === 'strike' ? 'de' : undefined}>{reason}</dd>
-          {showBinding && x.kind === 'strike' && <dd className="mt-1 text-xs text-on-surface-variant">{d.reasonOnlyGerman}</dd>}
+          <dd className="text-on-surface" lang={x.kind !== 'case' ? 'de' : undefined}>{reason}</dd>
+          {showBinding && x.kind !== 'case' && <dd className="mt-1 text-xs text-on-surface-variant">{d.reasonOnlyGerman}</dd>}
           {showBinding && x.kind === 'case' && <dd className="mt-1 text-xs text-on-surface-variant"><span lang="de">{d.reasonBinding} (Deutsch): {x.reasonDe}</span></dd>}
         </div>
         <dd className="text-on-surface-variant">{d.ground}</dd>

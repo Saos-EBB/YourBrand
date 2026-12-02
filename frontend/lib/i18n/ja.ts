@@ -1330,6 +1330,9 @@ export const ja = {
     automatedNoHuman: "複数の報告があったため、この利用停止は自動的に行われました。異議については人間が判断します。",
     humanOnly: "モデレーションチームの担当者が決定しました。",
     reasonOnlyGerman: "この理由はチームが書いたもので、ドイツ語のみです。",
+    media_photo: "画像は公開されませんでした",
+    media_audio: "音声は公開されませんでした",
+    detection_premod: "検出方法：アップロードされたすべてのファイルを公開前に確認しています。",
     loadError: "決定を読み込めませんでした。",
   },
 } satisfies Translations

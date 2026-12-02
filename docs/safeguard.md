@@ -271,6 +271,18 @@ Alle Sperr- und Verwarnungs-Benachrichtigungen verlinken jetzt auf die Begründu
 
 Voraussetzung: Das Modul `safeguard` ist für den Mandanten an. Ohne das Modul gibt es keine Seite und keinen Widerspruch im System.
 
+**Auch abgelehnte Bilder und Sprachaufnahmen** (Admin › Medien). Was ein Admin mit Grund abgelehnt hat, steht ebenfalls auf `/entscheidungen` und lässt sich anfechten. Nicht dazu zählen:
+- ersetzte Fotos,
+- Dateien, die sich nicht verarbeiten ließen.
+
+Die haben zwar auch den Status „rejected“, sind aber keine Entscheidung.
+
+Wird der Widerspruch aufgehoben:
+- Das Medium wird freigegeben.
+- Ein Profilbild wird wieder gesetzt, wenn die Person seitdem kein neues hochgeladen hat.
+
+Die Entscheidung bleibt danach mit Antwort sichtbar, weil Grund, Datum und Prüfer beim Widerspruch kopiert werden.
+
 **Widerspruch erfolgreich (aufgehoben).** Dann passiert Folgendes:
 - Die Sperre wird aufgehoben.
 - Der Strike wird gelöscht und zählt nicht mehr für die Stufenleiter.
@@ -307,6 +319,7 @@ Online-Plattformen melden ihre Begründungen an die Datenbank der EU-Kommission.
 
 **Was gemeldet wird.** Alle 10 Minuten sammelt ein Job die neuen Entscheidungen der letzten 30 Tage:
 - Fälle der Schutz-Moderation mit Sperre oder entferntem Inhalt.
+- Vom Team abgelehnte Bilder und Sprachaufnahmen.
 - Sperren aus Nutzerverwaltung, Meldungs-Queue und automatischer Sperre.
 - Verwarnungen schränken nichts ein und werden nicht gemeldet.
 - Strikes erst nach 10 Minuten: Gehört der Strike zu einem Fall der Schutz-Moderation, meldet der Fall, nicht der Strike.
@@ -354,7 +367,6 @@ auf dem Server. Die Abwägung macht der Mandant als Verantwortlicher.
 ## Nicht gebaut
 
 - Ohne Modul `safeguard` gibt es keine Begründungsseite und keinen Widerspruch im System, auch nicht für Sperren aus der Nutzerverwaltung.
-- Abgelehnte Medien (Admin › Medien) sind auch eine Moderationsentscheidung, haben aber noch keine Begründung und keinen Widerspruch.
 - Alarm bei Score 5 an den Bereitschaftsdienst: Admin-Benachrichtigungen erreichen die Rolle `admin` bisher nicht.
 - Automatisches Schließen von Fällen mit Score 0–1. Bisher entscheidet jeder Fall ein Mensch.
 - Stichproben aus nicht gemeldeten Chats. Bewusst weggelassen, weil das gegen „nicht anlasslos lesen“ ginge.

@@ -79,13 +79,14 @@ CREATE INDEX IF NOT EXISTS idx_safeguard_labels_created ON public.safeguard_labe
 
 -- Widersprueche gegen Entscheidungen (DSA Art. 20). Einer pro Fall. Entscheidet ein Mensch,
 -- nicht derjenige, der den Fall entschieden hat (ausser Owner). text wird nach der Frist geloescht.
--- Entweder gegen einen Fall der Schutz-Moderation (case_id) oder gegen eine Sperre/Verwarnung aus
--- der Nutzerverwaltung (strike_ref). Bei Strikes eine Kopie der Entscheidung (s_*), weil ein
+-- Gegen genau eins: einen Fall der Schutz-Moderation (case_id), eine Sperre/Verwarnung aus
+-- der Nutzerverwaltung (strike_ref) oder ein abgelehntes Bild/eine Sprachaufnahme (media_ref). Bei Strikes eine Kopie der Entscheidung (s_*), weil ein
 -- aufgehobener Strike geloescht wird, die Begruendung aber sichtbar bleiben muss.
 CREATE TABLE IF NOT EXISTS public.safeguard_appeals (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     case_id uuid REFERENCES public.safeguard_cases(id) ON DELETE CASCADE,
     strike_ref uuid,
+    media_ref uuid REFERENCES public.media_uploads(id) ON DELETE CASCADE,
     s_type text CHECK (s_type IS NULL OR s_type IN ('warning', 'temp', 'permanent')),
     s_reason text,
     s_issued_by uuid,
@@ -103,7 +104,8 @@ CREATE TABLE IF NOT EXISTS public.safeguard_appeals (
     purge_at timestamptz,
     CONSTRAINT uq_safeguard_appeals_case UNIQUE (case_id),
     CONSTRAINT uq_safeguard_appeals_strike UNIQUE (strike_ref),
-    CONSTRAINT chk_safeguard_appeals_target CHECK ((case_id IS NULL) <> (strike_ref IS NULL)),
+    CONSTRAINT uq_safeguard_appeals_media UNIQUE (media_ref),
+    CONSTRAINT chk_safeguard_appeals_target CHECK (num_nonnulls(case_id, strike_ref, media_ref) = 1),
     CONSTRAINT chk_safeguard_appeals_snapshot CHECK (strike_ref IS NULL OR (s_type IS NOT NULL AND s_reason IS NOT NULL AND s_created_at IS NOT NULL))
 );
 
@@ -111,11 +113,11 @@ CREATE INDEX IF NOT EXISTS idx_safeguard_appeals_open ON public.safeguard_appeal
 CREATE INDEX IF NOT EXISTS idx_safeguard_appeals_user ON public.safeguard_appeals (user_id);
 
 -- Meldungen an die DSA-Transparenzdatenbank (Art. 24 Abs. 5), nur wenn safeguard.transparencyDb an ist.
--- payload enthaelt keine personenbezogenen Daten; puid ist "case-<id>" bzw. "strike-<id>".
+-- payload enthaelt keine personenbezogenen Daten; puid ist "case-<id>", "strike-<id>" bzw. "media-<id>".
 -- failed = von der Datenbank abgelehnt (Validierung), wird nicht wiederholt; pending mit Backoff.
 CREATE TABLE IF NOT EXISTS public.dsa_statements (
     puid text PRIMARY KEY CHECK (puid ~ '^[A-Za-z0-9_-]+$' AND char_length(puid) <= 500),
-    kind text NOT NULL CHECK (kind IN ('case', 'strike')),
+    kind text NOT NULL CHECK (kind IN ('case', 'strike', 'media')),
     ref_id uuid NOT NULL,
     payload jsonb NOT NULL,
     status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'sent', 'failed')),

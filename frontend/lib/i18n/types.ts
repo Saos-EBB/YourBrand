@@ -1343,6 +1343,9 @@ export interface Translations {
     automatedNoHuman: string
     humanOnly: string
     reasonOnlyGerman: string
+    media_photo: string
+    media_audio: string
+    detection_premod: string
     loadError: string
   }
 }

@@ -18,7 +18,7 @@ import { resolveNotificationContent } from '@/lib/notification-resolver'
 type Tab = 'neu' | 'verlauf'
 
 // Benachrichtigungen der Schutz-Moderation mit Link zu Begruendung und Widerspruch (DSA Art. 17/20)
-const SAFEGUARD_KEYS = ['warning', 'content_removed', 'appeal_upheld', 'appeal_reversed', 'ban_temp', 'ban_permanent']
+const SAFEGUARD_KEYS = ['warning', 'content_removed', 'appeal_upheld', 'appeal_reversed', 'ban_temp', 'ban_permanent', 'media_rejected_photo', 'media_rejected_audio']
 
 const TYPE_ICONS: Record<NotificationType, typeof MessageCircle> = {
   message:       MessageCircle,

@@ -5,7 +5,7 @@ import { DataSource } from 'typeorm';
 import { CronLockService } from '../../../common/redis/cron-lock.service';
 import { loadTenantConfig } from '../../../common/tenant/tenant-config.loader';
 import { SYSTEM_USER_ID } from './safeguard-appeals.service';
-import { caseStatement, DsaContext, DsaStatement, strikeStatement } from './dsa-statement';
+import { caseStatement, DsaContext, DsaStatement, mediaStatement, strikeStatement } from './dsa-statement';
 
 // Meldet Begruendungen an die DSA-Transparenzdatenbank (Art. 24 Abs. 5 DSA).
 // Aus, solange safeguard.transparencyDb nicht an ist oder DSA_TRANSPARENCY_TOKEN fehlt.
@@ -76,7 +76,15 @@ export class SafeguardTransparencyService {
                 AND NOT EXISTS (SELECT 1 FROM dsa_statements d WHERE d.puid = 'strike-' || s.id)`,
             [LOOKBACK_DAYS, STRIKE_SETTLE_MINUTES, SYSTEM_USER_ID],
         );
-        const statements: { kind: 'case' | 'strike'; ref: string; st: DsaStatement }[] = [];
+        const media = await this.dataSource.query(
+            `SELECT m.id, m.file_type::text AS file_type, m.uploaded_at, m.reviewed_at
+               FROM media_uploads m
+              WHERE m.moderation_status = 'rejected' AND m.reviewed_by IS NOT NULL AND m.review_rejected_reason IS NOT NULL
+                AND m.reviewed_at > now() - make_interval(days => $1)
+                AND NOT EXISTS (SELECT 1 FROM dsa_statements d WHERE d.puid = 'media-' || m.id)`,
+            [LOOKBACK_DAYS],
+        );
+        const statements: { kind: 'case' | 'strike' | 'media'; ref: string; st: DsaStatement }[] = [];
         for (const c of cases) {
             const st = caseStatement(c, ctx);
             if (st) statements.push({ kind: 'case', ref: c.id, st });
@@ -85,6 +93,7 @@ export class SafeguardTransparencyService {
             const st = strikeStatement(s, ctx);
             if (st) statements.push({ kind: 'strike', ref: s.id, st });
         }
+        for (const m of media) statements.push({ kind: 'media', ref: m.id, st: mediaStatement(m, ctx) });
         for (const { kind, ref, st } of statements) {
             await this.dataSource.query(
                 `INSERT INTO dsa_statements (puid, kind, ref_id, payload) VALUES ($1, $2, $3, $4) ON CONFLICT (puid) DO NOTHING`,

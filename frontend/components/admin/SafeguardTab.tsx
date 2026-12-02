@@ -537,7 +537,7 @@ function TransparencyView({ showToast }: { showToast: Props['showToast'] }) {
 interface AppealItem {
   id: string
   // strike: Sperre/Verwarnung aus der Nutzerverwaltung
-  kind: 'case' | 'strike'
+  kind: 'case' | 'strike' | 'media'
   caseId: string | null
   status: 'open' | 'upheld' | 'reversed'
   text: string | null
@@ -546,7 +546,7 @@ interface AppealItem {
   reply: string | null
   subjectNickname: string | null
   surface: string
-  source: 'public' | 'report' | 'staff' | 'automatic'
+  source: 'public' | 'report' | 'staff' | 'automatic' | 'premod'
   modScore: number | null
   modCategory: string | null
   modAction: string | null
@@ -624,14 +624,16 @@ function AppealCard({ a, showToast, onDecided }: { a: AppealItem; showToast: Pro
         {a.modScore !== null && <span className={`inline-flex h-8 items-center rounded-lg px-2 text-xs font-semibold ${scoreClass(a.modScore)}`}>Mod {a.modScore}</span>}
         <span className="text-sm font-semibold text-on-surface">{a.subjectNickname ?? 'gelöschtes Konto'}</span>
         <span className="text-xs text-on-surface-variant">
-          {a.kind === 'strike'
-            ? `Nutzerverwaltung · ${{ report: 'nach Meldung', staff: 'vom Team', automatic: 'automatisch nach Meldungen', public: '' }[a.source]}`
+          {a.kind === 'media'
+            ? `Medien-Prüfung · ${a.surface === 'media.audio' ? 'Sprachaufnahme' : 'Bild'} abgelehnt`
+            : a.kind === 'strike'
+            ? `Nutzerverwaltung · ${{ report: 'nach Meldung', staff: 'vom Team', automatic: 'automatisch nach Meldungen', public: '', premod: '' }[a.source]}`
             : `${a.source === 'report' ? 'Meldung' : 'Öffentlich'} · ${SURFACES[a.surface] ?? a.surface}`}
-          {a.modCategory ? ` · ${a.modCategory}` : ''} · {levelLabel(a.modAction, a.modDuration)}{a.contentRemoved ? ' · Inhalt entfernt' : ''}
+          {a.modCategory ? ` · ${a.modCategory}` : ''}{a.kind === 'media' ? '' : ` · ${levelLabel(a.modAction, a.modDuration)}`}{a.contentRemoved && a.kind !== 'media' ? ' · Inhalt entfernt' : ''}
         </span>
         <span className="ml-auto text-xs text-on-surface-variant">{fmtDate(a.decidedAt ?? a.createdAt)}</span>
       </div>
-      {a.modNote && <p className="text-xs text-on-surface-variant">{a.kind === 'strike' ? 'Begründung an die Person' : 'Notiz zur Entscheidung'}: {a.modNote}</p>}
+      {a.modNote && <p className="text-xs text-on-surface-variant">{a.kind !== 'case' ? 'Begründung an die Person' : 'Notiz zur Entscheidung'}: {a.modNote}</p>}
       <blockquote className="whitespace-pre-wrap break-words rounded-lg bg-surface-container-high px-3 py-2 text-sm text-on-surface">
         {a.text ?? '(Text nach Löschfrist entfernt)'}
       </blockquote>

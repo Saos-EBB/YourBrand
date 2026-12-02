@@ -1330,6 +1330,9 @@ export const fr = {
     automatedNoHuman: "Cette suspension a été appliquée automatiquement après plusieurs signalements. Un humain statuera sur ton recours.",
     humanOnly: "Un membre de notre équipe de modération a pris la décision.",
     reasonOnlyGerman: "Ce motif a été rédigé par notre équipe et n’existe qu’en allemand.",
+    media_photo: "Image non publiée",
+    media_audio: "Enregistrement vocal non publié",
+    detection_premod: "Détecté par : vérification de chaque fichier envoyé avant publication.",
     loadError: "Impossible de charger les décisions.",
   },
 } satisfies Translations

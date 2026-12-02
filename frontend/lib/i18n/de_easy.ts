@@ -1329,6 +1329,9 @@ export const deEasy = {
     automatedNoHuman: "Ein Computer hat dich gesperrt, weil dich mehrere Leute gemeldet haben. Deinen Widerspruch liest ein Mensch.",
     humanOnly: "Ein Mensch aus unserem Team hat entschieden.",
     reasonOnlyGerman: "Diesen Text hat unser Team geschrieben.",
+    media_photo: "Dein Bild wird nicht gezeigt",
+    media_audio: "Deine Sprach-Aufnahme wird nicht gezeigt",
+    detection_premod: "Wir schauen uns jedes Bild an, bevor andere es sehen.",
     loadError: "Das hat nicht geklappt.",
   },
 } satisfies Translations

@@ -1340,6 +1340,9 @@ export const leetspeak = {
     automatedNoHuman: "This suspension was applied automatically after several reports. A human will decide on your appeal.",
     humanOnly: "A human from our moderation team made the decision.",
     reasonOnlyGerman: "Our team wrote this reason; it is only available in German.",
+    media_photo: "Image not published",
+    media_audio: "Voice recording not published",
+    detection_premod: "Detected by: review of every uploaded file before publication.",
     loadError: "Decisions could not be loaded.",
   },
 }

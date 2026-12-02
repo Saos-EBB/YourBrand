@@ -20,17 +20,19 @@ import type { Who } from './safeguard-rubric';
 //   case    Fall der Schutz-Moderation (safeguard_cases)
 //   strike  Sperre oder Verwarnung aus der Nutzerverwaltung bzw. Meldungs-Queue (strikes ohne Fall),
 //           auch die automatische Sperre nach mehreren Meldungen (issued_by = System)
+//   media   von einem Admin abgelehntes Bild oder Sprachaufnahme (Vorab-Pruefung). Ersetzte Fotos und
+//           Verarbeitungsfehler stehen auch auf "rejected", haben aber weder reviewed_by noch Grund.
 
 // Pseudo-Nutzer fuer automatische Strikes (migrations/002_seed_system_user.sql)
 export const SYSTEM_USER_ID = '00000000-0000-0000-0000-000000000000';
 
 export interface Decision {
     id: string;
-    kind: 'case' | 'strike';
+    kind: 'case' | 'strike' | 'media';
     decidedAt: string;
     surface: string;
     // Wie der Fall entstand: Meldung, automatische Pruefung, oder vom Team selbst
-    detection: 'report' | 'automatic' | 'staff';
+    detection: 'report' | 'automatic' | 'staff' | 'premod';
     // Waren automatisierte Mittel beteiligt? Hat ein Mensch entschieden?
     automatedMeans: boolean;
     humanDecision: boolean;
@@ -51,7 +53,7 @@ export interface Decision {
 
 export interface AppealListItem {
     id: string;
-    kind: 'case' | 'strike';
+    kind: 'case' | 'strike' | 'media';
     caseId: string | null;
     status: 'open' | 'upheld' | 'reversed';
     text: string | null;
@@ -61,7 +63,7 @@ export interface AppealListItem {
     subjectUserId: string;
     subjectNickname: string | null;
     surface: string;
-    source: 'public' | 'report' | 'staff' | 'automatic';
+    source: 'public' | 'report' | 'staff' | 'automatic' | 'premod';
     modScore: number | null;
     modCategory: string | null;
     modAction: string | null;
@@ -87,6 +89,16 @@ const STRIKE_DECISIONS = `
       FROM safeguard_appeals a
      WHERE a.user_id = $1 AND a.strike_ref IS NOT NULL AND NOT EXISTS (SELECT 1 FROM strikes s WHERE s.id = a.strike_ref)`;
 
+// Vom Team abgelehnte Medien. Mit Widerspruch aus der Kopie (s_*), weil eine Aufhebung das Medium
+// freigibt und reviewed_at/reviewed_by ueberschreibt; die Entscheidung samt Antwort bleibt sichtbar.
+const MEDIA_DECISIONS = `
+    SELECT m.id, m.file_type::text AS file_type, COALESCE(a.s_reason, m.review_rejected_reason) AS reason,
+           COALESCE(a.s_created_at, m.reviewed_at) AS reviewed_at, COALESCE(a.s_issued_by, m.reviewed_by) AS reviewed_by, ${APPEAL_COLS}
+      FROM media_uploads m LEFT JOIN safeguard_appeals a ON a.media_ref = m.id
+     WHERE m.uploaded_by = $1
+       AND (a.id IS NOT NULL
+            OR (m.moderation_status = 'rejected' AND m.reviewed_by IS NOT NULL AND m.review_rejected_reason IS NOT NULL))`;
+
 @Injectable()
 export class SafeguardAppealsService {
     private readonly logger = new Logger(SafeguardAppealsService.name);
@@ -103,7 +115,7 @@ export class SafeguardAppealsService {
     // ---- betroffene Person ------------------------------------------------------------
 
     async myDecisions(userId: string): Promise<Decision[]> {
-        const [caseRows, strikeRows] = await Promise.all([
+        const [caseRows, strikeRows, mediaRows] = await Promise.all([
             this.dataSource.query(
                 `SELECT c.*, ${APPEAL_COLS}
                    FROM safeguard_cases c LEFT JOIN safeguard_appeals a ON a.case_id = c.id
@@ -112,8 +124,13 @@ export class SafeguardAppealsService {
                 [userId],
             ),
             this.dataSource.query(`SELECT * FROM (${STRIKE_DECISIONS}) d ORDER BY created_at DESC LIMIT 100`, [userId]),
+            this.dataSource.query(`${MEDIA_DECISIONS} ORDER BY m.reviewed_at DESC LIMIT 100`, [userId]),
         ]);
-        return [...caseRows.map((r: any) => this.caseDecision(r)), ...strikeRows.map((r: any) => this.strikeDecision(r))]
+        return [
+            ...caseRows.map((r: any) => this.caseDecision(r)),
+            ...strikeRows.map((r: any) => this.strikeDecision(r)),
+            ...mediaRows.map((r: any) => this.mediaDecision(r)),
+        ]
             .sort((x, y) => y.decidedAt.localeCompare(x.decidedAt));
     }
 
@@ -127,6 +144,8 @@ export class SafeguardAppealsService {
         if (c) return this.caseDecision(c);
         const [s] = await this.dataSource.query(`SELECT * FROM (${STRIKE_DECISIONS}) d WHERE id = $2`, [userId, id]);
         if (s) return this.strikeDecision(s);
+        const [m] = await this.dataSource.query(`${MEDIA_DECISIONS} AND m.id = $2`, [userId, id]);
+        if (m) return this.mediaDecision(m);
         // Fremde Entscheidungen: 404 statt 403, damit sich nicht erraten laesst, ob es sie gibt
         throw new NotFoundException('Entscheidung nicht gefunden');
     }
@@ -139,6 +158,13 @@ export class SafeguardAppealsService {
             if (d.kind === 'case') {
                 await this.dataSource.query(
                     `INSERT INTO safeguard_appeals (case_id, user_id, text) VALUES ($1, $2, $3)`,
+                    [id, userId, text.trim()],
+                );
+            } else if (d.kind === 'media') {
+                await this.dataSource.query(
+                    `INSERT INTO safeguard_appeals (media_ref, user_id, text, s_reason, s_issued_by, s_created_at)
+                     SELECT m.id, m.uploaded_by, $3, m.review_rejected_reason, m.reviewed_by, m.reviewed_at
+                       FROM media_uploads m WHERE m.id = $1 AND m.uploaded_by = $2`,
                     [id, userId, text.trim()],
                 );
             } else {
@@ -232,21 +258,61 @@ export class SafeguardAppealsService {
         };
     }
 
+    private mediaDecision(r: any): Decision {
+        const decided = new Date(r.reviewed_at);
+        const appealUntil = new Date(decided);
+        appealUntil.setMonth(appealUntil.getMonth() + APPEAL_MONTHS);
+        return {
+            id: r.id,
+            kind: 'media',
+            decidedAt: decided.toISOString(),
+            surface: r.file_type === 'audio' ? 'media.audio' : 'media.photo',
+            // Jedes Bild und jede Sprachaufnahme wird vor der Veroeffentlichung von einem Menschen geprueft
+            detection: 'premod',
+            automatedMeans: false,
+            humanDecision: true,
+            category: null,
+            reasonDe: r.reason,
+            action: 'none',
+            duration: null,
+            until: null,
+            contentRemoved: true,
+            ownContent: null,
+            appealUntil: appealUntil.toISOString(),
+            canAppeal: !r.a_status && appealUntil > new Date(),
+            appeal: this.appealPart(r),
+        };
+    }
+
     // ---- Admin / Owner ----------------------------------------------------------------
 
     async list(adminId: string, status: 'open' | 'decided'): Promise<AppealListItem[]> {
         const rows = await this.dataSource.query(
             `SELECT a.*, COALESCE(c.subject_user_id, a.user_id) AS subject_user_id, c.surface, c.source, c.mod_score, c.mod_category,
-                    c.mod_action, c.mod_duration, c.mod_note, c.content_removed, COALESCE(c.mod_id, a.s_issued_by) AS decider, p.nickname
+                    c.mod_action, c.mod_duration, c.mod_note, c.content_removed, COALESCE(c.mod_id, a.s_issued_by, m.reviewed_by) AS decider,
+                    m.file_type::text AS m_file_type, COALESCE(a.s_reason, m.review_rejected_reason) AS m_reason, p.nickname
                FROM safeguard_appeals a
           LEFT JOIN safeguard_cases c ON c.id = a.case_id
+          LEFT JOIN media_uploads m ON m.id = a.media_ref
           LEFT JOIN profiles p ON p.user_id = COALESCE(c.subject_user_id, a.user_id)
               WHERE ${status === 'open' ? `a.status = 'open'` : `a.status <> 'open'`}
               ORDER BY ${status === 'open' ? 'a.created_at ASC' : 'a.decided_at DESC'}
               LIMIT 100`,
         );
-        return rows.map((r: any) => {
+        return rows.map((r: any): AppealListItem => {
             const isCase = !!r.case_id;
+            if (r.media_ref) {
+                return {
+                    id: r.id, kind: 'media', caseId: null, status: r.status, text: r.text,
+                    createdAt: new Date(r.created_at).toISOString(),
+                    decidedAt: r.decided_at ? new Date(r.decided_at).toISOString() : null,
+                    reply: r.decision_note, subjectUserId: r.subject_user_id, subjectNickname: r.nickname ?? null,
+                    surface: r.m_file_type === 'audio' ? 'media.audio' : 'media.photo', source: 'premod',
+                    modScore: null, modCategory: null, modAction: 'none', modDuration: null,
+                    // Grund der Ablehnung; nach Aufhebung leer
+                    modNote: r.m_reason, contentRemoved: true, decidedByMe: r.decider === adminId,
+                };
+            }
             return {
                 id: r.id,
                 kind: isCase ? 'case' : 'strike',
@@ -282,17 +348,19 @@ export class SafeguardAppealsService {
         dto: { outcome: 'upheld' | 'reversed'; reply: string; score?: number },
     ): Promise<{ id: string; status: 'upheld' | 'reversed'; restored: boolean | null; problems: string[] }> {
         const [a] = await this.dataSource.query(
-            `SELECT a.id, a.status, a.case_id, a.strike_ref, a.s_type, a.s_issued_by, a.user_id,
+            `SELECT a.id, a.status, a.case_id, a.strike_ref, a.media_ref, a.s_type, a.s_issued_by, a.user_id, COALESCE(a.s_issued_by, m.reviewed_by) AS m_reviewed_by,
                     c.subject_user_id, c.mod_id, c.mod_action, c.content_removed, c.removed_value,
                     c.strike_id, c.surface, c.ref_id, c.report_id
-               FROM safeguard_appeals a LEFT JOIN safeguard_cases c ON c.id = a.case_id WHERE a.id = $1`,
+               FROM safeguard_appeals a LEFT JOIN safeguard_cases c ON c.id = a.case_id
+          LEFT JOIN media_uploads m ON m.id = a.media_ref WHERE a.id = $1`,
             [appealId],
         );
         if (!a) throw new NotFoundException('Widerspruch nicht gefunden');
         if (a.status !== 'open') throw new ConflictException('Widerspruch ist schon entschieden');
         const isCase = !!a.case_id;
         const subject: string = isCase ? a.subject_user_id : a.user_id;
-        const decider: string | null = isCase ? a.mod_id : a.s_issued_by;
+        const isMedia = !!a.media_ref;
+        const decider: string | null = isCase ? a.mod_id : isMedia ? a.m_reviewed_by : a.s_issued_by;
         if (decider === adminId && adminRole !== 'owner') {
             throw new ForbiddenException('Den Widerspruch muss jemand anderes prüfen als die Person, die entschieden hat');
         }
@@ -310,7 +378,16 @@ export class SafeguardAppealsService {
 
         const problems: string[] = [];
         let restored: boolean | null = null;
-        if (dto.outcome === 'reversed') {
+        if (dto.outcome === 'reversed' && isMedia) {
+            // Bild/Aufnahme freigeben, ggf. wieder als Profilbild
+            restored = false;
+            try {
+                restored = await this.admin.restoreRejectedMedia(adminId, a.media_ref);
+            } catch (err) {
+                this.logger.error(`Widerspruch ${appealId}: Medium nicht wiederhergestellt`, err as Error);
+            }
+            if (!restored) problems.push('Medium ließ sich nicht wiederherstellen (inzwischen gelöscht)');
+        } else if (dto.outcome === 'reversed') {
             const action = isCase ? a.mod_action : a.s_type;
             if (action === 'suspend' || action === 'ban' || action === 'temp' || action === 'permanent') {
                 await this.liftBan(adminId, appealId, subject, isCase ? a.strike_id : a.strike_ref, problems);
@@ -340,10 +417,10 @@ export class SafeguardAppealsService {
         }
         await this.dataSource.query('UPDATE safeguard_appeals SET restored = $2 WHERE id = $1', [appealId, restored]);
 
-        const relatedId: string = isCase ? a.case_id : a.strike_ref;
+        const relatedId: string = isCase ? a.case_id : isMedia ? a.media_ref : a.strike_ref;
         await this.notifications.notifyAppealDecided(subject, dto.outcome === 'reversed', relatedId);
         await this.cases.audit(adminId, 'safeguard.appeal.decide', subject, {
-            appealId, caseId: a.case_id, strikeId: a.strike_ref, outcome: dto.outcome, score: dto.score ?? null, restored,
+            appealId, caseId: a.case_id, strikeId: a.strike_ref, mediaId: a.media_ref, outcome: dto.outcome, score: dto.score ?? null, restored,
         });
         return { id: appealId, status: dto.outcome, restored, problems };
     }

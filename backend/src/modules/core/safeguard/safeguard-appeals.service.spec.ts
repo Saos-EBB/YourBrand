@@ -13,19 +13,20 @@ const caseRow = (over: Record<string, unknown> = {}) => ({
     a_status: null, ...over,
 });
 
-function make(rows: { decision?: object | null; appeal?: object | null; claimed?: boolean; strike?: object; latestStrike?: string } = {}) {
+function make(rows: { decision?: object | null; appeal?: object | null; claimed?: boolean; strike?: object; latestStrike?: string; media?: object } = {}) {
     const query = jest.fn(async (sql: string) => {
         if (sql.includes('FROM safeguard_cases c LEFT JOIN safeguard_appeals')) return rows.decision === null ? [] : [rows.decision ?? caseRow()];
         if (sql.includes('FROM safeguard_appeals a LEFT JOIN safeguard_cases c')) return rows.appeal === null ? [] : [rows.appeal];
         if (sql.includes('FROM (') && sql.includes('FROM strikes s LEFT JOIN safeguard_appeals')) return rows.strike ? [rows.strike] : [];
         if (sql.startsWith('INSERT INTO safeguard_appeals (strike_ref')) return [{ id: 'a2' }];
         if (sql.includes('ban_lifted_at IS NULL ORDER BY')) return rows.latestStrike ? [{ id: rows.latestStrike }] : [];
+        if (sql.includes('FROM media_uploads m LEFT JOIN safeguard_appeals')) return rows.media ? [rows.media] : [];
         if (sql.startsWith('UPDATE safeguard_appeals SET status')) return [rows.claimed === false ? [] : [{ id: 'a1' }], 1];
         if (sql.includes('SELECT is_banned')) return [{ is_banned: true }];
         return [];
     });
     const cases = { removalTarget: jest.fn().mockResolvedValue({ surface: 'profile.bio', refId: 'p1' }), audit: jest.fn() };
-    const admin = { unbanUser: jest.fn() };
+    const admin = { unbanUser: jest.fn(), restoreRejectedMedia: jest.fn().mockResolvedValue(true) };
     const notifications = { notifyAppealDecided: jest.fn() };
     const broker = new ModuleBroker();
     const restorer = jest.fn().mockResolvedValue(true);
@@ -167,5 +168,37 @@ describe('Sperren und Verwarnungen aus der Nutzerverwaltung', () => {
 
     it('wer die Sperre verhaengt hat, prueft nicht selbst', async () => {
         await expect(make({ appeal: strikeAppeal() }).service.decide('admin-a', 'admin', 'a2', { outcome: 'upheld', reply: 'bleibt so wie es ist' })).rejects.toBeInstanceOf(ForbiddenException);
+    });
+});
+
+describe('Abgelehnte Medien', () => {
+    const mediaRow = (over: Record<string, unknown> = {}) => ({
+        id: 'm1', file_type: 'image', reason: 'Auf dem Bild ist eine andere Person zu sehen', reviewed_at: new Date(), reviewed_by: 'admin-a', a_status: null, ...over,
+    });
+
+    it('Begruendung: Vorab-Pruefung durch einen Menschen, Grund des Teams, anfechtbar', async () => {
+        const d = await make({ decision: null, media: mediaRow() }).service.myDecision('u1', 'm1');
+        expect(d).toMatchObject({
+            kind: 'media', surface: 'media.photo', detection: 'premod', automatedMeans: false, humanDecision: true,
+            reasonDe: 'Auf dem Bild ist eine andere Person zu sehen', action: 'none', contentRemoved: true, canAppeal: true,
+        });
+    });
+
+    it('Widerspruch und Aufhebung: Medium freigegeben, Person informiert', async () => {
+        const m = make({ decision: null, media: mediaRow() });
+        await m.service.appeal('u1', 'm1', 'Das bin ich mit meiner Schwester.');
+        expect(m.sql('INSERT INTO safeguard_appeals (media_ref')![1]).toEqual(['m1', 'u1', 'Das bin ich mit meiner Schwester.']);
+
+        const d = make({ appeal: { id: 'a3', status: 'open', case_id: null, strike_ref: null, media_ref: 'm1', m_reviewed_by: 'admin-a', user_id: 'u1' } });
+        const r = await d.service.decide('admin-b', 'admin', 'a3', { outcome: 'reversed', reply: 'Freigegeben, danke für die Erklärung.' });
+        expect(r).toEqual({ id: 'a3', status: 'reversed', restored: true, problems: [] });
+        expect(d.admin.restoreRejectedMedia).toHaveBeenCalledWith('admin-b', 'm1');
+        expect(d.admin.unbanUser).not.toHaveBeenCalled();
+        expect(d.notifications.notifyAppealDecided).toHaveBeenCalledWith('u1', true, 'm1');
+    });
+
+    it('wer abgelehnt hat, prueft nicht selbst', async () => {
+        const d = make({ appeal: { id: 'a3', status: 'open', case_id: null, strike_ref: null, media_ref: 'm1', m_reviewed_by: 'admin-a', user_id: 'u1' } });
+        await expect(d.service.decide('admin-a', 'admin', 'a3', { outcome: 'upheld', reply: 'bleibt so wie es ist' })).rejects.toBeInstanceOf(ForbiddenException);
     });
 });

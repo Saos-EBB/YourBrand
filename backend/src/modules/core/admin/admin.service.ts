@@ -282,9 +282,31 @@ export class AdminService {
                 ? 'notifications.media_rejected_audio'
                 : 'notifications.media_rejected_photo',
             undefined,
-            undefined,
+            // Link zu Begruendung und Widerspruch (DSA Art. 17/20)
+            mediaId,
             { reason },
         );
+    }
+
+    // Widerspruch gegen eine Ablehnung erfolgreich: Medium freigeben und wieder als Profilbild setzen,
+    // wenn die Person seitdem kein neues hat. false = nicht mehr vorhanden (geloescht/bereinigt).
+    async restoreRejectedMedia(adminId: string, mediaId: string): Promise<boolean> {
+        const media = await this.mediaRepo.findOne({ where: { id: mediaId } });
+        if (!media || media.deleted_at || media.moderation_status !== ModerationStatus.REJECTED) return false;
+        await this.mediaRepo.update(mediaId, {
+            moderation_status: ModerationStatus.APPROVED,
+            review_rejected_reason: null,
+            reviewed_at: new Date(),
+            reviewed_by: adminId,
+        });
+        if (media.file_type !== FileType.AUDIO && media.context === 'profile') {
+            await this.dataSource.query(
+                `UPDATE profiles SET photo_id = $2 WHERE user_id = $1 AND photo_id IS NULL`,
+                [media.uploaded_by, mediaId],
+            );
+        }
+        await this.audit(adminId, 'media.restore', media.uploaded_by, { mediaId });
+        return true;
     }
 
     // ── User management ────────────────────────────────────────────────────────

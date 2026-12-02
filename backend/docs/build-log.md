@@ -1,3 +1,12 @@
+## 2026-12-02 — feat(safeguard): Begründung und Widerspruch auch für abgelehnte Medien
+**Was:** Abgelehnte Bilder und Sprachaufnahmen erscheinen auf `/entscheidungen` und sind anfechtbar. Als Entscheidung zählt nur `rejected` mit `reviewed_by` und Grund.
+- **Aufheben:** `AdminService.restoreRejectedMedia` gibt das Medium frei und setzt das Profilbild wieder, wenn die Stelle leer ist.
+- **Kopie:** Der Widerspruch speichert Grund, Datum und Prüfer (`s_*`), damit die Entscheidung nach der Freigabe sichtbar bleibt. Ohne Kopie verschwand sie. Das ist beim Test gegen die echte DB aufgefallen.
+- **Benachrichtigung:** Die Ablehnungs-Benachrichtigung verlinkt auf die Begründung.
+- **Transparenzdatenbank:** meldet abgelehnte Medien als `CONTENT_REMOVED` (Bild/Audio).
+
+**Nicht gebaut:** Das abgelehnte Bild wird auf der Begründungsseite nicht angezeigt, nur der Grund.
+
 ## 2026-12-02 — feat(safeguard): Meldung an die DSA-Transparenzdatenbank
 **Was:** Job alle 10 Minuten, standardmäßig aus.
 - Einschalten mit `safeguard.transparencyDb` und `DSA_TRANSPARENCY_TOKEN`.

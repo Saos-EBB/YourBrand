@@ -1330,6 +1330,9 @@ export const es = {
     automatedNoHuman: "Esta suspensión se aplicó automáticamente tras varias denuncias. Una persona decidirá sobre tu recurso.",
     humanOnly: "Una persona de nuestro equipo de moderación tomó la decisión.",
     reasonOnlyGerman: "Este motivo lo redactó nuestro equipo y solo está disponible en alemán.",
+    media_photo: "Imagen no publicada",
+    media_audio: "Grabación de voz no publicada",
+    detection_premod: "Detectado por: revisión de cada archivo subido antes de publicarlo.",
     loadError: "No se pudieron cargar las decisiones.",
   },
 } satisfies Translations

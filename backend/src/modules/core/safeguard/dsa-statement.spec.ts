@@ -1,4 +1,4 @@
-import { caseStatement, strikeStatement } from './dsa-statement';
+import { caseStatement, mediaStatement, strikeStatement } from './dsa-statement';
 
 const ctx = { territorialScope: ['DE', 'AT'], termsUrl: 'https://example.org/agb' };
 const PUID = /^[A-Za-z0-9_-]{1,500}$/;
@@ -47,5 +47,14 @@ describe('Begruendungen fuer die DSA-Transparenzdatenbank', () => {
         const auto = strikeStatement({ id: 'x1', type: 'permanent', report_id: null, automatic: true, created_at: '2026-12-01', expires_at: null }, ctx)!;
         expect(auto).toMatchObject({ automated_detection: 'Yes', automated_decision: 'AUTOMATED_DECISION_FULLY', source_type: 'SOURCE_ARTICLE_16' });
         expect(strikeStatement({ id: 'x2', type: 'warning', report_id: null, automatic: false, created_at: '2026-12-01', expires_at: null }, ctx)).toBeNull();
+    });
+
+    it('abgelehntes Medium: nicht veroeffentlicht, Bild/Audio, Mensch', () => {
+        const s = mediaStatement({ id: 'm1', file_type: 'audio', uploaded_at: '2026-12-01T10:00:00Z', reviewed_at: '2026-12-02T09:00:00Z' }, ctx);
+        expect(s).toMatchObject({
+            puid: 'media-m1', decision_visibility: ['DECISION_VISIBILITY_CONTENT_REMOVED'], content_type: ['CONTENT_TYPE_AUDIO'],
+            content_date: '2026-12-01', application_date: '2026-12-02', automated_decision: 'AUTOMATED_DECISION_NOT_AUTOMATED',
+        });
+        expect(mediaStatement({ id: 'm2', file_type: 'image', uploaded_at: '2026-12-01', reviewed_at: '2026-12-01' }, ctx).content_type).toEqual(['CONTENT_TYPE_IMAGE']);
     });
 });
