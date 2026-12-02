@@ -737,7 +737,7 @@ export const de = {
     },
     modules: {
       heading: 'Frei kombinierbare Module',
-      sub: 'Auth, Onboarding, Chat, Gamification — du aktivierst was du brauchst. Kein festes Paket.',
+      sub: 'Auth, Profil, Moderation und DSGVO sind immer an. Acht Module schaltet jeder Mandant in seiner tenant.json an oder ab — vom Chat bis zum Shop. Kein festes Paket.',
       auth: 'Auth & Login',
       onboarding: 'Onboarding?',
       modules: 'Module',
