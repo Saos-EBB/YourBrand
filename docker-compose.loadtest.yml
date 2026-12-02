@@ -4,11 +4,11 @@
 #
 # Start (Demo- und Loadtest-Stack zusammen, im selben Compose-Projekt):
 #   docker compose -f docker-compose.yml -f docker-compose.loadtest.yml up -d \
-#     XXX_db_load XXX_redis_load minio-load minio-load-init XXX_worker_load XXX_backend_load pgadmin
+#     XXX_db_load XXX_redis_load rustfs-load rustfs-load-init XXX_worker_load XXX_backend_load pgadmin
 #
 # Eigenes DB-Volume (XXX_load_pgdata), eigenes Redis (XXX_redis_load), eigenes
-# MinIO (minio-load), ein eigener Worker (XXX_worker_load) und ein eigenes
-# Netzwerk (XXX_load_network) — die Demo-DB/-Redis/-MinIO/-Worker/das
+# RustFS (rustfs-load), ein eigener Worker (XXX_worker_load) und ein eigenes
+# Netzwerk (XXX_load_network) — die Demo-DB/-Redis/-RustFS/-Worker/das
 # Demo-Volume/-Netzwerk werden nie beruehrt.
 #
 # pgAdmin-Zugriff auf die Loadtest-DB: der bestehende `pgadmin`-Service (siehe
@@ -75,35 +75,52 @@ services:
     networks:
       - XXX_load_network
 
-  minio-load:
-    image: minio/minio:latest
-    container_name: minio-load
+  rustfs-load:
+    image: rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
+    container_name: rustfs-load
     restart: unless-stopped
-    command: server /data
     environment:
-      MINIO_ROOT_USER:     ${MINIO_ROOT_USER}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      # Gleiche Zugangsdaten wie bisher (MINIO_ROOT_* in .env), nur unter den
+      # RustFS-Namen - so bleiben bestehende .env-Dateien gueltig.
+      RUSTFS_ACCESS_KEY: ${MINIO_ROOT_USER}
+      RUSTFS_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      # Muss zu S3_REGION der Backends passen: sonst lehnt RustFS
+      # CreateBucket (tenant-init) mit InvalidLocationConstraint ab.
+      RUSTFS_REGION: auto
     ports:
-      - "9500:9000"
+      # Nur localhost: der Host-Zugriff (lokales Backend, Seeds) reicht,
+      # die Web-Konsole (9001) wird bewusst nicht veroeffentlicht.
+      - "127.0.0.1:9500:9000"
     volumes:
-      - XXX_load_minio_data:/data
+      - XXX_load_rustfs_data:/data
     healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/health/ready"]
       interval: 2s
       timeout: 5s
       retries: 30
     networks:
       - XXX_load_network
 
-  minio-load-init:
-    image: minio/mc:latest
-    container_name: minio-load-init
+  # Einmal-Container: legt den Bucket an und erlaubt anonym NUR GetObject
+  # (kein Auflisten, kein Schreiben), dann beendet er sich. Nutzt das rc-CLI
+  # aus dem RustFS-Image (minio/mc ist archiviert). RC_HOST_local setzt den
+  # Alias direkt per Env-Var. Idempotent (--ignore-existing).
+  rustfs-load-init:
+    image: rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
+    container_name: rustfs-load-init
     depends_on:
-      minio-load:
+      rustfs-load:
         condition: service_healthy
     environment:
-      MC_HOST_local: http://${MINIO_ROOT_USER}:${MINIO_ROOT_PASSWORD}@minio-load:9000
-    entrypoint: ["/bin/sh", "-c", "mc mb -p local/yourbrand-media-load && mc anonymous set download local/yourbrand-media-load"]
+      RC_HOST_local: http://${MINIO_ROOT_USER}:${MINIO_ROOT_PASSWORD}@rustfs-load:9000
+      BUCKET: yourbrand-media-load
+    entrypoint:
+      - /bin/sh
+      - -c
+      - >-
+        printf '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":"*","Action":["s3:GetObject"],"Resource":["arn:aws:s3:::%s/*"]}]}' "$$BUCKET" > /tmp/policy.json
+        && rc -q bucket create "local/$$BUCKET" --ignore-existing
+        && rc -q bucket anonymous set-json /tmp/policy.json "local/$$BUCKET"
     networks:
       - XXX_load_network
 
@@ -131,7 +148,7 @@ services:
       REQUEST_DEADLINE_MS: 1500
       REDIS_HOST:  XXX_redis_load
       REDIS_PORT:  6379
-      S3_ENDPOINT: http://minio-load:9000
+      S3_ENDPOINT: http://rustfs-load:9000
       S3_REGION:   auto
       S3_ACCESS_KEY_ID:     ${MINIO_ROOT_USER}
       S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
@@ -165,7 +182,7 @@ services:
         condition: service_healthy
       XXX_redis_load:
         condition: service_healthy
-      minio-load-init:
+      rustfs-load-init:
         condition: service_completed_successfully
     volumes:
       - ./backend:/app
@@ -320,7 +337,7 @@ services:
       DB_POOL_MAX: ${DB_POOL_MAX:-20}
       REDIS_HOST:  XXX_redis_load
       REDIS_PORT:  6379
-      S3_ENDPOINT: http://minio-load:9000
+      S3_ENDPOINT: http://rustfs-load:9000
       S3_REGION:   auto
       S3_ACCESS_KEY_ID:     ${MINIO_ROOT_USER}
       S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
@@ -333,7 +350,7 @@ services:
         condition: service_healthy
       XXX_redis_load:
         condition: service_healthy
-      minio-load-init:
+      rustfs-load-init:
         condition: service_completed_successfully
     volumes:
       - ./backend:/app
@@ -356,4 +373,4 @@ networks:
 
 volumes:
   XXX_load_pgdata:
-  XXX_load_minio_data:
+  XXX_load_rustfs_data:
