@@ -22,7 +22,8 @@
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "seed:cities": "ts-node -r tsconfig-paths/register src/database/seeds/seed-cities.ts",
-    "migration:run": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d src/database/data-source.ts",
+    "db:sql": "ts-node -r tsconfig-paths/register src/database/seeds/run-sql.ts",
+    "check:where": "node scripts/typeorm-where-check.cjs tsconfig.json",
     "backfill:locations": "ts-node -r tsconfig-paths/register src/database/seeds/backfill-profile-locations.ts",
     "console": "ts-node -r tsconfig-paths/register src/console/server.ts"
   },

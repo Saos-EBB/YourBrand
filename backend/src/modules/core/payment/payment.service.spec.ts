@@ -24,6 +24,7 @@ function setup(event: any, opts: { duplicate?: boolean } = {}) {
       return [];
     }),
     findOne: jest.fn(async () => ({ user_id: 'u1' })),
+    update: jest.fn(async () => undefined),
   };
   const stripe = {
     webhooks: { constructEvent: () => event },
@@ -160,6 +161,27 @@ describe('PaymentService.handleWebhook — Abos', () => {
     await svc.handleWebhook('sig', Buffer.from(''));
     expect(queries[0].sql).toContain('GREATEST(expires_at, $2)');
     expect(queries[0].params).toEqual(['sub_1', new Date(PERIOD_END * 1000)]);
+  });
+
+  it('subscription.deleted: kuendigt genau das Abo der ID', async () => {
+    const { svc, subscriptionRepository } = setup({
+      type: 'customer.subscription.deleted',
+      data: { object: { id: 'sub_1' } },
+    });
+    await svc.handleWebhook('sig', Buffer.from(''));
+    expect(subscriptionRepository.update).toHaveBeenCalledWith(
+      { provider_subscription_id: 'sub_1' },
+      expect.objectContaining({ status: 'cancelled' }),
+    );
+  });
+
+  it('subscription.deleted ohne ID: nichts aendern (kein where ohne Filter)', async () => {
+    const { svc, subscriptionRepository } = setup({
+      type: 'customer.subscription.deleted',
+      data: { object: {} },
+    });
+    await svc.handleWebhook('sig', Buffer.from(''));
+    expect(subscriptionRepository.update).not.toHaveBeenCalled();
   });
 
   it('invoice.payment_failed: nur Hinweis', async () => {
