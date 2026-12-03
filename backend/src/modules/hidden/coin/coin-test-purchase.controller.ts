@@ -11,10 +11,10 @@ import { LoadtestKeyGuard } from '../../../common/loadtest/loadtest-key.guard';
 @Controller('hidden/coin')
 @UseGuards(LoadtestKeyGuard, JwtGuard)
 export class CoinTestPurchaseController {
-    constructor(private readonly coinService: CoinService) { }
+  constructor(private readonly coinService: CoinService) {}
 
-    @Post('test-purchase')
-    testPurchase(@Request() req: any, @Body('package') pkg?: string) {
-        return this.coinService.testPurchase(req.user.sub, pkg as any);
-    }
+  @Post('test-purchase')
+  testPurchase(@Request() req: any, @Body('package') pkg?: string) {
+    return this.coinService.testPurchase(req.user.sub, pkg as any);
+  }
 }

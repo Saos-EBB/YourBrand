@@ -10,7 +10,10 @@ import { REDIS_CLIENT } from './common/redis/redis.constants';
 // 'ok' wenn op innerhalb von ms fertig ist, sonst 'down'.
 function check(op: () => Promise<unknown>, ms: number): Promise<'ok' | 'down'> {
   return Promise.race([
-    op().then(() => 'ok' as const, () => 'down' as const),
+    op().then(
+      () => 'ok' as const,
+      () => 'down' as const,
+    ),
     new Promise<'down'>((resolve) => setTimeout(() => resolve('down'), ms)),
   ]);
 }
@@ -53,6 +56,10 @@ export class AppController {
       check(() => this.redis.ping(), 500),
     ]);
     if (db !== 'ok') res.status(503);
-    return { status: db !== 'ok' ? 'down' : redis !== 'ok' ? 'degraded' : 'ok', db, redis };
+    return {
+      status: db !== 'ok' ? 'down' : redis !== 'ok' ? 'degraded' : 'ok',
+      db,
+      redis,
+    };
   }
 }

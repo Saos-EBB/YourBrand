@@ -4,7 +4,7 @@ import { ModuleBroker } from './broker/module-broker';
 
 @Global()
 @Module({
-    providers: [TypedEventBus, ModuleBroker],
-    exports: [TypedEventBus, ModuleBroker],
+  providers: [TypedEventBus, ModuleBroker],
+  exports: [TypedEventBus, ModuleBroker],
 })
 export class SharedModule {}

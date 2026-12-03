@@ -8,10 +8,10 @@ export const GDPR_EXPORT_QUEUE = 'gdpr-export';
 // blip) self-heals without manual intervention; removeOnComplete/Fail caps
 // keep Redis from growing unbounded with job history.
 export const DEFAULT_JOB_OPTIONS = {
-    attempts: 3,
-    backoff: { type: 'exponential' as const, delay: 1000 },
-    removeOnComplete: { count: 100 },
-    removeOnFail: { count: 500 },
+  attempts: 3,
+  backoff: { type: 'exponential' as const, delay: 1000 },
+  removeOnComplete: { count: 100 },
+  removeOnFail: { count: 500 },
 };
 
 // Shop: Rechnungen/Stornorechnungen als PDF erzeugen und per Mail senden (nur mit Modul shop)

@@ -97,10 +97,10 @@ interface SeedFile {
 
 const ds = new DataSource({
   type: 'postgres',
-  host:     process.env.DB_HOST     ?? 'localhost',
-  port:     parseInt(process.env.DB_PORT ?? '5432', 10),
+  host: process.env.DB_HOST ?? 'localhost',
+  port: parseInt(process.env.DB_PORT ?? '5432', 10),
   database: tenantInfra().database,
-  username: process.env.DB_USER     ?? '',
+  username: process.env.DB_USER ?? '',
   password: process.env.DB_PASSWORD ?? '',
   synchronize: false,
   logging: false,
@@ -179,7 +179,7 @@ async function seedContactRequests(
   let skipped = 0;
 
   for (const r of requests) {
-    const senderId   = await getUserId(r.sender);
+    const senderId = await getUserId(r.sender);
     const receiverId = await getUserId(r.receiver);
 
     const existing = await getExistingRequest(senderId, receiverId);
@@ -193,7 +193,9 @@ async function seedContactRequests(
            WHERE id = $2`,
           [r.status, existing.id],
         );
-        console.log(`  UPD   ${r.sender} → ${r.receiver} (${existing.status} → ${r.status})`);
+        console.log(
+          `  UPD   ${r.sender} → ${r.receiver} (${existing.status} → ${r.status})`,
+        );
       } else {
         console.log(`  SKIP  ${r.sender} → ${r.receiver} (${r.status})`);
       }
@@ -240,7 +242,7 @@ async function seedConversations(
   console.log('\n── Conversations + Messages ──────────────────────────');
   let convCreated = 0;
   let convSkipped = 0;
-  let msgCreated  = 0;
+  let msgCreated = 0;
 
   for (const c of conversations) {
     const userAId = await getUserId(c.user_a);
@@ -260,7 +262,9 @@ async function seedConversations(
     }
 
     if (!contactRequestId) {
-      console.warn(`  WARN  Kein Contact Request fuer ${c.user_a} ↔ ${c.user_b} — uebersprungen`);
+      console.warn(
+        `  WARN  Kein Contact Request fuer ${c.user_a} ↔ ${c.user_b} — uebersprungen`,
+      );
       convSkipped++;
       continue;
     }
@@ -270,13 +274,15 @@ async function seedConversations(
     let conversationId: string;
 
     if (existingConvId) {
-      console.log(`  SKIP  Conversation ${c.user_a} ↔ ${c.user_b} (schon vorhanden)`);
+      console.log(
+        `  SKIP  Conversation ${c.user_a} ↔ ${c.user_b} (schon vorhanden)`,
+      );
       conversationId = existingConvId;
       convSkipped++;
     } else {
       // last_message_at = Timestamp der letzten Message
       const lastMsg = c.messages.reduce(
-        (min, m) => m.minutes_ago < min ? m.minutes_ago : min,
+        (min, m) => (m.minutes_ago < min ? m.minutes_ago : min),
         Infinity,
       );
       const lastMessageAt = new Date(Date.now() - lastMsg * 60 * 1000);
@@ -291,7 +297,13 @@ async function seedConversations(
             true, true, true,
             $5, NOW() - interval '30 days')
          RETURNING id`,
-        [userAId, userBId, contactRequestId, c.status ?? 'active', lastMessageAt],
+        [
+          userAId,
+          userBId,
+          contactRequestId,
+          c.status ?? 'active',
+          lastMessageAt,
+        ],
       );
       conversationId = result[0].id;
       console.log(`  OK    Conversation ${c.user_a} ↔ ${c.user_b}`);
@@ -309,8 +321,8 @@ async function seedConversations(
     }
 
     for (const m of c.messages) {
-      const senderId  = await getUserId(m.sender);
-      const sentAt    = new Date(Date.now() - m.minutes_ago * 60 * 1000);
+      const senderId = await getUserId(m.sender);
+      const sentAt = new Date(Date.now() - m.minutes_ago * 60 * 1000);
 
       await ds.query(
         `INSERT INTO messages
@@ -325,7 +337,9 @@ async function seedConversations(
     console.log(`         ${c.messages.length} Messages angelegt`);
   }
 
-  console.log(`  → ${convCreated} Conversations angelegt, ${convSkipped} uebersprungen, ${msgCreated} Messages total`);
+  console.log(
+    `  → ${convCreated} Conversations angelegt, ${convSkipped} uebersprungen, ${msgCreated} Messages total`,
+  );
 }
 
 async function seedBeefs(beefs: Beef[]): Promise<void> {
@@ -335,7 +349,7 @@ async function seedBeefs(beefs: Beef[]): Promise<void> {
 
   for (const b of beefs) {
     const initiatorId = await getUserId(b.initiator);
-    const targetId    = await getUserId(b.target);
+    const targetId = await getUserId(b.target);
 
     // Jeder Start = kuratierter Ausgangszustand (wie demo-full-reset): ein
     // vorhandener Demo-Beef (gleiches initiator/target/tldr) wird immer neu
@@ -391,30 +405,36 @@ async function seedBeefs(beefs: Beef[]): Promise<void> {
       ],
     );
 
-    console.log(`  OK    Beef "${b.tldr}" (${b.initiator} vs ${b.target}, status: ${b.status})`);
+    console.log(
+      `  OK    Beef "${b.tldr}" (${b.initiator} vs ${b.target}, status: ${b.status})`,
+    );
     created++;
   }
 
   console.log(`  → ${created} angelegt (davon ${reset} zurueckgesetzt)`);
 }
 
-async function seedBeefInteractions(interactions: BeefInteraction[]): Promise<void> {
+async function seedBeefInteractions(
+  interactions: BeefInteraction[],
+): Promise<void> {
   console.log('\n── Beef Votes + Comments ─────────────────────────────');
-  let votesCreated   = 0;
-  let votesSkipped   = 0;
+  let votesCreated = 0;
+  let votesSkipped = 0;
   let commentsCreated = 0;
   let commentsSkipped = 0;
 
   for (const entry of interactions) {
     const initiatorId = await getUserId(entry.beef_initiator);
-    const targetId    = await getUserId(entry.beef_target);
+    const targetId = await getUserId(entry.beef_target);
 
     const beefRows = await ds.query(
       `SELECT id FROM beefs WHERE initiator_id = $1 AND target_id = $2 LIMIT 1`,
       [initiatorId, targetId],
     );
     if (!beefRows.length) {
-      console.warn(`  WARN  Beef ${entry.beef_initiator} vs ${entry.beef_target} nicht gefunden — uebersprungen`);
+      console.warn(
+        `  WARN  Beef ${entry.beef_initiator} vs ${entry.beef_target} nicht gefunden — uebersprungen`,
+      );
       continue;
     }
     const beefId = beefRows[0].id;
@@ -456,11 +476,17 @@ async function seedBeefInteractions(interactions: BeefInteraction[]): Promise<vo
       commentsCreated++;
     }
 
-    console.log(`  OK    ${entry.beef_initiator} vs ${entry.beef_target}: ${entry.votes.length} Votes, ${entry.comments.length} Comments`);
+    console.log(
+      `  OK    ${entry.beef_initiator} vs ${entry.beef_target}: ${entry.votes.length} Votes, ${entry.comments.length} Comments`,
+    );
   }
 
-  console.log(`  → ${votesCreated} Votes angelegt, ${votesSkipped} uebersprungen`);
-  console.log(`  → ${commentsCreated} Comments angelegt, ${commentsSkipped} uebersprungen`);
+  console.log(
+    `  → ${votesCreated} Votes angelegt, ${votesSkipped} uebersprungen`,
+  );
+  console.log(
+    `  → ${commentsCreated} Comments angelegt, ${commentsSkipped} uebersprungen`,
+  );
 }
 
 async function seedBlocks(blocks: Block[]): Promise<void> {
@@ -506,7 +532,9 @@ async function main() {
   // Mandanten-Datensatz (tenant.json "seed") oder die mitgelieferte Datei.
   const yamlPath = demoSeedPath('demo-relations.yaml');
   if (!yamlPath) {
-    console.log('Kein demo-relations.yaml fuer diesen Mandanten — uebersprungen');
+    console.log(
+      'Kein demo-relations.yaml fuer diesen Mandanten — uebersprungen',
+    );
     return;
   }
   const raw = yaml.load(fs.readFileSync(yamlPath, 'utf8')) as Partial<SeedFile>;
@@ -541,7 +569,7 @@ async function main() {
   console.log('\nFertig ✓');
 }
 
-main().catch(err => {
+main().catch((err) => {
   console.error('\nFehler:', err.message);
   process.exit(1);
 });

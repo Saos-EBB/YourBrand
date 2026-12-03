@@ -18,15 +18,21 @@ import { SystemSettingsModule } from '../system-settings/system-settings.module'
 import { ChatModule } from '../chat/chat.module';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([User, MediaUpload, Report, Strike, Profile]),
-        NotificationsModule,
-        ModerationModule,
-        MailModule,
-        SystemSettingsModule,
-        ChatModule,
-    ],
-    controllers: [AdminController],
-    providers: [AdminService, JwtGuard, RolesGuard, OwnerGuard, PseudonymizationTask],
+  imports: [
+    TypeOrmModule.forFeature([User, MediaUpload, Report, Strike, Profile]),
+    NotificationsModule,
+    ModerationModule,
+    MailModule,
+    SystemSettingsModule,
+    ChatModule,
+  ],
+  controllers: [AdminController],
+  providers: [
+    AdminService,
+    JwtGuard,
+    RolesGuard,
+    OwnerGuard,
+    PseudonymizationTask,
+  ],
 })
 export class AdminModule {}

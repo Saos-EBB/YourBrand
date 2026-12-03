@@ -8,17 +8,29 @@ import { CoinService } from './coin.service';
 // Zahlungs-Events 'coin': Erstattung/Chargeback eines direkten Coin-Kaufs.
 @Injectable()
 export class CoinUnlockProvider implements OnModuleInit {
-    constructor(
-        private readonly coins: CoinService,
-        private readonly broker: ModuleBroker,
-    ) { }
+  constructor(
+    private readonly coins: CoinService,
+    private readonly broker: ModuleBroker,
+  ) {}
 
-    onModuleInit() {
-        this.broker.provideUnlock('coins', ({ userId, amount, idempotencyKey }) =>
-            this.coins.addCoins(userId, amount, 'purchase', undefined, idempotencyKey));
-        this.broker.provideUnlock('coins:revoke', async ({ userId, amount, idempotencyKey }) => {
-            await this.coins.clawBackCoins(userId, amount, idempotencyKey);
-        });
-        this.broker.handlePaymentEvents('coin', (e) => this.coins.handlePaymentEvent(e));
-    }
+  onModuleInit() {
+    this.broker.provideUnlock('coins', ({ userId, amount, idempotencyKey }) =>
+      this.coins.addCoins(
+        userId,
+        amount,
+        'purchase',
+        undefined,
+        idempotencyKey,
+      ),
+    );
+    this.broker.provideUnlock(
+      'coins:revoke',
+      async ({ userId, amount, idempotencyKey }) => {
+        await this.coins.clawBackCoins(userId, amount, idempotencyKey);
+      },
+    );
+    this.broker.handlePaymentEvents('coin', (e) =>
+      this.coins.handlePaymentEvent(e),
+    );
+  }
 }

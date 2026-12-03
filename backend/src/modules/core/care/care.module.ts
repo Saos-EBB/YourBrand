@@ -9,9 +9,9 @@ import { CareService } from './care.service';
 // ChatService die Kontakt-Freigabe darueber anstoesst und OrgModule die
 // Mitgliedschaft prueft.
 @Module({
-    imports: [NotificationsModule, ChatModule],
-    controllers: [CareController],
-    providers: [CareService, JwtGuard],
-    exports: [CareService],
+  imports: [NotificationsModule, ChatModule],
+  controllers: [CareController],
+  providers: [CareService, JwtGuard],
+  exports: [CareService],
 })
-export class CareModule { }
+export class CareModule {}

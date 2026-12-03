@@ -42,86 +42,108 @@ import * as fs from 'fs';
 import * as yaml from 'js-yaml';
 import { demoSeedPath } from './demo-seed-path';
 import { DataSource } from 'typeorm';
-import { deleteObject, keyFromPublicUrl } from '../../common/storage/object-storage.helper';
+import {
+  deleteObject,
+  keyFromPublicUrl,
+} from '../../common/storage/object-storage.helper';
 import { tenantInfra } from '../../common/tenant/tenant-infra.helper';
 
 const ds = new DataSource({
-    type: 'postgres',
-    host:     process.env.DB_HOST     ?? 'localhost',
-    port:     parseInt(process.env.DB_PORT ?? '5432', 10),
-    database: tenantInfra().database,
-    username: process.env.DB_USER     ?? '',
-    password: process.env.DB_PASSWORD ?? '',
-    synchronize: false,
-    logging: false,
-    extra: { options: '-c client_encoding=UTF8' },
+  type: 'postgres',
+  host: process.env.DB_HOST ?? 'localhost',
+  port: parseInt(process.env.DB_PORT ?? '5432', 10),
+  database: tenantInfra().database,
+  username: process.env.DB_USER ?? '',
+  password: process.env.DB_PASSWORD ?? '',
+  synchronize: false,
+  logging: false,
+  extra: { options: '-c client_encoding=UTF8' },
 });
 
-interface SeedFile { users: { nickname: string }[] }
+interface SeedFile {
+  users: { nickname: string }[];
+}
 
 async function main() {
-    await ds.initialize();
-    console.log('demo-full-reset: verbunden mit DB', tenantInfra().database);
+  await ds.initialize();
+  console.log('demo-full-reset: verbunden mit DB', tenantInfra().database);
 
-    // Mandanten-Datensatz (tenant.json "seed") oder die mitgelieferte Datei.
-    const yamlPath = demoSeedPath('demo-users.yaml')!;
-    const seed = yaml.load(fs.readFileSync(yamlPath, 'utf8')) as SeedFile;
-    const curatedNicknames = seed.users.map((u) => u.nickname);
+  // Mandanten-Datensatz (tenant.json "seed") oder die mitgelieferte Datei.
+  const yamlPath = demoSeedPath('demo-users.yaml')!;
+  const seed = yaml.load(fs.readFileSync(yamlPath, 'utf8')) as SeedFile;
+  const curatedNicknames = seed.users.map((u) => u.nickname);
 
-    // LEFT JOIN statt INNER JOIN: ein User ganz ohne Profil (sollte laut
-    // auth.service.ts:register() nicht vorkommen) zaehlt hier defensiv auch
-    // als "nicht kuratiert" und wird mitgeloescht.
-    const toDelete: { id: string }[] = await ds.query(
-        `SELECT u.id FROM users u
+  // LEFT JOIN statt INNER JOIN: ein User ganz ohne Profil (sollte laut
+  // auth.service.ts:register() nicht vorkommen) zaehlt hier defensiv auch
+  // als "nicht kuratiert" und wird mitgeloescht.
+  const toDelete: { id: string }[] = await ds.query(
+    `SELECT u.id FROM users u
          LEFT JOIN profiles p ON p.user_id = u.id
          WHERE u.id != '00000000-0000-0000-0000-000000000000'
            AND (p.nickname IS NULL OR p.nickname != ALL($1::text[]))`,
-        [curatedNicknames],
+    [curatedNicknames],
+  );
+  const ids = toDelete.map((r) => r.id);
+
+  if (ids.length === 0) {
+    console.log(
+      'demo-full-reset: nichts zu tun, nur kuratierte User vorhanden',
     );
-    const ids = toDelete.map((r) => r.id);
+  } else {
+    const mediaRows: { file_url: string }[] = await ds.query(
+      `SELECT file_url FROM media_uploads WHERE uploaded_by = ANY($1::uuid[])`,
+      [ids],
+    );
 
-    if (ids.length === 0) {
-        console.log('demo-full-reset: nichts zu tun, nur kuratierte User vorhanden');
-    } else {
-        const mediaRows: { file_url: string }[] = await ds.query(
-            `SELECT file_url FROM media_uploads WHERE uploaded_by = ANY($1::uuid[])`,
-            [ids],
+    // RESTRICT-Tabellen vorher leeren (Reihenfolge wegen
+    // payment_logs_subscription_id_fkey RESTRICT auf subscriptions).
+    await ds.query(`DELETE FROM consent_logs WHERE user_id = ANY($1::uuid[])`, [
+      ids,
+    ]);
+    await ds.query(`DELETE FROM payment_logs WHERE user_id = ANY($1::uuid[])`, [
+      ids,
+    ]);
+    await ds.query(
+      `DELETE FROM subscriptions WHERE user_id = ANY($1::uuid[])`,
+      [ids],
+    );
+    await ds.query(
+      `DELETE FROM organizations WHERE owner_user_id = ANY($1::uuid[])`,
+      [ids],
+    );
+    await ds.query(`DELETE FROM strikes WHERE issued_by = ANY($1::uuid[])`, [
+      ids,
+    ]);
+
+    const [deletedUsers] = await ds.query(
+      `DELETE FROM users WHERE id = ANY($1::uuid[]) RETURNING id`,
+      [ids],
+    );
+
+    let deletedObjects = 0;
+    for (const { file_url } of mediaRows) {
+      const key = keyFromPublicUrl(file_url);
+      if (!key) continue;
+      try {
+        await deleteObject(key);
+        deletedObjects++;
+      } catch (err) {
+        console.error(
+          `demo-full-reset: Objekt ${key} nicht loeschbar:`,
+          (err as Error).message,
         );
-
-        // RESTRICT-Tabellen vorher leeren (Reihenfolge wegen
-        // payment_logs_subscription_id_fkey RESTRICT auf subscriptions).
-        await ds.query(`DELETE FROM consent_logs WHERE user_id = ANY($1::uuid[])`, [ids]);
-        await ds.query(`DELETE FROM payment_logs WHERE user_id = ANY($1::uuid[])`, [ids]);
-        await ds.query(`DELETE FROM subscriptions WHERE user_id = ANY($1::uuid[])`, [ids]);
-        await ds.query(`DELETE FROM organizations WHERE owner_user_id = ANY($1::uuid[])`, [ids]);
-        await ds.query(`DELETE FROM strikes WHERE issued_by = ANY($1::uuid[])`, [ids]);
-
-        const [deletedUsers] = await ds.query(
-            `DELETE FROM users WHERE id = ANY($1::uuid[]) RETURNING id`,
-            [ids],
-        );
-
-        let deletedObjects = 0;
-        for (const { file_url } of mediaRows) {
-            const key = keyFromPublicUrl(file_url);
-            if (!key) continue;
-            try {
-                await deleteObject(key);
-                deletedObjects++;
-            } catch (err) {
-                console.error(`demo-full-reset: Objekt ${key} nicht loeschbar:`, (err as Error).message);
-            }
-        }
-
-        console.log(
-            `demo-full-reset: ${deletedUsers.length} nicht-kuratierte User geloescht ` +
-            `(Profile/Nachrichten/Matches/Beefs/etc. kaskadierten mit), ` +
-            `${deletedObjects}/${mediaRows.length} Objekte im Object Storage geloescht`,
-        );
+      }
     }
 
-    await repairStaleMediaUrls();
-    await ds.destroy();
+    console.log(
+      `demo-full-reset: ${deletedUsers.length} nicht-kuratierte User geloescht ` +
+        `(Profile/Nachrichten/Matches/Beefs/etc. kaskadierten mit), ` +
+        `${deletedObjects}/${mediaRows.length} Objekte im Object Storage geloescht`,
+    );
+  }
+
+  await repairStaleMediaUrls();
+  await ds.destroy();
 }
 
 // demo-seed.ts schreibt file_url nur beim erstmaligen Anlegen — bereits
@@ -132,28 +154,33 @@ async function main() {
 // media.service.ts/demo-seed.ts) aus der alten URL herausgeschnitten und mit
 // der neuen Basis neu zusammengesetzt wird.
 async function repairStaleMediaUrls() {
-    const base = (process.env.S3_PUBLIC_URL_BASE ?? '').replace(/\/$/, '');
-    if (!base) return;
+  const base = (process.env.S3_PUBLIC_URL_BASE ?? '').replace(/\/$/, '');
+  if (!base) return;
 
-    const stale: { id: string; file_url: string }[] = await ds.query(
-        `SELECT id, file_url FROM media_uploads WHERE file_url NOT LIKE $1`,
-        [`${base}/%`],
+  const stale: { id: string; file_url: string }[] = await ds.query(
+    `SELECT id, file_url FROM media_uploads WHERE file_url NOT LIKE $1`,
+    [`${base}/%`],
+  );
+
+  let fixed = 0;
+  for (const row of stale) {
+    const match = row.file_url.match(/(profiles|audio)\/[^/]+$/);
+    if (!match) continue;
+    await ds.query(`UPDATE media_uploads SET file_url = $1 WHERE id = $2`, [
+      `${base}/${match[0]}`,
+      row.id,
+    ]);
+    fixed++;
+  }
+
+  if (fixed > 0 || stale.length > 0) {
+    console.log(
+      `demo-full-reset: ${fixed}/${stale.length} veraltete media_uploads.file_url auf die aktuelle S3_PUBLIC_URL_BASE aktualisiert`,
     );
-
-    let fixed = 0;
-    for (const row of stale) {
-        const match = row.file_url.match(/(profiles|audio)\/[^/]+$/);
-        if (!match) continue;
-        await ds.query(`UPDATE media_uploads SET file_url = $1 WHERE id = $2`, [`${base}/${match[0]}`, row.id]);
-        fixed++;
-    }
-
-    if (fixed > 0 || stale.length > 0) {
-        console.log(`demo-full-reset: ${fixed}/${stale.length} veraltete media_uploads.file_url auf die aktuelle S3_PUBLIC_URL_BASE aktualisiert`);
-    }
+  }
 }
 
 main().catch((err) => {
-    console.error('demo-full-reset: Fehler:', err.message);
-    process.exit(1);
+  console.error('demo-full-reset: Fehler:', err.message);
+  process.exit(1);
 });

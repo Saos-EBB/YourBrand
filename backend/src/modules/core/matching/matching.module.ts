@@ -11,11 +11,11 @@ import { JwtGuard } from '../../../common/guards/jwt.guard';
 import { ChatModule } from '../chat/chat.module';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([Swipe, Match, Profile, Subscription]),
-        ChatModule,
-    ],
-    controllers: [DiscoverController],
-    providers: [MatchingService, SwipeService, JwtGuard],
+  imports: [
+    TypeOrmModule.forFeature([Swipe, Match, Profile, Subscription]),
+    ChatModule,
+  ],
+  controllers: [DiscoverController],
+  providers: [MatchingService, SwipeService, JwtGuard],
 })
 export class MatchingModule {}

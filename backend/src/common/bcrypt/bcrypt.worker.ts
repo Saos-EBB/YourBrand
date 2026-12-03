@@ -6,10 +6,22 @@ import * as bcrypt from 'bcrypt';
 // duration of the hash) gives bcrypt a genuinely isolated pool of threads
 // instead of competing with DNS/zlib/fs work on the main process's pool.
 
-export function hash({ password, rounds }: { password: string; rounds: number }): string {
-    return bcrypt.hashSync(password, rounds);
+export function hash({
+  password,
+  rounds,
+}: {
+  password: string;
+  rounds: number;
+}): string {
+  return bcrypt.hashSync(password, rounds);
 }
 
-export function compare({ password, encrypted }: { password: string; encrypted: string }): boolean {
-    return bcrypt.compareSync(password, encrypted);
+export function compare({
+  password,
+  encrypted,
+}: {
+  password: string;
+  encrypted: string;
+}): boolean {
+  return bcrypt.compareSync(password, encrypted);
 }

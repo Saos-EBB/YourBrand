@@ -12,19 +12,25 @@ import { User } from '../auth/entities/user.entity';
 import { MediaUpload } from '../media/entities/media-upload.entity';
 import { Profile } from '../profile/entities/profile.entity';
 import { NotificationsModule } from '../notifications/notifications.module';
-import { AUTO_SUSPEND_QUEUE, DEFAULT_JOB_OPTIONS } from '../../../common/queue/queue.constants';
+import {
+  AUTO_SUSPEND_QUEUE,
+  DEFAULT_JOB_OPTIONS,
+} from '../../../common/queue/queue.constants';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([Report, Strike, User, MediaUpload, Profile]),
-        NotificationsModule,
-        // MailModule/SystemSettingsModule removed: only checkAutoSuspend used
-        // them, and that logic now lives in auto-suspend.processor.ts (worker
-        // only, see its own module).
-        BullModule.registerQueue({ name: AUTO_SUSPEND_QUEUE, defaultJobOptions: DEFAULT_JOB_OPTIONS }),
-    ],
-    controllers: [ModerationController],
-    providers: [ModerationService, ProfanityService, JwtGuard, RolesGuard],
-    exports: [ProfanityService],
+  imports: [
+    TypeOrmModule.forFeature([Report, Strike, User, MediaUpload, Profile]),
+    NotificationsModule,
+    // MailModule/SystemSettingsModule removed: only checkAutoSuspend used
+    // them, and that logic now lives in auto-suspend.processor.ts (worker
+    // only, see its own module).
+    BullModule.registerQueue({
+      name: AUTO_SUSPEND_QUEUE,
+      defaultJobOptions: DEFAULT_JOB_OPTIONS,
+    }),
+  ],
+  controllers: [ModerationController],
+  providers: [ModerationService, ProfanityService, JwtGuard, RolesGuard],
+  exports: [ProfanityService],
 })
-export class ModerationModule { }
+export class ModerationModule {}

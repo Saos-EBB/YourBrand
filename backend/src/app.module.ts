@@ -65,8 +65,9 @@ const FEATURE_MODULES: Record<TenantFeature, Type[]> = {
   orgs: [OrgModule],
   shop: [ShopModule],
 };
-const enabledFeatureModules = TENANT_MODULES.flatMap((m) => (isModuleEnabled(m) ? FEATURE_MODULES[m] : []));
-
+const enabledFeatureModules = TENANT_MODULES.flatMap((m) =>
+  isModuleEnabled(m) ? FEATURE_MODULES[m] : [],
+);
 
 @Module({
   imports: [
@@ -97,9 +98,15 @@ const enabledFeatureModules = TENANT_MODULES.flatMap((m) => (isModuleEnabled(m) 
       inject: [REDIS_CLIENT],
       useFactory: (redis: Redis) => ({
         throttlers: [
-          { ttl: 60000, limit: 100, skipIf: (ctx) => isLoadtestRequest(ctx.switchToHttp().getRequest()) },
+          {
+            ttl: 60000,
+            limit: 100,
+            skipIf: (ctx) => isLoadtestRequest(ctx.switchToHttp().getRequest()),
+          },
         ],
-        storage: new FailOpenThrottlerStorage(new ThrottlerStorageRedisService(redis)),
+        storage: new FailOpenThrottlerStorage(
+          new ThrottlerStorageRedisService(redis),
+        ),
       }),
     }),
     TypeOrmModule.forRootAsync({
@@ -116,7 +123,9 @@ const enabledFeatureModules = TENANT_MODULES.flatMap((m) => (isModuleEnabled(m) 
         // Transaktionen ohne Aktivitaet nach 10 s.
         extra: {
           max: configService.get<number>('database.poolMax'),
-          statement_timeout: configService.get<number>('database.statementTimeoutMs'),
+          statement_timeout: configService.get<number>(
+            'database.statementTimeoutMs',
+          ),
           idle_in_transaction_session_timeout: 10_000,
         },
         entities: [__dirname + '/**/*.entity{.ts,.js}'],

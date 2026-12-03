@@ -15,7 +15,10 @@ import { ShopAlertService } from './shop-alert.service';
 import { ShopFollowUpService } from './shop-follow-up.service';
 import { MailModule } from '../../../common/mail/mail.module';
 import { BullModule } from '@nestjs/bullmq';
-import { DEFAULT_JOB_OPTIONS, SHOP_INVOICE_QUEUE } from '../../../common/queue/queue.constants';
+import {
+  DEFAULT_JOB_OPTIONS,
+  SHOP_INVOICE_QUEUE,
+} from '../../../common/queue/queue.constants';
 import { ShopInvoiceService } from './shop-invoice.service';
 import { ShopBuyerMailService } from './shop-buyer-mail.service';
 import { ShopRiskService } from './shop-risk.service';
@@ -27,13 +30,34 @@ import { SystemSettingsModule } from '../system-settings/system-settings.module'
 // einschaltet — siehe FEATURE_MODULES in app.module.ts. Zahlung und
 // Gutschriften nur ueber ModuleBroker (shared), nie direkt aus anderen Modulen.
 @Module({
-    imports: [
-        SystemSettingsModule, MailModule,
-        // Rechnungen erzeugt der Worker (ShopInvoiceProcessor im WorkerModule)
-        BullModule.registerQueue({ name: SHOP_INVOICE_QUEUE, defaultJobOptions: DEFAULT_JOB_OPTIONS }),
-    ],
-    controllers: [ShopController, ShopAdminController],
-    providers: [ShopService, ShopCheckoutService, ShopAdminService, ShopOrdersAdminService, ShopFulfillmentService, ShopOrdersService, ShopRedeemService, ShopCasesService, ShopRefundService, ShopAlertService, ShopFollowUpService, ShopInvoiceService, ShopBuyerMailService, ShopRiskService,
-        ShopIntakeService, ShopPaymentEventsService, JwtGuard],
+  imports: [
+    SystemSettingsModule,
+    MailModule,
+    // Rechnungen erzeugt der Worker (ShopInvoiceProcessor im WorkerModule)
+    BullModule.registerQueue({
+      name: SHOP_INVOICE_QUEUE,
+      defaultJobOptions: DEFAULT_JOB_OPTIONS,
+    }),
+  ],
+  controllers: [ShopController, ShopAdminController],
+  providers: [
+    ShopService,
+    ShopCheckoutService,
+    ShopAdminService,
+    ShopOrdersAdminService,
+    ShopFulfillmentService,
+    ShopOrdersService,
+    ShopRedeemService,
+    ShopCasesService,
+    ShopRefundService,
+    ShopAlertService,
+    ShopFollowUpService,
+    ShopInvoiceService,
+    ShopBuyerMailService,
+    ShopRiskService,
+    ShopIntakeService,
+    ShopPaymentEventsService,
+    JwtGuard,
+  ],
 })
-export class ShopModule { }
+export class ShopModule {}

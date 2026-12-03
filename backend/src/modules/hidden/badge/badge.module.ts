@@ -8,11 +8,9 @@ import { User } from '../../core/auth/entities/user.entity';
 import { Beef } from '../beef/entities/beef.entity';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([Badge, User, Beef]),
-    ],
-    controllers: [BadgeController],
-    providers: [BadgeService, JwtGuard],
-    exports: [BadgeService],
+  imports: [TypeOrmModule.forFeature([Badge, User, Beef])],
+  controllers: [BadgeController],
+  providers: [BadgeService, JwtGuard],
+  exports: [BadgeService],
 })
-export class BadgeModule { }
+export class BadgeModule {}

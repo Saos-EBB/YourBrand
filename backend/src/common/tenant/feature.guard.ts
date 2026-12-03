@@ -1,4 +1,10 @@
-import { CanActivate, ExecutionContext, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  CanActivate,
+  ExecutionContext,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { REQUIRES_MODULE_KEY } from './requires-module.decorator';
 import { TENANT_CONFIG } from './tenant.types';
@@ -10,17 +16,17 @@ import type { TenantConfig, TenantModule } from './tenant.types';
 // Modul wegen ChatGateway (Notifications, Bans) immer geladen bleibt.
 @Injectable()
 export class FeatureGuard implements CanActivate {
-    constructor(
-        private readonly reflector: Reflector,
-        @Inject(TENANT_CONFIG) private readonly config: TenantConfig,
-    ) { }
+  constructor(
+    private readonly reflector: Reflector,
+    @Inject(TENANT_CONFIG) private readonly config: TenantConfig,
+  ) {}
 
-    canActivate(context: ExecutionContext): boolean {
-        const module = this.reflector.getAllAndOverride<TenantModule | undefined>(
-            REQUIRES_MODULE_KEY,
-            [context.getHandler(), context.getClass()],
-        );
-        if (!module || this.config.modules[module]) return true;
-        throw new NotFoundException();
-    }
+  canActivate(context: ExecutionContext): boolean {
+    const module = this.reflector.getAllAndOverride<TenantModule | undefined>(
+      REQUIRES_MODULE_KEY,
+      [context.getHandler(), context.getClass()],
+    );
+    if (!module || this.config.modules[module]) return true;
+    throw new NotFoundException();
+  }
 }

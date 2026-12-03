@@ -1,6 +1,6 @@
 import { IsBoolean } from 'class-validator';
 
 export class UpdateInterestFlagDto {
-    @IsBoolean()
-    is_green!: boolean;
+  @IsBoolean()
+  is_green!: boolean;
 }

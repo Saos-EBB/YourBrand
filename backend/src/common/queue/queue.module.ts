@@ -11,21 +11,21 @@ import { tenantInfra } from '../../common/tenant/tenant-infra.helper';
 // BullModule.registerQueue({ name }), same convention as
 // TypeOrmModule.forFeature([Entity]).
 @Module({
-    imports: [
-        BullModule.forRootAsync({
-            useFactory: () => ({
-                // Mandanten-eigene Queues auf dem geteilten Redis. Eigenes
-                // BullMQ-prefix statt ioredis keyPrefix (von BullMQ verboten);
-                // API und Worker nutzen beide dieses Modul, sehen also dieselben Queues.
-                prefix: tenantInfra().queuePrefix,
-                connection: {
-                    host: process.env.REDIS_HOST ?? 'localhost',
-                    port: parseInt(process.env.REDIS_PORT ?? '6379', 10),
-                    maxRetriesPerRequest: null,
-                },
-            }),
-        }),
-    ],
-    exports: [BullModule],
+  imports: [
+    BullModule.forRootAsync({
+      useFactory: () => ({
+        // Mandanten-eigene Queues auf dem geteilten Redis. Eigenes
+        // BullMQ-prefix statt ioredis keyPrefix (von BullMQ verboten);
+        // API und Worker nutzen beide dieses Modul, sehen also dieselben Queues.
+        prefix: tenantInfra().queuePrefix,
+        connection: {
+          host: process.env.REDIS_HOST ?? 'localhost',
+          port: parseInt(process.env.REDIS_PORT ?? '6379', 10),
+          maxRetriesPerRequest: null,
+        },
+      }),
+    }),
+  ],
+  exports: [BullModule],
 })
-export class QueueModule { }
+export class QueueModule {}

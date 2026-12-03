@@ -7,7 +7,7 @@ import { LastActiveService } from './last-active.service';
 // anything they depend on has to be global too.
 @Global()
 @Module({
-    providers: [LastActiveService],
-    exports: [LastActiveService],
+  providers: [LastActiveService],
+  exports: [LastActiveService],
 })
-export class LastActiveModule { }
+export class LastActiveModule {}

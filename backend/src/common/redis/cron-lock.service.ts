@@ -20,25 +20,38 @@ const MAX_RUN_MS = 10 * 60_000;
  */
 @Injectable()
 export class CronLockService {
-    private readonly logger = new Logger('CronLock');
+  private readonly logger = new Logger('CronLock');
 
-    constructor(@Inject(REDIS_CLIENT) private readonly redis: Redis) { }
+  constructor(@Inject(REDIS_CLIENT) private readonly redis: Redis) {}
 
-    async runOnce(name: string, minGapMs: number, fn: () => Promise<void>): Promise<void> {
-        const key = `cron:${name}`;
-        const token = randomUUID();
-        try {
-            if (!(await this.redis.set(key, token, 'PX', MAX_RUN_MS, 'NX'))) return;
-        } catch (err) {
-            this.logger.warn(`${name}: Redis nicht erreichbar, Lauf ausgelassen (${(err as Error).message})`);
-            return;
-        }
-        const start = Date.now();
-        try {
-            await fn();
-        } finally {
-            await this.redis.eval(RELEASE, 1, key, token, Math.max(0, minGapMs - (Date.now() - start)))
-                .catch(() => undefined);
-        }
+  async runOnce(
+    name: string,
+    minGapMs: number,
+    fn: () => Promise<void>,
+  ): Promise<void> {
+    const key = `cron:${name}`;
+    const token = randomUUID();
+    try {
+      if (!(await this.redis.set(key, token, 'PX', MAX_RUN_MS, 'NX'))) return;
+    } catch (err) {
+      this.logger.warn(
+        `${name}: Redis nicht erreichbar, Lauf ausgelassen (${(err as Error).message})`,
+      );
+      return;
     }
+    const start = Date.now();
+    try {
+      await fn();
+    } finally {
+      await this.redis
+        .eval(
+          RELEASE,
+          1,
+          key,
+          token,
+          Math.max(0, minGapMs - (Date.now() - start)),
+        )
+        .catch(() => undefined);
+    }
+  }
 }

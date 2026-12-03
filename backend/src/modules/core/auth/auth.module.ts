@@ -12,12 +12,18 @@ import { JwtGuard } from '../../../common/guards/jwt.guard';
 import { AgbSeedService } from './seeds/agb.seed';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([User, RefreshToken, Profile, AgbVersion, ConsentLog]),
-        MailModule,
-    ],
-    controllers: [AuthController],
-    providers: [AuthService, JwtGuard, AgbSeedService],
-    exports: [AuthService],
+  imports: [
+    TypeOrmModule.forFeature([
+      User,
+      RefreshToken,
+      Profile,
+      AgbVersion,
+      ConsentLog,
+    ]),
+    MailModule,
+  ],
+  controllers: [AuthController],
+  providers: [AuthService, JwtGuard, AgbSeedService],
+  exports: [AuthService],
 })
-export class AuthModule { }
+export class AuthModule {}

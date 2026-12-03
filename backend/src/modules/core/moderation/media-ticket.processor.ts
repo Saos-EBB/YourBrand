@@ -6,8 +6,8 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { MEDIA_TICKET_QUEUE } from '../../../common/queue/queue.constants';
 
 interface CreateImageTicketJob {
-    userId: string;
-    mediaId: string;
+  userId: string;
+  mediaId: string;
 }
 
 // Was ProfanityService.createImageTicket(), called as
@@ -16,21 +16,21 @@ interface CreateImageTicketJob {
 // Registered as a provider ONLY in WorkerModule, never in MediaModule.
 @Processor(MEDIA_TICKET_QUEUE)
 export class MediaTicketProcessor extends WorkerHost {
-    constructor(
-        @InjectDataSource()
-        private readonly dataSource: DataSource,
-        private readonly eventEmitter: EventEmitter2,
-    ) {
-        super();
-    }
+  constructor(
+    @InjectDataSource()
+    private readonly dataSource: DataSource,
+    private readonly eventEmitter: EventEmitter2,
+  ) {
+    super();
+  }
 
-    async process(job: Job<CreateImageTicketJob>): Promise<void> {
-        const { userId, mediaId } = job.data;
+  async process(job: Job<CreateImageTicketJob>): Promise<void> {
+    const { userId, mediaId } = job.data;
 
-        await this.dataSource.query(
-            `INSERT INTO admin_tickets (type, user_id, context) VALUES ('image', $1, $2)`,
-            [userId, JSON.stringify({ media_id: mediaId, user_id: userId })],
-        );
-        this.eventEmitter.emit('ticket.new', {});
-    }
+    await this.dataSource.query(
+      `INSERT INTO admin_tickets (type, user_id, context) VALUES ('image', $1, $2)`,
+      [userId, JSON.stringify({ media_id: mediaId, user_id: userId })],
+    );
+    this.eventEmitter.emit('ticket.new', {});
+  }
 }

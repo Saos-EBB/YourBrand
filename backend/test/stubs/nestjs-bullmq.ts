@@ -6,9 +6,10 @@ const noopDecorator = () => () => undefined;
 export const Processor = noopDecorator;
 export const OnWorkerEvent = noopDecorator;
 export const InjectQueue = noopDecorator;
-export class WorkerHost { }
-export const getQueueToken = (name?: string) => `BullQueue_${name ?? 'default'}`;
+export class WorkerHost {}
+export const getQueueToken = (name?: string) =>
+  `BullQueue_${name ?? 'default'}`;
 export const BullModule = {
-    forRootAsync: () => ({ module: class BullRootStub { } }),
-    registerQueue: () => ({ module: class BullQueueStub { } }),
+  forRootAsync: () => ({ module: class BullRootStub {} }),
+  registerQueue: () => ({ module: class BullQueueStub {} }),
 };

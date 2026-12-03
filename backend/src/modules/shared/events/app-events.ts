@@ -6,70 +6,78 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 // ---------------------------------------------------------------------------
 
 export interface BeefVoteEvent {
-    beefId: string;
-    initiatorCoins: number;
-    targetCoins: number;
-    totalVotes: number;
+  beefId: string;
+  initiatorCoins: number;
+  targetCoins: number;
+  totalVotes: number;
 }
 
 export interface BeefCommentEvent {
-    beefId: string;
-    comment: {
-        id: string;
-        user_id: string;
-        content: string;
-        created_at: Date;
-        nickname: string | null;
-    };
+  beefId: string;
+  comment: {
+    id: string;
+    user_id: string;
+    content: string;
+    created_at: Date;
+    nickname: string | null;
+  };
 }
 
 export interface BeefClosedEvent {
-    beefId: string;
-    winnerId: string | null;
+  beefId: string;
+  winnerId: string | null;
 }
 
 export interface ContactRequestEvent {
-    requestId: string;
-    senderId: string;
-    receiverId: string;
+  requestId: string;
+  senderId: string;
+  receiverId: string;
 }
 
 export interface BeefGameStateUpdateEvent {
-    beefId: string;
-    /** Lifecycle status: 'waiting' | 'in_game' | 'finished' — NOT the JSONB game state */
-    state: 'waiting' | 'in_game' | 'finished';
-    gameType: string;
-    initiatorReady: boolean;
-    targetReady: boolean;
+  beefId: string;
+  /** Lifecycle status: 'waiting' | 'in_game' | 'finished' — NOT the JSONB game state */
+  state: 'waiting' | 'in_game' | 'finished';
+  gameType: string;
+  initiatorReady: boolean;
+  targetReady: boolean;
 }
 
 export interface BeefGameFinishedEvent {
-    beefId: string;
-    winnerId: string | null;
+  beefId: string;
+  winnerId: string | null;
 }
 
 export interface BeefGameGoEvent {
-    beefId: string;
-    sentAt: number;
+  beefId: string;
+  sentAt: number;
 }
 
 export interface BeefGameBoardUpdateEvent {
-    beefId: string;
-    gameType: string;
-    /** Pre-shaped per game type, safe to broadcast to all room members. */
-    board: Record<string, any>;
-    finished: boolean;
-    /** Present for mastermind only — used by gateway for per-role redaction. */
-    initiatorId?: string;
-    targetId?: string;
+  beefId: string;
+  gameType: string;
+  /** Pre-shaped per game type, safe to broadcast to all room members. */
+  board: Record<string, any>;
+  finished: boolean;
+  /** Present for mastermind only — used by gateway for per-role redaction. */
+  initiatorId?: string;
+  targetId?: string;
 }
 
 // Shop braucht einen Menschen: geht an alle Admins (Socket-Raum "admin")
-export type ShopAlertKind = 'case_opened' | 'case_reply' | 'not_met' | 'case_overdue' | 'decide_soon' | 'expired' | 'order_held' | 'dispute';
+export type ShopAlertKind =
+  | 'case_opened'
+  | 'case_reply'
+  | 'not_met'
+  | 'case_overdue'
+  | 'decide_soon'
+  | 'expired'
+  | 'order_held'
+  | 'dispute';
 export interface ShopAlertEvent {
-    kind: ShopAlertKind;
-    orderId?: string;
-    caseId?: string;
+  kind: ShopAlertKind;
+  orderId?: string;
+  caseId?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -77,15 +85,15 @@ export interface ShopAlertEvent {
 // ---------------------------------------------------------------------------
 
 export const AppEvents = {
-    beefVote:              'hidden.beef.vote',
-    beefComment:           'hidden.beef.comment',
-    beefClosed:            'hidden.beef.closed',
-    contactRequest:        'contact_request.created',
-    beefGameStateUpdate:   'hidden.beef.game.state_update',
-    beefGameFinished:      'hidden.beef.game.finished',
-    beefGameGo:            'hidden.beef.game.go',
-    beefGameBoardUpdate:   'hidden.beef.game.board_update',
-    shopAlert:             'shop.alert',
+  beefVote: 'hidden.beef.vote',
+  beefComment: 'hidden.beef.comment',
+  beefClosed: 'hidden.beef.closed',
+  contactRequest: 'contact_request.created',
+  beefGameStateUpdate: 'hidden.beef.game.state_update',
+  beefGameFinished: 'hidden.beef.game.finished',
+  beefGameGo: 'hidden.beef.game.go',
+  beefGameBoardUpdate: 'hidden.beef.game.board_update',
+  shopAlert: 'shop.alert',
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -93,15 +101,15 @@ export const AppEvents = {
 // ---------------------------------------------------------------------------
 
 type EventPayloadMap = {
-    [AppEvents.beefVote]:              BeefVoteEvent;
-    [AppEvents.beefComment]:           BeefCommentEvent;
-    [AppEvents.beefClosed]:            BeefClosedEvent;
-    [AppEvents.contactRequest]:        ContactRequestEvent;
-    [AppEvents.beefGameStateUpdate]:   BeefGameStateUpdateEvent;
-    [AppEvents.beefGameFinished]:      BeefGameFinishedEvent;
-    [AppEvents.beefGameGo]:            BeefGameGoEvent;
-    [AppEvents.beefGameBoardUpdate]:   BeefGameBoardUpdateEvent;
-    [AppEvents.shopAlert]:             ShopAlertEvent;
+  [AppEvents.beefVote]: BeefVoteEvent;
+  [AppEvents.beefComment]: BeefCommentEvent;
+  [AppEvents.beefClosed]: BeefClosedEvent;
+  [AppEvents.contactRequest]: ContactRequestEvent;
+  [AppEvents.beefGameStateUpdate]: BeefGameStateUpdateEvent;
+  [AppEvents.beefGameFinished]: BeefGameFinishedEvent;
+  [AppEvents.beefGameGo]: BeefGameGoEvent;
+  [AppEvents.beefGameBoardUpdate]: BeefGameBoardUpdateEvent;
+  [AppEvents.shopAlert]: ShopAlertEvent;
 };
 
 // ---------------------------------------------------------------------------
@@ -113,9 +121,12 @@ type EventPayloadMap = {
 
 @Injectable()
 export class TypedEventBus {
-    constructor(private readonly emitter: EventEmitter2) {}
+  constructor(private readonly emitter: EventEmitter2) {}
 
-    emit<K extends keyof EventPayloadMap>(event: K, payload: EventPayloadMap[K]): void {
-        this.emitter.emit(event, payload);
-    }
+  emit<K extends keyof EventPayloadMap>(
+    event: K,
+    payload: EventPayloadMap[K],
+  ): void {
+    this.emitter.emit(event, payload);
+  }
 }

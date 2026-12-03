@@ -13,7 +13,8 @@ import { RedisIoAdapter } from './common/realtime/redis-io.adapter';
 import { loadShed } from './common/load-shed/load-shed.middleware';
 
 async function bootstrap() {
-  if (!process.env.CORS_ORIGIN) throw new Error('CORS_ORIGIN env var is not set');
+  if (!process.env.CORS_ORIGIN)
+    throw new Error('CORS_ORIGIN env var is not set');
   const corsOrigin = getCorsOrigins('http://localhost:3001');
 
   // Ohne debug/verbose: der Exception-Filter loggt erwartbare 4xx auf debug (Loadtest-Audit B11).
@@ -26,7 +27,10 @@ async function bootstrap() {
   // Nur kurze, harmlose IDs uebernehmen, damit niemand ueber den Header ins Log schreibt.
   app.use((req: any, res: any, next: () => void) => {
     const given = req.headers['x-request-id'];
-    const id = typeof given === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(given) ? given : randomUUID();
+    const id =
+      typeof given === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(given)
+        ? given
+        : randomUUID();
     req.headers['x-request-id'] = id;
     res.setHeader('X-Request-Id', id);
     next();
@@ -56,17 +60,22 @@ async function bootstrap() {
 
   app.useGlobalFilters(new HttpExceptionFilter());
 
-  app.useGlobalPipes(new ValidationPipe({
-    whitelist: true,
-    forbidNonWhitelisted: true,
-    transform: true,
-  }));
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  );
 
   // /health bleibt unprefixed erreichbar (Alive-Check fuer curl und den
   // Frontend-Offline-Fallback, ohne den /api/v1-Umweg) — der Status unter
   // /api/v1 (AppController.getStatus) ist davon unberuehrt.
   app.setGlobalPrefix('api/v1', {
-    exclude: [{ path: 'health', method: RequestMethod.GET }, { path: 'ready', method: RequestMethod.GET }],
+    exclude: [
+      { path: 'health', method: RequestMethod.GET },
+      { path: 'ready', method: RequestMethod.GET },
+    ],
   });
 
   // SIGTERM (docker stop, Deploy) schliesst den Server sauber: keine neuen Verbindungen, laufende Requests
@@ -74,11 +83,19 @@ async function bootstrap() {
   // Ab dem Signal bekommt jede Antwort "Connection: close": sonst schickt der Proxy ueber seine Keep-Alive-
   // Verbindungen weiter Requests, die Verbindungen werden nie frei und close() wartet bis zum harten Kill.
   let shuttingDown = false;
-  process.once('SIGTERM', () => { shuttingDown = true; });
-  app.use((_req: unknown, res: { setHeader(k: string, v: string): void }, next: () => void) => {
-    if (shuttingDown) res.setHeader('Connection', 'close');
-    next();
+  process.once('SIGTERM', () => {
+    shuttingDown = true;
   });
+  app.use(
+    (
+      _req: unknown,
+      res: { setHeader(k: string, v: string): void },
+      next: () => void,
+    ) => {
+      if (shuttingDown) res.setHeader('Connection', 'close');
+      next();
+    },
+  );
   app.enableShutdownHooks();
 
   app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads' });
@@ -95,6 +112,8 @@ async function bootstrap() {
 }
 bootstrap().catch((err) => {
   // Startfehler sauber loggen und mit Exit 1 beenden (Container-Restart), statt unhandled rejection
-  new Logger('Bootstrap').error(err instanceof Error ? err.stack ?? err.message : String(err));
+  new Logger('Bootstrap').error(
+    err instanceof Error ? (err.stack ?? err.message) : String(err),
+  );
   process.exit(1);
 });

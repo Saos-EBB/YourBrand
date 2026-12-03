@@ -10,34 +10,38 @@ import { LastActiveService } from '../last-active/last-active.service';
 
 @Injectable()
 export class OptionalJwtGuard {
-    constructor(
-        private readonly jwtService: JwtService,
-        @InjectDataSource()
-        private readonly dataSource: DataSource,
-        @Inject(REDIS_CLIENT)
-        private readonly redis: Redis,
-        private readonly lastActive: LastActiveService,
-    ) { }
+  constructor(
+    private readonly jwtService: JwtService,
+    @InjectDataSource()
+    private readonly dataSource: DataSource,
+    @Inject(REDIS_CLIENT)
+    private readonly redis: Redis,
+    private readonly lastActive: LastActiveService,
+  ) {}
 
-    async canActivate(context: ExecutionContext): Promise<boolean> {
-        const request = context.switchToHttp().getRequest<Request>();
-        const token = extractToken(request);
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    const request = context.switchToHttp().getRequest<Request>();
+    const token = extractToken(request);
 
-        if (!token) return true;
+    if (!token) return true;
 
-        try {
-            const payload = this.jwtService.verify(token);
+    try {
+      const payload = this.jwtService.verify(token);
 
-            const { status, role } = await userStateCached(payload.sub, this.redis, this.dataSource);
-            if (status !== 'ok') return true;
+      const { status, role } = await userStateCached(
+        payload.sub,
+        this.redis,
+        this.dataSource,
+      );
+      if (status !== 'ok') return true;
 
-            request['user'] = { ...payload, role };
+      request['user'] = { ...payload, role };
 
-            this.lastActive.touch(payload.sub).catch(() => {});
-        } catch {
-            // invalid or expired token, or user no longer exists or banned — leave req.user undefined
-        }
-
-        return true;
+      this.lastActive.touch(payload.sub).catch(() => {});
+    } catch {
+      // invalid or expired token, or user no longer exists or banned — leave req.user undefined
     }
+
+    return true;
+  }
 }
