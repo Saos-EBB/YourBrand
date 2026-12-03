@@ -36,7 +36,7 @@ export function productRuleError(p: {
 // RFC-4180-artig: Anfuehrungszeichen, "" als Escape, Zeilenumbrueche in Feldern,
 // CRLF, BOM. Trenner aus der Kopfzeile: Excel auf Deutsch schreibt ';'.
 export function parseCsv(text: string): string[][] {
-  const src = text.replace(/^﻿/, '');
+  const src = text.replace(/^\uFEFF/, '');
   const firstLine = src.slice(0, src.search(/\r?\n|$/));
   const delimiter =
     (firstLine.match(/;/g)?.length ?? 0) > (firstLine.match(/,/g)?.length ?? 0)

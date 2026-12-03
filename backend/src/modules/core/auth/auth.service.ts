@@ -347,7 +347,7 @@ export class AuthService {
   async sendVerificationEmail(userId: string) {
     const user = await this.userRepository.findOne({ where: { id: userId } });
     if (!user?.email) throw new NotFoundException('User nicht gefunden');
-    const email = decryptField(user.email as Buffer)!;
+    const email = decryptField(user.email)!;
 
     const token = crypto.randomBytes(32).toString('hex');
     const tokenHash = this.hashToken(token);
@@ -400,7 +400,7 @@ export class AuthService {
       password_reset_expires_at: new Date(Date.now() + 60 * 60 * 1000),
     });
 
-    const contactEmail = decryptField(user.email as Buffer)!;
+    const contactEmail = decryptField(user.email)!;
     try {
       await this.mailService.sendPasswordResetEmail(contactEmail, token);
     } catch (err) {

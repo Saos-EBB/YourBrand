@@ -7,7 +7,6 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, LessThan, Between } from 'typeorm';
 import { Cron } from '@nestjs/schedule';
-import Stripe from 'stripe';
 import { Subscription } from './entities/subscription.entity';
 import { PaymentLog } from './entities/payment-log.entity';
 import { CreateSubscriptionDto } from './dto/create-subscription.dto';
@@ -54,7 +53,7 @@ export class PaymentService {
   async createSubscription(userId: string, dto: CreateSubscriptionDto) {
     const session = await this.stripeService.stripe.checkout.sessions.create({
       mode: dto.plan === 'lifetime' ? 'payment' : 'subscription',
-      ui_mode: 'embedded_page' as any,
+      ui_mode: 'embedded_page',
       line_items: [{ price: PRICE_IDS[dto.plan], quantity: 1 }],
       metadata: { userId, plan: dto.plan },
       return_url:
@@ -121,10 +120,7 @@ export class PaymentService {
 
     // Zahlungen anderer Module (metadata.kind, z. B. Shop) gehen neutral ueber den Broker.
     // Wirft der Empfaenger, antwortet der Webhook mit Fehler und Stripe stellt erneut zu.
-    const forModule = await toPaymentEvent(
-      this.stripeService.stripe as any,
-      event,
-    );
+    const forModule = await toPaymentEvent(this.stripeService.stripe, event);
     if (forModule) {
       const handled = await this.broker.dispatchPaymentEvent(
         forModule.kind,
@@ -146,7 +142,7 @@ export class PaymentService {
 
       // Lastschrift geplatzt: nichts freigeschaltet, das Stripe-Abo nicht weiterlaufen lassen
       case 'checkout.session.async_payment_failed': {
-        const session = event.data.object as any;
+        const session = event.data.object;
         const userId = session.metadata?.userId;
         if (!userId || !session.metadata?.plan) break;
         const subId = idOf(session.subscription);

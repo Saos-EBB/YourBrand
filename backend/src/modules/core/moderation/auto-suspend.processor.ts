@@ -147,7 +147,7 @@ export class AutoSuspendProcessor extends WorkerHost {
       );
     }
 
-    const email = decryptEmail(user.email as Buffer | null);
+    const email = decryptEmail(user.email);
     if (email) {
       try {
         await this.mailService.sendAutoSuspendEmail(email);

@@ -7,7 +7,7 @@ describe('FailOpenThrottlerStorage', () => {
     increment: async () => {
       throw new Error('down');
     },
-  } as any);
+  });
 
   it('mit Redis zaehlt Redis', async () => {
     const rec = {
@@ -18,7 +18,7 @@ describe('FailOpenThrottlerStorage', () => {
     };
     const ok = new FailOpenThrottlerStorage({
       increment: async () => rec,
-    } as any);
+    });
     expect(await ok.increment('x', 60_000, 5, 0, 'default')).toBe(rec);
   });
 
