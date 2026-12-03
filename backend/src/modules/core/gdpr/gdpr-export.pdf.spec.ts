@@ -3,9 +3,11 @@ import { GdprExportProcessor } from './gdpr-export.processor';
 // Echte pdfkit-Erzeugung des DSGVO-Exports (private buildPdf) mit minimalen Zeilen
 describe('GdprExportProcessor.buildPdf (echtes pdfkit)', () => {
   it('erzeugt ein PDF als Buffer', async () => {
-    const proc = new GdprExportProcessor({} as any, {} as any);
+    const proc = new GdprExportProcessor({} as any, {} as any) as unknown as {
+      buildPdf: (...rows: unknown[]) => Promise<Buffer>;
+    };
     const user = { id: 'u1', email_hash: 'x', created_at: new Date() };
-    const pdf: Buffer = await (proc as any).buildPdf(
+    const pdf: Buffer = await proc.buildPdf(
       [user],
       [{ nickname: 'Kim', city: 'Köln' }],
       [],
