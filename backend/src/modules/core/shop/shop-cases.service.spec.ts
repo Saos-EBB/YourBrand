@@ -157,7 +157,7 @@ describe('ShopCasesService', () => {
     await service.reportBuyer(ADMIN, 'o1', {
       reason: 'no_show',
       note: 'Dritte Abholung verpasst',
-    } as ReportBuyerDto);
+    });
     expect(
       calls
         .find((c) => c.sql.includes('INSERT INTO shop_cases'))!

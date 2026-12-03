@@ -114,11 +114,11 @@ export class ShopService {
     const limit = query.limit ?? 24;
     const offset = ((query.page ?? 1) - 1) * limit;
     const [items, [{ total }], categories, [range]] = await Promise.all([
-      this.dataSource.query(
+      this.dataSource.query<ShopProduct[]>(
         `SELECT ${PRODUCT_COLUMNS} FROM shop_products p WHERE ${where}
                   ORDER BY ${orderBy} LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
         [...params, limit, offset],
-      ) as Promise<ShopProduct[]>,
+      ),
       this.dataSource.query(
         `SELECT count(*)::int AS total FROM shop_products p WHERE ${where}`,
         params,
@@ -146,12 +146,12 @@ export class ShopService {
     );
     if (!product) throw new NotFoundException('Artikel nicht gefunden');
     const [reviews, canReview] = await Promise.all([
-      this.dataSource.query(
+      this.dataSource.query<ShopReview[]>(
         `SELECT r.rating, r.body, r.created_at, pr.nickname, r.user_id = $2 AS mine
                    FROM shop_reviews r LEFT JOIN profiles pr ON pr.user_id = r.user_id
                   WHERE r.product_id = $1 ORDER BY r.created_at DESC LIMIT 50`,
         [id, userId],
-      ) as Promise<ShopReview[]>,
+      ),
       this.hasBought(userId, id),
     ]);
     return { ...(product as ShopProduct), reviews, can_review: canReview };

@@ -45,7 +45,7 @@ export class BeefResolutionService {
   async resolve(
     beef: Beef,
     gameWinnerId: string | null,
-    random: () => number = Math.random,
+    _random: () => number = Math.random,
   ): Promise<void> {
     const votes = await this.voteRepo.find({ where: { beef_id: beef.id } });
 
@@ -82,10 +82,10 @@ export class BeefResolutionService {
     await this.dataSource.transaction(async (manager) => {
       // Atomar abschliessen: ein zweiter Abschluss (Ready-/Zug-Timeout, Cron auf anderer Instanz) wartet hier
       // auf die Zeilensperre, sieht danach CLOSED und tut nichts, also keine doppelten Badges oder Exil-Updates.
-      const [, changed] = (await manager.query(
+      const [, changed] = await manager.query<[unknown[], number]>(
         `UPDATE beefs SET status = $2 WHERE id = $1 AND status <> $2`,
         [beef.id, BeefStatus.CLOSED],
-      )) as [unknown[], number];
+      );
       if (!changed) return;
       beef.status = BeefStatus.CLOSED;
       beef.winner_id = result.winnerId;
@@ -124,7 +124,7 @@ export class BeefResolutionService {
           true,
         );
       } else {
-        const { winnerId, loserId, coinDistribution, correctVoters } = result;
+        const { winnerId, loserId, coinDistribution } = result;
 
         if (coinDistribution.winnerShare > 0)
           await this.coinService.addCoins(

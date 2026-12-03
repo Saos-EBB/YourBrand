@@ -18,7 +18,7 @@ describe('BeefResolutionService.computeWinner (via reflection)', () => {
     ...Object.values(dummyDeps),
   );
   const compute = (beef: any, votes: any, winnerId: string | null) =>
-    (service as any).computeWinner(beef, votes, winnerId, 30, 60, 5, 20);
+    service.computeWinner(beef, votes, winnerId, 30, 60, 5, 20);
 
   const beef = { initiator_id: 'A', target_id: 'B', pot_coins: 100 };
 

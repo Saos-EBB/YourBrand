@@ -62,7 +62,7 @@ describe('AuthService – Refresh-Rotation und Bestätigung', () => {
     const res = await service.register({
       email: 'a@b.de',
       password: 'pw',
-    } as any);
+    });
     expect(res).toEqual({ message: expect.any(String) });
     expect(mail.sendAccountExistsEmail).toHaveBeenCalledWith('a@b.de');
     expect(users.save).not.toHaveBeenCalled();

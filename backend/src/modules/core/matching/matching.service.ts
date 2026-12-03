@@ -334,7 +334,7 @@ export class MatchingService {
 
   private async attachInterests(
     rows: any[],
-    viewerUserId: string,
+    _viewerUserId: string,
   ): Promise<DeckCandidate[]> {
     if (!rows.length) return [];
 

@@ -143,7 +143,7 @@ export class ShopAdminService {
 
     const values = keys.map((k) =>
       typeof dto[k] === 'string' && k !== 'unlock_target'
-        ? (dto[k] as string).trim()
+        ? dto[k].trim()
         : dto[k],
     );
     await this.dataSource.query(

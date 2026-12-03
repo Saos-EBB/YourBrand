@@ -222,10 +222,10 @@ export class BeefService {
     await this.dataSource.transaction(async (manager) => {
       // Einsatz, Pot und Status zusammen und nur aus WAITING. Den Pot per SQL addieren: ein save() des
       // geladenen Beefs schrieb den alten pot_coins zurueck, der Einsatz des Targets war weg.
-      const [, changed] = (await manager.query(
+      const [, changed] = await manager.query<[unknown[], number]>(
         `UPDATE beefs SET status = $2, ends_at = $3, pot_coins = pot_coins + $4 WHERE id = $1 AND status = $5`,
         [beefId, beef.status, ends_at, entryCost, BeefStatus.WAITING],
-      )) as [unknown[], number];
+      );
       if (!changed)
         throw new BadRequestException('Beef nicht im Waiting-Status');
       await this.coinService.spendCoins(
@@ -388,10 +388,10 @@ export class BeefService {
     beef.game_deadline_at = new Date(Date.now() + 30 * 60 * 1000);
     // Atomar: nur wer den Wechsel aus ACTIVE wirklich macht, legt das Spiel an (Cron kann parallel laufen).
     // TypeORM liefert fuer UPDATE [rows, rowCount]
-    const [, changed] = (await this.beefRepo.query(
+    const [, changed] = await this.beefRepo.query<[unknown[], number]>(
       `UPDATE beefs SET status = $2, game_deadline_at = $3 WHERE id = $1 AND status = $4`,
       [beefId, beef.status, beef.game_deadline_at, BeefStatus.ACTIVE],
-    )) as [unknown[], number];
+    );
     if (!changed) return;
 
     const handler = this.gameRegistry.get(beef.game_type);
@@ -429,10 +429,10 @@ export class BeefService {
     await this.dataSource.transaction(async (manager) => {
       // Atomar: Zaehler und Exil nur, wenn dieser Lauf den Wechsel aus WAITING wirklich macht
       // (Cron und manuelle Antwort koennen sich ueberschneiden).
-      const [, changed] = (await manager.query(
+      const [, changed] = await manager.query<[unknown[], number]>(
         `UPDATE beefs SET status = $2 WHERE id = $1 AND status = $3`,
         [beefId, beef.status, BeefStatus.WAITING],
-      )) as [unknown[], number];
+      );
       if (!changed) return;
       await manager.increment(User, { id: beef.target_id }, 'chicken_count', 1);
       // TODO: emit hidden.beef.exile event — Candidate 5 zone boundary
@@ -618,10 +618,10 @@ export class BeefService {
     await this.dataSource.transaction(async (manager) => {
       // Atomar loeschen und den Einsatz des Initiators zurueckbuchen. Nur wer die Zeile wirklich loescht,
       // bucht; der Idempotenz-Key faengt zusaetzlich doppelte Aufrufe ab.
-      const [rows] = (await manager.query(
+      const [rows] = await manager.query<[{ pot_coins: number }[], number]>(
         `DELETE FROM beefs WHERE id = $1 AND status = $2 RETURNING pot_coins`,
         [beefId, BeefStatus.PENDING_APPROVAL],
-      )) as [{ pot_coins: number }[], number];
+      );
       if (!rows?.length)
         throw new BadRequestException(
           'Nur pending Beefs können abgelehnt werden',

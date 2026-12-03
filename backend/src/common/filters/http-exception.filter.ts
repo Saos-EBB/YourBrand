@@ -82,7 +82,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
         ? ((exceptionResponse as any).error ?? HttpStatus[status])
         : HttpStatus[status];
 
-    const line = `${new Date().toISOString()} | req:${request.headers?.['x-request-id'] ?? '-'} | ${request.method} ${request.url.split('?')[0]} | ${status} | userId:${(request['user'] as any)?.sub ?? 'unauthenticated'} | ${Array.isArray(message) ? message.join(', ') : message}`;
+    const line = `${new Date().toISOString()} | req:${String(request.headers?.['x-request-id'] ?? '-')} | ${request.method} ${request.url.split('?')[0]} | ${status} | userId:${(request['user'] as any)?.sub ?? 'unauthenticated'} | ${Array.isArray(message) ? message.join(', ') : message}`;
     // Nur Serverfehler sind ERROR, mit Stack (sonst ist die Ursache nur aus Nebenlogs zu raten). Erwartbare 4xx
     // (Token abgelaufen, Rate-Limit, Bot auf falschen Pfaden) fluteten sonst das Log, gerade wenn es brennt.
     if (status >= 500) {

@@ -205,7 +205,7 @@ export class GdprExportProcessor extends WorkerHost {
 
       const fmt = (d: Date | string | null | undefined): string =>
         d
-          ? new Date(d as string).toLocaleString('de-DE', {
+          ? new Date(d).toLocaleString('de-DE', {
               timeZone: 'Europe/Berlin',
             })
           : '—';

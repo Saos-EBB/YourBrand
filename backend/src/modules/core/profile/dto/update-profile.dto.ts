@@ -62,7 +62,7 @@ export class UpdateProfileDto {
   @IsString()
   @MinLength(3)
   @MaxLength(30)
-  @Matches(/^[a-zA-Z0-9_\-\.]{3,30}$/, {
+  @Matches(/^[a-zA-Z0-9_\-.]{3,30}$/, {
     message: 'nickname darf nur Buchstaben, Ziffern, _, - und . enthalten',
   })
   nickname?: string;
