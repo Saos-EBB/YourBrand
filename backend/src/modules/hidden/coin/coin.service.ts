@@ -34,7 +34,7 @@ export class CoinService {
         if (!this.stripeClient) {
             this.stripeClient = new Stripe(
                 this.configService.get<string>('STRIPE_SECRET_KEY')!,
-                { apiVersion: '2026-04-22.dahlia' },
+                { apiVersion: '2026-08-26.dahlia' },
             );
         }
         return this.stripeClient;
