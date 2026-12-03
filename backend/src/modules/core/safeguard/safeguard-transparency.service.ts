@@ -138,7 +138,7 @@ export class SafeguardTransparencyService {
       );
     for (const row of rows) {
       let status = 0;
-      let body: any = null;
+      let body: any;
       try {
         const res = await fetch(`${url}/statement`, {
           method: 'POST',

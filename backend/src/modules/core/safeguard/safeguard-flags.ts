@@ -223,6 +223,7 @@ function readJson(file: string): unknown {
   } catch (err) {
     throw new Error(
       `safeguard: ${file} ist kein gueltiges JSON: ${(err as Error).message}`,
+      { cause: err },
     );
   }
 }

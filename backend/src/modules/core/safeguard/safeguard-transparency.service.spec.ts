@@ -50,11 +50,9 @@ describe('SafeguardTransparencyService', () => {
     const m = make([]);
     await m.service.tick();
     expect(m.lock.runOnce).not.toHaveBeenCalled();
-    jest
-      .spyOn(loader, 'loadTenantConfig')
-      .mockReturnValue({
-        safeguard: { transparencyDb: true, territorialScope: ['DE'] },
-      } as any);
+    jest.spyOn(loader, 'loadTenantConfig').mockReturnValue({
+      safeguard: { transparencyDb: true, territorialScope: ['DE'] },
+    } as any);
     delete process.env.DSA_TRANSPARENCY_TOKEN;
     await m.service.tick();
     expect(m.lock.runOnce).not.toHaveBeenCalled();

@@ -30,7 +30,7 @@ export class JwtAllowBannedGuard {
     const token = extractToken(request);
     if (!token) throw new UnauthorizedException('Kein Token vorhanden');
 
-    let sub: string | null = null;
+    let sub: string | null;
     let appealOnly = false;
     try {
       sub = this.jwtService.verify<{ sub: string }>(token).sub;

@@ -31,16 +31,14 @@ describe('ProfileService – oeffentliche Freitexte', () => {
       undefined,
       emitter as any,
     );
-    jest
-      .spyOn(service, 'getOwnProfile')
-      .mockResolvedValue({
-        id: 'p1',
-        nickname: 'alt',
-        bio: 'alt',
-        city: 'Wien',
-        nickname_changed_at: null,
-        ...profile,
-      } as any);
+    jest.spyOn(service, 'getOwnProfile').mockResolvedValue({
+      id: 'p1',
+      nickname: 'alt',
+      bio: 'alt',
+      city: 'Wien',
+      nickname_changed_at: null,
+      ...profile,
+    } as any);
     return { service, emitter };
   }
 
@@ -51,7 +49,7 @@ describe('ProfileService – oeffentliche Freitexte', () => {
       nickname: 'neu_name',
       bio: 'neue bio',
       city: 'Wien',
-    } as any);
+    });
     const calls = emitter.emit.mock.calls.filter(
       ([name]) => name === 'content.public.saved',
     );
@@ -68,7 +66,7 @@ describe('ProfileService – oeffentliche Freitexte', () => {
 
   it('ohne Aenderung an Freitexten kein Event', async () => {
     const { service, emitter } = make({});
-    await service.updateOwnProfile('u1', { show_bio: false } as any);
+    await service.updateOwnProfile('u1', { show_bio: false });
     expect(
       emitter.emit.mock.calls.filter(
         ([name]) => name === 'content.public.saved',

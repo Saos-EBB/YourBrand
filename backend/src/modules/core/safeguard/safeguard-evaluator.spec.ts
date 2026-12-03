@@ -54,12 +54,10 @@ describe('jev-client', () => {
   });
 
   it('schickt temperature 0, max 4 Tokens und kein Thinking', async () => {
-    const fetchFn = jest
-      .fn()
-      .mockResolvedValue({
-        ok: true,
-        json: async () => ({ choices: [{ message: { content: 'C' } }] }),
-      });
+    const fetchFn = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ choices: [{ message: { content: 'C' } }] }),
+    });
     const ask = httpAsk(
       { host: 'http://x', model: 'nimble-9b', timeoutMs: 1000 },
       fetchFn as any,
@@ -76,13 +74,11 @@ describe('jev-client', () => {
   });
 
   it('wirft bei HTTP-Fehler', async () => {
-    const fetchFn = jest
-      .fn()
-      .mockResolvedValue({
-        ok: false,
-        status: 503,
-        text: async () => 'loading',
-      });
+    const fetchFn = jest.fn().mockResolvedValue({
+      ok: false,
+      status: 503,
+      text: async () => 'loading',
+    });
     await expect(
       httpAsk({ host: 'h', model: 'm', timeoutMs: 1 }, fetchFn as any)('p'),
     ).rejects.toThrow('JEV 503: loading');

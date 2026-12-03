@@ -31,16 +31,14 @@ function make(config: Partial<SafeguardConfig> = {}) {
     broker as any,
     emitter as any,
   );
-  jest
-    .spyOn(service as any, 'config')
-    .mockReturnValue({
-      public: true,
-      reports: true,
-      nudge: false,
-      evaluator: 'jev',
-      retentionDays: 90,
-      ...config,
-    });
+  jest.spyOn(service as any, 'config').mockReturnValue({
+    public: true,
+    reports: true,
+    nudge: false,
+    evaluator: 'jev',
+    retentionDays: 90,
+    ...config,
+  });
   return { service, query, queue, broker, emitter };
 }
 

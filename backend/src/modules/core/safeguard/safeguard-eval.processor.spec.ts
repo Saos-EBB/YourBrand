@@ -21,13 +21,11 @@ describe('SafeguardEvalProcessor', () => {
 
   it('schreibt Score, Kategorie und Modell', async () => {
     const { p, query } = make(
-      jest
-        .fn()
-        .mockResolvedValue({
-          score: 4,
-          category: 'grooming',
-          model: 'nimble-9b',
-        }),
+      jest.fn().mockResolvedValue({
+        score: 4,
+        category: 'grooming',
+        model: 'nimble-9b',
+      }),
     );
     await p.process(job());
     expect(query.mock.calls[1][0]).toContain("ai_status = 'done'");
@@ -68,17 +66,15 @@ describe('SafeguardEvalProcessor', () => {
 describe('SafeguardEvalProcessor – Beispiele aus Mod-Urteilen', () => {
   it('laedt Beispiele hoechstens einmal am Tag in den JEV-Praefix', async () => {
     const { JevEvaluator } = jest.requireActual('./safeguard-evaluator');
-    const query = jest
-      .fn()
-      .mockResolvedValue([
-        {
-          context: 'Text:\nschick nudes',
-          ai_score: 1,
-          mod_score: 4,
-          mod_category: 'grooming',
-          created_at: new Date(),
-        },
-      ]);
+    const query = jest.fn().mockResolvedValue([
+      {
+        context: 'Text:\nschick nudes',
+        ai_score: 1,
+        mod_score: 4,
+        mod_category: 'grooming',
+        created_at: new Date(),
+      },
+    ]);
     const p = new SafeguardEvalProcessor({ query } as any);
     const ev = new JevEvaluator(jest.fn(), 'm');
     const set = jest.spyOn(ev, 'setExamples');

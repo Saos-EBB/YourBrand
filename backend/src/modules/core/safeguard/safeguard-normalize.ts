@@ -5,6 +5,7 @@
 //                  und gedehnte Buchstaben ("5 n @ p", "snaaaap" -> "snap")
 
 // Null-Breite-Zeichen und Soft-Hyphen, mit denen Woerter unsichtbar zerteilt werden
+// eslint-disable-next-line no-irregular-whitespace -- die Zeichen sind hier der Zweck
 const INVISIBLE = /[­​-‏⁠-⁤﻿]/g;
 
 // Kyrillische und griechische Buchstaben, die wie lateinische aussehen
