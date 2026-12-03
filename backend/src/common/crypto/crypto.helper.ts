@@ -27,7 +27,7 @@ export function decryptField(buf: Buffer | null): string | null {
             decipher.setAuthTag(body.subarray(12, 28));
             return decipher.update(body.subarray(28)).toString('utf8') + decipher.final().toString('utf8');
         } catch (err) {
-            throw new Error(`Feld nicht entschluesselbar (v2): ${(err as Error).message}`);
+            throw new Error(`Feld nicht entschluesselbar (v2): ${(err as Error).message}`, { cause: err });
         }
     }
     try {

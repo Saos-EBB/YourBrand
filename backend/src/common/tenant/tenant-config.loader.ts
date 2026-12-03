@@ -161,7 +161,7 @@ export function loadTenantConfig(): TenantConfig {
     try {
         raw = JSON.parse(fs.readFileSync(file, 'utf8'));
     } catch (err) {
-        throw new Error(`Tenant-Config ${file} ist kein gueltiges JSON: ${(err as Error).message}`);
+        throw new Error(`Tenant-Config ${file} ist kein gueltiges JSON: ${(err as Error).message}`, { cause: err });
     }
     cached = parseTenantConfig(raw, slug);
     return cached;

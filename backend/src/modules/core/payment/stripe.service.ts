@@ -8,7 +8,7 @@ export class StripeService {
     constructor() {
         if (!process.env.STRIPE_SECRET_KEY) throw new Error('STRIPE_SECRET_KEY env var is not set');
         this.stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-            apiVersion: '2026-04-22.dahlia',
+            apiVersion: '2026-08-26.dahlia',
         });
     }
 }
