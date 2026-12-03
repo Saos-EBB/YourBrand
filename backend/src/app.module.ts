@@ -6,8 +6,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ScheduleModule } from '@nestjs/schedule';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
-import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis';
 import { FailOpenThrottlerStorage } from './common/redis/fail-open-throttler-storage';
+import { RedisThrottlerStorage } from './common/redis/redis-throttler-storage';
 import { isLoadtestRequest } from './common/loadtest/loadtest-key';
 import Redis from 'ioredis';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
@@ -90,9 +90,8 @@ const enabledFeatureModules = TENANT_MODULES.flatMap((m) =>
     // — ThrottlerGuard liest bei Array-Konfiguration ausschliesslich das
     // per-Throttler skipIf, commonOptions.skipIf bleibt dabei immer leer.
     //
-    // storage: ThrottlerStorageRedisService mit dem geteilten REDIS_CLIENT
-    // (kein eigener Connect/Disconnect noetig, siehe deren disconnectRequired-
-    // Logik) — sonst zaehlt jede Instanz ihr eigenes In-Memory-Limit und das
+    // storage: RedisThrottlerStorage mit dem geteilten REDIS_CLIENT
+    // (Connect/Disconnect gehoeren dem RedisModule) — sonst zaehlt jede Instanz ihr eigenes In-Memory-Limit und das
     // globale 100req/60s gilt effektiv pro Instanz statt pro IP.
     ThrottlerModule.forRootAsync({
       inject: [REDIS_CLIENT],
@@ -104,9 +103,7 @@ const enabledFeatureModules = TENANT_MODULES.flatMap((m) =>
             skipIf: (ctx) => isLoadtestRequest(ctx.switchToHttp().getRequest()),
           },
         ],
-        storage: new FailOpenThrottlerStorage(
-          new ThrottlerStorageRedisService(redis),
-        ),
+        storage: new FailOpenThrottlerStorage(new RedisThrottlerStorage(redis)),
       }),
     }),
     TypeOrmModule.forRootAsync({
