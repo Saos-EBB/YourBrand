@@ -75,7 +75,7 @@
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.0",
     "@types/jest": "^30.0.0",
-    "@types/multer": "^1.4.12",
+    "@types/multer": "^2.3.0",
     "@types/node": "^24.19.4",
     "@types/passport-jwt": "^4.0.2",
     "@types/pdfkit": "^0.17.7",
