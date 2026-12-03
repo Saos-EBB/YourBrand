@@ -13,7 +13,7 @@ const FILMS = [
   { title: 'American Psycho (2000)', password: 'americanpsycho', quotes: ['I have to return some videotapes.', 'Do you like Huey Lewis and the News?', 'I simply am not there.', 'This confession has meant nothing.', 'My pain is constant and sharp.'] },
 ]
 
-const BRAND = undefined || 'YourBrand'
+const BRAND = 'YourBrand'
 
 export function HiddenZoneDemo() {
   const tr = useDemoText()
