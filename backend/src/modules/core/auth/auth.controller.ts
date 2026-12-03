@@ -113,6 +113,7 @@ export class AuthController {
 
   @Get('me')
   @UseGuards(JwtGuard)
+  // eslint-disable-next-line @typescript-eslint/require-await -- async bleibt (Rueckgabetyp Promise)
   async me(@Request() req: any) {
     return { user: req.user };
   }

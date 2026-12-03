@@ -45,7 +45,7 @@ function score(
   let partial = 0;
   for (let i = 0; i < CODE_LENGTH; i++) {
     if (gl[i] === null) continue;
-    const j = sl.indexOf(gl[i] as Color);
+    const j = sl.indexOf(gl[i]);
     if (j !== -1) {
       partial++;
       sl[j] = null;

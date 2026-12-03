@@ -1053,8 +1053,8 @@ export class ProfileService {
           p.last_active_at !== null &&
           p.last_active_at > onlineThreshold,
         interests: p.show_interests ? (interestsMap[p.user_id] ?? []) : [],
-        connection_status: (connectionMap[p.user_id]?.connection_status ??
-          'NONE') as 'NONE' | 'SENT' | 'RECEIVED' | 'CONNECTED',
+        connection_status:
+          connectionMap[p.user_id]?.connection_status ?? 'NONE',
         conversation_id: connectionMap[p.user_id]?.conversation_id ?? null,
         request_id: connectionMap[p.user_id]?.request_id ?? null,
       })),

@@ -100,7 +100,7 @@ describe('ProfileService – Privatsphaere', () => {
       city: 'Bonn',
       lat: 1.234567,
       lng: 2.345678,
-    } as any);
+    });
     const [sql, params] = query.mock.calls[0];
     expect(sql).toContain('FROM cities c');
     expect(sql).not.toContain('ST_MakePoint($');

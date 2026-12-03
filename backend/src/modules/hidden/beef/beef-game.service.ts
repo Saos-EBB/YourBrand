@@ -40,8 +40,6 @@ export function moveTimeoutWinner(
   return playerToMove === initiatorId ? targetId : initiatorId;
 }
 
-const GAME_DEADLINE_SECONDS = 30 * 60; // 30 minutes
-
 // Safety-net TTL for the reaction-ready handshake — cleans up the Redis set if
 // one player never shows up (no explicit deadline exists for this phase).
 const REACTION_READY_TTL_SECONDS = 5 * 60;
@@ -322,7 +320,6 @@ export class BeefGameService {
     const isTarget = beef.target_id === userId;
     if (!isInitiator && !isTarget) return;
 
-    const role = isInitiator ? 'initiator' : 'target';
     await this.applyMove(beefId, userId, { received_at_ms: receivedAtMs });
   }
 
@@ -421,11 +418,11 @@ export class BeefGameService {
 
   // Setzt eine abgelaufene Zugfrist atomar auf NULL. true nur fuer den einen Aufrufer, der sie eingeloest hat.
   private async claimExpiredMoveDeadline(beefId: string): Promise<boolean> {
-    const [, changed] = (await this.gameRepo.query(
+    const [, changed] = await this.gameRepo.query<[unknown[], number]>(
       `UPDATE beef_games SET move_deadline_at = NULL
              WHERE beef_id = $1 AND move_deadline_at IS NOT NULL AND move_deadline_at <= now()`,
       [beefId],
-    )) as [unknown[], number];
+    );
     return changed > 0;
   }
 
@@ -521,7 +518,7 @@ export class BeefGameService {
     };
     if (state.round_over || state.winner_id) return;
 
-    const emptyCells = (state.board as (string | null)[])
+    const emptyCells = state.board
       .map((cell, i) => (cell === null ? i : -1))
       .filter((i) => i !== -1);
     if (emptyCells.length === 0) return;
@@ -547,11 +544,11 @@ export class BeefGameService {
     const result = await this.gameRepo.manager.transaction(async (m) => {
       const game = await this.lockGame(m, beefId);
       if (!game) return null;
-      const [, changed] = (await m.query(
+      const [, changed] = await m.query<[unknown[], number]>(
         `UPDATE beefs SET game_deadline_at = NULL
                  WHERE id = $1 AND status = $2 AND game_deadline_at IS NOT NULL AND game_deadline_at <= now()`,
         [beefId, BeefStatus.GAME_PENDING],
-      )) as [unknown[], number];
+      );
       if (!changed) return null;
 
       let winnerId: string | null = null;

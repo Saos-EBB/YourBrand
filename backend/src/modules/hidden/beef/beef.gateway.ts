@@ -203,7 +203,7 @@ export class HiddenBeefGateway implements OnGatewayConnection {
       .fetchSockets();
 
     for (const s of sockets) {
-      const uid = (s.data as any).userId as string | undefined;
+      const uid = s.data.userId as string | undefined;
       const personalBoard = redactMastermindBoard(
         board,
         uid,

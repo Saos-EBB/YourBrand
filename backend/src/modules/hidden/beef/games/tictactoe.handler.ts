@@ -27,7 +27,7 @@ const WINNING_LINES = [
 function checkBoardWinner(board: Cell[]): 'X' | 'O' | 'draw' | null {
   for (const [a, b, c] of WINNING_LINES) {
     if (board[a] && board[a] === board[b] && board[a] === board[c])
-      return board[a] as 'X' | 'O';
+      return board[a];
   }
   if (board.every((c) => c !== null)) return 'draw';
   return null;

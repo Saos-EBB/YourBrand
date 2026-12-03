@@ -48,7 +48,7 @@ function splitCsvLine(line: string): string[] {
 }
 
 function parseCsv(filePath: string): CityRow[] {
-  const content = fs.readFileSync(filePath, 'utf-8').replace(/^﻿/, '');
+  const content = fs.readFileSync(filePath, 'utf-8').replace(/^\uFEFF/, '');
   const lines = content.split('\n').filter((l) => l.trim().length > 0);
 
   // Skip header row

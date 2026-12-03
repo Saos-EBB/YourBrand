@@ -22,7 +22,7 @@ export class StripePaymentGateway implements PaymentGateway, OnModuleInit {
   async createReservedCheckout(input: ReservedCheckoutInput) {
     const session = await this.stripeService.stripe.checkout.sessions.create({
       mode: 'payment',
-      ui_mode: 'embedded_page' as any,
+      ui_mode: 'embedded_page',
       line_items: input.lines.map((l) => ({
         quantity: l.quantity,
         price_data: {

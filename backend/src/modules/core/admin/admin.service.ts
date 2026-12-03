@@ -40,7 +40,6 @@ import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { UpdateReportDto } from './dto/update-report.dto';
 import { AdminCreateStrikeDto } from './dto/admin-create-strike.dto';
 import { AddProfanityWordDto } from './dto/add-profanity-word.dto';
-import { SetVulnerableFlagDto } from './dto/set-vulnerable-flag.dto';
 import { AdminDashboardStatsDto } from './dto/admin-dashboard-stats.dto';
 import { collectDashboardStats } from './dashboard-stats.query';
 import { isModuleEnabled } from '../../../common/tenant/tenant-config.loader';
@@ -525,7 +524,7 @@ export class AdminService {
       );
     }
 
-    const email = decryptEmail(user.email as Buffer | null);
+    const email = decryptEmail(user.email);
     if (email) {
       try {
         await this.mailService.sendBanEmail(email, dto.reason, ban_expires_at);
@@ -690,7 +689,7 @@ export class AdminService {
       password_reset_expires_at: new Date(Date.now() + 60 * 60 * 1000),
     });
 
-    const email = decryptEmail(user.email as Buffer | null);
+    const email = decryptEmail(user.email);
     let sent = false;
     if (email) {
       try {
