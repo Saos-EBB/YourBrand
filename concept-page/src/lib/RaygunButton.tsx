@@ -14,19 +14,19 @@ import { socialCirclePositions, nozzlePoint, barrelTip as barrelTipGeometry, rot
  * verteilt wird — die alte Datei war eine abgewandelte Kopie ihrer Marke.
  */
 const SOCIAL_ITEMS = [
-  { href: undefined    ?? 'https://github.com/Saos-EBB',         img: '/images/social-github.svg', alt: 'GitHub'   },
-  { href: undefined  ?? 'https://wa.me/436764718807',           Icon: MessageCircle,              alt: 'WhatsApp' },
-  { href: undefined     ?? 'mailto:kevin.schaberl.work@gmail.com', img: '/images/social-mail.png',   alt: 'E-Mail'   },
-  { href: undefined ?? 'tel:+436764718807',                    img: '/images/social-phone.png',  alt: 'Telefon'  },
+  { href: 'https://github.com/Saos-EBB',         img: '/images/social-github.svg', alt: 'GitHub'   },
+  { href: 'https://wa.me/436764718807',           Icon: MessageCircle,              alt: 'WhatsApp' },
+  { href: 'mailto:kevin.schaberl.work@gmail.com', img: '/images/social-mail.png',   alt: 'E-Mail'   },
+  { href: 'tel:+436764718807',                    img: '/images/social-phone.png',  alt: 'Telefon'  },
 ]
 
 // Beam colours — RGB tuples so code can inject dynamic alpha
-const BEAM_OUTER = undefined ?? '190,70,255'
-const BEAM_INNER = undefined ?? '235,185,255'
+const BEAM_OUTER = '190,70,255'
+const BEAM_INNER = '235,185,255'
 
 // Timing
-const AUTOTRIGGER_MS      = Number(undefined ?? '5000')
-const SHOT_DELAY          = Number(undefined  ?? '500')
+const AUTOTRIGGER_MS      = Number('5000')
+const SHOT_DELAY          = Number('500')
 
 const LOAD_START = 1.0, LOAD_END = 3.0
 const SHOT_START = 5.5, SHOT_END = 6.0
