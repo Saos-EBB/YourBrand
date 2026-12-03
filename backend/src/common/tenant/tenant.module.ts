@@ -8,8 +8,8 @@ import { TENANT_CONFIG } from './tenant.types';
 // = App startet nicht.
 @Global()
 @Module({
-    controllers: [TenantController],
-    providers: [{ provide: TENANT_CONFIG, useFactory: loadTenantConfig }],
-    exports: [TENANT_CONFIG],
+  controllers: [TenantController],
+  providers: [{ provide: TENANT_CONFIG, useFactory: loadTenantConfig }],
+  exports: [TENANT_CONFIG],
 })
-export class TenantModule { }
+export class TenantModule {}

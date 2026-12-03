@@ -7,11 +7,9 @@ import { Notification } from './entities/notification.entity';
 import { NotificationSettings } from './entities/notification-settings.entity';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([Notification, NotificationSettings]),
-    ],
-    controllers: [NotificationsController],
-    providers: [NotificationsService, JwtGuard],
-    exports: [NotificationsService],
+  imports: [TypeOrmModule.forFeature([Notification, NotificationSettings])],
+  controllers: [NotificationsController],
+  providers: [NotificationsService, JwtGuard],
+  exports: [NotificationsService],
 })
-export class NotificationsModule { }
+export class NotificationsModule {}

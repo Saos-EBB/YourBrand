@@ -9,11 +9,9 @@ import { User } from '../../core/auth/entities/user.entity';
 import { Beef } from '../beef/entities/beef.entity';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([Tooth, ToothChain, User, Beef]),
-    ],
-    controllers: [TeethController],
-    providers: [TeethService, JwtGuard],
-    exports: [TeethService],
+  imports: [TypeOrmModule.forFeature([Tooth, ToothChain, User, Beef])],
+  controllers: [TeethController],
+  providers: [TeethService, JwtGuard],
+  exports: [TeethService],
 })
-export class TeethModule { }
+export class TeethModule {}

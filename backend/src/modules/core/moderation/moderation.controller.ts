@@ -1,4 +1,14 @@
-import { Controller, Get, Post, Patch, Body, Param, Request, UseGuards, ParseUUIDPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Patch,
+  Body,
+  Param,
+  Request,
+  UseGuards,
+  ParseUUIDPipe,
+} from '@nestjs/common';
 import { ModerationService } from './moderation.service';
 import { ProfanityService } from './profanity.service';
 import { JwtGuard } from '../../../common/guards/jwt.guard';
@@ -10,58 +20,58 @@ import { CreateStrikeDto } from './dto/create-strike.dto';
 
 @Controller('moderation')
 export class ModerationController {
-    constructor(
-        private readonly moderationService: ModerationService,
-        private readonly profanityService: ProfanityService,
-    ) { }
+  constructor(
+    private readonly moderationService: ModerationService,
+    private readonly profanityService: ProfanityService,
+  ) {}
 
-    @Get('wordlist')
-    getWordlist(): { words: string[] } {
-        return { words: this.profanityService.getFullWordList() };
-    }
+  @Get('wordlist')
+  getWordlist(): { words: string[] } {
+    return { words: this.profanityService.getFullWordList() };
+  }
 
-    @Post('reports')
-    @UseGuards(JwtGuard)
-    createReport(@Request() req: any, @Body() dto: CreateReportDto) {
-        return this.moderationService.createReport(req.user.sub, dto);
-    }
+  @Post('reports')
+  @UseGuards(JwtGuard)
+  createReport(@Request() req: any, @Body() dto: CreateReportDto) {
+    return this.moderationService.createReport(req.user.sub, dto);
+  }
 
-    @Get('reports')
-    @UseGuards(JwtGuard, RolesGuard)
-    @Roles('admin')
-    getReports() {
-        return this.moderationService.getReports();
-    }
+  @Get('reports')
+  @UseGuards(JwtGuard, RolesGuard)
+  @Roles('admin')
+  getReports() {
+    return this.moderationService.getReports();
+  }
 
-    @Get('reports/:id')
-    @UseGuards(JwtGuard, RolesGuard)
-    @Roles('admin')
-    getReport(@Param('id', ParseUUIDPipe) id: string) {
-        return this.moderationService.getReport(id);
-    }
+  @Get('reports/:id')
+  @UseGuards(JwtGuard, RolesGuard)
+  @Roles('admin')
+  getReport(@Param('id', ParseUUIDPipe) id: string) {
+    return this.moderationService.getReport(id);
+  }
 
-    @Post('strikes')
-    @UseGuards(JwtGuard, RolesGuard)
-    @Roles('admin')
-    createStrike(@Request() req: any, @Body() dto: CreateStrikeDto) {
-        return this.moderationService.createStrike(req.user.sub, dto);
-    }
+  @Post('strikes')
+  @UseGuards(JwtGuard, RolesGuard)
+  @Roles('admin')
+  createStrike(@Request() req: any, @Body() dto: CreateStrikeDto) {
+    return this.moderationService.createStrike(req.user.sub, dto);
+  }
 
-    @Get('strikes')
-    @UseGuards(JwtGuard, RolesGuard)
-    @Roles('admin')
-    getStrikes() {
-        return this.moderationService.getStrikes();
-    }
+  @Get('strikes')
+  @UseGuards(JwtGuard, RolesGuard)
+  @Roles('admin')
+  getStrikes() {
+    return this.moderationService.getStrikes();
+  }
 
-    @Patch('reports/:id/review')
-    @UseGuards(JwtGuard, RolesGuard)
-    @Roles('admin')
-    reviewReport(
-        @Request() req: any,
-        @Param('id', ParseUUIDPipe) id: string,
-        @Body() dto: CreateReviewDto,
-    ) {
-        return this.moderationService.reviewReport(req.user.sub, id, dto);
-    }
+  @Patch('reports/:id/review')
+  @UseGuards(JwtGuard, RolesGuard)
+  @Roles('admin')
+  reviewReport(
+    @Request() req: any,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: CreateReviewDto,
+  ) {
+    return this.moderationService.reviewReport(req.user.sub, id, dto);
+  }
 }

@@ -14,15 +14,13 @@ import { User } from '../../core/auth/entities/user.entity';
 // bewusst kein reiner if-Check im Controller, sondern gar nicht erst registriert.
 const controllers: Type<any>[] = [CoinController];
 if (process.env.LOADTEST_MODE === 'true') {
-    controllers.push(CoinTestPurchaseController);
+  controllers.push(CoinTestPurchaseController);
 }
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([UserCoinBalance, CoinTransaction, User]),
-    ],
-    controllers,
-    providers: [CoinService, CoinUnlockProvider, JwtGuard],
-    exports: [CoinService],
+  imports: [TypeOrmModule.forFeature([UserCoinBalance, CoinTransaction, User])],
+  controllers,
+  providers: [CoinService, CoinUnlockProvider, JwtGuard],
+  exports: [CoinService],
 })
-export class CoinModule { }
+export class CoinModule {}

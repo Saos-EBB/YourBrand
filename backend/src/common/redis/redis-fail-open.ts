@@ -4,12 +4,15 @@
 const SKIP_MS = 5000;
 let skipUntil = 0;
 
-export async function redisOr<T>(op: () => Promise<T>, fallback: T): Promise<T> {
-    if (Date.now() < skipUntil) return fallback;
-    try {
-        return await op();
-    } catch {
-        skipUntil = Date.now() + SKIP_MS;
-        return fallback;
-    }
+export async function redisOr<T>(
+  op: () => Promise<T>,
+  fallback: T,
+): Promise<T> {
+  if (Date.now() < skipUntil) return fallback;
+  try {
+    return await op();
+  } catch {
+    skipUntil = Date.now() + SKIP_MS;
+    return fallback;
+  }
 }

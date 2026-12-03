@@ -16,11 +16,21 @@ import { OptionalJwtGuard } from '../../../common/guards/optional-jwt.guard';
 import { ModerationModule } from '../moderation/moderation.module';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([Profile, User, Interest, UserInterest, AgbVersion, ConsentLog, ProfileSensitiveData, Block, MediaUpload]),
-        ModerationModule,
-    ],
-    controllers: [ProfileController],
-    providers: [ProfileService, JwtGuard, OptionalJwtGuard],
+  imports: [
+    TypeOrmModule.forFeature([
+      Profile,
+      User,
+      Interest,
+      UserInterest,
+      AgbVersion,
+      ConsentLog,
+      ProfileSensitiveData,
+      Block,
+      MediaUpload,
+    ]),
+    ModerationModule,
+  ],
+  controllers: [ProfileController],
+  providers: [ProfileService, JwtGuard, OptionalJwtGuard],
 })
 export class ProfileModule {}

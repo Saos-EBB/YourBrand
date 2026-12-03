@@ -8,8 +8,8 @@ import { BoardService } from './board.service';
 // Schwarzes Brett (Mandanten-Modul "board"), nur geladen, wenn tenant.json
 // es einschaltet — siehe FEATURE_MODULES in app.module.ts.
 @Module({
-    imports: [ModerationModule, SharedModule],
-    controllers: [BoardController],
-    providers: [BoardService, JwtGuard],
+  imports: [ModerationModule, SharedModule],
+  controllers: [BoardController],
+  providers: [BoardService, JwtGuard],
 })
-export class BoardModule { }
+export class BoardModule {}

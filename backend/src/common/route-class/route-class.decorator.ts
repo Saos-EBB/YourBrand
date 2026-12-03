@@ -6,4 +6,5 @@ import { SetMetadata } from '@nestjs/common';
 export type RouteClassName = 'heavy' | 'auth' | 'upload';
 
 export const ROUTE_CLASS = 'route_class';
-export const RouteClass = (name: RouteClassName) => SetMetadata(ROUTE_CLASS, name);
+export const RouteClass = (name: RouteClassName) =>
+  SetMetadata(ROUTE_CLASS, name);

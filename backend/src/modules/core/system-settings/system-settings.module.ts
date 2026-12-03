@@ -7,11 +7,9 @@ import { JwtGuard } from '../../../common/guards/jwt.guard';
 import { OwnerGuard } from '../../../common/guards/owner.guard';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([SystemSetting]),
-    ],
-    controllers: [SystemSettingsController],
-    providers: [SystemSettingsService, JwtGuard, OwnerGuard],
-    exports: [SystemSettingsService],
+  imports: [TypeOrmModule.forFeature([SystemSetting])],
+  controllers: [SystemSettingsController],
+  providers: [SystemSettingsService, JwtGuard, OwnerGuard],
+  exports: [SystemSettingsService],
 })
 export class SystemSettingsModule {}

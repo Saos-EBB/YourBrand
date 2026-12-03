@@ -15,13 +15,20 @@ import { Profile } from '../profile/entities/profile.entity';
 import { Block } from '../profile/entities/block.entity';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([ContactRequest, Conversation, Message, User, Profile, Block]),
-        ModerationModule,
-        NotificationsModule,
-    ],
-    controllers: [ChatController],
-    providers: [ChatService, JwtGuard, ChatGateway, ConversationsService],
-    exports: [ChatGateway, ConversationsService],
+  imports: [
+    TypeOrmModule.forFeature([
+      ContactRequest,
+      Conversation,
+      Message,
+      User,
+      Profile,
+      Block,
+    ]),
+    ModerationModule,
+    NotificationsModule,
+  ],
+  controllers: [ChatController],
+  providers: [ChatService, JwtGuard, ChatGateway, ConversationsService],
+  exports: [ChatGateway, ConversationsService],
 })
-export class ChatModule { }
+export class ChatModule {}

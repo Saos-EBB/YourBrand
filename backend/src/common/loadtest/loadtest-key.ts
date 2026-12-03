@@ -15,19 +15,24 @@ export const LOADTEST_HEADER = 'x-loadtest-key';
 const MIN_KEY_LENGTH = 32;
 
 export function loadtestEnabled(): boolean {
-    return process.env.LOADTEST_MODE === 'true' && (process.env.LOADTEST_KEY ?? '').length >= MIN_KEY_LENGTH;
+  return (
+    process.env.LOADTEST_MODE === 'true' &&
+    (process.env.LOADTEST_KEY ?? '').length >= MIN_KEY_LENGTH
+  );
 }
 
-export function isLoadtestRequest(req: { headers?: Record<string, string | string[] | undefined> } | undefined): boolean {
-    if (!loadtestEnabled()) return false;
-    const sent = req?.headers?.[LOADTEST_HEADER];
-    if (typeof sent !== 'string') return false;
-    const a = Buffer.from(sent);
-    const b = Buffer.from(process.env.LOADTEST_KEY as string);
-    return a.length === b.length && timingSafeEqual(a, b);
+export function isLoadtestRequest(
+  req: { headers?: Record<string, string | string[] | undefined> } | undefined,
+): boolean {
+  if (!loadtestEnabled()) return false;
+  const sent = req?.headers?.[LOADTEST_HEADER];
+  if (typeof sent !== 'string') return false;
+  const a = Buffer.from(sent);
+  const b = Buffer.from(process.env.LOADTEST_KEY as string);
+  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 export function loadtestTokenTtlSeconds(): number {
-    const n = Number(process.env.LOADTEST_TOKEN_TTL_S);
-    return Number.isFinite(n) && n > 0 ? n : 12 * 60 * 60;
+  const n = Number(process.env.LOADTEST_TOKEN_TTL_S);
+  return Number.isFinite(n) && n > 0 ? n : 12 * 60 * 60;
 }

@@ -26,44 +26,58 @@ import { NotificationsModule } from '../../core/notifications/notifications.modu
 import { SystemSettingsModule } from '../../core/system-settings/system-settings.module';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([Beef, BeefVote, BeefComment, BeefGame, User, Badge, Tooth]),
-        CoinModule,
-        NotificationsModule,
-        SystemSettingsModule,
-    ],
-    controllers: [BeefController],
-    providers: [
-        BeefService,
-        BeefGameService,
-        BeefResolutionService,
-        BeefStateMachineService,
-        BeefScheduler,
-        HiddenBeefGateway,
+  imports: [
+    TypeOrmModule.forFeature([
+      Beef,
+      BeefVote,
+      BeefComment,
+      BeefGame,
+      User,
+      Badge,
+      Tooth,
+    ]),
+    CoinModule,
+    NotificationsModule,
+    SystemSettingsModule,
+  ],
+  controllers: [BeefController],
+  providers: [
+    BeefService,
+    BeefGameService,
+    BeefResolutionService,
+    BeefStateMachineService,
+    BeefScheduler,
+    HiddenBeefGateway,
+    GameRegistry,
+    RpsHandler,
+    TicTacToeHandler,
+    MastermindHandler,
+    ReactionHandler,
+    JwtGuard,
+    RolesGuard,
+    {
+      provide: 'GAME_HANDLER_REGISTRATION',
+      useFactory: (
+        registry: GameRegistry,
+        rps: RpsHandler,
+        ttt: TicTacToeHandler,
+        mm: MastermindHandler,
+        reaction: ReactionHandler,
+      ) => {
+        registry.register(rps);
+        registry.register(ttt);
+        registry.register(mm);
+        registry.register(reaction);
+      },
+      inject: [
         GameRegistry,
         RpsHandler,
         TicTacToeHandler,
         MastermindHandler,
         ReactionHandler,
-        JwtGuard,
-        RolesGuard,
-        {
-            provide: 'GAME_HANDLER_REGISTRATION',
-            useFactory: (
-                registry: GameRegistry,
-                rps: RpsHandler,
-                ttt: TicTacToeHandler,
-                mm: MastermindHandler,
-                reaction: ReactionHandler,
-            ) => {
-                registry.register(rps);
-                registry.register(ttt);
-                registry.register(mm);
-                registry.register(reaction);
-            },
-            inject: [GameRegistry, RpsHandler, TicTacToeHandler, MastermindHandler, ReactionHandler],
-        },
-    ],
-    exports: [BeefService, BeefGameService],
+      ],
+    },
+  ],
+  exports: [BeefService, BeefGameService],
 })
-export class BeefModule { }
+export class BeefModule {}

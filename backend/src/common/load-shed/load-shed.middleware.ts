@@ -9,27 +9,35 @@ import type { NextFunction, Request, Response } from 'express';
 const EXEMPT = new Set(['/health', '/ready']);
 
 export function loadShed() {
-    const maxInFlight = Number(process.env.GATE_INFLIGHT) || 0;
-    const deadlineMs = Number(process.env.REQUEST_DEADLINE_MS) || 0;
-    let inFlight = 0;
+  const maxInFlight = Number(process.env.GATE_INFLIGHT) || 0;
+  const deadlineMs = Number(process.env.REQUEST_DEADLINE_MS) || 0;
+  let inFlight = 0;
 
-    const reject = (res: Response, reason: string) => {
-        res.setHeader('Retry-After', '1');
-        res.status(503).json({ statusCode: 503, message: `Gerade ausgelastet (${reason}), bitte gleich nochmal versuchen` });
-    };
+  const reject = (res: Response, reason: string) => {
+    res.setHeader('Retry-After', '1');
+    res.status(503).json({
+      statusCode: 503,
+      message: `Gerade ausgelastet (${reason}), bitte gleich nochmal versuchen`,
+    });
+  };
 
-    return (req: Request, res: Response, next: NextFunction) => {
-        if (EXEMPT.has(req.path)) return next();
+  return (req: Request, res: Response, next: NextFunction) => {
+    if (EXEMPT.has(req.path)) return next();
 
-        if (deadlineMs) {
-            const start = /t=(\d+(?:\.\d+)?)/.exec(String(req.headers['x-request-start'] ?? ''));
-            if (start && Date.now() - Number(start[1]) * 1000 > deadlineMs) return reject(res, 'deadline');
-        }
-        if (maxInFlight) {
-            if (inFlight >= maxInFlight) return reject(res, 'inflight');
-            inFlight++;
-            res.once('close', () => { inFlight--; });
-        }
-        next();
-    };
+    if (deadlineMs) {
+      const start = /t=(\d+(?:\.\d+)?)/.exec(
+        String(req.headers['x-request-start'] ?? ''),
+      );
+      if (start && Date.now() - Number(start[1]) * 1000 > deadlineMs)
+        return reject(res, 'deadline');
+    }
+    if (maxInFlight) {
+      if (inFlight >= maxInFlight) return reject(res, 'inflight');
+      inFlight++;
+      res.once('close', () => {
+        inFlight--;
+      });
+    }
+    next();
+  };
 }

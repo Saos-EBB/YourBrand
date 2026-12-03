@@ -31,7 +31,9 @@ export async function withRls<T>(
   await qr.startTransaction();
   try {
     // Nur in dieser Transaktion und auf dieser Verbindung sichtbar
-    await qr.query("SELECT set_config('app.current_user_id', $1, true)", [userId]);
+    await qr.query("SELECT set_config('app.current_user_id', $1, true)", [
+      userId,
+    ]);
     const result = await fn(qr.manager);
     await qr.commitTransaction();
     return result;

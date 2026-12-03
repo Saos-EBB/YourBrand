@@ -10,26 +10,27 @@ import { tenantSlug } from './tenant-config.loader';
 // alle anderen werden sie ignoriert: backend/.env ist in jeden Container
 // gemountet und setzt DB_NAME — sonst landete jeder Mandant in der default-DB.
 export interface TenantInfra {
-    database: string;
-    bucket: string;
-    // ioredis keyPrefix fuer REDIS_CLIENT (Settings-Cache, Throttler, Beef-State, ...)
-    redisPrefix: string;
-    // BullMQ-eigenes prefix — BullMQ verbietet ioredis keyPrefix auf seinen Connections.
-    queuePrefix: string;
+  database: string;
+  bucket: string;
+  // ioredis keyPrefix fuer REDIS_CLIENT (Settings-Cache, Throttler, Beef-State, ...)
+  redisPrefix: string;
+  // BullMQ-eigenes prefix — BullMQ verbietet ioredis keyPrefix auf seinen Connections.
+  queuePrefix: string;
 }
 
 export function tenantInfra(slug: string = tenantSlug()): TenantInfra {
-    const legacy = slug === 'default';
-    return {
-        // Postgres-Identifier: kein "-" ohne Quoting, daher "_".
-        database: (legacy && process.env.DB_NAME) || `yb_${slug.replace(/-/g, '_')}`,
-        bucket: (legacy && process.env.S3_BUCKET) || `${slug}-media`,
-        redisPrefix: `${slug}:`,
-        queuePrefix: `${slug}:bull`,
-    };
+  const legacy = slug === 'default';
+  return {
+    // Postgres-Identifier: kein "-" ohne Quoting, daher "_".
+    database:
+      (legacy && process.env.DB_NAME) || `yb_${slug.replace(/-/g, '_')}`,
+    bucket: (legacy && process.env.S3_BUCKET) || `${slug}-media`,
+    redisPrefix: `${slug}:`,
+    queuePrefix: `${slug}:bull`,
+  };
 }
 
 export function describeTenantInfra(): string {
-    const infra = tenantInfra();
-    return `Mandant "${tenantSlug()}" — DB ${infra.database}, Bucket ${infra.bucket}, Redis-Prefix ${infra.redisPrefix}`;
+  const infra = tenantInfra();
+  return `Mandant "${tenantSlug()}" — DB ${infra.database}, Bucket ${infra.bucket}, Redis-Prefix ${infra.redisPrefix}`;
 }

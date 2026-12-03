@@ -8,27 +8,27 @@ import { DECK_CACHE_S, DECK_POOL, deckKey } from './deck-cache';
 import { distanceBucket, type DistanceBucket } from '../cities/distance-bucket';
 
 export interface MatchListItem {
-    match_id: string;
-    conversation_id: string | null;
-    matched_at: string;
-    nickname: string;
-    age: number | null;
-    city: string | null;
-    photo_url: string | null;
+  match_id: string;
+  conversation_id: string | null;
+  matched_at: string;
+  nickname: string;
+  age: number | null;
+  city: string | null;
+  photo_url: string | null;
 }
 
 export interface DeckCandidate {
-    user_id: string;
-    nickname: string;
-    photo_url: string | null;
-    city: string | null;
-    age: number | null;
-    gender: string | null;
-    looking_for: string | null;
-    bio: string | null;
-    distance: DistanceBucket | null;
-    match_score: number;
-    interests: { name_de: string; name_en: string | null; is_green: boolean }[];
+  user_id: string;
+  nickname: string;
+  photo_url: string | null;
+  city: string | null;
+  age: number | null;
+  gender: string | null;
+  looking_for: string | null;
+  bio: string | null;
+  distance: DistanceBucket | null;
+  match_score: number;
+  interests: { name_de: string; name_en: string | null; is_green: boolean }[];
 }
 
 const DECK_SIZE = 6;
@@ -46,40 +46,56 @@ export const DECK_EXCLUDE_SQL = `
               )`;
 
 // Sichtbarkeits-Schalter fuer die Maske in attachInterests (wie die Suche)
-const SHOW_COLUMNS_SQL = 'p.show_bio, p.show_city, p.show_age, p.show_gender, p.show_interests,';
+const SHOW_COLUMNS_SQL =
+  'p.show_bio, p.show_city, p.show_age, p.show_gender, p.show_interests,';
 
 @Injectable()
 export class MatchingService {
-    constructor(
-        @InjectDataSource()
-        private readonly dataSource: DataSource,
-        @Inject(REDIS_CLIENT)
-        private readonly redis: Redis,
-    ) {}
+  constructor(
+    @InjectDataSource()
+    private readonly dataSource: DataSource,
+    @Inject(REDIS_CLIENT)
+    private readonly redis: Redis,
+  ) {}
 
-    // Deck-Groesse bewusst klein (6, nicht 20): das Discover-Grid rendert alle
-    // Kandidaten gleichzeitig, jeder mit eigenem Foto-Request.
-    async buildDeck(viewerUserId: string): Promise<DeckCandidate[]> {
-        const cached = await redisOr(() => this.redis.get(deckKey(viewerUserId)), null);
-        if (cached) {
-            const pool: any[] = JSON.parse(cached);
-            const deck = await this.stillEligible(pool, viewerUserId);
-            // Rangliste aufgebraucht: neu rechnen. War sie kuerzer als DECK_POOL, gab es nicht mehr Kandidaten.
-            if (deck.length >= DECK_SIZE || pool.length < DECK_POOL) {
-                return this.attachInterests(deck.slice(0, DECK_SIZE), viewerUserId);
-            }
-        }
-
-        const ranked = await this.rankCandidates(viewerUserId);
-        await redisOr(() => this.redis.set(deckKey(viewerUserId), JSON.stringify(ranked), 'EX', DECK_CACHE_S), null);
-        return this.attachInterests(ranked.slice(0, DECK_SIZE), viewerUserId);
+  // Deck-Groesse bewusst klein (6, nicht 20): das Discover-Grid rendert alle
+  // Kandidaten gleichzeitig, jeder mit eigenem Foto-Request.
+  async buildDeck(viewerUserId: string): Promise<DeckCandidate[]> {
+    const cached = await redisOr(
+      () => this.redis.get(deckKey(viewerUserId)),
+      null,
+    );
+    if (cached) {
+      const pool: any[] = JSON.parse(cached);
+      const deck = await this.stillEligible(pool, viewerUserId);
+      // Rangliste aufgebraucht: neu rechnen. War sie kuerzer als DECK_POOL, gab es nicht mehr Kandidaten.
+      if (deck.length >= DECK_SIZE || pool.length < DECK_POOL) {
+        return this.attachInterests(deck.slice(0, DECK_SIZE), viewerUserId);
+      }
     }
 
-    // Die Plaetze der gecachten Rangliste, die noch ins Deck duerfen, in Ranglisten-Reihenfolge.
-    private async stillEligible(pool: any[], viewerUserId: string): Promise<any[]> {
-        if (!pool.length) return [];
-        const ok = await this.dataSource.query<{ user_id: string }[]>(
-            `
+    const ranked = await this.rankCandidates(viewerUserId);
+    await redisOr(
+      () =>
+        this.redis.set(
+          deckKey(viewerUserId),
+          JSON.stringify(ranked),
+          'EX',
+          DECK_CACHE_S,
+        ),
+      null,
+    );
+    return this.attachInterests(ranked.slice(0, DECK_SIZE), viewerUserId);
+  }
+
+  // Die Plaetze der gecachten Rangliste, die noch ins Deck duerfen, in Ranglisten-Reihenfolge.
+  private async stillEligible(
+    pool: any[],
+    viewerUserId: string,
+  ): Promise<any[]> {
+    if (!pool.length) return [];
+    const ok = await this.dataSource.query<{ user_id: string }[]>(
+      `
             SELECT p.user_id
             FROM profiles p
             JOIN users u ON u.id = p.user_id
@@ -97,32 +113,32 @@ export class MatchingService {
                     )
               )
             `,
-            [viewerUserId, pool.map(r => r.user_id)],
-        );
-        const okIds = new Set(ok.map(r => r.user_id));
-        return pool.filter(r => okIds.has(r.user_id));
+      [viewerUserId, pool.map((r) => r.user_id)],
+    );
+    const okIds = new Set(ok.map((r) => r.user_id));
+    return pool.filter((r) => okIds.has(r.user_id));
+  }
+
+  // Die besten DECK_POOL Kandidaten nach match_score.
+  private async rankCandidates(viewerUserId: string): Promise<any[]> {
+    // Fetch viewer's location and search radius in a single query.
+    // location is select:false in the entity, so we use raw SQL.
+    const viewerRows = await this.dataSource.query<
+      { location: string | null; search_radius_km: number }[]
+    >(
+      `SELECT location::text, search_radius_km FROM profiles WHERE user_id = $1 LIMIT 1`,
+      [viewerUserId],
+    );
+
+    if (!viewerRows.length || !viewerRows[0].location) {
+      // No location set — return unscored deck without distance filter
+      return this.rankCandidatesWithoutLocation(viewerUserId);
     }
 
-    // Die besten DECK_POOL Kandidaten nach match_score.
-    private async rankCandidates(viewerUserId: string): Promise<any[]> {
-        // Fetch viewer's location and search radius in a single query.
-        // location is select:false in the entity, so we use raw SQL.
-        const viewerRows = await this.dataSource.query<
-            { location: string | null; search_radius_km: number }[]
-        >(
-            `SELECT location::text, search_radius_km FROM profiles WHERE user_id = $1 LIMIT 1`,
-            [viewerUserId],
-        );
+    const radiusMeters = viewerRows[0].search_radius_km * 1000;
 
-        if (!viewerRows.length || !viewerRows[0].location) {
-            // No location set — return unscored deck without distance filter
-            return this.rankCandidatesWithoutLocation(viewerUserId);
-        }
-
-        const radiusMeters = viewerRows[0].search_radius_km * 1000;
-
-        return this.dataSource.query<any[]>(
-            `
+    return this.dataSource.query<any[]>(
+      `
             WITH my_interests AS (
                 SELECT interest_id, is_green
                 FROM user_interests
@@ -205,13 +221,13 @@ export class MatchingService {
             ORDER BY match_score DESC
             LIMIT $3
             `,
-            [viewerUserId, radiusMeters, DECK_POOL],
-        );
-    }
+      [viewerUserId, radiusMeters, DECK_POOL],
+    );
+  }
 
-    async getMatches(userId: string): Promise<MatchListItem[]> {
-        const rows = await this.dataSource.query<any[]>(
-            `
+  async getMatches(userId: string): Promise<MatchListItem[]> {
+    const rows = await this.dataSource.query<any[]>(
+      `
             SELECT
                 m.id            AS match_id,
                 m.conversation_id,
@@ -234,25 +250,28 @@ export class MatchingService {
             WHERE (m.user_a_id = $1 OR m.user_b_id = $1)
             ORDER BY m.created_at DESC
             `,
-            [userId],
-        );
+      [userId],
+    );
 
-        return rows.map(r => ({
-            match_id: r.match_id,
-            conversation_id: r.conversation_id ?? null,
-            matched_at: r.matched_at instanceof Date
-                ? r.matched_at.toISOString()
-                : String(r.matched_at),
-            nickname: r.nickname,
-            age: r.age != null ? Number(r.age) : null,
-            city: r.city ?? null,
-            photo_url: r.photo_url ?? null,
-        }));
-    }
+    return rows.map((r) => ({
+      match_id: r.match_id,
+      conversation_id: r.conversation_id ?? null,
+      matched_at:
+        r.matched_at instanceof Date
+          ? r.matched_at.toISOString()
+          : String(r.matched_at),
+      nickname: r.nickname,
+      age: r.age != null ? Number(r.age) : null,
+      city: r.city ?? null,
+      photo_url: r.photo_url ?? null,
+    }));
+  }
 
-    private async rankCandidatesWithoutLocation(viewerUserId: string): Promise<any[]> {
-        return this.dataSource.query<any[]>(
-            `
+  private async rankCandidatesWithoutLocation(
+    viewerUserId: string,
+  ): Promise<any[]> {
+    return this.dataSource.query<any[]>(
+      `
             WITH my_interests AS (
                 SELECT interest_id, is_green
                 FROM user_interests
@@ -309,48 +328,61 @@ export class MatchingService {
             ORDER BY match_score DESC
             LIMIT $2
             `,
-            [viewerUserId, DECK_POOL],
-        );
-    }
+      [viewerUserId, DECK_POOL],
+    );
+  }
 
-    private async attachInterests(rows: any[], viewerUserId: string): Promise<DeckCandidate[]> {
-        if (!rows.length) return [];
+  private async attachInterests(
+    rows: any[],
+    viewerUserId: string,
+  ): Promise<DeckCandidate[]> {
+    if (!rows.length) return [];
 
-        const userIds = rows.map(r => r.user_id);
-        const interests = await this.dataSource.query<
-            { user_id: string; name_de: string; name_en: string | null; is_green: boolean }[]
-        >(
-            `SELECT ui.user_id, i.name_de, i.name_en, ui.is_green
+    const userIds = rows.map((r) => r.user_id);
+    const interests = await this.dataSource.query<
+      {
+        user_id: string;
+        name_de: string;
+        name_en: string | null;
+        is_green: boolean;
+      }[]
+    >(
+      `SELECT ui.user_id, i.name_de, i.name_en, ui.is_green
              FROM user_interests ui
              JOIN interests i ON i.id = ui.interest_id
              WHERE ui.user_id = ANY($1::uuid[])`,
-            [userIds],
-        );
+      [userIds],
+    );
 
-        const byUser = new Map<string, typeof interests>();
-        for (const row of interests) {
-            if (!byUser.has(row.user_id)) byUser.set(row.user_id, []);
-            byUser.get(row.user_id)!.push(row);
-        }
-
-        // Maske wie in der Suche; looking_for haengt an show_gender, die
-        // Entfernung an show_city (sonst liesse sich der Ort zurueckrechnen).
-        return rows.map(r => ({
-            user_id: r.user_id,
-            nickname: r.nickname,
-            photo_url: r.photo_url ?? null,
-            city: r.show_city ? (r.city ?? null) : null,
-            age: r.show_age && r.age != null ? Number(r.age) : null,
-            gender: r.show_gender ? (r.gender ?? null) : null,
-            looking_for: r.show_gender ? (r.looking_for ?? null) : null,
-            bio: r.show_bio ? (r.bio ?? null) : null,
-            distance: r.show_city && r.distance_km != null ? distanceBucket(Number(r.distance_km)) : null,
-            match_score: Number(r.match_score),
-            interests: (r.show_interests ? (byUser.get(r.user_id) ?? []) : []).map(i => ({
-                name_de: i.name_de,
-                name_en: i.name_en,
-                is_green: i.is_green,
-            })),
-        }));
+    const byUser = new Map<string, typeof interests>();
+    for (const row of interests) {
+      if (!byUser.has(row.user_id)) byUser.set(row.user_id, []);
+      byUser.get(row.user_id)!.push(row);
     }
+
+    // Maske wie in der Suche; looking_for haengt an show_gender, die
+    // Entfernung an show_city (sonst liesse sich der Ort zurueckrechnen).
+    return rows.map((r) => ({
+      user_id: r.user_id,
+      nickname: r.nickname,
+      photo_url: r.photo_url ?? null,
+      city: r.show_city ? (r.city ?? null) : null,
+      age: r.show_age && r.age != null ? Number(r.age) : null,
+      gender: r.show_gender ? (r.gender ?? null) : null,
+      looking_for: r.show_gender ? (r.looking_for ?? null) : null,
+      bio: r.show_bio ? (r.bio ?? null) : null,
+      distance:
+        r.show_city && r.distance_km != null
+          ? distanceBucket(Number(r.distance_km))
+          : null,
+      match_score: Number(r.match_score),
+      interests: (r.show_interests ? (byUser.get(r.user_id) ?? []) : []).map(
+        (i) => ({
+          name_de: i.name_de,
+          name_en: i.name_en,
+          is_green: i.is_green,
+        }),
+      ),
+    }));
+  }
 }

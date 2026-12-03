@@ -6,8 +6,8 @@ import { OrgService } from './org.service';
 
 // Organisationen (Mandanten-Modul "orgs", setzt "caretaker" voraus)
 @Module({
-    imports: [CareModule],
-    controllers: [OrgController],
-    providers: [OrgService, JwtGuard],
+  imports: [CareModule],
+  controllers: [OrgController],
+  providers: [OrgService, JwtGuard],
 })
-export class OrgModule { }
+export class OrgModule {}

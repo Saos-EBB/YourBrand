@@ -11,11 +11,17 @@ import { PaymentLog } from './entities/payment-log.entity';
 import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([Subscription, PaymentLog]),
-        NotificationsModule,
-    ],
-    controllers: [PaymentController],
-    providers: [PaymentService, StripeService, StripePaymentGateway, PremiumUnlockProvider, JwtGuard],
+  imports: [
+    TypeOrmModule.forFeature([Subscription, PaymentLog]),
+    NotificationsModule,
+  ],
+  controllers: [PaymentController],
+  providers: [
+    PaymentService,
+    StripeService,
+    StripePaymentGateway,
+    PremiumUnlockProvider,
+    JwtGuard,
+  ],
 })
-export class PaymentModule { }
+export class PaymentModule {}

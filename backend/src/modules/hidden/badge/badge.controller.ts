@@ -7,10 +7,10 @@ import { RequiresModule } from '../../../common/tenant/requires-module.decorator
 @Controller('hidden/badge')
 @UseGuards(JwtGuard)
 export class BadgeController {
-    constructor(private readonly badgeService: BadgeService) {}
+  constructor(private readonly badgeService: BadgeService) {}
 
-    @Get('mine')
-    getMine(@Request() req: any) {
-        return this.badgeService.getActiveBadges(req.user.sub);
-    }
+  @Get('mine')
+  getMine(@Request() req: any) {
+    return this.badgeService.getActiveBadges(req.user.sub);
+  }
 }

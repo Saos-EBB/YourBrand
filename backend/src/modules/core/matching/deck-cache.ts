@@ -11,7 +11,10 @@ export const DECK_CACHE_S = 300;
 
 export const deckKey = (userId: string) => `deck:${userId}`;
 
-export function dropDeck(redis: Redis | undefined, userId: string): Promise<unknown> {
-    if (!redis) return Promise.resolve();
-    return redisOr(() => redis.del(deckKey(userId)), 0);
+export function dropDeck(
+  redis: Redis | undefined,
+  userId: string,
+): Promise<unknown> {
+  if (!redis) return Promise.resolve();
+  return redisOr(() => redis.del(deckKey(userId)), 0);
 }

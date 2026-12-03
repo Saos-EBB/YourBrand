@@ -6,8 +6,8 @@ import { SetupService } from './setup.service';
 import { SetupController } from './setup.controller';
 
 @Module({
-    imports: [TypeOrmModule.forFeature([User, Profile])],
-    controllers: [SetupController],
-    providers: [SetupService],
+  imports: [TypeOrmModule.forFeature([User, Profile])],
+  controllers: [SetupController],
+  providers: [SetupService],
 })
 export class SetupModule {}

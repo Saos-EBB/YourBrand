@@ -4,8 +4,8 @@ import { Subscription } from '../modules/core/payment/entities/subscription.enti
 import { PremiumGuard } from './guards/premium.guard';
 
 @Module({
-    imports: [TypeOrmModule.forFeature([Subscription])],
-    providers: [PremiumGuard],
-    exports: [PremiumGuard],
+  imports: [TypeOrmModule.forFeature([Subscription])],
+  providers: [PremiumGuard],
+  exports: [PremiumGuard],
 })
-export class CommonModule { }
+export class CommonModule {}

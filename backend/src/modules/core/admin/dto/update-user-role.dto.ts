@@ -5,11 +5,11 @@ import { IsEnum } from 'class-validator';
 // this DTO. Keep these literals in sync with UserRole by hand: TypeScript
 // string enums can't be initialized from another enum's members.
 export enum AssignableRole {
-    USER  = 'user',
-    ADMIN = 'admin',
+  USER = 'user',
+  ADMIN = 'admin',
 }
 
 export class UpdateUserRoleDto {
-    @IsEnum(AssignableRole)
-    role!: AssignableRole;
+  @IsEnum(AssignableRole)
+  role!: AssignableRole;
 }

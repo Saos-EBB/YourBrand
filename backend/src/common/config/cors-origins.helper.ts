@@ -3,5 +3,8 @@
 // dieselbe Liste ohne Kopien parsen.
 export function getCorsOrigins(fallback: string): string[] {
   const raw = process.env.CORS_ORIGIN ?? fallback;
-  return raw.split(',').map((origin) => origin.trim()).filter(Boolean);
+  return raw
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 }
