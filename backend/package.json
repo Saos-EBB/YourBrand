@@ -29,7 +29,8 @@
     "db:sql": "ts-node -r tsconfig-paths/register src/database/seeds/run-sql.ts",
     "check:where": "node scripts/typeorm-where-check.cjs tsconfig.json",
     "backfill:locations": "ts-node -r tsconfig-paths/register src/database/seeds/backfill-profile-locations.ts",
-    "console": "ts-node -r tsconfig-paths/register src/console/server.ts"
+    "console": "ts-node -r tsconfig-paths/register src/console/server.ts",
+    "safeguard:bench": "ts-node -r tsconfig-paths/register src/modules/core/safeguard/safeguard-bench.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1178.0",

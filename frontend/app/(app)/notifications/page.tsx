@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
   MessageCircle, Heart, Info, ShieldX, UserPlus,
@@ -15,6 +16,9 @@ import { useTranslation } from '@/lib/i18n'
 import { resolveNotificationContent } from '@/lib/notification-resolver'
 
 type Tab = 'neu' | 'verlauf'
+
+// Benachrichtigungen der Schutz-Moderation mit Link zu Begruendung und Widerspruch (DSA Art. 17/20)
+const SAFEGUARD_KEYS = ['warning', 'content_removed', 'appeal_upheld', 'appeal_reversed', 'ban_temp', 'ban_permanent', 'media_rejected_photo', 'media_rejected_audio']
 
 const TYPE_ICONS: Record<NotificationType, typeof MessageCircle> = {
   message:       MessageCircle,
@@ -290,6 +294,12 @@ export default function NotificationsPage() {
                       }`}>
                         {resolveNotificationContent(n, t)}
                       </p>
+                      {n.related_id && SAFEGUARD_KEYS.some((k) => n.content === `notifications.${k}`) && (
+                        <Link href={`/entscheidungen?fall=${n.related_id}`} onClick={(e) => e.stopPropagation()}
+                          className="mt-1 inline-flex min-h-[32px] items-center text-xs font-semibold text-on-surface underline">
+                          {t.safeguardDecisions.notificationLink}
+                        </Link>
+                      )}
                       <div className="flex items-center gap-2 mt-1">
                         <span className="text-xs text-on-surface-variant">
                           {relativeTime(n.created_at)}

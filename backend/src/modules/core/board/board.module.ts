@@ -1,3 +1,4 @@
+import { BoardContentRemover } from './board-content.remover';
 import { Module } from '@nestjs/common';
 import { JwtGuard } from '../../../common/guards/jwt.guard';
 import { ModerationModule } from '../moderation/moderation.module';
@@ -10,6 +11,6 @@ import { BoardService } from './board.service';
 @Module({
   imports: [ModerationModule, SharedModule],
   controllers: [BoardController],
-  providers: [BoardService, JwtGuard],
+  providers: [BoardService, JwtGuard, BoardContentRemover],
 })
 export class BoardModule {}

@@ -1,3 +1,97 @@
+## 2026-12-02 — feat(safeguard): Begründung und Widerspruch auch für abgelehnte Medien
+**Was:** Abgelehnte Bilder und Sprachaufnahmen erscheinen auf `/entscheidungen` und sind anfechtbar. Als Entscheidung zählt nur `rejected` mit `reviewed_by` und Grund.
+- **Aufheben:** `AdminService.restoreRejectedMedia` gibt das Medium frei und setzt das Profilbild wieder, wenn die Stelle leer ist.
+- **Kopie:** Der Widerspruch speichert Grund, Datum und Prüfer (`s_*`), damit die Entscheidung nach der Freigabe sichtbar bleibt. Ohne Kopie verschwand sie. Das ist beim Test gegen die echte DB aufgefallen.
+- **Benachrichtigung:** Die Ablehnungs-Benachrichtigung verlinkt auf die Begründung.
+- **Transparenzdatenbank:** meldet abgelehnte Medien als `CONTENT_REMOVED` (Bild/Audio).
+
+**Nicht gebaut:** Das abgelehnte Bild wird auf der Begründungsseite nicht angezeigt, nur der Grund.
+
+## 2026-12-02 — feat(safeguard): Meldung an die DSA-Transparenzdatenbank
+**Was:** Job alle 10 Minuten, standardmäßig aus.
+- Einschalten mit `safeguard.transparencyDb` und `DSA_TRANSPARENCY_TOKEN`.
+- Sammelt Sperren und Inhaltsentfernungen der letzten 30 Tage (Fälle und Strikes ohne Fall).
+- Baut daraus Begründungen ohne Personendaten (`dsa-statement.ts`) und sendet sie einzeln an `POST /api/v1/statement`.
+- Tabelle `dsa_statements` mit Status pending/sent/failed und Backoff.
+- Owner-Ansicht mit „Neu senden“.
+- Gegen die Wegwerf-DB geprüft: Sammeln, keine Doppelten, frische Strikes warten, Neuaufbau.
+
+**Nicht gebaut:**
+- Kein Batch-Endpunkt (Mengen sind klein).
+- Keine Rücknahme aufgehobener Entscheidungen in der Datenbank (API bietet das nicht).
+- Gegen die echte Sandbox nicht getestet: kein Token vorhanden.
+
+## 2026-12-02 — feat(safeguard): Widerspruch auch gegen Sperren aus der Nutzerverwaltung
+**Was:** Strikes ohne Fall der Schutz-Moderation erscheinen auf `/entscheidungen` und sind anfechtbar. Das betrifft Strikes aus der Nutzerverwaltung, der Meldungs-Queue und der automatischen Sperre.
+- `safeguard_appeals` kann jetzt auf `strike_ref` zeigen und speichert eine Kopie der Entscheidung, damit sie nach dem Aufheben sichtbar bleibt.
+- Die Sperre wird nur aufgehoben, wenn sie noch die aktuelle ist.
+- Sperr- und Verwarnungs-Benachrichtigungen tragen die Entscheidung als `related_id` und verlinken auf die Begründung.
+- Verwarnungen aus Nutzerverwaltung und Meldungs-Queue benachrichtigen jetzt die Person. Die Schutz-Moderation unterdrückt das mit `notify: false`, weil sie eine eigene Benachrichtigung schickt.
+
+**Nicht gebaut:** Begründung und Widerspruch für abgelehnte Medien. Kein Widerspruch im System ohne Modul `safeguard`.
+
+## 2026-12-01 — feat(safeguard): Begründung und Widerspruch nach DSA, auch für Gesperrte
+**Was:** Neue Route `/safeguard/decisions` mit Begründung nach Art. 17 DSA und Widerspruch nach Art. 20 DSA, 6 Monate Frist. Admins prüfen die Widersprüche unter Admin › Schutz › Widersprüche. Wer den Fall entschieden hat, darf nicht prüfen (Ausnahme: Owner). Wird ein Widerspruch aufgehoben, gilt:
+- Die Sperre wird aufgehoben.
+- Der Strike wird gelöscht.
+- Der Inhalt wird wiederhergestellt.
+
+Weitere Änderungen:
+- Die meldende Person erfährt, ob gehandelt wurde.
+- Gesperrte bekommen beim Login mit richtigem Passwort einen Widerspruchs-Schlüssel: 1 h gültig, eigenes Secret, nur der `JwtAllowBannedGuard` nimmt ihn an.
+- Gründe in Benachrichtigungen sind Verweise, die das Frontend übersetzt. Die neue öffentliche Seite `/entscheidungen` zeigt in anderen Sprachen den Hinweis, dass die deutsche Fassung verbindlich ist.
+- Migration 022 erweitert: `safeguard_appeals`, `strike_id`, `appeal_until`, `removed_value`.
+
+**Nicht gebaut:** Widerspruch gegen Sperren aus der allgemeinen Nutzerverwaltung (außerhalb des Moduls). Meldung an die Transparenzdatenbank.
+
+## 2026-12-01 — feat(safeguard): Hass jeder Richtung, abgestufte Massnahmen
+**Was:** Flag-Liste von 10 auf 34: Extremismus rechts, links, islamistisch, Terror-Verherrlichung,
+Holocaust-Leugnung; Hass nach Zielgruppe (auch gegen Deutsche); Belaestigung, Doxxing, Sextortion,
+sexuelle Anmache, weitere Grooming-Muster. Quellen: KAS, bpb, Verfassungsschutz, ADL. Korpus-Test: 22
+Umgehungsversuche treffen, 48 Alltagssaetze nicht. JEV bekommt die Bedeutung des Flags im Kontext.
+Massnahmen jetzt in Stufen statt nur Verwarnung/Bann: Verwarnung, Sperre 24 h, 7 Tage, 30 Tage, dauerhaft.
+Vorschlag nach JEV-Stufe und Vorgeschichte (12 Monate). Inhalt entfernen ueber den Vermittler (Chat,
+Profil, Aushang), Benachrichtigung mit Grund. Sperren ueber `AdminService.banUser`, Strikes auch ohne
+Meldung. Selbstgefaehrdung wird nie bestraft. Gegen echte DB geprueft (Entfernen, Vorschlag steigt,
+doppelte Sperre abgelehnt). AGB-Entwurf „Umgang miteinander“ in `docs/safeguard.md`.
+**Nicht gebaut:** Widerspruch im System, AGB selbst nicht geaendert (juristisch pruefen), Grund in der
+Benachrichtigung nur auf Deutsch.
+
+## 2026-12-01 — feat(safeguard): Schutz-Moderation fuer Minderjaehrige und Schutzbeduerftige
+**Was:** Branch `feat/safeguard`, neues Modul `safeguard` (in keinem Tier Standard). Teile je Mandant einzeln
+schaltbar (`tenant.json` › `safeguard`): A = oeffentliche Texte (Profil-Freitexte, Aushaenge) beim Speichern
+gegen Flags pruefen; B = bei Meldungen der Chat-Ausschnitt ±15 Nachrichten (ueber `ModuleBroker.messageContext`)
+als Fall; E = Schutzhinweis im Chat, Abgleich nur im Browser der geschuetzten Person. Flags als JSON
+(`flags/*.json` + `tenants/<slug>/safeguard-flags.json`), mit Normalisierung gegen Leet/Doppelgaenger und
+Pflicht-Beispielen, die beim Start geprueft werden. JEV = Bespoke Nimble 9B ueber llama-server stuft 0–5 und
+Kategorie ein (BullMQ-Queue `safeguard-eval`, Worker). Mod-Queue im Admin (Tab „Schutz“): Liste ohne Inhalt,
+Oeffnen und Urteil im Audit-Log, Verwarnung = Strike, Ausschnitte nach `retentionDays` geloescht. Lernen:
+taeglich bis 8 Beispiele aus Mod-Urteilen im Praefix, Statistik je Flag, `npm run safeguard:bench`, JSONL-Export
+(Owner). Migration `022_safeguard.sql`. Geprueft: alle Migrationen in Wegwerf-Postgres, Integrationslauf
+(Fall aus Meldung/Profil, Queue, Urteil, Strike, Statistik, Export, Loeschlauf) gegen echte DB — fand Bug
+`UPDATE … RETURNING` ([rows, count]), behoben. JEV-Smoketest mit Nimble Q8: Grooming 4, harmloses „sag das
+niemandem“ 0, „14/88“ 2 (zu niedrig); 45–70 s pro Fall. Details: `docs/safeguard.md`.
+**Nicht gebaut:** Alarm bei Score 5, Auto-Schliessen 0–1, Stichproben ungemeldeter Chats (bewusst), Fine-Tuning
+selbst, Bilder/Audio, Pseudonymisierung von Namen im Text, Hinweis in Push-Vorschauen.
+
+## 2026-12-01 — perf: 22.500 statt 7.000 gleichzeitige User auf einer Maschine
+**Was:** Branch `perf/scale-10k`. Chat-Gateway prueft Events nicht mehr gegen das Handshake-Token (Bug: nach 15 min
+still verworfen); Client nur WebSocket mit Reconnect-Backoff; `/health` nur bei Fehlern statt alle 30 s; Online-Status
+ueber den Socket statt Heartbeat (`touchMany`); last-active mit Pipeline, LRU und atomarem Flush; `/tenant` im
+SSR 60 s gecacht; Loadtest-Stack: nur prod-Instanzen im LB, Worker prod, eigene nginx.conf (2 Worker x 65535,
+gzip), Sockets per `least_conn` statt IP-Hash, Postgres 4 GB `shared_buffers`, Redis `maxmemory`, Log-Rotation.
+Neu: k6-Szenario mit Socket.IO (`scripts/loadtest/k6/`), `sweetspot.sh`, `compare.sh`. Gemessen (k6 auf demselben
+Laptop, 80 % idle/20 % aktiv): vorher 7.000 bestanden, 8.000 bricht (nginx `worker_connections` 4.893x erschoepft,
+alle Sockets per IP-Hash auf einer Instanz); nachher 22.500 bestanden (p95 147 ms), 25.000 knapp durchgefallen
+(Maschine voll, Last ~41). 10.000: p95 20 ms, 0 % Fehler. Last pro User 3,9 -> 1,8 Requests/min. Dauer 18.000 x
+15 min ohne Fehler, kein Speicherwachstum; Neustart einer Replika: 1.000 Sockets nach 11 s wieder da. Details und
+Laien-Erklaerung: `docs/perf/2026-12-01-lasttest-gleichzeitige-user.md`. Tests 407/407, Typecheck Backend/Frontend gruen.
+**Nicht gebaut:** Cache fuer Bann/Rolle im JwtGuard (Bann wirkte sonst bis 5 s verzoegert, Entscheidung offen),
+Medien direkt ueber nginx/CDN, Throttler nach nginx, Express -> Fastify, echte Presence-Events (Chat pollt weiter alle
+60 s, nur sichtbarer Tab). Demo-/Tenant-Compose unveraendert (nur Loadtest-Stack). Kein Polling-Fallback mehr fuer
+Netze ohne WebSocket. Client- und Server-Effekt nicht getrennt gemessen (`WITH_NEU_POLLS=1`). Im Browser nicht
+durchgeklickt.
+
 ## 2026-10-27 — fix(admin): Moderations-Warteschlange seitenweise
 **Was:** Belastbarkeits-Audit (`docs/audit.html`). `GET /admin/media/pending` lud die ganze Warteschlange ohne `LIMIT`:
 mit 150.000 offenen Medien 1,9 s und 34 MB JSON pro Aufruf, bei 5 r/s 75 % Fehler, und ein Nachbar auf derselben

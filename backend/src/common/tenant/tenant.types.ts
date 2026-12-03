@@ -12,6 +12,7 @@ export const TENANT_MODULES = [
   'caretaker',
   'orgs',
   'shop',
+  'safeguard',
 ] as const;
 export type TenantModule = (typeof TENANT_MODULES)[number];
 
@@ -21,7 +22,7 @@ export type TenantTier = (typeof TENANT_TIERS)[number];
 // Defaults pro Tier, einzelne Module koennen in tenant.json per "modules"
 // explizit ueberschrieben werden. board (Schwarzes Brett), caretaker
 // (Betreuung), orgs (Organisationen) und shop sind in keinem Tier Default —
-// ein Mandant schaltet sie bewusst ein.
+// ein Mandant schaltet sie bewusst ein. safeguard (Schutz-Moderation) ebenso.
 export const TIER_MODULES: Record<TenantTier, Record<TenantModule, boolean>> = {
   core: {
     chat: true,
@@ -32,6 +33,7 @@ export const TIER_MODULES: Record<TenantTier, Record<TenantModule, boolean>> = {
     caretaker: false,
     orgs: false,
     shop: false,
+    safeguard: false,
   },
   connect: {
     chat: true,
@@ -42,6 +44,7 @@ export const TIER_MODULES: Record<TenantTier, Record<TenantModule, boolean>> = {
     caretaker: false,
     orgs: false,
     shop: false,
+    safeguard: false,
   },
   premium: {
     chat: true,
@@ -52,6 +55,7 @@ export const TIER_MODULES: Record<TenantTier, Record<TenantModule, boolean>> = {
     caretaker: false,
     orgs: false,
     shop: false,
+    safeguard: false,
   },
 };
 
@@ -143,9 +147,70 @@ export interface TenantConfig {
     vatId?: string;
     taxNumber?: string;
   };
+  // Schutz-Moderation, nur wirksam mit modules.safeguard (aufgeloest, immer vollstaendig)
+  safeguard: SafeguardConfig;
   seed?: string;
   seedAgeDays?: number;
 }
+
+// Teile von safeguard einzeln schaltbar: public = oeffentliche Inhalte, reports =
+// Meldungen, nudge = Schutzhinweis im Browser. evaluator: "jev" stuft Faelle mit dem
+// lokalen Klassifizierer ein (braucht SAFEGUARD_LLM_HOST), "none" nur Flags + Mods.
+export const SAFEGUARD_EVALUATORS = ['jev', 'none'] as const;
+export type SafeguardEvaluator = (typeof SAFEGUARD_EVALUATORS)[number];
+export interface SafeguardConfig {
+  public: boolean;
+  reports: boolean;
+  nudge: boolean;
+  evaluator: SafeguardEvaluator;
+  // Tage nach der Mod-Entscheidung, bis der Ausschnitt eines Falls geloescht wird
+  retentionDays: number;
+  // Begruendungen an die DSA-Transparenzdatenbank melden (Art. 24 Abs. 5), braucht DSA_TRANSPARENCY_TOKEN
+  transparencyDb: boolean;
+  // Mitgliedstaaten, in denen die Massnahme gilt (ISO-Codes, EU/EWR)
+  territorialScope: string[];
+}
+export const SAFEGUARD_DEFAULTS: SafeguardConfig = {
+  public: true,
+  reports: true,
+  nudge: false,
+  evaluator: 'jev',
+  retentionDays: 90,
+  transparencyDb: false,
+  territorialScope: ['DE'],
+};
+export const EEA_COUNTRIES = [
+  'AT',
+  'BE',
+  'BG',
+  'CY',
+  'CZ',
+  'DE',
+  'DK',
+  'EE',
+  'ES',
+  'FI',
+  'FR',
+  'GR',
+  'HR',
+  'HU',
+  'IE',
+  'IS',
+  'IT',
+  'LI',
+  'LT',
+  'LU',
+  'LV',
+  'MT',
+  'NL',
+  'NO',
+  'PL',
+  'PT',
+  'RO',
+  'SE',
+  'SI',
+  'SK',
+] as const;
 
 // Was GET /tenant nach aussen gibt — ohne interne Felder (seed, seedAgeDays).
 export type PublicTenantConfig = Omit<TenantConfig, 'seed' | 'seedAgeDays'>;

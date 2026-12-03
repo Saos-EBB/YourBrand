@@ -4,8 +4,13 @@ import { useEffect } from 'react'
 import { PUBLIC_CONFIG } from '@/config/public.config'
 import { useAuthStore } from '@/lib/store/authStore'
 import { fetchApi } from '@/lib/api'
+import { useModuleEnabled } from '@/components/TenantProvider'
+import { useTranslation } from '@/lib/i18n'
 
 export default function BanScreen() {
+  // Begruendung und Widerspruch auch fuer Gesperrte (DSA Art. 17/20), wenn die Schutz-Moderation an ist
+  const appealEnabled = useModuleEnabled('safeguard')
+  const { t } = useTranslation()
   useEffect(() => {
     const files = PUBLIC_CONFIG.banScreen.audioFiles
     const file  = files[Math.floor(Math.random() * files.length)]
@@ -57,6 +62,12 @@ export default function BanScreen() {
             {PUBLIC_CONFIG.banScreen.text}
           </span>
         </div>
+
+        {appealEnabled && (
+          <a href="/entscheidungen" className="min-h-[44px] inline-flex items-center px-6 py-2.5 rounded-full bg-white/90 text-black text-sm font-semibold hover:bg-white transition-colors">
+            {t.safeguardDecisions.loginBannedLink}
+          </a>
+        )}
 
         <button
           onClick={() => { void handleBanLogout() }}

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { ChevronLeft, ChevronDown, Send, User, Loader2, AlertCircle, Trash2, MoreVertical, Flag, Ban, Swords } from 'lucide-react'
@@ -12,7 +12,9 @@ import { connect, getSocket } from '@/lib/socket'
 import { useConversationStore, type Message } from '@/lib/store/conversationStore'
 import { OnlineIndicator } from '@/components/ui/OnlineIndicator'
 import ReportModal from '@/components/ui/ReportModal'
-import { useTenant } from '@/components/TenantProvider'
+import { useModuleEnabled, useTenant } from '@/components/TenantProvider'
+import { SafeguardNudge } from '@/components/chat/SafeguardNudge'
+import { findNudge, loadNudgeFlags, type CompiledNudgeFlag } from '@/lib/safeguardNudge'
 import { ReadAloud } from '@/components/assist/ReadAloud'
 import { QuickReplies } from '@/components/assist/QuickReplies'
 import { useTranslation } from '@/lib/i18n'
@@ -159,8 +161,11 @@ export default function ConversationPage() {
   const router = useRouter()
   const { t } = useTranslation()
   // Assistenz-Mandanten: Schnellantworten ueber dem Eingabefeld, groessere Tabs unten
-  const { layout } = useTenant().theme
+  const tenant = useTenant()
+  const { layout } = tenant.theme
   const assist = layout.assist
+  // Schutzhinweis (safeguard Teil E): Muster nur fuer geschuetzte User, Abgleich nur hier im Browser
+  const nudgeOn = useModuleEnabled('safeguard') && !!tenant.safeguard?.nudge
   const largeNav = layout.nav === 'wide-sidebar'
 
   const currentUserId   = useAuthStore(selectUserId)
@@ -216,6 +221,10 @@ export default function ConversationPage() {
   const [deleteChatOpen, setDeleteChatOpen] = useState(false)
   const [deletingChat, setDeletingChat]     = useState(false)
   const [reportOpen, setReportOpen]         = useState(false)
+  const [reportMessageId, setReportMessageId] = useState<string | undefined>(undefined)
+  const [nudgeFlags, setNudgeFlags]         = useState<CompiledNudgeFlag[]>([])
+  // Ausgeblendeter Hinweis je Konversation (sessionStorage); der Zaehler loest nur das Neuberechnen aus
+  const [nudgeDismissTick, setNudgeDismissTick] = useState(0)
   const [partnerUserId, setPartnerUserId]   = useState<string | null>(null)
 
   // block state
@@ -326,14 +335,14 @@ export default function ConversationPage() {
     load()
   }, [conversationId])
 
-  // ── Presence poll — re-check partner online state every 30 s ─────────────
-  // The backend derives is_online from last_active_at (updated on every request);
-  // there are no socket presence events, so polling is the only way to catch
-  // the partner going offline after the initial load snapshot.
+  // ── Presence poll — re-check partner online state ────────────────────────
+  // is_online kommt aus last_active_at (Schwelle 3 min, minuetlich geschrieben), feiner als 60 s
+  // aendert sich der Status also nicht. Nur im sichtbaren Tab; beim Zurueckkommen sofort einmal.
 
   useEffect(() => {
     if (!partnerNickname) return
-    const interval = setInterval(async () => {
+    const refresh = async () => {
+      if (document.hidden) return
       const pub = await fetchApi<{ isOnline: boolean; statusMessage: string | null }>(
         `/profile/${encodeURIComponent(partnerNickname)}`
       ).catch(() => null)
@@ -341,8 +350,14 @@ export default function ConversationPage() {
         setPartnerIsOnline(pub.isOnline)
         setPartnerStatusMessage(pub.statusMessage ?? null)
       }
-    }, 30_000)
-    return () => clearInterval(interval)
+    }
+    const interval = setInterval(refresh, 60_000)
+    const onVisible = () => { if (!document.hidden) void refresh() }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      clearInterval(interval)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [partnerNickname])
 
   // ── Socket — join room + mark read (listeners handled by useSocketBus) ─────
@@ -564,6 +579,30 @@ export default function ConversationPage() {
     }
   }
 
+  // ── Schutzhinweis ──────────────────────────────────────────────────────────
+
+  useEffect(() => {
+    if (!nudgeOn) return
+    let alive = true
+    loadNudgeFlags().then((f) => { if (alive) setNudgeFlags(f) })
+    return () => { alive = false }
+  }, [nudgeOn])
+
+  // Juengste eingehende Nachricht (der letzten 30) mit Treffer; ausgeblendet bis zum naechsten Treffer
+  const nudge = useMemo(() => {
+    if (nudgeFlags.length === 0) return null
+    let nudgeDismissed: string | null = null
+    try { nudgeDismissed = sessionStorage.getItem(`nudge-dismissed:${conversationId}`) } catch { /* ohne Storage */ }
+    for (const m of messages.slice(-30).reverse()) {
+      if (m.sender_id === currentUserId) continue
+      const hit = findNudge(m.content, nudgeFlags)
+      if (hit) return m.id === nudgeDismissed ? null : { messageId: m.id, category: hit.category }
+    }
+    return null
+    // nudgeDismissTick: nach "ausblenden" neu lesen
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [messages, nudgeFlags, currentUserId, conversationId, nudgeDismissTick])
+
   // ── Partner ID ─────────────────────────────────────────────────────────────
 
   const partnerId =
@@ -680,6 +719,17 @@ export default function ConversationPage() {
           )}
         </div>
       </div>
+
+      {nudge && (
+        <SafeguardNudge
+          category={nudge.category}
+          onReport={() => { setReportMessageId(nudge.messageId); setReportOpen(true) }}
+          onDismiss={() => {
+            try { sessionStorage.setItem(`nudge-dismissed:${conversationId}`, nudge.messageId) } catch { /* ohne Storage */ }
+            setNudgeDismissTick((n) => n + 1)
+          }}
+        />
+      )}
 
       {/* Messages area */}
       <div
@@ -870,7 +920,8 @@ export default function ConversationPage() {
       {reportOpen && (
         <ReportModal
           reportedUserId={partnerUserId ?? undefined}
-          onClose={() => setReportOpen(false)}
+          messageId={reportMessageId}
+          onClose={() => { setReportOpen(false); setReportMessageId(undefined) }}
         />
       )}
 

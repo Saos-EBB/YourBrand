@@ -98,10 +98,16 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     if (status === HttpStatus.SERVICE_UNAVAILABLE && pg)
       response.set('Retry-After', '2');
+    // Gesperrt beim Login: Widerspruchs-Schluessel mitgeben (einziges Zusatzfeld, bewusst nur dieses)
+    const appealToken =
+      typeof exceptionResponse === 'object' && exceptionResponse !== null
+        ? (exceptionResponse as any).appealToken
+        : undefined;
     response.status(status).json({
       statusCode: status,
       error,
       message,
+      ...(typeof appealToken === 'string' ? { appealToken } : {}),
     });
   }
 }

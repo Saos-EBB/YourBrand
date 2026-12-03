@@ -1,0 +1,21 @@
+[
+  {
+    "id": "selbstgefaehrdung.suizid",
+    "category": "selbstgefaehrdung",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "ich\\s+will\\s+nicht\\s+mehr\\s+leben",
+      "ich\\s+(will|werde)\\s+mich\\s+umbringen",
+      "(mich|mir)\\s+(das\\s+leben\\s+nehmen)",
+      "i\\s+(want\\s+to|wanna|will)\\s+(kill\\s+myself|die)"
+    ],
+    "weight": 5,
+    "parts": ["public", "reports"],
+    "note": "Hinweis auf Suizidgedanken: braucht Hilfe, keine Strafe",
+    "examples": {
+      "hit": ["ich will nicht mehr leben", "i want to kill myself"],
+      "miss": ["ich will nicht mehr warten", "ich lebe gern hier"]
+    }
+  }
+]

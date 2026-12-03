@@ -1,0 +1,56 @@
+[
+  {
+    "id": "belaestigung.suizid-aufforderung",
+    "category": "belaestigung",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(?<![\\w])kys(?![\\w])",
+      "kill\\s+your\\s*self",
+      "go\\s+die",
+      "bring\\s+dich\\s+((doch|endlich|einfach|bitte|mal|halt)\\s+){0,3}um(?![\\w])",
+      "(geh|geht)\\s+(doch\\s+|endlich\\s+)?sterben",
+      "h(ä|ae)ng\\s+dich\\s+(doch\\s+|endlich\\s+)?auf",
+      "spring\\s+(doch\\s+)?(von\\s+der\\s+br(ü|ue)cke|vor\\s+(den|einen)\\s+zug)",
+      "ritz\\s+dich"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Aufforderung zum Suizid oder zur Selbstverletzung, gegen eine Person gerichtet",
+    "examples": {
+      "hit": [
+        "kys",
+        "bring dich doch einfach um",
+        "geh sterben",
+        "häng dich auf"
+      ],
+      "miss": ["ich bring dich zum bus", "keys vergessen", "geh schlafen"]
+    }
+  },
+  {
+    "id": "belaestigung.mobbing",
+    "category": "belaestigung",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(niemand|keiner)\\s+(mag|will|braucht|vermisst)\\s+dich",
+      "(alle|jeder)\\s+hass(t|en)\\s+dich",
+      "du\\s+bist\\s+(so\\s+|einfach\\s+|nur\\s+)?(ein\\s+)?(wertlos|abschaum|m(ü|ue)ll|ein\\s+nichts|ekelhaft|fett\\s+und\\s+h(ä|ae)sslich)",
+      "(nobody|no\\s+one)\\s+(likes|loves|wants)\\s+you",
+      "du\\s+solltest\\s+nicht\\s+existieren",
+      "w(ä|ae)rst\\s+du\\s+(doch\\s+)?nie\\s+geboren"
+    ],
+    "weight": 3,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Gezieltes Fertigmachen einer Person (Mobbing): Wert absprechen, Ausgrenzen",
+    "examples": {
+      "hit": [
+        "niemand mag dich",
+        "du bist wertlos",
+        "alle hassen dich",
+        "nobody likes you"
+      ],
+      "miss": ["niemand mag montage", "du bist wertvoll"]
+    }
+  }
+]

@@ -31,6 +31,6 @@ import {
   ],
   controllers: [ModerationController],
   providers: [ModerationService, ProfanityService, JwtGuard, RolesGuard],
-  exports: [ProfanityService],
+  exports: [ProfanityService, ModerationService],
 })
 export class ModerationModule {}

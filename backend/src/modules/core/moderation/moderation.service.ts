@@ -10,6 +10,7 @@ import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
 import { Report } from './entities/report.entity';
 import { Strike } from './entities/strike.entity';
+import { NotificationsService } from '../notifications/notifications.service';
 import { User } from '../auth/entities/user.entity';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { CreateReportDto } from './dto/create-report.dto';
@@ -17,6 +18,7 @@ import { CreateReviewDto } from './dto/create-review.dto';
 import { CreateStrikeDto, StrikeType } from './dto/create-strike.dto';
 import { AUTO_SUSPEND_QUEUE } from '../../../common/queue/queue.constants';
 import { BanListService } from '../../../common/redis/ban-list.service';
+import { AppEvents, ReportCreatedEvent } from '../../shared/events/app-events';
 
 @Injectable()
 export class ModerationService {
@@ -33,6 +35,7 @@ export class ModerationService {
     @InjectQueue(AUTO_SUSPEND_QUEUE)
     private readonly autoSuspendQueue: Queue,
     private readonly banList: BanListService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   async createReport(reporterId: string, dto: CreateReportDto) {
@@ -83,6 +86,15 @@ export class ModerationService {
     const saved = await this.reportRepository.save(report);
 
     this.eventEmitter.emit('ticket.new', {});
+    // safeguard (falls an) wertet die Meldung aus; ohne Zuhoerer passiert nichts
+    this.eventEmitter.emit(AppEvents.reportCreated, {
+      reportId: saved.id,
+      reporterId,
+      reportedUserId: dto.reported_user_id,
+      messageId: dto.message_id ?? null,
+      reason: dto.reason,
+      description: dto.description ?? null,
+    } satisfies ReportCreatedEvent);
 
     await this.autoSuspendQueue.add('check-auto-suspend', {
       reportedUserId: dto.reported_user_id,
@@ -117,16 +129,24 @@ export class ModerationService {
     });
   }
 
-  async createStrike(adminId: string, dto: CreateStrikeDto) {
+  // Ueber die API immer mit Meldung; intern (Schutz-Moderation bei oeffentlichen Inhalten) auch ohne
+  // notify: Person benachrichtigen (mit Link zur Begruendung). Die Schutz-Moderation schickt ihre eigene.
+  async createStrike(
+    adminId: string,
+    dto: Omit<CreateStrikeDto, 'report_id'> & { report_id?: string | null },
+    opts: { notify?: boolean } = {},
+  ) {
     const user = await this.userRepository.findOne({
       where: { id: dto.user_id },
     });
     if (!user) throw new NotFoundException('Benutzer nicht gefunden');
 
-    const report = await this.reportRepository.findOne({
-      where: { id: dto.report_id },
-    });
-    if (!report) throw new NotFoundException('Meldung nicht gefunden');
+    if (dto.report_id) {
+      const report = await this.reportRepository.findOne({
+        where: { id: dto.report_id },
+      });
+      if (!report) throw new NotFoundException('Meldung nicht gefunden');
+    }
 
     if (dto.type === StrikeType.TEMP && !dto.expires_at) {
       throw new BadRequestException(
@@ -141,7 +161,7 @@ export class ModerationService {
 
     const strike = this.strikeRepository.create({
       user_id: dto.user_id,
-      report_id: dto.report_id,
+      report_id: dto.report_id ?? null,
       issued_by: adminId,
       type: dto.type,
       reason: dto.reason,
@@ -155,6 +175,30 @@ export class ModerationService {
       user.ban_expires_at = dto.expires_at ?? null;
       await this.userRepository.save(user);
       await this.banList.ban(dto.user_id, user.ban_expires_at);
+      // Offene Chat-Sockets trennen: Events pruefen Token und Status nicht mehr, nur der Handshake
+      this.eventEmitter.emit('user.banned', { userId: dto.user_id });
+    }
+
+    if (opts.notify !== false) {
+      if (dto.type === StrikeType.PERMANENT)
+        await this.notifications.notifyBanPermanent(
+          dto.user_id,
+          dto.reason,
+          strike.id,
+        );
+      else if (dto.type === StrikeType.TEMP)
+        await this.notifications.notifyBanTemp(
+          dto.user_id,
+          dto.reason,
+          new Date(dto.expires_at!),
+          strike.id,
+        );
+      else
+        await this.notifications.notifyWarning(
+          dto.user_id,
+          dto.reason,
+          strike.id,
+        );
     }
 
     return strike;

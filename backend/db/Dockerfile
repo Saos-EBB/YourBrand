@@ -39,3 +39,4 @@ COPY migrations/018_admin_audit_log.sql                   /docker-entrypoint-ini
 COPY migrations/019_payment_idempotency_and_coin_clawback.sql  /docker-entrypoint-initdb.d/019_payment_idempotency_and_coin_clawback.sql
 COPY migrations/020_beef_active_pair_unique.sql            /docker-entrypoint-initdb.d/020_beef_active_pair_unique.sql
 COPY migrations/021_art9_consent_check_for_share.sql      /docker-entrypoint-initdb.d/021_art9_consent_check_for_share.sql
+COPY migrations/022_safeguard.sql                         /docker-entrypoint-initdb.d/022_safeguard.sql
