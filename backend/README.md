@@ -54,8 +54,9 @@ NestJS REST API + WebSocket gateway for the XXX platform.
 
 | | |
 |---|---|
-| Runtime | Node.js / TypeScript |
-| Framework | NestJS |
+| Runtime | Node.js >= 22.12 (Prod-Image: `node:22-alpine`) / TypeScript 6 |
+| Tests | Jest 30 — **brauchen Node >= 24.9** (`npm test` setzt `--experimental-vm-modules`; `.nvmrc` = 24; Dev-Image `node:24-alpine`) |
+| Framework | NestJS 12 |
 | ORM | TypeORM |
 | Database | PostgreSQL 16 + PostGIS |
 | Cache / shared state | Redis (ioredis) — rate limits, JWT user-exists cache, system settings cache, beef game state |
@@ -743,6 +744,15 @@ npm run start:prod
 npm run start:worker:dev   # or start:worker after build
 ```
 
+### Tests
+
+```bash
+nvm use          # .nvmrc = 24
+npm test         # Jest; npm test -- src/modules/core/shop  (Filter)
+```
+
+**Tests need Node >= 24.9.** The NestJS 12 packages are ESM-only; Jest loads them through `require(esm)`, which it supports from Node 24.9 on, and `npm test` passes `--experimental-vm-modules`. Older Node versions fail almost every suite (`pretest` stops with a clear message). Runtime is unaffected: the prod image and `node dist/main` stay on Node 22 (>= 22.12). The Docker `dev` target uses Node 24 so tests can run inside the container (`docker exec <backend> npm test -- <pattern>`).
+
 Migrations are plain SQL files in `migrations/`, starting from `001_baseline.sql` — a consolidated schema snapshot, followed by `002`–`005`. In Docker they are applied automatically: the `default` DB image (`db/Dockerfile`) bakes them in and runs them on a fresh volume, other tenants get them from `tenant-init.ts`. Without Docker, run them in order yourself before starting the server. Older per-change migrations (pre-baseline) live in `migrations/_archive/` for history only.
 
 ---
@@ -833,6 +843,10 @@ Findings:
 ---
 
 ## Changelog
+
+### 2026-12-03 — NestJS 12, TypeScript 6
+- chore(deps): NestJS 12 (core, config, jwt, passport, schedule, event-emitter, typeorm, cli), TypeScript 6.0.3, pdfkit 0.21; Jest keeps running, now on Node >= 24.9 (see Tests)
+- refactor(throttler): own `RedisThrottlerStorage` replaces `@nest-lab/throttler-storage-redis` (peer range ends at Nest 11); same Lua script and key schema, still wrapped in `FailOpenThrottlerStorage`
 
 ### 2026-12-02 — MinIO → RustFS
 - chore(storage): `minio/minio` and `minio/mc` are archived — both stacks now run `rustfs/rustfs:1.0.7` (pinned by digest), bucket init via its bundled `rc` CLI; services renamed `rustfs`/`rustfs-init`/`rustfs-load`/`rustfs-load-init`, credentials still from `MINIO_ROOT_USER`/`MINIO_ROOT_PASSWORD`

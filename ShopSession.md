@@ -77,7 +77,7 @@ Code: `backend/src/modules/core/shop/`, eingebunden über `FEATURE_MODULES` in `
   über der Frist bleiben deshalb angehalten (der Cron schreibt einmal `stripe_error`), Alarm-Mails scheitern am
   Resend-Platzhalter (steht als Warnung im Log `.shop-demo/backend.log`).
 - In der Demo ist `gutz` Admin und Käufer zugleich — Team-Antworten in einem Fall erscheinen daher beim Käufer als „eigene“.
-- **Unit-Tests:** `cd backend && npx jest src/modules/core/shop src/modules/shared src/modules/core/payment src/common/tenant`
+- **Unit-Tests:** `cd backend && npm test -- src/modules/core/shop src/modules/shared src/modules/core/payment src/common/tenant`
 - **Integrationstest:** `scripts/shop_test.sh` (frische DB `yb_shoptest` im Demo-Container, ganzer Ablauf mit echtem SQL)
 - **Typecheck:** `npx tsc --noEmit -p tsconfig.json --incremental false`. Die Fehler in `rps.handler.spec.ts` gab es vorher schon.
 - **Frontend-Typecheck/Lint:** `docker exec shop_demo_fe sh -c 'npx tsc --noEmit && npx eslint <pfade>'`
