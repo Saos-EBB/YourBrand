@@ -326,7 +326,13 @@ export class ProfileService {
   private async checkAndCompleteOnboarding(userId: string): Promise<void> {
     const profile = await this.profileRepo.findOne({
       where: { user_id: userId },
-      select: ['id', 'nickname', 'birthdate', 'city', 'onboarding_completed'],
+      select: {
+        id: true,
+        nickname: true,
+        birthdate: true,
+        city: true,
+        onboarding_completed: true,
+      },
     });
     if (!profile || profile.onboarding_completed) return;
 
@@ -367,7 +373,9 @@ export class ProfileService {
   async getUserInterests(userId: string): Promise<UserInterest[]> {
     return this.userInterestRepo.find({
       where: { user_id: userId },
-      relations: ['interest'],
+      relations: {
+        interest: true,
+      },
     });
   }
 
@@ -621,7 +629,9 @@ export class ProfileService {
 
     return this.userInterestRepo.find({
       where: { user_id: profile.user_id },
-      relations: ['interest'],
+      relations: {
+        interest: true,
+      },
     });
   }
 
