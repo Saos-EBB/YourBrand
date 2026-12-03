@@ -17,6 +17,7 @@ function setup(event: any, opts: { duplicate?: boolean } = {}) {
       return data;
     },
   };
+  const update = jest.fn(() => Promise.resolve(undefined));
   const subscriptionRepository: any = {
     manager: { transaction: (fn: (m: unknown) => unknown) => fn(m) },
     query: jest.fn(async (sql: string, params: unknown[]) => {
@@ -24,7 +25,7 @@ function setup(event: any, opts: { duplicate?: boolean } = {}) {
       return [];
     }),
     findOne: jest.fn(async () => ({ user_id: 'u1' })),
-    update: jest.fn(async () => undefined),
+    update,
   };
   const stripe = {
     webhooks: { constructEvent: () => event },
@@ -44,7 +45,15 @@ function setup(event: any, opts: { duplicate?: boolean } = {}) {
     {} as any,
     {} as any,
   );
-  return { svc, queries, saved, stripe, notifications, subscriptionRepository };
+  return {
+    svc,
+    queries,
+    saved,
+    stripe,
+    notifications,
+    subscriptionRepository,
+    update,
+  };
 }
 
 const session = (over: Record<string, unknown> = {}) => ({
@@ -164,24 +173,24 @@ describe('PaymentService.handleWebhook — Abos', () => {
   });
 
   it('subscription.deleted: kuendigt genau das Abo der ID', async () => {
-    const { svc, subscriptionRepository } = setup({
+    const { svc, update } = setup({
       type: 'customer.subscription.deleted',
       data: { object: { id: 'sub_1' } },
     });
     await svc.handleWebhook('sig', Buffer.from(''));
-    expect(subscriptionRepository.update).toHaveBeenCalledWith(
+    expect(update).toHaveBeenCalledWith(
       { provider_subscription_id: 'sub_1' },
       expect.objectContaining({ status: 'cancelled' }),
     );
   });
 
   it('subscription.deleted ohne ID: nichts aendern (kein where ohne Filter)', async () => {
-    const { svc, subscriptionRepository } = setup({
+    const { svc, update } = setup({
       type: 'customer.subscription.deleted',
       data: { object: {} },
     });
     await svc.handleWebhook('sig', Buffer.from(''));
-    expect(subscriptionRepository.update).not.toHaveBeenCalled();
+    expect(update).not.toHaveBeenCalled();
   });
 
   it('invoice.payment_failed: nur Hinweis', async () => {

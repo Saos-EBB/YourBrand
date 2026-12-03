@@ -209,12 +209,13 @@ export class PaymentService {
       }
 
       case 'customer.subscription.deleted': {
-        const stripeSub = event.data.object as any;
+        const stripeSub = event.data.object as { id?: unknown };
         // Ohne ID abbrechen: typeorm 0.3 hat ein fehlendes where-Feld ignoriert und damit ALLE Abos gekündigt
-        if (typeof stripeSub?.id !== 'string' || !stripeSub.id) break;
+        const subId = stripeSub?.id;
+        if (typeof subId !== 'string' || !subId) break;
 
         await this.subscriptionRepository.update(
-          { provider_subscription_id: stripeSub.id },
+          { provider_subscription_id: subId },
           { status: 'cancelled', cancelled_at: new Date() },
         );
         break;
