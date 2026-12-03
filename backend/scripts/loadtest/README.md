@@ -71,3 +71,56 @@ Requirements for the parts you actually use:
   `backend/README.md`'s Load Testing section). Mode 2 checks this up
   front and stops with the exact fix command if there aren't enough;
   Mode 3's smaller fixed pool rarely runs into it.
+
+## k6 — realistischer Nutzer-Mix (gleichzeitige User statt req/s)
+
+`k6/realistic-mix.js`, gestartet mit `k6/run.sh`. Lokales k6, sonst das Docker-Image `grafana/k6`. Ein virtueller
+User (VU) ist ein eingeloggter User mit offenem Tab:
+
+- **Seitenaufruf:** `/profile/me` 2×, `/notifications`, `/chat/requests/incoming`, `/tenant`, `/health`.
+- **Danach:** ein Socket.IO-Socket, der eine zufällige Session-Länge offen bleibt (Default 5–20 min). Dann folgen ein
+  neuer Seitenaufruf und ein neuer Socket.
+- **Polling des offenen Tabs, wie im Frontend:** `/health` alle 30 s, `/profile/me` alle 2 min.
+- **Aktive User zusätzlich, alle 3–15 s eine Aktion:**
+  - Deck,
+  - Konversationen und Nachrichten,
+  - `send_message`/`typing` über den Socket,
+  - Coins, Notifications, Suche, Reload.
+
+Socket.IO wird von Hand gesprochen (Engine.IO v4):
+
+- `CLIENT_MODE=current` macht es wie `frontend/lib/socket.ts` heute: erst 3 Polling-Requests, dann das Upgrade.
+- `CLIENT_MODE=ws` baut nur eine WebSocket-Verbindung auf (geplanter Fix).
+
+```bash
+cd backend/scripts/loadtest/k6
+LOADTEST_KEY=<wie im Stack> ./run.sh                                     # Smoke: 800 idle + 200 aktiv
+LOADTEST_KEY=... IDLE_USERS=4000 ACTIVE_USERS=1000 RAMP=10m HOLD=15m ./run.sh
+LOADTEST_KEY=... HEALTH_POLL_S=0 HEARTBEAT_S=0 CLIENT_MODE=ws ./run.sh   # "nach den Fixes" simulieren
+LOADTEST_KEY=... BASE_URL=http://<laptop-ip>:3100 ./run.sh               # von einem zweiten Rechner
+```
+
+Wichtige Parameter (Env): `IDLE_USERS`, `ACTIVE_USERS`, `RAMP`, `HOLD`, `TOKEN_POOL` (Default 500 eingeloggte Seed-User,
+die sich die VUs teilen, braucht `SEED_USERS` ≥ `TOKEN_POOL`), `CLIENT_MODE`, `HEALTH_POLL_S`, `HEARTBEAT_S`,
+`SESSION_MIN_S`/`SESSION_MAX_S`, `THINK_MIN_S`/`THINK_MAX_S`.
+
+Ergebnis in `k6/k6-logs/<ts>/`: `summary.json`, `report.html`, `stdout.log`, `params.txt`. Live-Dashboard unter
+http://localhost:5665. **Bestanden** heißt:
+
+- API-Fehler unter 1 % und p95 unter 500 ms,
+- Socket-Connect-Fehler unter 1 % und p95 unter 2 s.
+
+`sio_connected` minus `sio_unexpected_close` zeigt, wie viele Sockets gehalten wurden.
+
+**Beim Auswerten beachten:**
+
+- **Schlüssel:** Ohne `LOADTEST_KEY` bricht das Setup ab. Mit Schlüssel gilt kein Throttling, und die Tokens laufen
+  12 h. Die Kosten des Nest-Throttlers sind also nicht in der Messung enthalten.
+- **Eine Backend-Instanz für alle Sockets:** nginx verteilt Sockets per `hash $remote_addr`, und ein Generator hat nur
+  eine IP. Alle Sockets landen deshalb auf **einer** Backend-Instanz, solange nginx so konfiguriert ist. Das ist der
+  heutige Worst Case (genauso bei CGNAT).
+- **Generator:** Ab ~5k VUs den Generator auf einen zweiten Rechner legen, sonst nimmt k6 der App Kerne weg. Auf dem
+  Generator `ulimit -n` hochsetzen und `net.ipv4.ip_local_port_range="1024 65535"` setzen. Grob 1–5 MB RAM pro VU.
+- **Chat:** Haben die Seed-User keine Konversationen, entfallen Nachrichten und `send_message`. Vorher einmal
+  `run-loadtest.sh` laufen lassen, das erzeugt Kontaktanfragen und Annahmen.
+- **Frontend:** Next.js/SSR ist nicht im Loadtest-Stack, Seitenaufrufe treffen nur die API.

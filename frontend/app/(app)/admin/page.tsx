@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import {
   AlertCircle, BookOpen, Check, Coins, Crown, FileText,
-  Image as ImageIcon, Inbox, Shield, ShoppingBag, Swords, Users, Zap,
+  Image as ImageIcon, Inbox, Shield, ShieldAlert, ShoppingBag, Swords, Users, Zap,
 } from 'lucide-react'
 import { ensureSession, fetchApi } from '@/lib/api'
 import { useAuthStore } from '@/lib/store/authStore'
@@ -28,6 +28,7 @@ const SettingsTab  = dynamic(() => import('@/components/admin/SettingsTab').then
 const VerwaltungTab = dynamic(() => import('@/components/admin/VerwaltungTab').then((m) => m.VerwaltungTab), { ssr: false })
 const BeefTab      = dynamic(() => import('@/components/admin/BeefTab').then((m) => m.BeefTab),         { ssr: false })
 const CoinCashTab  = dynamic(() => import('@/components/admin/CoinCashTab').then((m) => m.CoinCashTab), { ssr: false })
+const SafeguardTab = dynamic(() => import('@/components/admin/SafeguardTab').then((m) => m.SafeguardTab), { ssr: false })
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -45,7 +46,7 @@ function getJwtRole(token: string | null): string | null {
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-type AdminTab = 'tickets' | 'media' | 'users' | 'reports' | 'strikes' | 'profanity' | 'settings' | 'verwaltung' | 'beef' | 'coin-cash'
+type AdminTab = 'tickets' | 'media' | 'users' | 'reports' | 'strikes' | 'profanity' | 'settings' | 'verwaltung' | 'beef' | 'coin-cash' | 'safeguard'
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
@@ -56,6 +57,7 @@ export default function AdminPage() {
   const accessToken = useAuthStore((s) => s.accessToken)
   const isHidden = useHiddenStore((s) => s.isHidden)
   const shopOn = useModuleEnabled('shop')
+  const safeguardOn = useModuleEnabled('safeguard')
 
   const [activeTab, setActiveTab] = useState<AdminTab>('tickets')
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null)
@@ -122,6 +124,7 @@ export default function AdminPage() {
     { key: 'reports',   label: t.admin.tabReports,   icon: <FileText className="h-4 w-4" /> },
     { key: 'strikes',   label: t.admin.tabStrikes,   icon: <Zap className="h-4 w-4" /> },
     { key: 'profanity', label: t.admin.tabProfanity, icon: <BookOpen className="h-4 w-4" /> },
+    ...(safeguardOn ? [{ key: 'safeguard' as AdminTab, label: 'Schutz', icon: <ShieldAlert className="h-4 w-4" /> }] : []),
     ...(isOwner
       ? [
           { key: 'verwaltung' as AdminTab, label: t.admin.tabManagement, icon: <Crown className="h-4 w-4" /> },
@@ -237,6 +240,7 @@ export default function AdminPage() {
           />
         )}
         {tabsReady && activeTab === 'coin-cash'  && <CoinCashTab showToast={showToast} />}
+        {tabsReady && activeTab === 'safeguard'  && <SafeguardTab showToast={showToast} isOwner={isOwner} />}
 
       </div>
 

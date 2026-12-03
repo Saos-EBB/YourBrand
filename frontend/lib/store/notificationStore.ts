@@ -9,6 +9,8 @@ export interface Notification {
   type: NotificationType
   content: string
   content_vars?: Record<string, unknown> | null
+  // z. B. Fall-id der Schutz-Moderation (Link zu Begruendung und Widerspruch)
+  related_id?: string | null
   is_read: boolean
   created_at: string
   count?: number

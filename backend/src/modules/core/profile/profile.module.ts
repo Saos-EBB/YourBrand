@@ -14,6 +14,7 @@ import { ProfileController } from './profile.controller';
 import { JwtGuard } from '../../../common/guards/jwt.guard';
 import { OptionalJwtGuard } from '../../../common/guards/optional-jwt.guard';
 import { ModerationModule } from '../moderation/moderation.module';
+import { ProfileContentRemover } from './profile-content.remover';
 
 @Module({
   imports: [
@@ -31,6 +32,11 @@ import { ModerationModule } from '../moderation/moderation.module';
     ModerationModule,
   ],
   controllers: [ProfileController],
-  providers: [ProfileService, JwtGuard, OptionalJwtGuard],
+  providers: [
+    ProfileService,
+    JwtGuard,
+    OptionalJwtGuard,
+    ProfileContentRemover,
+  ],
 })
 export class ProfileModule {}

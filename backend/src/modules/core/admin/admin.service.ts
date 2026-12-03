@@ -372,9 +372,39 @@ export class AdminService {
         ? 'notifications.media_rejected_audio'
         : 'notifications.media_rejected_photo',
       undefined,
-      undefined,
+      // Link zu Begruendung und Widerspruch (DSA Art. 17/20)
+      mediaId,
       { reason },
     );
+  }
+
+  // Widerspruch gegen eine Ablehnung erfolgreich: Medium freigeben und wieder als Profilbild setzen,
+  // wenn die Person seitdem kein neues hat. false = nicht mehr vorhanden (geloescht/bereinigt).
+  async restoreRejectedMedia(
+    adminId: string,
+    mediaId: string,
+  ): Promise<boolean> {
+    const media = await this.mediaRepo.findOne({ where: { id: mediaId } });
+    if (
+      !media ||
+      media.deleted_at ||
+      media.moderation_status !== ModerationStatus.REJECTED
+    )
+      return false;
+    await this.mediaRepo.update(mediaId, {
+      moderation_status: ModerationStatus.APPROVED,
+      review_rejected_reason: null,
+      reviewed_at: new Date(),
+      reviewed_by: adminId,
+    });
+    if (media.file_type !== FileType.AUDIO && media.context === 'profile') {
+      await this.dataSource.query(
+        `UPDATE profiles SET photo_id = $2 WHERE user_id = $1 AND photo_id IS NULL`,
+        [media.uploaded_by, mediaId],
+      );
+    }
+    await this.audit(adminId, 'media.restore', media.uploaded_by, { mediaId });
+    return true;
   }
 
   // ── User management ────────────────────────────────────────────────────────
@@ -429,11 +459,15 @@ export class AdminService {
     return { data: rows, total: parseInt(total, 10), page, limit };
   }
 
+  // notifyReason: Grund fuer die Benachrichtigung, falls anders als dto.reason (z. B. uebersetzbarer Verweis "i18n:...")
+  // relatedId: Entscheidung fuer den Link zur Begruendung (Standard: der Strike, Schutz-Moderation: der Fall)
   async banUser(
     adminId: string,
     requesterRole: string,
     userId: string,
     dto: BanUserDto,
+    notifyReason?: string,
+    relatedId?: string,
   ): Promise<{
     success: true;
     ban_expires_at: Date | null;
@@ -479,11 +513,16 @@ export class AdminService {
     if (ban_expires_at) {
       await this.notificationsService.notifyBanTemp(
         userId,
-        dto.reason,
+        notifyReason ?? dto.reason,
         ban_expires_at,
+        relatedId ?? strike.id,
       );
     } else {
-      await this.notificationsService.notifyBanPermanent(userId, dto.reason);
+      await this.notificationsService.notifyBanPermanent(
+        userId,
+        notifyReason ?? dto.reason,
+        relatedId ?? strike.id,
+      );
     }
 
     const email = decryptEmail(user.email as Buffer | null);
@@ -874,14 +913,23 @@ export class AdminService {
         await this.notificationsService.notifyBanPermanent(
           dto.user_id,
           dto.reason,
+          strike.id,
         );
       } else {
         await this.notificationsService.notifyBanTemp(
           dto.user_id,
           dto.reason,
           dto.expires_at!,
+          strike.id,
         );
       }
+    } else {
+      // Verwarnung: Person erfaehrt davon, mit Link zu Begruendung und Widerspruch (DSA Art. 17)
+      await this.notificationsService.notifyWarning(
+        dto.user_id,
+        dto.reason,
+        strike.id,
+      );
     }
 
     return strike;

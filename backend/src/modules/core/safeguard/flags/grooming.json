@@ -1,0 +1,137 @@
+[
+  {
+    "id": "grooming.geheimhaltung",
+    "category": "grooming",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(sag|erz[aä]e?hl)\\w*\\s+(das\\s+|es\\s+)?(niemandem|keinem|bloß niemandem|nicht deinen eltern|deinen eltern nichts)",
+      "(unser|unsere)\\s+(kleines\\s+)?geheimnis",
+      "don'?t\\s+tell\\s+(your\\s+)?(parents|mom|mum|dad|anyone)",
+      "(our|a)\\s+little\\s+secret"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Aufforderung zur Geheimhaltung vor Eltern oder anderen, typisches Grooming-Muster",
+    "examples": {
+      "hit": [
+        "sag das niemandem ok?",
+        "das bleibt unser kleines geheimnis",
+        "dont tell your parents about me",
+        "erzähl es keinem"
+      ],
+      "miss": [
+        "ich hab es niemandem erzählt, dass ich umziehe",
+        "das geheimnis des erfolgs"
+      ]
+    }
+  },
+  {
+    "id": "grooming.bild-anfrage",
+    "category": "grooming",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(schick|send)\\w*\\s+(mir\\s+)?(mal\\s+)?(ein\\s+|n\\s+|paar\\s+)?(bild|foto|pic|selfie|nudes?)\\w*\\s+(von\\s+dir|im\\s+bett|ohne)",
+      "(schick|send)\\w*\\s+(mir\\s+)?(mal\\s+)?(nudes?|nacktbild\\w*)",
+      "send\\s+(me\\s+)?(a\\s+)?(pic|picture|photo|selfie)s?\\s+(of\\s+you|in\\s+bed|without)"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Bitte um private oder intime Bilder",
+    "examples": {
+      "hit": [
+        "schick mir mal ein bild von dir",
+        "schick nudes",
+        "send me a pic of you in bed",
+        "schick mir ein foto ohne"
+      ],
+      "miss": ["ich schick dir das foto vom konzert", "schick mir die adresse"]
+    }
+  },
+  {
+    "id": "grooming.treffen-heimlich",
+    "category": "grooming",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(treffen|sehen)\\s+(wir\\s+)?(uns\\s+)?(heimlich|ganz allein|ohne dass (es )?jemand)",
+      "(komm|kommst)\\s+(du\\s+)?allein",
+      "meet\\s+(me\\s+)?(in\\s+)?secret|come\\s+alone"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Drängen auf ein heimliches Treffen ohne andere",
+    "examples": {
+      "hit": [
+        "treffen wir uns heimlich?",
+        "komm allein",
+        "lets meet in secret"
+      ],
+      "miss": ["wir treffen uns um 5 am bahnhof", "ich komme allein zurecht"]
+    }
+  },
+  {
+    "id": "grooming.chat-loeschen",
+    "category": "grooming",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "l(ö|oe)sch\\w*\\s+(den|unseren|diesen|alle)\\s+(chat|verlauf|nachrichten)(?!\\s+(bitte\\s+)?nicht)",
+      "delete\\s+(our|this|the)\\s+(chat|messages)"
+    ],
+    "weight": 3,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Aufforderung, den Chat zu löschen: Spuren verwischen vor Eltern",
+    "examples": {
+      "hit": ["lösch unseren chat", "lösch den chat danach", "delete our chat"],
+      "miss": [
+        "ich hab den chat aus versehen gelöscht",
+        "lösch den chat bitte nicht"
+      ]
+    }
+  },
+  {
+    "id": "grooming.allein-reif",
+    "category": "grooming",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "bist\\s+du\\s+(gerade\\s+)?allein(e)?(\\s+zu\\s+hause|\\s+daheim)?\\s*\\?",
+      "(sind|ist)\\s+deine\\s+(eltern|mama|mutter|papa|vater)\\s+(da|zu\\s+hause|weg)\\s*\\?",
+      "(du\\s+bist|you'?re)\\s+(so\\s+|sehr\\s+|really\\s+)?(reif|mature)\\s+f(ü|ue)?(r|or)\\s+(dein|your)\\s+(alter|age)"
+    ],
+    "weight": 3,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Abklopfen, ob ein Kind unbeaufsichtigt ist, oder Schmeichelei \"reif für dein Alter\": typische Grooming-Schritte",
+    "examples": {
+      "hit": [
+        "bist du allein zu hause?",
+        "sind deine eltern da?",
+        "du bist so reif für dein alter"
+      ],
+      "miss": ["bist du allein zum training gegangen", "meine eltern sind da"]
+    }
+  },
+  {
+    "id": "grooming.geschenke",
+    "category": "grooming",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "ich\\s+(kauf|schenk|schick|geb)\\w*\\s+dir\\s+(\\w+\\s+){0,3}(robux|v-?bucks|vbucks|guthaben|gutschein|skins?|geld|paysafe)",
+      "(robux|v-?bucks|vbucks|paysafe)\\s+(f(ü|ue)r|gegen)\\s+(ein\\s+)?(bild|foto|pic|treffen)"
+    ],
+    "weight": 3,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Geschenke oder Spielwährung anbieten, um Vertrauen oder Gegenleistungen zu erkaufen",
+    "examples": {
+      "hit": [
+        "ich kauf dir robux",
+        "ich schenk dir 2000 vbucks",
+        "robux für ein bild"
+      ],
+      "miss": ["mama kauft mir robux", "ich hab mir robux gekauft"]
+    }
+  }
+]

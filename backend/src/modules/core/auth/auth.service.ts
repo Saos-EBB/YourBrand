@@ -1,3 +1,4 @@
+import { signAppealToken } from '../../../common/auth/appeal-token';
 import {
   Injectable,
   Logger,
@@ -223,7 +224,11 @@ export class AuthService {
         const suffix = user.ban_expires_at
           ? ` bis ${user.ban_expires_at.toISOString()}`
           : '';
-        throw new ForbiddenException(`Ihr Account ist gesperrt${suffix}`);
+        // Passwort war richtig: Schluessel fuer Begruendung und Widerspruch (DSA Art. 17/20), kein Login
+        throw new ForbiddenException({
+          message: `Ihr Account ist gesperrt${suffix}`,
+          appealToken: signAppealToken(this.jwtService, user.id),
+        });
       }
     }
 

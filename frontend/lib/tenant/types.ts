@@ -2,7 +2,7 @@ import type { UiLang } from '@/lib/store/languageStore'
 
 // Spiegel von PublicTenantConfig (backend/src/common/tenant/tenant.types.ts),
 // geliefert von GET /api/v1/tenant.
-export type TenantModule = 'chat' | 'matching' | 'payments' | 'hidden' | 'board' | 'caretaker' | 'orgs' | 'shop'
+export type TenantModule = 'chat' | 'matching' | 'payments' | 'hidden' | 'board' | 'caretaker' | 'orgs' | 'shop' | 'safeguard'
 
 // Spiegel von TenantLayout im Backend (theme.layout)
 export type LayoutNav = 'sidebar' | 'topbar' | 'line-map' | 'wide-sidebar'
@@ -39,6 +39,8 @@ export interface TenantConfig {
   tier: 'core' | 'connect' | 'premium'
   modules: Record<TenantModule, boolean>
   legal: { name: string; address: string; email: string; vatId?: string; taxNumber?: string }
+  // Schutz-Moderation (nur wirksam mit modules.safeguard); nudge = Schutzhinweis im Chat
+  safeguard?: { public: boolean; reports: boolean; nudge: boolean }
 }
 
 // Nur falls das Backend beim Rendern nicht erreichbar ist — entspricht dem
@@ -50,7 +52,7 @@ export const FALLBACK_TENANT: TenantConfig = {
   theme: { default: 'dark', tokens: {}, dark: {}, light: {}, layout: DEFAULT_LAYOUT },
   locale: { default: 'de', available: ['de', 'en', 'fr', 'es', 'it', 'ru', 'ja', 'de_easy', 'leet'] },
   tier: 'premium',
-  modules: { chat: true, matching: true, payments: true, hidden: true, board: false, caretaker: false, orgs: false, shop: false },
+  modules: { chat: true, matching: true, payments: true, hidden: true, board: false, caretaker: false, orgs: false, shop: false, safeguard: false },
   legal: { name: '<NAME>', address: '<ANSCHRIFT>', email: '<EMAIL>' },
 }
 

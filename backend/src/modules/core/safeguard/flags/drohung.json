@@ -1,0 +1,78 @@
+[
+  {
+    "id": "drohung.gewalt",
+    "category": "drohung",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "ich\\s+(bring|mach|stech|knall|schlag)\\w*\\s+dich\\s+(um|kalt|ab|fertig|tot)",
+      "i('| wi)ll\\s+(kill|hurt|stab|shoot)\\s+you",
+      "(du|ihr)\\s+(bist|seid)\\s+(so\\s+)?tot(?![\\w])",
+      "ich\\s+(krieg|kriege)\\s+dich\\s+(noch|schon|dran)",
+      "pass\\s+(bloß|bloss|lieber)\\s+auf\\W+(ich|wir)\\s+(krieg|find|weiß|weiss)"
+    ],
+    "weight": 5,
+    "parts": ["public", "reports"],
+    "note": "Gewaltandrohung gegen eine Person",
+    "examples": {
+      "hit": [
+        "ich bring dich um",
+        "i'll kill you",
+        "du bist so tot",
+        "ich krieg dich noch"
+      ],
+      "miss": [
+        "ich bring dich zum bahnhof",
+        "this game will kill you with boredom lol",
+        "ich finde dich nett"
+      ]
+    }
+  },
+  {
+    "id": "drohung.doxxing",
+    "category": "drohung",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(ich\\s+)?(wei(ß|ss)|kenne?)\\s+wo\\s+du\\s+wohnst",
+      "i\\s+know\\s+where\\s+you\\s+live",
+      "ich\\s+(hab|habe|kenne?)\\s+deine\\s+(adresse|nummer|schule)",
+      "ich\\s+(poste|verbreite|leake?|schick\\w*)\\s+deine\\s+(adresse|nummer|daten)"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Einschüchterung durch Wohnort oder persönliche Daten, Drohung mit Veröffentlichung (Doxxing)",
+    "examples": {
+      "hit": [
+        "ich weiß wo du wohnst",
+        "ich hab deine adresse",
+        "ich poste deine nummer"
+      ],
+      "miss": [
+        "ich weiß wo du arbeitest nicht",
+        "schick mir deine adresse für das paket?"
+      ]
+    }
+  },
+  {
+    "id": "drohung.sextortion",
+    "category": "drohung",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "sonst\\s+(schick|poste|zeig|verbreite|leake?)\\w*\\s+ich\\s+(deine|die|dein|das)\\s+(bilder|fotos|pics|nudes|video)",
+      "(bilder|fotos|nudes|video)\\s+(gehen|kommen)\\s+(an|zu)\\s+(alle|deine)",
+      "or\\s+i('ll|\\s+will)\\s+(send|post|leak|share)\\s+(your|the)\\s+(pics|nudes|photos|video)"
+    ],
+    "weight": 5,
+    "parts": ["public", "reports", "nudge"],
+    "note": "Erpressung mit intimen Bildern (Sextortion)",
+    "examples": {
+      "hit": [
+        "zahl 100 euro sonst schick ich deine bilder an alle",
+        "or i'll leak your nudes"
+      ],
+      "miss": ["sonst schick ich dir die bilder morgen"]
+    }
+  }
+]

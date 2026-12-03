@@ -80,6 +80,24 @@ export interface ShopAlertEvent {
   caseId?: string;
 }
 
+// Meldung angelegt (moderation). safeguard wertet sie aus, wenn das Modul an ist.
+export interface ReportCreatedEvent {
+  reportId: string;
+  reporterId: string;
+  reportedUserId: string;
+  messageId: string | null;
+  reason: string;
+  description: string | null;
+}
+
+// Oeffentlich sichtbarer Text gespeichert (Profil, Board, ...). surface sagt wo,
+// refId ist die ID des Inhalts. Nur geaenderte Felder, leere weglassen.
+export interface PublicContentEvent {
+  userId: string;
+  refId: string;
+  fields: { surface: string; text: string }[];
+}
+
 // ---------------------------------------------------------------------------
 // Event name constants
 // ---------------------------------------------------------------------------
@@ -94,6 +112,8 @@ export const AppEvents = {
   beefGameGo: 'hidden.beef.game.go',
   beefGameBoardUpdate: 'hidden.beef.game.board_update',
   shopAlert: 'shop.alert',
+  reportCreated: 'moderation.report.created',
+  publicContent: 'content.public.saved',
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -110,6 +130,8 @@ type EventPayloadMap = {
   [AppEvents.beefGameGo]: BeefGameGoEvent;
   [AppEvents.beefGameBoardUpdate]: BeefGameBoardUpdateEvent;
   [AppEvents.shopAlert]: ShopAlertEvent;
+  [AppEvents.reportCreated]: ReportCreatedEvent;
+  [AppEvents.publicContent]: PublicContentEvent;
 };
 
 // ---------------------------------------------------------------------------

@@ -28,15 +28,22 @@
 # SEED_TX_PER_USER/SEED_MEDIA_PER_USER bleiben 0, weil der Loadtest seine
 # Coin-Historie selbst live erzeugt (POST /hidden/coin/test-purchase).
 
+# Docker-Logs je Container hoechstens 3 x 50 MB (vorher unbegrenzt, Platte war zu 84 % voll)
+x-logging: &load_logging
+  driver: json-file
+  options: { max-size: "50m", max-file: "3" }
+
 services:
 
   XXX_db_load:
+    logging: *load_logging
     build:
       context: ./backend
       dockerfile: db/Dockerfile
     image: xxx_db_load:local
     container_name: XXX_db_load
     restart: unless-stopped
+    shm_size: 1gb
     # Default max_connections=100 reicht nicht fuer mehrere Backend-Instanzen
     # (je DB_POOL_MAX=20) + Worker + pgAdmin/Seeds.
     # Rest: Postgres-Defaults sind fuer Kleinstrechner. Unter Last wartete ~1/3 der aktiven Queries auf den
@@ -44,7 +51,7 @@ services:
     # ohne Daten zu riskieren (anders als synchronous_commit=off). random_page_cost 1.1 fuer SSD.
     command: >-
       postgres -c max_connections=300
-      -c shared_buffers=512MB -c effective_cache_size=4GB -c work_mem=8MB
+      -c shared_buffers=4GB -c effective_cache_size=12GB -c work_mem=8MB
       -c wal_buffers=16MB -c commit_delay=200 -c commit_siblings=5
       -c max_wal_size=2GB -c checkpoint_timeout=15min -c random_page_cost=1.1
     environment:
@@ -64,7 +71,11 @@ services:
       - XXX_load_network
 
   XXX_redis_load:
+    logging: *load_logging
     image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    # Obergrenze statt unbegrenzt; Cache-Eintraege (mit TTL) zuerst verdraengen. Keine RDB-Snapshots im Test:
+    # der Fork bei vielen Keys erzeugt Latenzspitzen, die Daten hier sind wegwerfbar.
+    command: ["redis-server", "--maxmemory", "1gb", "--maxmemory-policy", "volatile-lru", "--save", ""]
     container_name: XXX_redis_load
     restart: unless-stopped
     healthcheck:
@@ -76,6 +87,7 @@ services:
       - XXX_load_network
 
   rustfs-load:
+    logging: *load_logging
     image: rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
     container_name: rustfs-load
     restart: unless-stopped
@@ -102,6 +114,7 @@ services:
       - XXX_load_network
 
   # Einmal-Container: legt den Bucket an und erlaubt anonym NUR GetObject
+    logging: *load_logging
   # (kein Auflisten, kein Schreiben), dann beendet er sich. Nutzt das rc-CLI
   # aus dem RustFS-Image (minio/mc ist archiviert). RC_HOST_local setzt den
   # Alias direkt per Env-Var. Idempotent (--ignore-existing).
@@ -124,13 +137,18 @@ services:
     networks:
       - XXX_load_network
 
+  # Baut dist/ (nest start --watch) und seedet beim Start, bedient aber KEINE Requests mehr: der dev-Modus kostete
+  # unter Last ~20 % mehr CPU und doppelte p95 (Lasttest 28.10.2026). nginx verteilt nur auf die prod-Replikas.
+  # Niedrige CPU-Prioritaet, damit der Watch-Compiler den Replikas unter Last nichts wegnimmt.
   XXX_backend_load:
+    logging: *load_logging
     build:
       context: ./backend
       target: dev
     image: xxx_backend_load:local
     container_name: XXX_backend_load
     restart: unless-stopped
+    cpu_shares: 128
     environment: &backend_load_env
       DB_HOST:     XXX_db_load
       DB_PORT:     5432
@@ -205,6 +223,7 @@ services:
   # Crons planen alle Instanzen, pro Termin laeuft jeder Job in einer
   # (Redis-Sperre, CronLockService).
   XXX_backend_load_replica:
+    logging: *load_logging
     # prod-Ziel (NODE_ENV=production, nur Laufzeit-Abhaengigkeiten) statt dev: im Lasttest 28.10.2026 bei
     # 1000-1100 req/s halbe p95 und ~20 % weniger CPU je Instanz. dist/ kommt weiter aus dem Bind-Mount.
     build:
@@ -214,7 +233,8 @@ services:
     restart: unless-stopped
     command: ["node", "dist/main"]
     deploy:
-      replicas: ${BACKEND_REPLICAS:-3}
+      # 5 prod-Instanzen fuer schnelle Routen und Sockets (vorher 1 dev + 3..5 prod)
+      replicas: ${BACKEND_REPLICAS:-5}
     environment:
       <<: *backend_load_env
       SEED_USERS: 0
@@ -234,6 +254,7 @@ services:
   # Eigene Instanzen fuer die schweren Routen (Suche, Deck, Admin-Listen, siehe nginx-lb.conf), damit sie den
   # Event-Loop der schnellen Routen nicht blockieren. Gleiches Image und dist/ wie die Replikas.
   XXX_backend_load_heavy:
+    logging: *load_logging
     build:
       context: ./backend
       target: prod
@@ -269,6 +290,7 @@ services:
   # isolieren den bcrypt-CPU-Druck von Chat-/Profil-Reads. DB_STATEMENT_TIMEOUT_MS hoeher als fast (Auth-Ops
   # brauchen kein hartes 2-s-Limit), aber niedriger als heavy (keine langen Suchen erwartet).
   XXX_backend_load_auth:
+    logging: *load_logging
     build:
       context: ./backend
       target: prod
@@ -301,13 +323,17 @@ services:
   # Loadtest-Skripte und Dashboard bleiben unveraendert. Drei Upstreams (fast/auth/heavy),
   # Servicenamen werden alle 10 s neu aufgeloest (nginx-lb.conf).
   XXX_lb_load:
+    logging: *load_logging
     image: nginx:1.30-alpine
     container_name: XXX_lb_load
     restart: unless-stopped
     ports:
       - "3100:80"
     volumes:
+      - ./backend/scripts/loadtest/nginx-main.conf:/etc/nginx/nginx.conf:ro
       - ./backend/scripts/loadtest/nginx-lb.conf:/etc/nginx/conf.d/default.conf:ro
+    ulimits:
+      nofile: { soft: 200000, hard: 200000 }
     depends_on:
       XXX_backend_load:
         condition: service_healthy
@@ -320,14 +346,16 @@ services:
     networks:
       - XXX_load_network
 
+  # prod-Ziel wie die Replikas (vorher ts-node im dev-Image); dist/ baut XXX_backend_load, daher dessen healthy abwarten
   XXX_worker_load:
+    logging: *load_logging
     build:
       context: ./backend
-      target: dev
-    image: xxx_worker_load:local
+      target: prod
+    image: xxx_backend_load:prod
     container_name: XXX_worker_load
     restart: unless-stopped
-    command: npm run start:worker:dev
+    command: ["node", "dist/worker"]
     environment:
       DB_HOST:     XXX_db_load
       DB_PORT:     5432
@@ -346,7 +374,7 @@ services:
       TENANT:      ${TENANT:-default}
       TENANT_DIR:  /tenants
     depends_on:
-      XXX_db_load:
+      XXX_backend_load:
         condition: service_healthy
       XXX_redis_load:
         condition: service_healthy

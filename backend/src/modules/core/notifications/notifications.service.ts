@@ -120,28 +120,34 @@ export class NotificationsService {
     );
   }
 
+  // relatedId: Entscheidung (Strike oder Fall der Schutz-Moderation) fuer den Link zur Begruendung
   async notifyBanTemp(
     userId: string,
     reason: string,
     expiresAt: Date,
+    relatedId?: string,
   ): Promise<void> {
     await this.createNotification(
       userId,
       'ban',
       'notifications.ban_temp',
       'notifications.ban_temp_title',
-      undefined,
+      relatedId,
       { reason, expires_at: expiresAt.toISOString() },
     );
   }
 
-  async notifyBanPermanent(userId: string, reason: string): Promise<void> {
+  async notifyBanPermanent(
+    userId: string,
+    reason: string,
+    relatedId?: string,
+  ): Promise<void> {
     await this.createNotification(
       userId,
       'ban',
       'notifications.ban_permanent',
       'notifications.ban_permanent_title',
-      undefined,
+      relatedId,
       { reason },
     );
   }
@@ -152,6 +158,71 @@ export class NotificationsService {
       'ban',
       'notifications.ban_revoked',
       'notifications.ban_revoked_title',
+      undefined,
+      {},
+    );
+  }
+
+  // Schutz-Moderation. reason/what sind Verweise "i18n:abschnitt.schluessel", die App uebersetzt sie.
+  // relatedId = Fall-id: die App verlinkt auf Begruendung und Widerspruch.
+  async notifyWarning(
+    userId: string,
+    reason: string,
+    relatedId?: string,
+  ): Promise<void> {
+    await this.createNotification(
+      userId,
+      'system',
+      'notifications.warning',
+      'notifications.warning_title',
+      relatedId,
+      { reason },
+    );
+  }
+
+  async notifyContentRemoved(
+    userId: string,
+    what: string,
+    reason: string,
+    relatedId?: string,
+  ): Promise<void> {
+    await this.createNotification(
+      userId,
+      'system',
+      'notifications.content_removed',
+      'notifications.content_removed_title',
+      relatedId,
+      { what, reason },
+    );
+  }
+
+  async notifyAppealDecided(
+    userId: string,
+    reversed: boolean,
+    relatedId: string,
+  ): Promise<void> {
+    const key = reversed ? 'appeal_reversed' : 'appeal_upheld';
+    await this.createNotification(
+      userId,
+      'system',
+      `notifications.${key}`,
+      `notifications.${key}_title`,
+      relatedId,
+      {},
+    );
+  }
+
+  // An die meldende Person: nur ob gehandelt wurde, keine Details zur anderen Person
+  async notifyReportReviewed(
+    reporterId: string,
+    actionTaken: boolean,
+  ): Promise<void> {
+    const key = actionTaken ? 'report_reviewed_action' : 'report_reviewed_none';
+    await this.createNotification(
+      reporterId,
+      'system',
+      `notifications.${key}`,
+      'notifications.report_reviewed_title',
       undefined,
       {},
     );

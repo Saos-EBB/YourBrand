@@ -6,3 +6,4 @@
 /loadtest-logs/
 /capacity-logs/
 /endpoint-rate-logs/
+/k6/k6-logs/

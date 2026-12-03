@@ -7,6 +7,7 @@ describe('ModerationService – createReport', () => {
   let userRepo: { findOne: jest.Mock };
   let ds: { query: jest.Mock };
   let queue: { add: jest.Mock };
+  let emitter: { emit: jest.Mock };
   let service: ModerationService;
 
   beforeEach(() => {
@@ -19,13 +20,15 @@ describe('ModerationService – createReport', () => {
     ds = { query: jest.fn().mockResolvedValue([{ '?column?': 1 }]) };
     queue = { add: jest.fn() };
     const none = {} as any;
+    emitter = { emit: jest.fn() };
     service = new ModerationService(
       reportRepo as any,
       none,
       userRepo as any,
       ds as any,
-      { emit: jest.fn() } as any,
+      emitter as any,
       queue as any,
+      none,
       none,
     );
   });
@@ -59,6 +62,15 @@ describe('ModerationService – createReport', () => {
       reportedUserId: 'b',
       reportId: 'new',
     });
+    // safeguard hoert mit, falls an
+    expect(emitter.emit).toHaveBeenCalledWith('moderation.report.created', {
+      reportId: 'new',
+      reporterId: 'a',
+      reportedUserId: 'b',
+      messageId: null,
+      reason: 'spam',
+      description: null,
+    });
   });
 
   it('404 fuer unbekannte gemeldete Person', async () => {
@@ -85,5 +97,72 @@ describe('ModerationService – createReport', () => {
     ).rejects.toBeInstanceOf(NotFoundException);
     expect(ds.query.mock.calls[0][1]).toEqual(['m', 'a']);
     expect(reportRepo.save).not.toHaveBeenCalled();
+  });
+});
+
+// Strike aus der Meldungs-Queue: Person wird benachrichtigt, mit Link zur Begruendung (DSA Art. 17)
+describe('ModerationService – createStrike', () => {
+  function make() {
+    const strikeRepo = {
+      create: jest.fn((x) => x),
+      save: jest.fn(async (x) => Object.assign(x, { id: 's1' })),
+    };
+    const userRepo = {
+      findOne: jest.fn().mockResolvedValue({ id: 'u1' }),
+      save: jest.fn(),
+    };
+    const reportRepo = { findOne: jest.fn().mockResolvedValue({ id: 'r1' }) };
+    const notifications = {
+      notifyWarning: jest.fn(),
+      notifyBanTemp: jest.fn(),
+      notifyBanPermanent: jest.fn(),
+    };
+    const banList = { ban: jest.fn() };
+    const none = {} as any;
+    const service = new ModerationService(
+      reportRepo as any,
+      strikeRepo as any,
+      userRepo as any,
+      none,
+      none,
+      none,
+      banList as any,
+      notifications as any,
+    );
+    return { service, notifications };
+  }
+
+  it('Verwarnung und Sperre benachrichtigen mit Strike-id', async () => {
+    const m = make();
+    await m.service.createStrike('a', {
+      user_id: 'u1',
+      type: 'warning',
+      reason: 'Beleidigung im Chat',
+    } as any);
+    expect(m.notifications.notifyWarning).toHaveBeenCalledWith(
+      'u1',
+      'Beleidigung im Chat',
+      's1',
+    );
+    await m.service.createStrike('a', {
+      user_id: 'u1',
+      type: 'permanent',
+      reason: 'Wiederholte Drohungen',
+    } as any);
+    expect(m.notifications.notifyBanPermanent).toHaveBeenCalledWith(
+      'u1',
+      'Wiederholte Drohungen',
+      's1',
+    );
+  });
+
+  it('notify: false (Schutz-Moderation schickt eigene)', async () => {
+    const m = make();
+    await m.service.createStrike(
+      'a',
+      { user_id: 'u1', type: 'warning', reason: 'Beleidigung im Chat' } as any,
+      { notify: false },
+    );
+    expect(m.notifications.notifyWarning).not.toHaveBeenCalled();
   });
 });

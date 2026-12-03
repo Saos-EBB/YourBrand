@@ -19,9 +19,11 @@ import {
   ValidateNested,
 } from 'class-validator';
 import {
+  EEA_COUNTRIES,
   LAYOUT_FONTS,
   LAYOUT_NAVS,
   LAYOUT_RADII,
+  SAFEGUARD_EVALUATORS,
   TENANT_LOCALES,
   TENANT_TIERS,
 } from './tenant.types';
@@ -29,6 +31,7 @@ import type {
   LayoutFont,
   LayoutNav,
   LayoutRadius,
+  SafeguardEvaluator,
   TenantLocale,
   TenantTier,
 } from './tenant.types';
@@ -127,6 +130,21 @@ class ModulesSchema {
   @IsOptional() @IsBoolean() caretaker?: boolean;
   @IsOptional() @IsBoolean() orgs?: boolean;
   @IsOptional() @IsBoolean() shop?: boolean;
+  @IsOptional() @IsBoolean() safeguard?: boolean;
+}
+
+class SafeguardSchema {
+  @IsOptional() @IsBoolean() public?: boolean;
+  @IsOptional() @IsBoolean() reports?: boolean;
+  @IsOptional() @IsBoolean() nudge?: boolean;
+  @IsOptional() @IsIn(SAFEGUARD_EVALUATORS) evaluator?: SafeguardEvaluator;
+  @IsOptional() @IsInt() @Min(1) @Max(3650) retentionDays?: number;
+  @IsOptional() @IsBoolean() transparencyDb?: boolean;
+  @IsOptional()
+  @IsArray()
+  @ArrayMinSize(1)
+  @IsIn(EEA_COUNTRIES, { each: true })
+  territorialScope?: string[];
 }
 
 class LegalSchema {
@@ -179,6 +197,11 @@ export class TenantConfigSchema {
   @ValidateNested()
   @Type(() => LegalSchema)
   legal!: LegalSchema;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => SafeguardSchema)
+  safeguard?: SafeguardSchema;
 
   @IsOptional()
   @Matches(/^[a-z][a-z0-9-]{1,30}$/)

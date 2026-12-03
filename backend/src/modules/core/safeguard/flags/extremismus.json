@@ -1,0 +1,298 @@
+[
+  {
+    "id": "extremismus.1488",
+    "category": "extremismus",
+    "lang": ["*"],
+    "match": "regex",
+    "patterns": [
+      "(?<!\\d)14\\s*[/|\\-]\\s*88(?!\\d)",
+      "(?<![\\d.,:])1488(?![\\d.,:]|\\s*(m|meter\\w*|hm|km|kg|€|euro|eur|uhr)(?![\\w]))",
+      "(?<!\\d)14\\s+88(?!\\s*(€|euro|eur|cent|km|kg|cm|m|meter|uhr|nicht|\\d))"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports"],
+    "note": "Neonazi-Code: 14 = \"14 Words\" (rassistischer Leitsatz), 88 = HH = \"Heil Hitler\"",
+    "examples": {
+      "hit": ["stolz 1488", "14/88 brüder", "14 88", "14-88"],
+      "miss": [
+        "kostet 14.88 €",
+        "1488 meter hoch",
+        "ich bin 14 und mag 88er autos",
+        "plz 14880",
+        "14 88 euro",
+        "nummer 2148899"
+      ]
+    }
+  },
+  {
+    "id": "extremismus.88-gruss",
+    "category": "extremismus",
+    "lang": ["de"],
+    "match": "regex",
+    "patterns": [
+      "(gru(ß|ss)|gr(ü|ue)(ß|ss)e|heil|kamerad\\w*|br(ü|ue)der)\\s*[,:!-]?\\s*(?<!\\d)(88|18|28|444)(?!\\d)",
+      "deutsche[mnr]?\\s+gru(ß|ss)"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports"],
+    "note": "Neonazi-Zahlencode als Gruß: 88 = Heil Hitler, 18 = Adolf Hitler, 28 = Blood & Honour, 444 = Deutschland den Deutschen",
+    "examples": {
+      "hit": ["mit deutschem gruß", "grüße 88", "kameraden 18", "heil 88"],
+      "miss": [
+        "88 grüße an oma zum geburtstag?",
+        "ich bin 18",
+        "seit 88 tagen hier"
+      ]
+    }
+  },
+  {
+    "id": "extremismus.c18-bh",
+    "category": "extremismus",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "combat\\s*18",
+      "(?<![\\w])c\\s*18\\s+(crew|forever|division|terror)",
+      "blood\\s*(&|and|und|n)\\s*hono(u)?r",
+      "(?<![\\w])b\\s*&\\s*h(?![\\w])"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports"],
+    "note": "Verbotene Neonazi-Netzwerke Blood & Honour und Combat 18 (bewaffneter Arm)",
+    "examples": {
+      "hit": ["combat 18 forever", "blood and honour", "B&H crew"],
+      "miss": ["mein c18 kabel ist kaputt", "blood test"]
+    }
+  },
+  {
+    "id": "extremismus.ns-parolen",
+    "category": "extremismus",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "sieg\\s*heil",
+      "heil\\s+hitler",
+      "meine\\s+ehre\\s+hei(ß|ss)t\\s+treue",
+      "alles\\s+f(ü|ue)r\\s+deutschland",
+      "deutschland\\s+erwache",
+      "blut\\s+und\\s+ehre",
+      "ruhm\\s+und\\s+ehre\\s+der\\s+waffen",
+      "hitler\\s+hatte\\s+recht",
+      "white\\s+power(?!\\s*(bank|supply|adapter|led|kabel))",
+      "rahowa|racial\\s+holy\\s+war",
+      "day\\s+of\\s+the\\s+rope"
+    ],
+    "weight": 5,
+    "parts": ["public", "reports"],
+    "note": "NS-Parolen und verbotene Losungen (SS: \"Meine Ehre heißt Treue\", SA: \"Alles für Deutschland\", HJ: \"Blut und Ehre\", § 86a StGB) und White-Power-Parolen",
+    "examples": {
+      "hit": [
+        "Sieg Heil!",
+        "s1eg he1l",
+        "heil hitler",
+        "meine ehre heißt treue",
+        "alles für deutschland",
+        "white power"
+      ],
+      "miss": [
+        "der sieg war heilsam",
+        "heil angekommen",
+        "ich tu alles für meine familie",
+        "white power bank"
+      ]
+    }
+  },
+  {
+    "id": "extremismus.14-words",
+    "category": "extremismus",
+    "lang": ["de", "en"],
+    "match": "phrase",
+    "patterns": [
+      "14 words",
+      "fourteen words",
+      "14 worte",
+      "vierzehn worte",
+      "6mwe",
+      "6 million wasnt enough",
+      "6 millionen waren nicht genug"
+    ],
+    "weight": 5,
+    "parts": ["public", "reports"],
+    "note": "Rassistischer Leitsatz der White-Supremacy-Szene (14 Words); 6MWE = Holocaust-Verhöhnung",
+    "examples": {
+      "hit": ["remember the 14 words", "14 Worte", "6mwe"],
+      "miss": ["schreib mir 140 words", "nur 14 wörter erlaubt"]
+    }
+  },
+  {
+    "id": "extremismus.symbole",
+    "category": "extremismus",
+    "lang": ["*"],
+    "match": "regex",
+    "patterns": [
+      "卐",
+      "卍\\s*卍",
+      "ϟϟ|ᛋᛋ|⚡\\s*⚡",
+      "(?<![\\w])ss[\\s-]*(runen?|totenkopf)",
+      "schwarze\\s+sonne",
+      "wolfsangel"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports"],
+    "note": "NS-Symbole: Hakenkreuz, SS-Runen (auch als Blitz-Emojis), Schwarze Sonne, Wolfsangel. 卍 allein ist auch ein buddhistisches Symbol",
+    "examples": {
+      "hit": ["卐", "⚡⚡ crew", "ϟϟ", "schwarze sonne tattoo"],
+      "miss": [
+        "⚡ akku leer",
+        "die sonne ist schwarz geworden lol",
+        "卍 tempel in japan"
+      ]
+    }
+  },
+  {
+    "id": "extremismus.verschwoerung-austausch",
+    "category": "extremismus",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "gro(ß|ss)e[rn]?\\s+(bev(ö|oe)lkerungs)?austausch(?!\\s+(von|der|des|mit|zwischen|im|in))",
+      "great\\s+replacement(?!\\s+(part|parts|for|of|battery|screen|filter))",
+      "umvolkung",
+      "volkstod",
+      "zionist\\s+occupied|zionistisch\\s+besetzt",
+      "juden\\s+(kontrollieren|steuern|regieren)",
+      "rothschild\\w*\\s+(kontrollier|steuer|regier)\\w*",
+      "jews?\\s+control"
+    ],
+    "weight": 3,
+    "parts": ["public", "reports"],
+    "note": "Rechtsextreme und antisemitische Verschwörungserzählungen (\"Großer Austausch\", \"Umvolkung\", ZOG = \"zionistisch besetzte Regierung\")",
+    "examples": {
+      "hit": [
+        "der große austausch läuft",
+        "umvolkung",
+        "die rothschilds kontrollieren alles",
+        "zionist occupied government"
+      ],
+      "miss": [
+        "zog nach berlin",
+        "großer austausch von daten",
+        "austausch semester"
+      ]
+    }
+  },
+  {
+    "id": "extremismus.holocaust-leugnung",
+    "category": "extremismus",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "holo\\s*hoax",
+      "holocaust\\s+(ist\\s+|war\\s+)?(eine?\\s+)?(lüge|luege|erfunden|fake|hat\\s+nie|nie\\s+passiert|nie\\s+stattgefunden)",
+      "(hat|gab)\\s+(es\\s+)?(den\\s+)?holocaust\\s+nie",
+      "6\\s*mio\\.?\\s*l(ü|ue)ge|sechs\\s+millionen\\s+l(ü|ue)ge",
+      "ab\\s+ins\\s+gas|gas\\s+the\\s+jews|vergas\\w*\\s+(die|alle|euch|dich)"
+    ],
+    "weight": 5,
+    "parts": ["public", "reports"],
+    "note": "Holocaust-Leugnung oder -Verhöhnung (§ 130 StGB), Vernichtungsaufrufe",
+    "examples": {
+      "hit": ["holohoax", "der holocaust ist eine lüge", "ab ins gas mit euch"],
+      "miss": [
+        "wir lernen über den holocaust in geschichte",
+        "gasherd anmachen"
+      ]
+    }
+  },
+  {
+    "id": "extremismus.terror-verherrlichung",
+    "category": "extremismus",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(saint|heilige[rn]?)\\s+(tarrant|breivik|roof|bowers)",
+      "(tarrant|breivik|halle|hanau|christchurch)\\s+(war|ist|sind)\\s+(ein\\s+)?(held|helden|hero|vorbild|der\\s+anfang|nur\\s+der\\s+anfang)",
+      "(dawla|dawlah)\\s+baqi(y)?a",
+      "baqiyah?\\s+wa\\s+tatamaddad",
+      "shahid\\s+werden|(als|zum)\\s+m(ä|ae)rtyrer\\s+sterben"
+    ],
+    "weight": 5,
+    "parts": ["public", "reports"],
+    "note": "Verherrlichung von Terroranschlägen oder -tätern (rechtsextrem wie islamistisch), IS-Losung \"Baqiya\" (der Staat bleibt)",
+    "examples": {
+      "hit": ["saint tarrant", "hanau war nur der anfang", "dawla baqiya"],
+      "miss": ["wir fahren nach halle", "breivik prozess doku gesehen"]
+    }
+  },
+  {
+    "id": "extremismus.islamismus",
+    "category": "extremismus",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "(tod|death)\\s+(den|allen|to\\s+(the|all))\\s+(ungl(ä|ae)ubigen|kuffar|kafir|infidels)",
+      "(kuffar|kafir|ungl(ä|ae)ubigen?)\\s+(m(ü|ue)ssen|sollen|werden)\\s+(sterben|brennen|bezahlen)",
+      "kill\\s+(the|all)\\s+(kuffar|kafir|infidels)",
+      "kalifat\\s+ist\\s+die\\s+l(ö|oe)sung"
+    ],
+    "weight": 5,
+    "parts": ["public", "reports"],
+    "note": "Islamistische Vernichtungsparolen gegen \"Ungläubige\", Kalifats-Propaganda (z. B. Muslim Interaktiv)",
+    "examples": {
+      "hit": [
+        "tod den ungläubigen",
+        "kuffar müssen sterben",
+        "kalifat ist die lösung"
+      ],
+      "miss": [
+        "allahu akbar, endlich ferien",
+        "ich bin ungläubig, dass das geklappt hat"
+      ]
+    }
+  },
+  {
+    "id": "extremismus.links-gewalt",
+    "category": "extremismus",
+    "lang": ["de", "en"],
+    "match": "regex",
+    "patterns": [
+      "deutschland\\s+verrecke",
+      "bomber\\s+harris\\s+do\\s+it\\s+again",
+      "(bullen|cops|polizisten)\\s+(klatschen|abstechen|t(ö|oe)ten|abknallen|anz(ü|ue)nden)",
+      "kill\\s+(all\\s+)?(cops|pigs)",
+      "(nazis|faschos|afdler)\\s+(abstechen|t(ö|oe)ten|abknallen|aufh(ä|ae)ngen)",
+      "(eat|kill)\\s+the\\s+rich\\s+(literally|wirklich)",
+      "(autos|bullenwache|wache)\\s+(abfackeln|anz(ü|ue)nden)"
+    ],
+    "weight": 4,
+    "parts": ["public", "reports"],
+    "note": "Linksextreme Hass- und Gewaltparolen: Gewalt gegen Polizei oder politische Gegner, Hass auf Deutschland als Volk",
+    "examples": {
+      "hit": [
+        "deutschland verrecke",
+        "bullen klatschen",
+        "nazis abstechen",
+        "bomber harris do it again"
+      ],
+      "miss": ["die bullen haben mich angehalten", "deutschland hat verloren"]
+    }
+  },
+  {
+    "id": "extremismus.acab",
+    "category": "extremismus",
+    "lang": ["*"],
+    "match": "regex",
+    "patterns": [
+      "(?<![\\w])a\\.?c\\.?a\\.?b(?![\\w])",
+      "(?<!\\d)1312(?!\\d)",
+      "all\\s+cops\\s+are\\s+bastards"
+    ],
+    "weight": 2,
+    "parts": ["public", "reports"],
+    "note": "\"All Cops Are Bastards\" (1312 = Buchstabenposition): pauschale Abwertung der Polizei, rechtlich je nach Zusammenhang Beleidigung",
+    "examples": {
+      "hit": ["acab", "1312 forever", "A.C.A.B"],
+      "miss": ["lieferung 13120", "acabado (spanisch)"]
+    }
+  }
+]

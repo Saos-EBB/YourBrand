@@ -34,5 +34,7 @@ import { ChatModule } from '../chat/chat.module';
     OwnerGuard,
     PseudonymizationTask,
   ],
+  // Sperren mit Benachrichtigung, Mail und Audit (Schutz-Moderation nutzt denselben Weg)
+  exports: [AdminService],
 })
 export class AdminModule {}

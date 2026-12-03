@@ -1,7 +1,21 @@
 import type { TranslationKeys } from '@/lib/i18n'
 
-function interpolate(template: string, vars: Record<string, unknown>): string {
-  return template.replace(/\{(\w+)\}/g, (_, key) => String(vars[key] ?? `{${key}}`))
+// Werte "i18n:abschnitt.schluessel" uebersetzt die App selbst (z. B. Gruende der Schutz-Moderation),
+// damit die Benachrichtigung in jeder Sprache stimmt. Verbindlich ist die deutsche Fassung.
+function resolveRef(value: unknown, t: TranslationKeys): string {
+  const s = String(value)
+  if (!s.startsWith('i18n:')) return s
+  const [section, key] = s.slice(5).split('.')
+  const sectionObj = t[section as keyof TranslationKeys] as Record<string, string> | undefined
+  const hit = sectionObj && typeof sectionObj === 'object' ? sectionObj[key] : undefined
+  if (!hit) return s
+  // Gruende mit Praefix "Verstoss gegen die Community-Regeln: ..."
+  if (section === 'safeguardReasons' && !key.startsWith('what_') && sectionObj?.prefix) return `${sectionObj.prefix}: ${hit}`
+  return hit
+}
+
+function interpolate(template: string, vars: Record<string, unknown>, t: TranslationKeys): string {
+  return template.replace(/\{(\w+)\}/g, (_, key) => (vars[key] === undefined ? `{${key}}` : resolveRef(vars[key], t)))
 }
 
 export interface NotificationForResolver {
@@ -22,7 +36,7 @@ export function resolveNotificationContent(
       if (sectionObj && typeof sectionObj === 'object') {
         const template = (sectionObj as Record<string, string>)[key]
         if (template) {
-          return interpolate(template, notification.content_vars)
+          return interpolate(template, notification.content_vars, t)
         }
       }
     }

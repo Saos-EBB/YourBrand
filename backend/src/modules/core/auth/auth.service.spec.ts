@@ -116,6 +116,40 @@ describe('AuthService – Refresh-Rotation und Bestätigung', () => {
     expect(tokens.save).not.toHaveBeenCalled();
   });
 
+  it('Login gesperrt mit richtigem Passwort: 403 mit Widerspruchs-Schluessel, keine Sitzung', async () => {
+    process.env.JWT_SECRET = 'x'.repeat(40);
+    const sign = jest.fn(() => 'appeal-tok');
+    const s2 = new AuthService(
+      users as any,
+      tokens as any,
+      { update: jest.fn() } as any,
+      { find: jest.fn().mockResolvedValue([]) } as any,
+      { find: jest.fn().mockResolvedValue([]) } as any,
+      { sign } as any,
+      mail as any,
+      { emit: jest.fn() } as any,
+    );
+    users.findOne.mockResolvedValue({
+      id: 'u1',
+      email: 'x',
+      password_hash: 'h',
+      is_verified: true,
+      is_banned: true,
+      ban_expires_at: null,
+      deleted_at: null,
+    });
+    const err = await s2
+      .login({ identifier: 'a@b.de', password: 'pw' } as any)
+      .catch((e) => e);
+    expect(err).toBeInstanceOf(ForbiddenException);
+    expect(err.getResponse()).toMatchObject({ appealToken: 'appeal-tok' });
+    expect(sign).toHaveBeenCalledWith(
+      { sub: 'u1', scope: 'appeal' },
+      expect.objectContaining({ expiresIn: '1h' }),
+    );
+    expect(tokens.save).not.toHaveBeenCalled();
+  });
+
   it('Konto löschen: falsches Passwort → 401, nichts gelöscht', async () => {
     users.findOne.mockResolvedValue({
       id: 'u1',
