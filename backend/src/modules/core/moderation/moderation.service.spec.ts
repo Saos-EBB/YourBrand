@@ -119,18 +119,37 @@ describe('ModerationService – createStrike', () => {
     };
     const banList = { ban: jest.fn() };
     const none = {} as any;
+    const emitter = { emit: jest.fn() };
     const service = new ModerationService(
       reportRepo as any,
       strikeRepo as any,
       userRepo as any,
       none,
-      none,
+      emitter as any,
       none,
       banList as any,
       notifications as any,
     );
-    return { service, notifications };
+    return { service, notifications, emitter };
   }
+
+  it('Sperre (temp/permanent) meldet user.banned, Verwarnung nicht', async () => {
+    const m = make();
+    await m.service.createStrike('a', {
+      user_id: 'u1',
+      type: 'warning',
+      reason: 'Beleidigung im Chat',
+    } as any);
+    expect(m.emitter.emit).not.toHaveBeenCalled();
+    await m.service.createStrike('a', {
+      user_id: 'u1',
+      type: 'permanent',
+      reason: 'Wiederholte Drohungen',
+    } as any);
+    expect(m.emitter.emit).toHaveBeenCalledWith('user.banned', {
+      userId: 'u1',
+    });
+  });
 
   it('Verwarnung und Sperre benachrichtigen mit Strike-id', async () => {
     const m = make();

@@ -175,6 +175,8 @@ export class ModerationService {
       user.ban_expires_at = dto.expires_at ?? null;
       await this.userRepository.save(user);
       await this.banList.ban(dto.user_id, user.ban_expires_at);
+      // Offene Chat-Sockets trennen: Events pruefen Token und Status nicht mehr, nur der Handshake
+      this.eventEmitter.emit('user.banned', { userId: dto.user_id });
     }
 
     if (opts.notify !== false) {
