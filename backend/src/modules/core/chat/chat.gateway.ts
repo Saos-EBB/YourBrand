@@ -100,7 +100,9 @@ export class ChatGateway implements OnGatewayConnection {
         { user_a_id: userId, deleted_at_a: IsNull() },
         { user_b_id: userId, deleted_at_b: IsNull() },
       ],
-      select: ['id'],
+      select: {
+        id: true,
+      },
     });
 
     for (const conv of conversations) {
