@@ -9,7 +9,7 @@ import {
 export class ContactSupportDto {
   @IsEmail()
   @MaxLength(255)
-  email: string;
+  email!: string;
 
   @IsOptional()
   @IsString()
@@ -24,5 +24,5 @@ export class ContactSupportDto {
   @IsString()
   @MinLength(10)
   @MaxLength(1000)
-  message: string;
+  message!: string;
 }

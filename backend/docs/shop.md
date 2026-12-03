@@ -133,7 +133,7 @@ Webhook: `POST /payment/webhook` (Stripe-Signatur, Raw Body).
 
 - **Demo:** `scripts/shop_demo.sh up` → http://localhost:3901/shop, eingeloggt als Admin `gutz`; `down` stoppt.
   Eigener Stack (Postgres, Redis, Frontend, Backend, Worker), Stripe und Resend nur mit Platzhalter-Keys.
-- **Unit-Tests:** `npx jest src/modules/core/shop src/modules/shared src/modules/core/payment`. `@nestjs/bullmq`
+- **Unit-Tests:** `npm test -- src/modules/core/shop src/modules/shared src/modules/core/payment` (Node >= 24.9, siehe README). `@nestjs/bullmq`
   (ESM) ist in Unit-Tests per `moduleNameMapper` auf `test/stubs/nestjs-bullmq.ts` umgelenkt.
 - **Integrationstest:** `scripts/shop_test.sh` — frische DB `yb_shoptest` im Demo-Container mit allen Migrationen,
   dann `shop.integration.spec.ts`: der ganze Weg mit echten Services und echtem SQL (Kasse, Regeln, automatische und

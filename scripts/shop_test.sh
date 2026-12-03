@@ -23,4 +23,4 @@ for f in backend/migrations/[0-9][0-9][0-9]_*.sql; do psql_ -d $NAME <"$f" >/dev
 echo "== Integrationstest"
 cd backend
 SHOP_IT_DB=$NAME DB_HOST=127.0.0.1 DB_PORT=55432 DB_USER=$USER_ DB_PASSWORD=shopdemo APP_URL=http://localhost:3901 \
-  npx jest src/modules/core/shop/shop.integration --runInBand "$@"
+  npm test -- src/modules/core/shop/shop.integration --runInBand "$@"
