@@ -794,7 +794,7 @@ export const TECH_ROWS = {
     { label: 'APIs',               value: 'REST + WebSocket (Socket.io, Redis-Adapter) · Stripe Embedded Checkout + Webhooks' },
     { label: 'DSGVO-Infrastruktur',value: 'pseudonymize_user() DB-Funktion · täglicher Cronjob (nach 30 Tagen) · consent_logs · Art.-9-Trigger · Art.15-Export als PDF per Mail' },
     { label: 'Hidden Engine',      value: 'Beef / Coin / Teeth / Badge System · 4 Mini-Spiele · WebSocket HiddenBeefGateway' },
-    { label: 'Lasttest',           value: 'Eigener Stack hinter nginx · Nutzer-Mix 500 req/s (27.10.2026) → 1.400 req/s (28.10.2026) in allen Budgets · Last und App auf einem Rechner' },
+    { label: 'Lasttest',           value: 'k6, realistischer Mix mit offenem WebSocket je User · 22.500 gleichzeitige User bestanden, vorher 7.000 (01.12.2026) · API p95 20 ms bei 10.000 · 15-min-Dauertest mit 18.000 ohne Fehler · Last und App auf einem Rechner' },
     { label: 'Lizenzierung',       value: 'Core / Connect / Premium — Tier-Standardwerte, Module pro Mandant in tenant.json überschreibbar' },
   ],
   en: [
@@ -806,7 +806,7 @@ export const TECH_ROWS = {
     { label: 'APIs',               value: 'REST + WebSocket (Socket.io, Redis adapter) · Stripe Embedded Checkout + webhooks' },
     { label: 'GDPR infrastructure',value: 'pseudonymize_user() DB function · daily cronjob (after 30 days) · consent_logs · Art. 9 trigger · Art.15 export as PDF by mail' },
     { label: 'Hidden engine',      value: 'Beef / Coin / Teeth / Badge system · 4 mini-games · WebSocket HiddenBeefGateway' },
-    { label: 'Load testing',       value: 'Own stack behind nginx · user mix 500 req/s (2026-10-27) → 1,400 req/s (2026-10-28) within every budget · load and app on one machine' },
+    { label: 'Load testing',       value: 'k6, realistic mix with an open WebSocket per user · 22,500 concurrent users passed, 7,000 before (2026-12-01) · API p95 20 ms at 10,000 · 15-min soak test with 18,000 and no errors · load and app on one machine' },
     { label: 'Licensing',          value: 'Core / Connect / Premium — tier defaults, modules overridable per tenant in tenant.json' },
   ],
   ru: [
@@ -818,7 +818,7 @@ export const TECH_ROWS = {
     { label: "API", value: "REST + WebSocket (Socket.io, Redis-адаптер) · Stripe Embedded Checkout + вебхуки" },
     { label: "Инфраструктура GDPR", value: "Функция БД pseudonymize_user() · ежедневный cron (через 30 дней) · consent_logs · триггер ст. 9 · экспорт по ст. 15 в PDF по почте" },
     { label: "Hidden Engine", value: "Система Beef / Coin / Teeth / Badge · 4 мини-игры · WebSocket HiddenBeefGateway" },
-    { label: "Нагрузочный тест", value: "Отдельный стек за nginx · пользовательский микс 500 req/s (27.10.2026) → 1 400 req/s (28.10.2026) во всех бюджетах · нагрузка и приложение на одной машине" },
+    { label: "Нагрузочный тест", value: "k6, реалистичный микс с открытым WebSocket на пользователя · 22 500 одновременных пользователей, раньше 7 000 (01.12.2026) · API p95 20 мс при 10 000 · 15-минутный тест с 18 000 без ошибок · нагрузка и приложение на одной машине" },
     { label: "Лицензирование", value: "Core / Connect / Premium: значения по умолчанию по тарифу, модули переопределяются для клиента в tenant.json" },
   ],
   ja: [
@@ -830,7 +830,111 @@ export const TECH_ROWS = {
     { label: "API", value: "REST + WebSocket (Socket.io、Redisアダプター) · Stripe埋め込みチェックアウト + Webhook" },
     { label: "GDPR基盤", value: "DB関数pseudonymize_user() · 毎日のcronジョブ(30日後) · consent_logs · 第9条トリガー · 第15条エクスポートをPDFでメール送付" },
     { label: "Hidden Engine", value: "Beef / Coin / Teeth / Badgeシステム · ミニゲーム4種 · WebSocket HiddenBeefGateway" },
-    { label: "負荷テスト", value: "nginxの後ろの専用スタック · ユーザーミックス500 req/s(2026-10-27) → 1,400 req/s(2026-10-28)、すべての予算内 · 負荷とアプリは同じマシン" },
+    { label: "負荷テスト", value: "k6、ユーザーごとにWebSocketを開いた現実的なミックス · 同時接続22,500ユーザー合格、改善前7,000(2026-12-01) · 10,000時のAPI p95 20 ms · 18,000で15分の耐久テスト、エラーなし · 負荷とアプリは同じマシン" },
     { label: "ライセンス", value: "Core / Connect / Premium:ティアの初期値、モジュールはテナントごとにtenant.jsonで上書き可能" },
   ],
+}
+
+// ─── Performance (load test 2026-12-01) ─────────────────────────────────────
+// Every number comes from docs/perf/2026-12-01-lasttest-gleichzeitige-user.md
+// (k6 realistic-mix, before d5c628f vs. after perf/scale-10k, now on main).
+
+export const PERF_STAGES: { users: number; p95: number; err: number; pass: boolean }[] = [
+  { users: 5000,  p95: 15,  err: 0,    pass: true },
+  { users: 10000, p95: 20,  err: 0,    pass: true },
+  { users: 15000, p95: 18,  err: 0,    pass: true },
+  { users: 20000, p95: 36,  err: 0,    pass: true },
+  { users: 22500, p95: 147, err: 0.09, pass: true },
+  { users: 25000, p95: 506, err: 1.17, pass: false },
+]
+
+export const PERF_SCALE = { before: 7000, beforeFail: 8000, after: 22500, afterFail: 25000, goal: 10000 }
+
+export const PERF_SECTION: Record<UiLang, {
+  nav: string; badge: string; heading: string; sub: string
+  kpis: { value: string; label: string; note: string }[]
+  barsHeading: string; before: string; after: string; goal: string; failedAt: string
+  tableHeading: string; colUsers: string; colP95: string; colErr: string; passed: string; failed: string
+  how: string; caveats: string
+}> = {
+  de: {
+    nav: 'Performance',
+    badge: 'Gemessen, nicht geschätzt · Lasttest 01.12.2026',
+    heading: '22.500 gleichzeitige User auf einem Laptop',
+    sub: 'App, Datenbank und Lastgenerator laufen auf einem Ryzen-7-Laptop (8 Kerne). Jeder simulierte User ist eingeloggt und hält eine WebSocket-Verbindung offen: 80 % schauen nur zu, 20 % wischen, chatten und klicken.',
+    kpis: [
+      { value: '3,2×',    label: 'mehr gleichzeitige User', note: '7.000 → 22.500' },
+      { value: '20 ms',   label: 'API p95 bei 10.000 Usern', note: 'Budget 500 ms · 0 % Fehler' },
+      { value: '0',       label: 'verlorene Sockets im Dauertest', note: '18.000 User · 15 min · 35.230 Verbindungen' },
+      { value: '11 s',    label: 'bis alle wieder verbunden sind', note: '1 von 5 Instanzen neu gestartet' },
+      { value: '−54 %',   label: 'Requests pro User', note: '3,9 → 1,8 pro Minute' },
+      { value: '+5 %',    label: 'Speicher nach 15 min unter Last', note: 'kein Leck · DB und Redis konstant' },
+    ],
+    barsHeading: 'Gleichzeitige User, bestanden',
+    before: 'vorher', after: 'nachher', goal: 'Ziel 10.000', failedAt: 'bricht bei',
+    tableHeading: 'Stufen nachher',
+    colUsers: 'User', colP95: 'API p95', colErr: 'Fehler', passed: 'bestanden', failed: 'durchgefallen',
+    how: 'Was es gebracht hat: nginx mit 2 × 65.535 Verbindungen und least_conn statt IP-Hash, Client nur noch per WebSocket ohne Polling, Online-Status über den Socket. Bestanden heißt: unter 1 % Fehler, API p95 unter 500 ms, Socket-Connect p95 unter 2 s.',
+    caveats: 'Ehrlich eingeordnet: Lastgenerator auf derselben Maschine (belegt bis 2,6 Kerne), keine Bilder geladen, kein SSR, Nutzerverhalten angenommen. Auf einem echten Server liegen die Werte eher höher.',
+  },
+  en: {
+    nav: 'Performance',
+    badge: 'Measured, not estimated · load test 2026-12-01',
+    heading: '22,500 concurrent users on one laptop',
+    sub: 'App, database and load generator all run on one Ryzen 7 laptop (8 cores). Every simulated user is logged in and keeps a WebSocket open: 80 % just watch, 20 % swipe, chat and click.',
+    kpis: [
+      { value: '3.2×',    label: 'more concurrent users', note: '7,000 → 22,500' },
+      { value: '20 ms',   label: 'API p95 at 10,000 users', note: 'budget 500 ms · 0 % errors' },
+      { value: '0',       label: 'lost sockets in the soak test', note: '18,000 users · 15 min · 35,230 connections' },
+      { value: '11 s',    label: 'until everyone is reconnected', note: '1 of 5 instances restarted' },
+      { value: '−54 %',   label: 'requests per user', note: '3.9 → 1.8 per minute' },
+      { value: '+5 %',    label: 'memory after 15 min under load', note: 'no leak · DB and Redis flat' },
+    ],
+    barsHeading: 'Concurrent users, passed',
+    before: 'before', after: 'after', goal: 'goal 10,000', failedAt: 'breaks at',
+    tableHeading: 'Stages after',
+    colUsers: 'Users', colP95: 'API p95', colErr: 'Errors', passed: 'passed', failed: 'failed',
+    how: 'What did it: nginx with 2 × 65,535 connections and least_conn instead of IP hash, client on WebSocket only with no polling, online status over the socket. Passed means: under 1 % errors, API p95 under 500 ms, socket connect p95 under 2 s.',
+    caveats: 'Honest context: load generator on the same machine (up to 2.6 cores), no images loaded, no SSR, user behaviour assumed. On a real server the numbers should be higher, not lower.',
+  },
+  ru: {
+    nav: 'Производительность',
+    badge: 'Измерено, а не оценено · нагрузочный тест 01.12.2026',
+    heading: '22 500 одновременных пользователей на одном ноутбуке',
+    sub: 'Приложение, база данных и генератор нагрузки работают на одном ноутбуке Ryzen 7 (8 ядер). Каждый виртуальный пользователь залогинен и держит открытый WebSocket: 80 % только смотрят, 20 % свайпают, пишут и кликают.',
+    kpis: [
+      { value: '3,2×',    label: 'больше одновременных пользователей', note: '7 000 → 22 500' },
+      { value: '20 мс',   label: 'API p95 при 10 000 пользователей', note: 'бюджет 500 мс · 0 % ошибок' },
+      { value: '0',       label: 'потерянных сокетов в длительном тесте', note: '18 000 пользователей · 15 мин · 35 230 соединений' },
+      { value: '11 с',    label: 'до переподключения всех', note: 'перезапущен 1 из 5 инстансов' },
+      { value: '−54 %',   label: 'запросов на пользователя', note: '3,9 → 1,8 в минуту' },
+      { value: '+5 %',    label: 'памяти после 15 мин под нагрузкой', note: 'утечки нет · БД и Redis стабильны' },
+    ],
+    barsHeading: 'Одновременные пользователи, тест пройден',
+    before: 'до', after: 'после', goal: 'цель 10 000', failedAt: 'предел',
+    tableHeading: 'Ступени после',
+    colUsers: 'Польз.', colP95: 'API p95', colErr: 'Ошибки', passed: 'пройдено', failed: 'не пройдено',
+    how: 'Что помогло: nginx с 2 × 65 535 соединениями и least_conn вместо IP-хеша, клиент только через WebSocket без опроса, онлайн-статус через сокет. Пройдено значит: ошибок меньше 1 %, API p95 меньше 500 мс, подключение сокета p95 меньше 2 с.',
+    caveats: 'Честно: генератор нагрузки на той же машине (до 2,6 ядра), без загрузки изображений, без SSR, поведение пользователей предположено. На настоящем сервере значения скорее выше.',
+  },
+  ja: {
+    nav: 'パフォーマンス',
+    badge: '推定ではなく実測 · 負荷テスト 2026-12-01',
+    heading: 'ノートPC1台で同時接続22,500ユーザー',
+    sub: 'アプリ、データベース、負荷ジェネレーターはすべてRyzen 7ノートPC(8コア)1台で動作。各仮想ユーザーはログイン済みでWebSocketを開いたまま: 80 %は閲覧のみ、20 %はスワイプ・チャット・クリック。',
+    kpis: [
+      { value: '3.2×',    label: '同時接続ユーザー数', note: '7,000 → 22,500' },
+      { value: '20 ms',   label: '10,000ユーザー時のAPI p95', note: '予算500 ms · エラー0 %' },
+      { value: '0',       label: '耐久テストで失われたソケット', note: '18,000ユーザー · 15分 · 35,230接続' },
+      { value: '11 s',    label: '全員が再接続するまで', note: '5インスタンス中1つを再起動' },
+      { value: '−54 %',   label: 'ユーザーあたりのリクエスト', note: '毎分3.9 → 1.8' },
+      { value: '+5 %',    label: '負荷下15分後のメモリ', note: 'リークなし · DBとRedisは一定' },
+    ],
+    barsHeading: '同時接続ユーザー(合格)',
+    before: '改善前', after: '改善後', goal: '目標 10,000', failedAt: '限界',
+    tableHeading: '改善後の各段階',
+    colUsers: 'ユーザー', colP95: 'API p95', colErr: 'エラー', passed: '合格', failed: '不合格',
+    how: '効いたこと: nginxを2 × 65,535接続にし、IPハッシュの代わりにleast_conn、クライアントはポーリングなしのWebSocketのみ、オンライン状態はソケット経由。合格の条件: エラー1 %未満、API p95 500 ms未満、ソケット接続p95 2 s未満。',
+    caveats: '正直な補足: 負荷ジェネレーターは同じマシン上(最大2.6コア使用)、画像は読み込まず、SSRなし、ユーザー行動は想定。実サーバーでは数値はむしろ上がるはずです。',
+  },
 }

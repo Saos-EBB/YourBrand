@@ -5,11 +5,12 @@ import {
   Lock, UserCheck,
   Building2, Globe, Sun, Moon, ArrowRight, Play,
   ChevronDown, Check, Layers, Zap, Star,
-  X, ChevronLeft,
+  X, ChevronLeft, Gauge,
 } from 'lucide-react'
 import {
   LIGHT_FEATURES, DARK_FEATURES, TIERS, TECH_ROWS,
   TENANTS, TENANT_SECTION, MODULE_LABELS, MODULE_ORDER,
+  PERF_SECTION, PERF_STAGES, PERF_SCALE,
   type FeatureDef, type TierDef, type TierContent, type TierKey,
 } from '@/lib/portfolio/b2b-content'
 import { useLanguageStore, type UiLang } from '@/lib/store/languageStore'
@@ -22,6 +23,7 @@ import { useWhitelabelTheme } from '@/lib/site/whitelabel/useWhitelabelTheme'
 // The dev-only colour-palette editor of b2b-cv is not carried over.
 const IS_DEV = false
 const B2B_LANGS: UiLang[] = ['de', 'en', 'ru', 'ja']
+const NUM_LOCALE: Record<UiLang, string> = { de: 'de-DE', en: 'en-US', ru: 'ru-RU', ja: 'ja-JP' }
 const B2B_LANG_LABELS: Partial<Record<UiLang, string>> = { de: 'DE', en: 'EN', ru: 'RU', ja: 'JA' }
 
 
@@ -231,6 +233,8 @@ export default function B2BPage() {
 
   const techRows  = TECH_ROWS[uiLang]
   const tenantCopy = TENANT_SECTION[uiLang]
+  const perf       = PERF_SECTION[uiLang]
+  const fmt        = (n: number) => n.toLocaleString(NUM_LOCALE[uiLang])
 
   const features            = isDark ? DARK_FEATURES : LIGHT_FEATURES
   const selectedFeatDef     = selectedFeature !== null
@@ -302,6 +306,9 @@ export default function B2BPage() {
           <nav className="hidden lg:flex items-center gap-1" aria-label={tr('B2B-Navigation')}>
             <a href="#features" className="px-3 py-1.5 rounded-lg text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
               {t.b2b.nav.features}
+            </a>
+            <a href="#performance" className="px-3 py-1.5 rounded-lg text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+              {perf.nav}
             </a>
             <a href="#tiers" className="px-3 py-1.5 rounded-lg text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
               {t.b2b.nav.licensing}
@@ -521,6 +528,105 @@ export default function B2BPage() {
           `}</style>
         </div>
       )}
+
+      {/* ── Performance (load test 2026-12-01) ─────────────────────────── */}
+      <section id="performance" className="mx-auto max-w-screen-lg px-6 py-20">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary-fixed-dim/40 bg-primary-fixed-dim/10 px-4 py-1.5 text-xs font-medium text-primary-fixed-dim mb-6">
+            <Gauge size={12} aria-hidden />
+            {perf.badge}
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-on-surface">{perf.heading}</h2>
+          <p className="mt-4 text-sm sm:text-base text-on-surface-variant max-w-2xl mx-auto leading-relaxed">{perf.sub}</p>
+        </div>
+
+        <dl className="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+          {perf.kpis.map(({ value, label, note }) => (
+            <div key={label} className="rounded-2xl border border-outline-variant bg-surface-container-low px-5 py-6 flex flex-col">
+              <dt className="mt-2">
+                <span className="block text-sm font-medium text-on-surface">{label}</span>
+                <span className="block mt-1 text-[11px] text-on-surface-variant">{note}</span>
+              </dt>
+              <dd className="order-first text-3xl sm:text-4xl font-bold tracking-tight text-primary-fixed-dim tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-3">
+          {/* Before / after bars, scaled to the first failed stage */}
+          <div className="lg:col-span-3 rounded-2xl border border-outline-variant bg-surface-container-low p-6">
+            <h3 className="text-sm font-semibold text-on-surface mb-6">{perf.barsHeading}</h3>
+            <div className="relative space-y-6">
+              {([
+                { label: perf.before, ok: PERF_SCALE.before, fail: PERF_SCALE.beforeFail, strong: false },
+                { label: perf.after,  ok: PERF_SCALE.after,  fail: PERF_SCALE.afterFail,  strong: true },
+              ]).map(row => (
+                <div key={row.label}>
+                  <div className="flex items-baseline justify-between mb-1.5 text-xs">
+                    <span className="font-medium text-on-surface-variant uppercase tracking-wide">{row.label}</span>
+                    <span className="text-on-surface-variant">{perf.failedAt} {fmt(row.fail)}</span>
+                  </div>
+                  <div className="relative h-9 rounded-lg bg-surface-container overflow-hidden">
+                    <div
+                      className={`absolute inset-y-0 left-0 rounded-lg flex items-center justify-end pe-3 ${row.strong ? 'bg-primary-fixed-dim' : 'bg-outline-variant'}`}
+                      style={{ width: `${(row.ok / PERF_SCALE.afterFail) * 100}%` }}
+                    >
+                      <span className={`text-sm font-bold tabular-nums ${row.strong ? 'text-on-primary-container' : 'text-on-surface'}`}>{fmt(row.ok)}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              {/* goal marker */}
+              <div
+                className="pointer-events-none absolute top-5 bottom-0 border-s-2 border-dashed border-tertiary-fixed-dim"
+                style={{ insetInlineStart: `${(PERF_SCALE.goal / PERF_SCALE.afterFail) * 100}%` }}
+                aria-hidden
+              />
+            </div>
+            <p className="mt-3 text-[11px] font-medium text-tertiary-fixed-dim" style={{ paddingInlineStart: `${(PERF_SCALE.goal / PERF_SCALE.afterFail) * 100}%` }}>
+              ↑ {perf.goal}
+            </p>
+          </div>
+
+          {/* Stage table */}
+          <div className="lg:col-span-2 rounded-2xl border border-outline-variant bg-surface-container-low p-6">
+            <h3 className="text-sm font-semibold text-on-surface mb-4">{perf.tableHeading}</h3>
+            <table className="w-full text-xs tabular-nums">
+              <thead>
+                <tr className="text-on-surface-variant">
+                  <th className="text-start font-medium pb-2">{perf.colUsers}</th>
+                  <th className="text-end font-medium pb-2">{perf.colP95}</th>
+                  <th className="text-end font-medium pb-2">{perf.colErr}</th>
+                  <th className="pb-2"><span className="sr-only">✓</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {PERF_STAGES.map(st => (
+                  <tr key={st.users} className={`border-t border-outline-variant ${st.pass ? 'text-on-surface' : 'text-on-surface-variant'}`}>
+                    <td className="py-2 font-semibold">{fmt(st.users)}</td>
+                    <td className="py-2 text-end font-mono">{fmt(st.p95)} ms</td>
+                    <td className="py-2 text-end font-mono">{st.err.toLocaleString(NUM_LOCALE[uiLang])} %</td>
+                    <td className="py-2 text-end">
+                      {st.pass
+                        ? <Check size={14} className="inline text-primary-fixed-dim" aria-label={perf.passed} />
+                        : <X size={14} className="inline text-error" aria-label={perf.failed} />}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <p className="rounded-2xl border border-outline-variant bg-surface-container-low px-5 py-4 text-on-surface-variant">
+            <Zap size={12} className="inline me-1.5 text-primary-fixed-dim" aria-hidden />{perf.how}
+          </p>
+          <p className="rounded-2xl border border-outline-variant bg-surface-container-low px-5 py-4 text-on-surface-variant">
+            {perf.caveats}
+          </p>
+        </div>
+      </section>
 
       {/* ── License tiers ─────────────────────────────────────────────── */}
       <section id="tiers" className="bg-surface-container-lowest py-20">
