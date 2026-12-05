@@ -410,7 +410,40 @@ function sendJson(res: http.ServerResponse, status: number, body: unknown) {
   res.end(JSON.stringify(body));
 }
 
+// Schutz gegen Cross-Site-Requests und DNS-Rebinding (keine Auth, nur Loopback):
+// Host und Origin muessen die Console selbst sein, Schreibzugriffe brauchen Origin.
+const ALLOWED_HOSTS = [`127.0.0.1:${PORT}`, `localhost:${PORT}`];
+
+function requestGuard(req: http.IncomingMessage): [number, string] | null {
+  if (!ALLOWED_HOSTS.includes(req.headers.host ?? '')) {
+    return [403, 'forbidden host'];
+  }
+  const origin = req.headers.origin;
+  const write = req.method !== 'GET' && req.method !== 'HEAD';
+  if (origin !== undefined || write) {
+    if (!origin || !ALLOWED_HOSTS.some((h) => origin === `http://${h}`)) {
+      return [403, 'forbidden origin'];
+    }
+  }
+  // Logo (Bild-Bytes) und Snapshots (ohne Body) sind keine JSON-Posts
+  const noJson =
+    /\/logo$/.test((req.url ?? '').split('?')[0]) ||
+    (req.url ?? '').split('?')[0] === '/api/snapshots';
+  if (write && !noJson) {
+    const ct = (req.headers['content-type'] ?? '').split(';')[0].trim();
+    if (ct.toLowerCase() !== 'application/json') {
+      return [415, 'content-type must be application/json'];
+    }
+  }
+  return null;
+}
+
 const server = http.createServer((req, res) => {
+  const denied = requestGuard(req);
+  if (denied) {
+    sendJson(res, denied[0], { error: denied[1] });
+    return;
+  }
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
   const handle = async () => {
     if (req.method === 'GET' && url.pathname === '/') {
