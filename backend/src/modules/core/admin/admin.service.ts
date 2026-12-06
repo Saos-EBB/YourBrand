@@ -18,6 +18,7 @@ import { Profile } from '../profile/entities/profile.entity';
 import { NotificationsService } from '../notifications/notifications.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { MailService } from '../../../common/mail/mail.service';
+import { ReadCache } from '../../../common/cache/read-cache';
 import { decryptEmail, encryptField, hashEmail } from '../../../common/crypto/crypto.helper';
 import { ProfanityService } from '../moderation/profanity.service';
 import { SystemSettingsService } from '../system-settings/system-settings.service';
@@ -40,7 +41,7 @@ import { ConversationsService } from '../chat/conversations.service';
 import { BanListService } from '../../../common/redis/ban-list.service';
 
 const OWNER_PAGE = 200;
-const DASHBOARD_CACHE_MS = 30_000;
+const DASHBOARD_CACHE_S = 30;
 
 @Injectable()
 export class AdminService {
@@ -66,6 +67,7 @@ export class AdminService {
         private readonly systemSettingsService: SystemSettingsService,
         private readonly conversationsService: ConversationsService,
         private readonly banList: BanListService,
+        private readonly readCache: ReadCache,
     ) {}
 
     private calcBanExpiry(duration: BanDuration): Date | null {
@@ -769,17 +771,10 @@ export class AdminService {
     // ── Dashboard stats (owner only) ───────────────────────────────────────────
 
     // Ein Dashboard muss nicht sekundengenau sein, die Queries scannen aber ganze Tabellen (messages,
-    // notifications, ...). Im Lasttest lag rund ein Zwölftel der DB-Zeit hier. Gecacht wird das Promise,
-    // damit gleichzeitige Aufrufe nicht parallel rechnen; ein Fehler wird nicht gecacht.
-    private readonly dashboardCache = new Map<string, { at: number; value: Promise<unknown> }>();
-
+    // notifications, ...). Im Lasttest lag rund ein Zwölftel der DB-Zeit hier. ReadCache (common/cache):
+    // alle Instanzen teilen den Wert, gleichzeitige Aufrufe rechnen einmal, ein Fehler wird nicht gecacht.
     private cachedDashboard<T>(key: string, load: () => Promise<T>): Promise<T> {
-        const hit = this.dashboardCache.get(key);
-        if (hit && Date.now() - hit.at < DASHBOARD_CACHE_MS) return hit.value as Promise<T>;
-        const value = load();
-        this.dashboardCache.set(key, { at: Date.now(), value });
-        value.catch(() => this.dashboardCache.delete(key));
-        return value;
+        return this.readCache.get(`admin-dashboard:${key}`, DASHBOARD_CACHE_S, load);
     }
 
     getDashboardStats(): Promise<AdminDashboardStatsDto> {

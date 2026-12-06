@@ -26,6 +26,7 @@ import { CommonModule } from './common/common.module';
 import { RedisModule } from './common/redis/redis.module';
 import { LastActiveModule } from './common/last-active/last-active.module';
 import { RealtimeModule } from './common/realtime/realtime.hub';
+import { ReadCacheModule } from './common/cache/read-cache';
 import { SharedJwtModule } from './common/auth/shared-jwt.module';
 import { QueueModule } from './common/queue/queue.module';
 import { REDIS_CLIENT } from './common/redis/redis.constants';
@@ -136,6 +137,7 @@ const enabledFeatureModules = TENANT_MODULES.flatMap((m) => (isModuleEnabled(m) 
     RedisModule,
     LastActiveModule,
     RealtimeModule,
+    ReadCacheModule,
     SharedJwtModule,
     QueueModule,
     CommonModule,

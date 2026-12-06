@@ -25,7 +25,7 @@ describe('AdminService – Mail und Passwort-Reset fremder Konten', () => {
         const none = {} as any;
         service = new AdminService(
             userRepo as any, none, none, none, none, dataSource as any, none,
-            mailService as any, none, none, none, none, none,
+            mailService as any, none, none, none, none, none, none,
         );
     });
 
@@ -87,7 +87,7 @@ describe('AdminService – E-Mail-Änderung und Audit-Log', () => {
         const none = {} as any;
         const service = new AdminService(
             userRepo as any, none, none, none, none, dataSource as any, none,
-            mailService as any, none, none, none, none, none,
+            mailService as any, none, none, none, none, none, none,
         );
 
         await service.updateUserEmail('a1', 'admin', 't1', { new_email: 'neu@y.de' });
@@ -116,7 +116,7 @@ describe('AdminService – Reset-Mail Ergebnis', () => {
         const mail: any = { sendPasswordResetEmail: jest.fn(sendOk ? async () => undefined : async () => { throw new Error('smtp down'); }) };
         const dataSource: any = { query: jest.fn() };
         const none = {} as any;
-        const service = new AdminService(userRepo, none, none, none, none, dataSource, none, mail, none, none, none, none, none);
+        const service = new AdminService(userRepo, none, none, none, none, dataSource, none, mail, none, none, none, none, none, none);
         const warn = jest.spyOn((service as any).logger, 'warn').mockImplementation(() => undefined);
         return { service, dataSource, warn };
     };
