@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, useCallback } from 'react'
-import type { Socket } from 'socket.io-client'
+import type { Socket } from '@/lib/socket'
 import { X } from 'lucide-react'
 import { fetchApi } from '@/lib/api'
 import { useTranslation } from '@/lib/i18n'

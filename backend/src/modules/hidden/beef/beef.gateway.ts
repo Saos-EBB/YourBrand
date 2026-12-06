@@ -1,14 +1,9 @@
-import {
-  WebSocketGateway, WebSocketServer,
-  SubscribeMessage, ConnectedSocket, MessageBody,
-  OnGatewayConnection,
-} from '@nestjs/websockets'
-import { Server, Socket } from 'socket.io'
+import { RealtimeHub, type RealtimeServer, type RealtimeSocket as Socket } from '../../../common/realtime/realtime.hub'
 import { OnEvent } from '@nestjs/event-emitter'
 import { JwtService } from '@nestjs/jwt'
 import { InjectDataSource } from '@nestjs/typeorm'
 import { DataSource } from 'typeorm'
-import { Inject } from '@nestjs/common'
+import { Inject, Injectable, OnModuleInit } from '@nestjs/common'
 import Redis from 'ioredis'
 import { REDIS_CLIENT } from '../../../common/redis/redis.constants'
 import { userStatusCached } from '../../../common/guards/jwt-verify.helper'
@@ -16,24 +11,14 @@ import { AppEvents } from '../../shared/events/app-events'
 import type { BeefGameStateUpdateEvent, BeefGameFinishedEvent, BeefGameGoEvent, BeefGameBoardUpdateEvent } from '../../shared/events/app-events'
 import { BeefGameService } from './beef-game.service'
 import { redactMastermindBoard } from './games/mastermind.handler'
-import { getCorsOrigins } from '../../../common/config/cors-origins.helper'
 import { BeefStatus } from './entities/beef.entity'
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-@WebSocketGateway({
-  namespace: '/hidden-beef',
-  // gleicher Wert wie im Chat-Gateway: Nest nimmt die Optionen des Gateways, das den Server zuerst anlegt
-  maxHttpBufferSize: 16 * 1024,
-  cors: {
-    origin: getCorsOrigins('http://localhost:3001'),
-    credentials: true,
-    allowedHeaders: ['Content-Type', 'Authorization'],
-  },
-})
-export class HiddenBeefGateway implements OnGatewayConnection {
-  @WebSocketServer()
-  server!: Server
+// WebSocket unter /ws/hidden-beef (RealtimeHub)
+@Injectable()
+export class HiddenBeefGateway implements OnModuleInit {
+  server!: RealtimeServer
 
   constructor(
     private readonly beefGameService: BeefGameService,
@@ -42,7 +27,21 @@ export class HiddenBeefGateway implements OnGatewayConnection {
     private readonly dataSource: DataSource,
     @Inject(REDIS_CLIENT)
     private readonly redis: Redis,
+    private readonly hub?: RealtimeHub,
   ) {}
+
+  onModuleInit(): void {
+    if (!this.hub) return
+    this.server = this.hub.namespace('/hidden-beef', {
+      onConnection: (c) => this.handleConnection(c),
+      events: {
+        join_beef: (c, d) => this.handleJoin(c, d),
+        leave_beef: (c, d) => this.handleLeave(c, d),
+        'game:reaction_ready': (c, d) => this.handleReactionReady(c, d),
+        'game:reaction_click': (c, d) => this.handleReactionClick(c, d),
+      },
+    })
+  }
 
   private extractUserId(client: Socket): string | null {
     try {
@@ -68,8 +67,7 @@ export class HiddenBeefGateway implements OnGatewayConnection {
   }
 
   // Nur Raeume echter, freigegebener Beefs; den eigenen Beef duerfen die Beteiligten schon vor der Freigabe sehen
-  @SubscribeMessage('join_beef')
-  async handleJoin(@ConnectedSocket() client: Socket, @MessageBody() beefId: string) {
+  async handleJoin(client: Socket, beefId: string) {
     const userId = client.data.userId as string
     if (!userId || typeof beefId !== 'string' || !UUID_RE.test(beefId)) return
     const [beef] = await this.dataSource.query<{ status: string; initiator_id: string; target_id: string }[]>(
@@ -79,19 +77,18 @@ export class HiddenBeefGateway implements OnGatewayConnection {
     if (!beef) return
     const isParticipant = beef.initiator_id === userId || beef.target_id === userId
     if (beef.status === BeefStatus.PENDING_APPROVAL && !isParticipant) return
-    void client.join(`beef:${beefId}`)
+    client.join(`beef:${beefId}`)
   }
 
-  @SubscribeMessage('leave_beef')
-  handleLeave(@ConnectedSocket() client: Socket, @MessageBody() beefId: string) {
-    void client.leave(`beef:${beefId}`)
+  handleLeave(client: Socket, beefId: string) {
+    if (typeof beefId !== 'string') return
+    client.leave(`beef:${beefId}`)
   }
 
   // Reaction: component mounted and listener registered — mark this player ready-for-go
-  @SubscribeMessage('game:reaction_ready')
   async handleReactionReady(
-    @ConnectedSocket() client: Socket,
-    @MessageBody() payload: { beefId: string },
+    client: Socket,
+    payload: { beefId: string },
   ) {
     const userId = client.data.userId as string
     if (!userId || !payload?.beefId) return
@@ -99,10 +96,9 @@ export class HiddenBeefGateway implements OnGatewayConnection {
   }
 
   // Reaction: click event — userId resolved from authenticated socket, never from payload
-  @SubscribeMessage('game:reaction_click')
   async handleReactionClick(
-    @ConnectedSocket() client: Socket,
-    @MessageBody() payload: { beefId: string },
+    client: Socket,
+    payload: { beefId: string },
   ) {
     const userId = client.data.userId as string
     if (!userId || !payload?.beefId) return
@@ -144,7 +140,7 @@ export class HiddenBeefGateway implements OnGatewayConnection {
   }
 
   @OnEvent(AppEvents.beefGameBoardUpdate)
-  async onGameBoardUpdate(payload: BeefGameBoardUpdateEvent) {
+  onGameBoardUpdate(payload: BeefGameBoardUpdateEvent) {
     if (payload.gameType !== 'mastermind') {
       this.server.to(`beef:${payload.beefId}`).emit('game:board_update', {
         game_type: payload.gameType,
@@ -154,15 +150,15 @@ export class HiddenBeefGateway implements OnGatewayConnection {
     }
 
     // Mastermind: emit role-specific payloads so each player cannot see the
-    // opponent's guess rows or pin feedback over the wire.
+    // opponent's guess rows or pin feedback over the wire. Drei Sichten: Initiator, Ziel, Zuschauer.
     const { initiatorId, targetId, board, finished } = payload
-    const sockets = await this.server.in(`beef:${payload.beefId}`).fetchSockets()
-
-    for (const s of sockets) {
-      const uid = (s.data as any).userId as string | undefined
-      const personalBoard = redactMastermindBoard(board, uid, initiatorId!, targetId!, finished)
-      s.emit('game:board_update', { game_type: 'mastermind', ...personalBoard })
-    }
+    const view = (uid: string | undefined) =>
+      ({ game_type: 'mastermind', ...redactMastermindBoard(board, uid, initiatorId!, targetId!, finished) })
+    this.server.in(`beef:${payload.beefId}`).emitPerUser(
+      'game:board_update',
+      { [initiatorId!]: view(initiatorId), [targetId!]: view(targetId) },
+      view(undefined),
+    )
   }
 
   @OnEvent(AppEvents.beefGameFinished)

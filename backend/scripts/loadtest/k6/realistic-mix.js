@@ -24,8 +24,6 @@ const TOKEN_POOL = int(__ENV.TOKEN_POOL, 500);      // so viele Seed-User werden
 const LOGIN_BATCH = int(__ENV.LOGIN_BATCH, 20);     // parallele Logins im Setup (Login ist der engste Pfad)
 const PASSWORD = __ENV.SEED_PASSWORD || 'SeedUser1234!'; // wie generate-users-csv.sh / seed-extra-users.ts
 
-// current = wie frontend/lib/socket.ts heute (Polling-Handshake, dann Upgrade); ws = nur WebSocket (geplanter Fix)
-const CLIENT_MODE = __ENV.CLIENT_MODE || 'current';
 // Polls wie im Frontend heute; 0 schaltet einen Poll ab (zum Vergleich vor/nach dem Fix)
 const HEALTH_POLL_S = int(__ENV.HEALTH_POLL_S, 30);   // frontend/hooks/useBackendHealth.ts
 const HEARTBEAT_S = int(__ENV.HEARTBEAT_S, 120);      // frontend/hooks/useHeartbeat.ts
@@ -154,66 +152,34 @@ function list(res) {
     }
 }
 
-// ---------------------------------------------------------------- Socket.IO (Engine.IO v4) von Hand
+// ---------------------------------------------------------------- WebSocket (backend/src/common/realtime/realtime.hub.ts)
+// Protokoll: JSON-Frames { e, d }; erster Frame { e: 'auth', d: { token } }, Server antwortet { e: 'ready' }.
+// Ping/Pong macht das WebSocket-Protokoll selbst (k6 antwortet automatisch).
 
-// Heutiger Client: erst Polling (Open, Namespace-Connect, Antwort holen), dann Upgrade auf WebSocket
-function pollingHandshake(token) {
-    const q = `${BASE}/socket.io/?EIO=4&transport=polling`;
-    const tags = (name) => ({ tags: { name, kind: 'sio' }, timeout: '20s', responseType: 'text' });
-    const open = http.get(`${q}&t=${Date.now()}`, tags('sio_poll_open'));
-    if (open.status !== 200 || !open.body || open.body[0] !== '0') return null;
-    let sid;
-    try { sid = JSON.parse(open.body.substring(1)).sid; } catch (_) { return null; }
-    const post = http.post(`${q}&sid=${sid}`, `40${JSON.stringify({ token })}`,
-        Object.assign({ headers: { 'Content-Type': 'text/plain;charset=UTF-8' } }, tags('sio_poll_connect')));
-    if (post.status !== 200) return null;
-    const ack = http.get(`${q}&sid=${sid}&t=${Date.now()}`, tags('sio_poll_ack'));
-    if (ack.status !== 200 || !ack.body || ack.body.indexOf('40') === -1) return null;
-    return sid;
-}
-
-// Haelt einen Socket fuer sessionMs offen und ruft onReady(socket) nach erfolgreichem Namespace-Connect
+// Haelt einen Socket fuer sessionMs offen und ruft onReady(socket) nach erfolgreicher Anmeldung
 function socketSession(token, sessionMs, onReady) {
     const t0 = Date.now();
-    let sid = null;
-    if (CLIENT_MODE === 'current') {
-        sid = pollingHandshake(token);
-        if (!sid) {
-            sioConnectFail.add(1);
-            return;
-        }
-    }
-    const url = `${WS_BASE}/socket.io/?EIO=4&transport=websocket${sid ? `&sid=${sid}` : ''}`;
     let ready = false;
     let closingOnPurpose = false;
 
-    const markReady = (socket) => {
-        if (ready) return;
-        ready = true;
-        sioConnectTime.add(Date.now() - t0);
-        sioConnectFail.add(0);
-        sioConnected.add(1);
-        onReady(socket);
-    };
-
-    const res = ws.connect(url, { tags: { name: 'sio_ws', kind: 'sio' } }, (socket) => {
-        socket.on('open', () => {
-            if (sid) socket.send('2probe'); // Upgrade: Probe, Server antwortet 3probe, dann 5
-        });
+    const res = ws.connect(`${WS_BASE}/ws`, { tags: { name: 'sio_ws', kind: 'sio' } }, (socket) => {
+        socket.on('open', () => socket.send(JSON.stringify({ e: 'auth', d: { token } })));
         socket.on('message', (msg) => {
-            if (msg === '2') { socket.send('3'); return; }                   // Ping -> Pong
-            if (msg === '3probe') { socket.send('5'); markReady(socket); return; }
-            if (msg[0] === '0' && !sid) { socket.send(`40${JSON.stringify({ token })}`); return; } // WS-only
-            if (msg.startsWith('40')) { markReady(socket); return; }
-            if (msg.startsWith('44') || msg.startsWith('41')) {             // Connect abgelehnt / rausgeworfen
-                if (!ready) sioConnectFail.add(1);
-                closingOnPurpose = true;
-                socket.close();
+            let frame;
+            try { frame = JSON.parse(msg); } catch (_) { return; }
+            if (frame.e === 'ready') {
+                if (ready) return;
+                ready = true;
+                sioConnectTime.add(Date.now() - t0);
+                sioConnectFail.add(0);
+                sioConnected.add(1);
+                onReady(socket);
                 return;
             }
-            if (msg.startsWith('42')) sioEventsIn.add(1);
+            sioEventsIn.add(1);
         });
         socket.on('close', () => {
+            if (!ready && !closingOnPurpose) sioConnectFail.add(1);
             if (ready && !closingOnPurpose) sioUnexpectedClose.add(1);
         });
         socket.on('error', () => {});
@@ -228,7 +194,7 @@ function socketSession(token, sessionMs, onReady) {
 }
 
 function emit(socket, event, payload) {
-    socket.send(`42${JSON.stringify([event, payload])}`);
+    socket.send(JSON.stringify({ e: event, d: payload }));
     sioEventsOut.add(1);
 }
 

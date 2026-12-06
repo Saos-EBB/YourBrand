@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, useRef } from 'react'
-import type { Socket } from 'socket.io-client'
+import type { Socket } from '@/lib/socket'
 import { fetchApi } from '@/lib/api'
 import { useTranslation } from '@/lib/i18n'
 

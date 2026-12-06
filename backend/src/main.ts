@@ -9,7 +9,7 @@ import { randomUUID } from 'crypto';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { getCorsOrigins } from './common/config/cors-origins.helper';
 import { describeTenantInfra } from './common/tenant/tenant-infra.helper';
-import { RedisIoAdapter } from './common/realtime/redis-io.adapter';
+import { RealtimeHub } from './common/realtime/realtime.hub';
 import { loadShed } from './common/load-shed/load-shed.middleware';
 
 async function bootstrap() {
@@ -50,9 +50,8 @@ async function bootstrap() {
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
-  const ioAdapter = new RedisIoAdapter(app);
-  ioAdapter.connectToRedis();
-  app.useWebSocketAdapter(ioAdapter);
+  // WebSockets unter /ws (eigene Schicht auf `ws`, Redis Pub/Sub zwischen Instanzen; ersetzt socket.io)
+  app.get(RealtimeHub).attach(app.getHttpServer());
 
   app.useGlobalFilters(new HttpExceptionFilter());
 

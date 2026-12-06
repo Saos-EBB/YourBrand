@@ -1,19 +1,10 @@
-
-import {
-    WebSocketGateway,
-    WebSocketServer,
-    SubscribeMessage,
-    OnGatewayConnection,
-    MessageBody,
-    ConnectedSocket,
-} from '@nestjs/websockets';
-import { Server, Socket } from 'socket.io';
+import { RealtimeHub, type RealtimeServer, type RealtimeSocket as Socket } from '../../../common/realtime/realtime.hub';
 import { OnEvent } from '@nestjs/event-emitter';
 import { AppEvents, type ShopAlertEvent } from '../../shared/events/app-events';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository, IsNull, Not } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
-import { Inject, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Inject, Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import Redis from 'ioredis';
 import { REDIS_CLIENT } from '../../../common/redis/redis.constants';
 import { userStatusCached } from '../../../common/guards/jwt-verify.helper';
@@ -22,7 +13,6 @@ import { Message, MessageType } from './entities/message.entity';
 import { Profile } from '../profile/entities/profile.entity';
 import { ProfanityService } from '../moderation/profanity.service';
 import { ChatService } from './chat.service';
-import { getCorsOrigins } from '../../../common/config/cors-origins.helper';
 import { isModuleEnabled } from '../../../common/tenant/tenant-config.loader';
 import { LastActiveService } from '../../../common/last-active/last-active.service';
 
@@ -36,18 +26,10 @@ const MESSAGE_TYPES = Object.values(MessageType) as string[];
 // Ersetzt den HTTP-Heartbeat des Frontends (GET /profile/me alle 2 min pro Tab); Online-Schwelle ist 3 min.
 const PRESENCE_TOUCH_MS = 60_000;
 
-@WebSocketGateway({
-    // Groesste erlaubte Nachricht sind 10.000 Zeichen; Default waeren 1 MB pro Paket
-    maxHttpBufferSize: 16 * 1024,
-    cors: {
-        origin: getCorsOrigins('http://localhost:3001'),
-        credentials: true,
-        allowedHeaders: ['Content-Type', 'Authorization'],
-    },
-})
-export class ChatGateway implements OnGatewayConnection, OnModuleInit, OnModuleDestroy {
-    @WebSocketServer()
-    server!: Server;
+// WebSocket unter /ws (RealtimeHub; Origin-Pruefung und 16-KiB-Grenze dort)
+@Injectable()
+export class ChatGateway implements OnModuleInit, OnModuleDestroy {
+    server!: RealtimeServer;
 
     constructor(
         private readonly jwtService: JwtService,
@@ -64,11 +46,23 @@ export class ChatGateway implements OnGatewayConnection, OnModuleInit, OnModuleD
         @Inject(REDIS_CLIENT)
         private readonly redis: Redis,
         private readonly lastActive: LastActiveService,
+        private readonly hub?: RealtimeHub,
     ) {}
 
     private presenceTimer?: ReturnType<typeof setInterval>;
 
     onModuleInit(): void {
+        if (this.hub) {
+            this.server = this.hub.namespace('/', {
+                onConnection: (c) => this.handleConnection(c),
+                events: {
+                    join_conversation: (c, d) => this.handleJoinConversation(c, d),
+                    send_message: (c, d) => this.handleSendMessage(c, d),
+                    typing: (c, d) => this.handleTyping(c, d),
+                    read_messages: (c, d) => this.handleReadMessages(c, d),
+                },
+            });
+        }
         this.presenceTimer = setInterval(() => this.touchConnectedUsers(), PRESENCE_TOUCH_MS);
         this.presenceTimer.unref();
     }
@@ -77,12 +71,11 @@ export class ChatGateway implements OnGatewayConnection, OnModuleInit, OnModuleD
         clearInterval(this.presenceTimer);
     }
 
-    // Nur die Sockets dieser Instanz (lokale Map, kein Adapter-Roundtrip); ein Redis-Roundtrip fuer alle
+    // Nur die Sockets dieser Instanz (lokal, kein Redis-Roundtrip); ein Redis-Roundtrip fuer alle
     touchConnectedUsers(): void {
-        const sockets = this.server?.sockets?.sockets;
-        if (!sockets) return;
+        if (!this.server) return;
         const ids = new Set<string>();
-        for (const socket of sockets.values()) {
+        for (const socket of this.server.localSockets()) {
             const id = socket.data?.userId as string | undefined;
             if (id) ids.add(id);
         }
@@ -119,7 +112,7 @@ export class ChatGateway implements OnGatewayConnection, OnModuleInit, OnModuleD
         this.lastActive.touch(userId).catch(() => {});
 
         // Admin clients join a shared room so ticket.new can be broadcast to all of them
-        if (payload.role === 'admin' || payload.role === 'owner') void client.join('admin');
+        if (payload.role === 'admin' || payload.role === 'owner') client.join('admin');
 
         const conversations = await this.conversationRepo.find({
             where: [
@@ -130,10 +123,10 @@ export class ChatGateway implements OnGatewayConnection, OnModuleInit, OnModuleD
         });
 
         for (const conv of conversations) {
-            void client.join(conv.id);
+            client.join(conv.id);
         }
 
-        void client.join(`user:${userId}`);
+        client.join(`user:${userId}`);
     }
 
     emitToUser(userId: string, event: string, data: unknown): void {
@@ -217,10 +210,9 @@ export class ChatGateway implements OnGatewayConnection, OnModuleInit, OnModuleD
         });
     }
 
-    @SubscribeMessage('join_conversation')
     async handleJoinConversation(
-        @ConnectedSocket() client: Socket,
-        @MessageBody() conversationId: string,
+        client: Socket,
+        conversationId: string,
     ) {
         if (typeof conversationId !== 'string') return;
         conversationId = conversationId.replace(/^"|"$/g, '').trim();
@@ -237,13 +229,12 @@ export class ChatGateway implements OnGatewayConnection, OnModuleInit, OnModuleD
         });
 
         if (!conversation) return;
-        void client.join(conversationId);
+        client.join(conversationId);
     }
 
-    @SubscribeMessage('send_message')
     async handleSendMessage(
-        @ConnectedSocket() client: Socket,
-        @MessageBody() data: { conversationId: string; content?: string; type?: MessageType },
+        client: Socket,
+        data: { conversationId: string; content?: string; type?: MessageType },
     ) {
         const userId = this.extractUserId(client);
         if (!userId || !isModuleEnabled('chat')) return;
@@ -293,10 +284,9 @@ export class ChatGateway implements OnGatewayConnection, OnModuleInit, OnModuleD
         return ++rl.count > limit;
     }
 
-    @SubscribeMessage('typing')
     async handleTyping(
-        @ConnectedSocket() client: Socket,
-        @MessageBody() conversationId: string,
+        client: Socket,
+        conversationId: string,
     ) {
         if (typeof conversationId !== 'string' || conversationId.length > 64) return;
         const userId = this.extractUserId(client);
@@ -315,10 +305,9 @@ export class ChatGateway implements OnGatewayConnection, OnModuleInit, OnModuleD
         client.to(conversationId).emit('user_typing', { userId, conversationId });
     }
 
-    @SubscribeMessage('read_messages')
     async handleReadMessages(
-        @ConnectedSocket() client: Socket,
-        @MessageBody() conversationId: string,
+        client: Socket,
+        conversationId: string,
     ) {
         if (typeof conversationId !== 'string' || conversationId.length > 80) return;
         conversationId = conversationId.replace(/^"|"$/g, '').trim();

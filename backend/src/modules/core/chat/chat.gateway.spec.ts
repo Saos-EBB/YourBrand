@@ -101,10 +101,9 @@ describe('ChatGateway – Absicherung', () => {
         client.data = {};
         await gateway.handleConnection(client);
         expect(lastActive.touch).toHaveBeenCalledWith('a');
-        gateway.server = { sockets: { sockets: new Map<string, any>([
-            ['s1', { data: { userId: 'a' } }], ['s2', { data: { userId: 'a' } }],
-            ['s3', { data: { userId: 'b' } }], ['s4', { data: {} }],
-        ]) } } as any;
+        gateway.server = { localSockets: () => [
+            { data: { userId: 'a' } }, { data: { userId: 'a' } }, { data: { userId: 'b' } }, { data: {} },
+        ] } as any;
         gateway.touchConnectedUsers();
         expect(lastActive.touchMany).toHaveBeenCalledWith(new Set(['a', 'b']));
     });
