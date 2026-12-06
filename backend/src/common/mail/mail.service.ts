@@ -1,15 +1,50 @@
 import { Injectable } from '@nestjs/common';
-import { Resend } from 'resend';
+import { InjectDataSource } from '@nestjs/typeorm';
+import { DataSource } from 'typeorm';
+import { encryptField } from '../crypto/crypto.helper';
 
+export interface OutboxMail {
+    to: string;
+    subject: string;
+    html: string;
+    // content = Base64
+    attachments?: { filename: string; content: string; contentType: string }[];
+}
+
+interface MailInput {
+    to: string;
+    subject: string;
+    html: string;
+    attachments?: { filename: string; content: Buffer; contentType: string }[];
+}
+
+/**
+ * Mails gehen nicht mehr direkt raus, sondern in die Warteschlange email_outbox (Migration 023);
+ * MailOutboxSender verschickt sie. Damit haengt kein Request am Mail-Anbieter, und die Antwortzeit
+ * verraet nicht, ob eine Mail ausgeloest wurde. Ein Fehler hier heisst: Eintrag nicht gespeichert (DB).
+ */
 @Injectable()
 export class MailService {
-    private resend = new Resend(process.env.RESEND_API_KEY);
+    constructor(@InjectDataSource() private readonly dataSource: DataSource) { }
+
+    private async enqueue(mail: MailInput): Promise<void> {
+        const payload: OutboxMail = {
+            to: mail.to,
+            subject: mail.subject,
+            html: mail.html,
+            attachments: mail.attachments?.map((a) => ({
+                filename: a.filename,
+                content: a.content.toString('base64'),
+                contentType: a.contentType,
+            })),
+        };
+        await this.dataSource.query('INSERT INTO email_outbox (payload) VALUES ($1)', [encryptField(JSON.stringify(payload))]);
+    }
 
     async sendVerificationEmail(to: string, token: string) {
         const link = `${process.env.APP_URL}/auth/verify?token=${token}`;
 
-        await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
+        await this.enqueue({
             // TODO: if managed account, use contact_email_encrypted from managed_accounts instead
             to,
             subject: 'Email bestätigen – Paarship',
@@ -24,8 +59,7 @@ export class MailService {
 
     // Registrierung mit bereits bekannter Adresse: Hinweis statt 409, damit nicht erkennbar ist, ob ein Konto existiert
     async sendAccountExistsEmail(to: string) {
-        await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
+        await this.enqueue({
             to,
             subject: `Registrierung – Paarship`,
             html: `
@@ -39,8 +73,7 @@ export class MailService {
     async sendPasswordResetEmail(to: string, token: string) {
         const link = `${process.env.APP_URL}/reset-password?token=${token}`;
 
-        await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
+        await this.enqueue({
             // TODO: if managed account, use contact_email_encrypted from managed_accounts instead
             to,
             subject: 'Passwort zurücksetzen – Paarship',
@@ -58,8 +91,7 @@ export class MailService {
             ? `bis ${expiresAt.toLocaleDateString('de-DE')}`
             : 'dauerhaft';
 
-        await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
+        await this.enqueue({
             to,
             subject: 'Dein Account wurde gesperrt',
             html: `
@@ -74,8 +106,7 @@ export class MailService {
     // (decrypted email, Art.-9 sensitive data) and the object storage bucket
     // profile photos use is public-read — a link there would be a data leak.
     async sendGdprExportEmail(to: string, pdfBuffer: Buffer) {
-        await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
+        await this.enqueue({
             to,
             subject: 'Dein Datenexport ist fertig – Paarship',
             html: `
@@ -91,8 +122,7 @@ export class MailService {
     }
 
     async sendAutoSuspendEmail(to: string) {
-        await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
+        await this.enqueue({
             to,
             subject: 'Dein Account wurde vorübergehend gesperrt',
             html: `
@@ -104,9 +134,7 @@ export class MailService {
 
     // Shop-Alarm an Admins: nur Bestell-/Fallnummer und Link, keine Kaeuferdaten
     async sendShopAlertEmail(to: string, subject: string, text: string, link: string) {
-        // Resend wirft nicht, sondern liefert { error }
-        const { error } = await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
+        await this.enqueue({
             to,
             subject,
             html: `
@@ -115,25 +143,21 @@ export class MailService {
         <a href="${link}">Zur Shop-Konsole</a>
       `,
         });
-        if (error) throw new Error(error.message);
     }
 
     // Rechnung als Anhang (nicht als Link: der Bucket ist public-read)
     async sendShopInvoiceEmail(to: string, subject: string, text: string, filename: string, pdf: Buffer) {
-        const { error } = await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
+        await this.enqueue({
             to,
             subject,
             html: `<p>${text}</p>`,
             attachments: [{ filename, content: pdf, contentType: 'application/pdf' }],
         });
-        if (error) throw new Error(error.message);
     }
 
     // § 312i BGB: Eingang bestaetigen — ausdruecklich noch keine Annahme
     async sendShopOrderReceivedEmail(to: string, orderNo: string, total: string, link: string) {
-        const { error } = await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
+        await this.enqueue({
             to,
             subject: `Bestellung #${orderNo} eingegangen`,
             html: `
@@ -143,15 +167,13 @@ export class MailService {
         <a href="${link}">Bestellung ansehen</a>
       `,
         });
-        if (error) throw new Error(error.message);
     }
 
     async sendShopOrderDeclinedEmail(to: string, orderNo: string, reason: 'rejected' | 'expired', link: string) {
         const text = reason === 'rejected'
             ? 'Wir können deine Bestellung leider nicht annehmen.'
             : 'Wir konnten deine Bestellung leider nicht rechtzeitig bestätigen.';
-        const { error } = await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
+        await this.enqueue({
             to,
             subject: `Bestellung #${orderNo} nicht angenommen`,
             html: `
@@ -160,6 +182,5 @@ export class MailService {
         <a href="${link}">Bestellung ansehen</a>
       `,
         });
-        if (error) throw new Error(error.message);
     }
 }
