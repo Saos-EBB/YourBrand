@@ -78,7 +78,7 @@ Requirements for the parts you actually use:
 User (VU) ist ein eingeloggter User mit offenem Tab:
 
 - **Seitenaufruf:** `/profile/me` 2×, `/notifications`, `/chat/requests/incoming`, `/tenant`, `/health`.
-- **Danach:** ein Socket.IO-Socket, der eine zufällige Session-Länge offen bleibt (Default 5–20 min). Dann folgen ein
+- **Danach:** ein WebSocket (`/ws`), der eine zufällige Session-Länge offen bleibt (Default 5–20 min). Dann folgen ein
   neuer Seitenaufruf und ein neuer Socket.
 - **Polling des offenen Tabs, wie im Frontend:** `/health` alle 30 s, `/profile/me` alle 2 min.
 - **Aktive User zusätzlich, alle 3–15 s eine Aktion:**
@@ -87,21 +87,21 @@ User (VU) ist ein eingeloggter User mit offenem Tab:
   - `send_message`/`typing` über den Socket,
   - Coins, Notifications, Suche, Reload.
 
-Socket.IO wird von Hand gesprochen (Engine.IO v4):
-
-- `CLIENT_MODE=current` macht es wie `frontend/lib/socket.ts` heute: erst 3 Polling-Requests, dann das Upgrade.
-- `CLIENT_MODE=ws` baut nur eine WebSocket-Verbindung auf (geplanter Fix).
+Der WebSocket spricht das Protokoll von `backend/src/common/realtime/realtime.hub.ts` (JSON-Frames `{ e, d }`, erster
+Frame `auth` mit Token, Server antwortet `ready`), wie `frontend/lib/socket.ts`. Die Metriken heißen weiter `sio_*`,
+damit sie mit alten Läufen vergleichbar bleiben. Läufe vor dem Umbau (socket.io, `CLIENT_MODE`) sind mit
+`git log` vor `5fccadd` reproduzierbar.
 
 ```bash
 cd backend/scripts/loadtest/k6
 LOADTEST_KEY=<wie im Stack> ./run.sh                                     # Smoke: 800 idle + 200 aktiv
 LOADTEST_KEY=... IDLE_USERS=4000 ACTIVE_USERS=1000 RAMP=10m HOLD=15m ./run.sh
-LOADTEST_KEY=... HEALTH_POLL_S=0 HEARTBEAT_S=0 CLIENT_MODE=ws ./run.sh   # "nach den Fixes" simulieren
+LOADTEST_KEY=... HEALTH_POLL_S=0 HEARTBEAT_S=0 ./run.sh                # ohne Hintergrund-Polls
 LOADTEST_KEY=... BASE_URL=http://<laptop-ip>:3100 ./run.sh               # von einem zweiten Rechner
 ```
 
 Wichtige Parameter (Env): `IDLE_USERS`, `ACTIVE_USERS`, `RAMP`, `HOLD`, `TOKEN_POOL` (Default 500 eingeloggte Seed-User,
-die sich die VUs teilen, braucht `SEED_USERS` ≥ `TOKEN_POOL`), `CLIENT_MODE`, `HEALTH_POLL_S`, `HEARTBEAT_S`,
+die sich die VUs teilen, braucht `SEED_USERS` ≥ `TOKEN_POOL`), `HEALTH_POLL_S`, `HEARTBEAT_S`,
 `SESSION_MIN_S`/`SESSION_MAX_S`, `THINK_MIN_S`/`THINK_MAX_S`.
 
 Ergebnis in `k6/k6-logs/<ts>/`: `summary.json`, `report.html`, `stdout.log`, `params.txt`. Live-Dashboard unter

@@ -36,9 +36,9 @@ LOADTEST_KEY="${LOADTEST_KEY:-$(awk -F= '/^LOADTEST_KEY=/{print $2}' "$REPO/.env
 [ -n "$LOADTEST_KEY" ] || { echo "LOADTEST_KEY fehlt (weder Env noch .env)"; exit 1; }
 
 case "$PROFILE" in
-  heute)     PROFILE_ENV=(-e CLIENT_MODE=current -e HEALTH_POLL_S=30 -e HEARTBEAT_S=120) ;;
-  neu)       PROFILE_ENV=(-e CLIENT_MODE=ws -e HEALTH_POLL_S=0 -e HEARTBEAT_S=0) ;;
-  neu-polls) PROFILE_ENV=(-e CLIENT_MODE=ws -e HEALTH_POLL_S=30 -e HEARTBEAT_S=120) ;;
+  heute)     PROFILE_ENV=(-e HEALTH_POLL_S=30 -e HEARTBEAT_S=120) ;;
+  neu)       PROFILE_ENV=(-e HEALTH_POLL_S=0 -e HEARTBEAT_S=0) ;;
+  neu-polls) PROFILE_ENV=(-e HEALTH_POLL_S=30 -e HEARTBEAT_S=120) ;;
   *) echo "Unbekanntes Profil: $PROFILE"; exit 1 ;;
 esac
 
