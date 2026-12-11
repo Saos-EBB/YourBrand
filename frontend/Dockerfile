@@ -1,5 +1,5 @@
 # 1. Basis-Image: Node.js 22 (Alpine = schlanke Linux-Version)
-FROM node:22-alpine
+FROM node:22.24.0-alpine3.24
 
 WORKDIR /app
 

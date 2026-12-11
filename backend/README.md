@@ -54,8 +54,8 @@ NestJS REST API + WebSocket gateway for the XXX platform.
 
 | | |
 |---|---|
-| Runtime | Node.js >= 22.12 (Prod-Image: `node:22-alpine`) / TypeScript 6 |
-| Tests | Jest 30 — **brauchen Node >= 24.9** (`npm test` setzt `--experimental-vm-modules`; `.nvmrc` = 24; Dev-Image `node:24-alpine`) |
+| Runtime | Node.js >= 22.12 (Prod-Image: `node:22.24.0-alpine3.24`) / TypeScript 6 |
+| Tests | Jest 30 — **brauchen Node >= 24.9** (`npm test` setzt `--experimental-vm-modules`; `.nvmrc` = 24; Dev-Image `node:24.24.0-alpine3.24`) |
 | Framework | NestJS 12 |
 | ORM | TypeORM |
 | Database | PostgreSQL 16 + PostGIS |
