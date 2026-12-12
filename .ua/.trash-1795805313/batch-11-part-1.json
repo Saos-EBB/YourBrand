@@ -1,0 +1,1148 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/database/data-source.ts",
+   "type": "file",
+   "name": "data-source.ts",
+   "filePath": "backend/src/database/data-source.ts",
+   "summary": "Definiert die TypeORM-DataSource für PostgreSQL, deren Datenbankname aus der Mandanten-Infrastruktur abgeleitet wird; Basis für CLI-Migrationen und Standalone-Seeds.",
+   "tags": [
+    "datenbank",
+    "typeorm",
+    "konfiguration",
+    "mandantenfaehig"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/database/seeds/backfill-profile-locations.ts",
+   "type": "file",
+   "name": "backfill-profile-locations.ts",
+   "filePath": "backend/src/database/seeds/backfill-profile-locations.ts",
+   "summary": "Einmal-Skript, das fehlende Geo-Koordinaten in Profilen anhand des Städtenamens aus der cities-Tabelle nachträgt.",
+   "tags": [
+    "seed",
+    "datenmigration",
+    "geodaten",
+    "cli-skript"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/backfill-profile-locations.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/backfill-profile-locations.ts",
+   "lineRange": [
+    15,
+    54
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/database/seeds/delete-user.ts",
+   "type": "file",
+   "name": "delete-user.ts",
+   "filePath": "backend/src/database/seeds/delete-user.ts",
+   "summary": "Manuelles Ops-CLI, das einen User anhand seines Nicknames hart aus der Mandanten-Datenbank löscht.",
+   "tags": [
+    "cli-skript",
+    "ops",
+    "datenbank",
+    "user-verwaltung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/database/seeds/demo-full-reset.ts",
+   "type": "file",
+   "name": "demo-full-reset.ts",
+   "filePath": "backend/src/database/seeds/demo-full-reset.ts",
+   "summary": "Setzt bei jedem Container-Start die Datenbank auf den kuratierten Demo-Zustand zurück: löscht alle User außerhalb von demo-users.yaml samt Object-Storage-Dateien und repariert veraltete Media-URLs.",
+   "tags": [
+    "seed",
+    "demo",
+    "reset",
+    "object-storage",
+    "entry-point"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-full-reset.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/demo-full-reset.ts",
+   "lineRange": [
+    62,
+    125
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-full-reset.ts:repairStaleMediaUrls",
+   "type": "function",
+   "name": "repairStaleMediaUrls",
+   "filePath": "backend/src/database/seeds/demo-full-reset.ts",
+   "lineRange": [
+    134,
+    154
+   ],
+   "summary": "Korrigiert veraltete Media-URLs der Demo-User auf den aktuellen Object-Storage-Pfad.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "type": "file",
+   "name": "demo-relations-seed.ts",
+   "filePath": "backend/src/database/seeds/demo-relations-seed.ts",
+   "summary": "Liest demo-relations.yaml und legt idempotent Kontaktanfragen, Konversationen mit Nachrichten, Beefs inklusive Interaktionen sowie Blockierungen zwischen Demo-Usern an.",
+   "tags": [
+    "seed",
+    "demo",
+    "yaml",
+    "beziehungen",
+    "chat"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-relations-seed.ts:getUserId",
+   "type": "function",
+   "name": "getUserId",
+   "filePath": "backend/src/database/seeds/demo-relations-seed.ts",
+   "lineRange": [
+    118,
+    128
+   ],
+   "summary": "Ermittelt die User-ID zu einem Demo-Nickname.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-relations-seed.ts:getExistingRequest",
+   "type": "function",
+   "name": "getExistingRequest",
+   "filePath": "backend/src/database/seeds/demo-relations-seed.ts",
+   "lineRange": [
+    134,
+    146
+   ],
+   "summary": "Sucht eine bereits vorhandene Kontaktanfrage zwischen zwei Usern.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-relations-seed.ts:getExistingConversation",
+   "type": "function",
+   "name": "getExistingConversation",
+   "filePath": "backend/src/database/seeds/demo-relations-seed.ts",
+   "lineRange": [
+    152,
+    164
+   ],
+   "summary": "Sucht eine bestehende Konversation zwischen zwei Usern.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-relations-seed.ts:seedContactRequests",
+   "type": "function",
+   "name": "seedContactRequests",
+   "filePath": "backend/src/database/seeds/demo-relations-seed.ts",
+   "lineRange": [
+    170,
+    234
+   ],
+   "summary": "Legt Kontaktanfragen mit Status pending/accepted/declined an.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-relations-seed.ts:seedConversations",
+   "type": "function",
+   "name": "seedConversations",
+   "filePath": "backend/src/database/seeds/demo-relations-seed.ts",
+   "lineRange": [
+    236,
+    329
+   ],
+   "summary": "Erzeugt Konversationen und Nachrichten mit realistischen Zeitstempeln.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-relations-seed.ts:seedBeefs",
+   "type": "function",
+   "name": "seedBeefs",
+   "filePath": "backend/src/database/seeds/demo-relations-seed.ts",
+   "lineRange": [
+    331,
+    399
+   ],
+   "summary": "Legt Demo-Beefs an und erneuert abgelaufene.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-relations-seed.ts:seedBeefInteractions",
+   "type": "function",
+   "name": "seedBeefInteractions",
+   "filePath": "backend/src/database/seeds/demo-relations-seed.ts",
+   "lineRange": [
+    401,
+    464
+   ],
+   "summary": "Erzeugt Interaktionen (Votes/Kommentare) zu Demo-Beefs.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-relations-seed.ts:seedBlocks",
+   "type": "function",
+   "name": "seedBlocks",
+   "filePath": "backend/src/database/seeds/demo-relations-seed.ts",
+   "lineRange": [
+    466,
+    499
+   ],
+   "summary": "Legt Blockierungen zwischen Demo-Usern an.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-relations-seed.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/demo-relations-seed.ts",
+   "lineRange": [
+    505,
+    542
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/database/seeds/demo-seed-path.ts",
+   "type": "file",
+   "name": "demo-seed-path.ts",
+   "filePath": "backend/src/database/seeds/demo-seed-path.ts",
+   "summary": "Löst den Pfad zu Demo-Seed-Dateien pro Mandant auf (tenant.json \"seed\" oder mitgelieferte Default-Dateien) und erzwingt das Vorhandensein von demo-users.yaml.",
+   "tags": [
+    "utility",
+    "seed",
+    "mandantenfaehig",
+    "pfad-aufloesung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-seed-path.ts:demoSeedPath",
+   "type": "function",
+   "name": "demoSeedPath",
+   "filePath": "backend/src/database/seeds/demo-seed-path.ts",
+   "lineRange": [
+    17,
+    30
+   ],
+   "summary": "Liefert den absoluten Pfad einer Demo-Seed-Datei für den aktiven Mandanten.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/database/seeds/demo-seed.ts",
+   "type": "file",
+   "name": "demo-seed.ts",
+   "filePath": "backend/src/database/seeds/demo-seed.ts",
+   "summary": "Legt Demo-User und Profile aus demo-users.yaml idempotent an, inklusive verschlüsselter E-Mails, Interessen und hochgeladener Foto-/Audio-Medien im Object Storage.",
+   "tags": [
+    "seed",
+    "demo",
+    "yaml",
+    "verschluesselung",
+    "media"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-seed.ts:getOrCreateInterest",
+   "type": "function",
+   "name": "getOrCreateInterest",
+   "filePath": "backend/src/database/seeds/demo-seed.ts",
+   "lineRange": [
+    81,
+    95
+   ],
+   "summary": "Liefert die ID eines Interesses und legt es bei Bedarf an.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-seed.ts:seedMediaFile",
+   "type": "function",
+   "name": "seedMediaFile",
+   "filePath": "backend/src/database/seeds/demo-seed.ts",
+   "lineRange": [
+    114,
+    151
+   ],
+   "summary": "Lädt eine Demo-Mediendatei in den Object Storage und legt den media_uploads-Eintrag an.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/demo-seed.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/demo-seed.ts",
+   "lineRange": [
+    157,
+    318
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/database/seeds/run-sql.ts",
+   "type": "file",
+   "name": "run-sql.ts",
+   "filePath": "backend/src/database/seeds/run-sql.ts",
+   "summary": "Manuelles Ops-CLI, das eine beliebige .sql-Datei gegen die konfigurierte Mandanten-Datenbank ausführt.",
+   "tags": [
+    "cli-skript",
+    "ops",
+    "sql",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/database/seeds/seed-backdate.ts",
+   "type": "file",
+   "name": "seed-backdate.ts",
+   "filePath": "backend/src/database/seeds/seed-backdate.ts",
+   "summary": "Verschiebt alle Demo-Zeitstempel so, dass der Mandant scheinbar seit seedAgeDays Tagen läuft; läuft als letzter Seed bei jedem Container-Start.",
+   "tags": [
+    "seed",
+    "demo",
+    "zeitstempel",
+    "deterministisch"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-backdate.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/seed-backdate.ts",
+   "lineRange": [
+    101,
+    212
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-backdate.ts:compressIntoUserWindow",
+   "type": "function",
+   "name": "compressIntoUserWindow",
+   "filePath": "backend/src/database/seeds/seed-backdate.ts",
+   "lineRange": [
+    217,
+    231
+   ],
+   "summary": "Staucht einen Zeitpunkt in das Zeitfenster nach der Registrierung eines Users.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/database/seeds/seed-board-care.ts",
+   "type": "file",
+   "name": "seed-board-care.ts",
+   "filePath": "backend/src/database/seeds/seed-board-care.ts",
+   "summary": "Erzeugt Demo-Daten für die Module Schwarzes Brett (board) und Betreuung/Organisation (caretaker/orgs), sofern beim Mandanten aktiviert; idempotent.",
+   "tags": [
+    "seed",
+    "demo",
+    "modul-board",
+    "modul-caretaker",
+    "feature-flag"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-board-care.ts:seedBoard",
+   "type": "function",
+   "name": "seedBoard",
+   "filePath": "backend/src/database/seeds/seed-board-care.ts",
+   "lineRange": [
+    48,
+    93
+   ],
+   "summary": "Legt Demo-Aushänge für das Schwarze Brett an.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-board-care.ts:seedCare",
+   "type": "function",
+   "name": "seedCare",
+   "filePath": "backend/src/database/seeds/seed-board-care.ts",
+   "lineRange": [
+    95,
+    158
+   ],
+   "summary": "Legt Demo-Betreuungen und Organisationen an.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-board-care.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/seed-board-care.ts",
+   "lineRange": [
+    160,
+    171
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/database/seeds/seed-cities.ts",
+   "type": "file",
+   "name": "seed-cities.ts",
+   "filePath": "backend/src/database/seeds/seed-cities.ts",
+   "summary": "Importiert eine Städte-CSV in Chunks in die cities-Tabelle, mit eigenem CSV-Parser für Felder mit eingebetteten Kommas.",
+   "tags": [
+    "seed",
+    "csv-parser",
+    "geodaten",
+    "bulk-insert"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-cities.ts:splitCsvLine",
+   "type": "function",
+   "name": "splitCsvLine",
+   "filePath": "backend/src/database/seeds/seed-cities.ts",
+   "lineRange": [
+    26,
+    44
+   ],
+   "summary": "Zerlegt eine CSV-Zeile unter Berücksichtigung von Anführungszeichen.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-cities.ts:parseCsv",
+   "type": "function",
+   "name": "parseCsv",
+   "filePath": "backend/src/database/seeds/seed-cities.ts",
+   "lineRange": [
+    46,
+    68
+   ],
+   "summary": "Parst den CSV-Inhalt in Städte-Datensätze.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-cities.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/seed-cities.ts",
+   "lineRange": [
+    70,
+    114
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/database/seeds/seed-coin-transactions.ts",
+   "type": "file",
+   "name": "seed-coin-transactions.ts",
+   "filePath": "backend/src/database/seeds/seed-coin-transactions.ts",
+   "summary": "Generiert pro User zufällige Coin-Transaktionen (SEED_TX_PER_USER) und hält user_coin_balance exakt konsistent.",
+   "tags": [
+    "seed",
+    "coins",
+    "transaktionen",
+    "deterministisch"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-coin-transactions.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/seed-coin-transactions.ts",
+   "lineRange": [
+    63,
+    152
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/database/seeds/seed-extra-users.ts",
+   "type": "file",
+   "name": "seed-extra-users.ts",
+   "filePath": "backend/src/database/seeds/seed-extra-users.ts",
+   "summary": "Legt SEED_USERS zufällig generierte Zusatz-User mit Präfix seed_user_ samt Profilen als Datenvolumen für Folge-Seeds an.",
+   "tags": [
+    "seed",
+    "fake-daten",
+    "user",
+    "verschluesselung"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-extra-users.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/seed-extra-users.ts",
+   "lineRange": [
+    53,
+    169
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/database/seeds/seed-media.ts",
+   "type": "file",
+   "name": "seed-media.ts",
+   "filePath": "backend/src/database/seeds/seed-media.ts",
+   "summary": "Erzeugt pro User SEED_MEDIA_PER_USER media_uploads-Einträge mit Fake-URLs und gewichtetem Moderationsstatus.",
+   "tags": [
+    "seed",
+    "media",
+    "moderation",
+    "fake-daten"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-media.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/seed-media.ts",
+   "lineRange": [
+    43,
+    121
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/database/data-source.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/backfill-profile-locations.ts",
+   "target": "file:backend/src/database/data-source.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/backfill-profile-locations.ts",
+   "target": "function:backend/src/database/seeds/backfill-profile-locations.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/delete-user.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-full-reset.ts",
+   "target": "file:backend/src/common/storage/object-storage.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-full-reset.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-full-reset.ts",
+   "target": "file:backend/src/database/seeds/demo-seed-path.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-full-reset.ts",
+   "target": "function:backend/src/database/seeds/demo-full-reset.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-full-reset.ts",
+   "target": "function:backend/src/database/seeds/demo-full-reset.ts:repairStaleMediaUrls",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "target": "file:backend/src/database/seeds/demo-seed-path.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-relations-seed.ts:getUserId",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-relations-seed.ts:getExistingRequest",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-relations-seed.ts:getExistingConversation",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-relations-seed.ts:seedContactRequests",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-relations-seed.ts:seedConversations",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-relations-seed.ts:seedBeefs",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-relations-seed.ts:seedBeefInteractions",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-relations-seed.ts:seedBlocks",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-relations-seed.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-seed-path.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-seed-path.ts",
+   "target": "function:backend/src/database/seeds/demo-seed-path.ts:demoSeedPath",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-seed-path.ts",
+   "target": "function:backend/src/database/seeds/demo-seed-path.ts:demoSeedPath",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-seed.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-seed.ts",
+   "target": "file:backend/src/common/storage/object-storage.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-seed.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-seed.ts",
+   "target": "file:backend/src/database/seeds/demo-seed-path.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-seed.ts:getOrCreateInterest",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-seed.ts:seedMediaFile",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/demo-seed.ts",
+   "target": "function:backend/src/database/seeds/demo-seed.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/run-sql.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-backdate.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-backdate.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-backdate.ts",
+   "target": "function:backend/src/database/seeds/seed-backdate.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-backdate.ts",
+   "target": "function:backend/src/database/seeds/seed-backdate.ts:compressIntoUserWindow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-board-care.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-board-care.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-board-care.ts",
+   "target": "function:backend/src/database/seeds/seed-board-care.ts:seedBoard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-board-care.ts",
+   "target": "function:backend/src/database/seeds/seed-board-care.ts:seedCare",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-board-care.ts",
+   "target": "function:backend/src/database/seeds/seed-board-care.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-cities.ts",
+   "target": "file:backend/src/database/data-source.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-cities.ts",
+   "target": "function:backend/src/database/seeds/seed-cities.ts:splitCsvLine",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-cities.ts",
+   "target": "function:backend/src/database/seeds/seed-cities.ts:parseCsv",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-cities.ts",
+   "target": "function:backend/src/database/seeds/seed-cities.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-coin-transactions.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-coin-transactions.ts",
+   "target": "file:backend/src/database/seeds/seed-shared.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-coin-transactions.ts",
+   "target": "function:backend/src/database/seeds/seed-coin-transactions.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-extra-users.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-extra-users.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-extra-users.ts",
+   "target": "file:backend/src/database/seeds/seed-shared.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-extra-users.ts",
+   "target": "function:backend/src/database/seeds/seed-extra-users.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-media.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-media.ts",
+   "target": "file:backend/src/database/seeds/seed-shared.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-media.ts",
+   "target": "function:backend/src/database/seeds/seed-media.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:backend/src/database/seeds/demo-relations-seed.ts:main",
+   "target": "function:backend/src/database/seeds/demo-seed-path.ts:demoSeedPath",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/demo-seed.ts:main",
+   "target": "function:backend/src/database/seeds/demo-seed-path.ts:demoSeedPath",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/demo-full-reset.ts:main",
+   "target": "function:backend/src/database/seeds/demo-seed-path.ts:demoSeedPath",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/demo-seed.ts:seedMediaFile",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:uploadObject",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/demo-seed.ts:main",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:encryptField",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/demo-seed.ts:main",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:hashEmail",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/demo-full-reset.ts:main",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:deleteObject",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/demo-seed-path.ts:demoSeedPath",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:loadTenantConfig",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/seed-coin-transactions.ts:main",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:createRng",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/seed-coin-transactions.ts:main",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:buildBulkInsert",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/seed-extra-users.ts:main",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:createRng",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/seed-extra-users.ts:main",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:buildBulkInsert",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/seed-media.ts:main",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:createRng",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/seed-media.ts:main",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:buildBulkInsert",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/backfill-profile-locations.ts:main",
+   "target": "file:backend/src/database/data-source.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

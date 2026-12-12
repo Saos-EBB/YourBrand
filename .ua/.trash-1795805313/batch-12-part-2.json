@@ -1,0 +1,1027 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "type": "file",
+   "name": "consent-log.entity.ts",
+   "filePath": "backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "summary": "TypeORM-Entity für das Einwilligungsprotokoll (Consent-Log) mit Bezug auf Nutzer und AGB-Version, für DSGVO-Nachweise.",
+   "tags": [
+    "data-model",
+    "entity",
+    "dsgvo",
+    "audit"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/entities/consent-log.entity.ts:ConsentLog",
+   "type": "class",
+   "name": "ConsentLog",
+   "filePath": "backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "lineRange": [
+    6,
+    41
+   ],
+   "summary": "Entity eines protokollierten Einwilligungsvorgangs.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/entities/interest.entity.ts",
+   "type": "file",
+   "name": "interest.entity.ts",
+   "filePath": "backend/src/modules/core/profile/entities/interest.entity.ts",
+   "summary": "TypeORM-Entity für den Katalog wählbarer Interessen mit deutschen und englischen Bezeichnungen.",
+   "tags": [
+    "data-model",
+    "entity",
+    "interests"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/entities/interest.entity.ts:Interest",
+   "type": "class",
+   "name": "Interest",
+   "filePath": "backend/src/modules/core/profile/entities/interest.entity.ts",
+   "lineRange": [
+    4,
+    16
+   ],
+   "summary": "Entity eines Interesses im Katalog.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+   "type": "file",
+   "name": "profile-sensitive-data.entity.ts",
+   "filePath": "backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+   "summary": "TypeORM-Entity für verschlüsselt gespeicherte sensible Profildaten, verknüpft mit Nutzer und zugehöriger Einwilligung.",
+   "tags": [
+    "data-model",
+    "entity",
+    "dsgvo",
+    "encryption"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts:ProfileSensitiveData",
+   "type": "class",
+   "name": "ProfileSensitiveData",
+   "filePath": "backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+   "lineRange": [
+    6,
+    35
+   ],
+   "summary": "Entity verschlüsselter sensibler Profildaten.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "file",
+   "name": "profile.entity.ts",
+   "filePath": "backend/src/modules/core/profile/entities/profile.entity.ts",
+   "summary": "Zentrale TypeORM-Entity für Nutzerprofile mit Stammdaten, Standort, Sichtbarkeits- und Barrierefreiheits-Einstellungen sowie Medienfeldern.",
+   "tags": [
+    "data-model",
+    "entity",
+    "profile",
+    "typeorm"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/entities/profile.entity.ts:Profile",
+   "type": "class",
+   "name": "Profile",
+   "filePath": "backend/src/modules/core/profile/entities/profile.entity.ts",
+   "lineRange": [
+    34,
+    129
+   ],
+   "summary": "Entity eines Nutzerprofils mit allen Profil- und Einstellungsfeldern.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/entities/user-interest.entity.ts",
+   "type": "file",
+   "name": "user-interest.entity.ts",
+   "filePath": "backend/src/modules/core/profile/entities/user-interest.entity.ts",
+   "summary": "TypeORM-Verknüpfungs-Entity zwischen Nutzern und Interessen inklusive Markierungs-Flag.",
+   "tags": [
+    "data-model",
+    "entity",
+    "interests",
+    "join-table"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/entities/user-interest.entity.ts:UserInterest",
+   "type": "class",
+   "name": "UserInterest",
+   "filePath": "backend/src/modules/core/profile/entities/user-interest.entity.ts",
+   "lineRange": [
+    6,
+    29
+   ],
+   "summary": "Join-Entity Nutzer–Interesse.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "type": "file",
+   "name": "profile.controller.ts",
+   "filePath": "backend/src/modules/core/profile/profile.controller.ts",
+   "summary": "REST-Controller unter /profile für eigenes Profil, Interessen, Suche, sensible Daten, Audio-Upload, Blockierungen und öffentliche Profilansichten.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "profile",
+    "rest"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/profile.controller.ts:ProfileController",
+   "type": "class",
+   "name": "ProfileController",
+   "filePath": "backend/src/modules/core/profile/profile.controller.ts",
+   "lineRange": [
+    32,
+    189
+   ],
+   "summary": "Controller mit rund 20 Profil-Endpunkten inklusive Audio-Upload und Blockierungen.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "nestjs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/profile.module.ts",
+   "type": "file",
+   "name": "profile.module.ts",
+   "filePath": "backend/src/modules/core/profile/profile.module.ts",
+   "summary": "NestJS-Modul für Profile: registriert alle Profil-Entities, Medien-Uploads, Moderationsmodul sowie Controller und Service.",
+   "tags": [
+    "module",
+    "nestjs",
+    "profile",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/profile.module.ts:ProfileModule",
+   "type": "class",
+   "name": "ProfileModule",
+   "filePath": "backend/src/modules/core/profile/profile.module.ts",
+   "lineRange": [
+    26,
+    26
+   ],
+   "summary": "NestJS-Moduldefinition des Profil-Features.",
+   "tags": [
+    "module",
+    "nestjs",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/profile.service.ts",
+   "type": "file",
+   "name": "profile.service.ts",
+   "filePath": "backend/src/modules/core/profile/profile.service.ts",
+   "summary": "Großer Domänen-Service für Profile: Lesen/Aktualisieren, Onboarding, Interessen, öffentliche Ansichten, Cursor-Suche, DSGVO-Einwilligung und verschlüsselte sensible Daten, Blockierungen und Audio-Uploads mit Moderation.",
+   "tags": [
+    "service",
+    "profile",
+    "business-logic",
+    "dsgvo",
+    "rls"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Kombiniert RLS-Transaktionen (withRls), Feldverschlüsselung und Objekt-Storage; Cursor werden base64-kodiert."
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/profile.service.ts:ProfileService",
+   "type": "class",
+   "name": "ProfileService",
+   "filePath": "backend/src/modules/core/profile/profile.service.ts",
+   "lineRange": [
+    50,
+    939
+   ],
+   "summary": "Zentrale Geschäftslogik für Profile, Interessen, Suche, Einwilligungen, Blockierungen und Audio.",
+   "tags": [
+    "service",
+    "business-logic",
+    "nestjs"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/profile.types.ts",
+   "type": "file",
+   "name": "profile.types.ts",
+   "filePath": "backend/src/modules/core/profile/profile.types.ts",
+   "summary": "Typdefinitionen für Profil-Antworten: ConnectionStatus sowie ProfileView- und PublicProfile-Interfaces.",
+   "tags": [
+    "type-definition",
+    "profile",
+    "interface"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/setup/dto/create-owner.dto.ts",
+   "type": "file",
+   "name": "create-owner.dto.ts",
+   "filePath": "backend/src/modules/core/setup/dto/create-owner.dto.ts",
+   "summary": "DTO für die Ersteinrichtung des Owner-Kontos mit E-Mail, Passwort und Nickname.",
+   "tags": [
+    "dto",
+    "validation",
+    "setup"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/setup/dto/create-owner.dto.ts:CreateOwnerDto",
+   "type": "class",
+   "name": "CreateOwnerDto",
+   "filePath": "backend/src/modules/core/setup/dto/create-owner.dto.ts",
+   "lineRange": [
+    3,
+    15
+   ],
+   "summary": "DTO für das Owner-Konto.",
+   "tags": [
+    "dto",
+    "validation",
+    "class-validator"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/setup/setup.controller.ts",
+   "type": "file",
+   "name": "setup.controller.ts",
+   "filePath": "backend/src/modules/core/setup/setup.controller.ts",
+   "summary": "REST-Controller unter /setup für Einrichtungsstatus und das einmalige Anlegen des Owner-Kontos.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "setup",
+    "onboarding"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/setup/setup.controller.ts:SetupController",
+   "type": "class",
+   "name": "SetupController",
+   "filePath": "backend/src/modules/core/setup/setup.controller.ts",
+   "lineRange": [
+    12,
+    38
+   ],
+   "summary": "Controller für Setup-Status und Owner-Erstellung.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "nestjs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/setup/setup.module.ts",
+   "type": "file",
+   "name": "setup.module.ts",
+   "filePath": "backend/src/modules/core/setup/setup.module.ts",
+   "summary": "NestJS-Modul für die Ersteinrichtung mit User- und Profile-Entity sowie Setup-Controller und -Service.",
+   "tags": [
+    "module",
+    "nestjs",
+    "setup"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/setup/setup.module.ts:SetupModule",
+   "type": "class",
+   "name": "SetupModule",
+   "filePath": "backend/src/modules/core/setup/setup.module.ts",
+   "lineRange": [
+    13,
+    13
+   ],
+   "summary": "NestJS-Moduldefinition der Ersteinrichtung.",
+   "tags": [
+    "module",
+    "nestjs",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/setup/setup.service.ts",
+   "type": "file",
+   "name": "setup.service.ts",
+   "filePath": "backend/src/modules/core/setup/setup.service.ts",
+   "summary": "Service für die Ersteinrichtung: prüft, ob bereits ein Owner existiert, und legt sonst verschlüsselten Owner-Nutzer mit gehashtem Passwort und Profil an.",
+   "tags": [
+    "service",
+    "setup",
+    "security",
+    "bootstrap"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/setup/setup.service.ts:SetupService",
+   "type": "class",
+   "name": "SetupService",
+   "filePath": "backend/src/modules/core/setup/setup.service.ts",
+   "lineRange": [
+    14,
+    80
+   ],
+   "summary": "Prüft Setup-Status und legt Owner-Nutzer samt Profil, E-Mail-Hash und Public-ID an.",
+   "tags": [
+    "service",
+    "business-logic",
+    "nestjs"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/consent-log.entity.ts:ConsentLog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/consent-log.entity.ts:ConsentLog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "target": "file:backend/src/modules/core/profile/entities/agb-version.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/interest.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/interest.entity.ts:Interest",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/interest.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/interest.entity.ts:Interest",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts:ProfileSensitiveData",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts:ProfileSensitiveData",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+   "target": "file:backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/profile.entity.ts:Profile",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/profile.entity.ts:Profile",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/user-interest.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/user-interest.entity.ts:UserInterest",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/user-interest.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/user-interest.entity.ts:UserInterest",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/user-interest.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/user-interest.entity.ts",
+   "target": "file:backend/src/modules/core/profile/entities/interest.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "target": "class:backend/src/modules/core/profile/profile.controller.ts:ProfileController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "target": "class:backend/src/modules/core/profile/profile.controller.ts:ProfileController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "target": "file:backend/src/common/guards/optional-jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "target": "file:backend/src/common/route-class/route-class.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "target": "file:backend/src/modules/core/profile/dto/search-profile.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "target": "file:backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "target": "file:backend/src/modules/core/profile/dto/update-profile.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "target": "file:backend/src/modules/core/profile/profile.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "target": "file:backend/src/modules/core/profile/profile.types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "class:backend/src/modules/core/profile/profile.module.ts:ProfileModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "class:backend/src/modules/core/profile/profile.module.ts:ProfileModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/common/guards/optional-jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/agb-version.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/block.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/interest.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/user-interest.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/profile/profile.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.module.ts",
+   "target": "file:backend/src/modules/core/profile/profile.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "class:backend/src/modules/core/profile/profile.service.ts:ProfileService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "class:backend/src/modules/core/profile/profile.service.ts:ProfileService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/common/database/rls.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/common/storage/object-storage.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/matching/deck-cache.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/moderation/profanity.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/profile/dto/update-profile.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/agb-version.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/block.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/interest.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/user-interest.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/profile.service.ts",
+   "target": "file:backend/src/modules/core/profile/profile.types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/dto/create-owner.dto.ts",
+   "target": "class:backend/src/modules/core/setup/dto/create-owner.dto.ts:CreateOwnerDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/dto/create-owner.dto.ts",
+   "target": "class:backend/src/modules/core/setup/dto/create-owner.dto.ts:CreateOwnerDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.controller.ts",
+   "target": "class:backend/src/modules/core/setup/setup.controller.ts:SetupController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.controller.ts",
+   "target": "class:backend/src/modules/core/setup/setup.controller.ts:SetupController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.controller.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.controller.ts",
+   "target": "file:backend/src/modules/core/setup/dto/create-owner.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.controller.ts",
+   "target": "file:backend/src/modules/core/setup/setup.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.module.ts",
+   "target": "class:backend/src/modules/core/setup/setup.module.ts:SetupModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.module.ts",
+   "target": "class:backend/src/modules/core/setup/setup.module.ts:SetupModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.module.ts",
+   "target": "file:backend/src/modules/core/setup/setup.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.module.ts",
+   "target": "file:backend/src/modules/core/setup/setup.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.service.ts",
+   "target": "class:backend/src/modules/core/setup/setup.service.ts:SetupService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.service.ts",
+   "target": "class:backend/src/modules/core/setup/setup.service.ts:SetupService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.service.ts",
+   "target": "file:backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.service.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.service.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/setup/setup.service.ts",
+   "target": "file:backend/src/modules/core/setup/dto/create-owner.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "class:backend/src/modules/core/profile/profile.controller.ts:ProfileController",
+   "target": "class:backend/src/modules/core/profile/profile.service.ts:ProfileService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/profile/profile.service.ts:ProfileService",
+   "target": "function:backend/src/modules/core/matching/deck-cache.ts:dropDeck",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/profile/profile.service.ts:ProfileService",
+   "target": "function:backend/src/common/database/rls.helper.ts:withRls",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/profile/profile.service.ts:ProfileService",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:encryptField",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/profile/profile.service.ts:ProfileService",
+   "target": "class:backend/src/modules/core/moderation/profanity.service.ts:ProfanityService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/setup/setup.controller.ts:SetupController",
+   "target": "class:backend/src/modules/core/setup/setup.service.ts:SetupService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/setup/setup.service.ts:SetupService",
+   "target": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:hashPassword",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/setup/setup.service.ts:SetupService",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:encryptField",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

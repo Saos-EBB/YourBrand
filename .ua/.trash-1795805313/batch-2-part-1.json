@@ -1,0 +1,1276 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/app/(app)/admin/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/admin/page.tsx",
+   "summary": "Admin-Konsole mit rollenbasierten, per next/dynamic lazy geladenen Tabs (Tickets, Medien, Nutzer, Meldungen, Strikes, Profanity, Einstellungen, Beef, CoinCash); liest die Rolle aus dem JWT und blendet Tabs je nach aktivierten Mandanten-Modulen ein.",
+   "tags": [
+    "admin",
+    "seite",
+    "rollenbasiert",
+    "lazy-loading",
+    "moderation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/admin/page.tsx:getJwtRole",
+   "type": "function",
+   "name": "getJwtRole",
+   "filePath": "frontend/app/(app)/admin/page.tsx",
+   "lineRange": [
+    34,
+    44
+   ],
+   "summary": "Dekodiert den JWT-Payload clientseitig und liest die Nutzerrolle aus.",
+   "tags": [
+    "utility",
+    "jwt",
+    "auth"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/admin/page.tsx:AdminPage",
+   "type": "function",
+   "name": "AdminPage",
+   "filePath": "frontend/app/(app)/admin/page.tsx",
+   "lineRange": [
+    52,
+    264
+   ],
+   "summary": "Admin-Seitenkomponente mit Tab-Navigation, Rollen-/Modulprüfung und Ban-Modal.",
+   "tags": [
+    "komponente",
+    "admin",
+    "seite"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/app/(app)/beef/[id]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/beef/[id]/page.tsx",
+   "summary": "Live-Ansicht eines einzelnen Beefs (verstecktes Duell-Feature) mit Socket-Echtzeit-Updates, Countdown, Coin-Abstimmung, Kommentaren und Spiel-Overlay.",
+   "tags": [
+    "seite",
+    "echtzeit",
+    "beef",
+    "websocket",
+    "gamification"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage",
+   "type": "function",
+   "name": "LiveBeefPage",
+   "filePath": "frontend/app/(app)/beef/[id]/page.tsx",
+   "lineRange": [
+    57,
+    545
+   ],
+   "summary": "Rendert ein laufendes Beef mit Socket-Abo, Abstimmung, Kommentaren und Countdown.",
+   "tags": [
+    "komponente",
+    "echtzeit",
+    "beef"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/app/(app)/beef/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/beef/page.tsx",
+   "summary": "Übersichtsseite des versteckten Beef-Features: listet offene und laufende Beefs, ermöglicht das Herausfordern anderer Nutzer und das Annehmen/Ablehnen von Herausforderungen.",
+   "tags": [
+    "seite",
+    "beef",
+    "gamification",
+    "formular"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/beef/page.tsx:BeefPage",
+   "type": "function",
+   "name": "BeefPage",
+   "filePath": "frontend/app/(app)/beef/page.tsx",
+   "lineRange": [
+    73,
+    802
+   ],
+   "summary": "Beef-Übersichtskomponente mit Erstellen- und Antworten-Logik für Herausforderungen.",
+   "tags": [
+    "komponente",
+    "beef",
+    "formular"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/app/(app)/board/[id]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/board/[id]/page.tsx",
+   "summary": "Detailseite eines Schwarzes-Brett-Beitrags, lädt den Post über die API und rendert ihn als Notiz.",
+   "tags": [
+    "seite",
+    "board",
+    "detailansicht"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/board/[id]/page.tsx:BoardPostPage",
+   "type": "function",
+   "name": "BoardPostPage",
+   "filePath": "frontend/app/(app)/board/[id]/page.tsx",
+   "lineRange": [
+    12,
+    115
+   ],
+   "summary": "Lädt und zeigt einen einzelnen Board-Beitrag.",
+   "tags": [
+    "komponente",
+    "board"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/board/new/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/board/new/page.tsx",
+   "summary": "Formularseite zum Erstellen eines neuen Beitrags am Schwarzen Brett mit Live-Vorschau als Notiz.",
+   "tags": [
+    "seite",
+    "board",
+    "formular"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/board/new/page.tsx:NewBoardPostPage",
+   "type": "function",
+   "name": "NewBoardPostPage",
+   "filePath": "frontend/app/(app)/board/new/page.tsx",
+   "lineRange": [
+    14,
+    144
+   ],
+   "summary": "Formular zum Verfassen und Absenden eines Board-Beitrags.",
+   "tags": [
+    "komponente",
+    "board",
+    "formular"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/board/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/board/page.tsx",
+   "summary": "Listenseite des Schwarzen Bretts, lädt Beiträge gefiltert per Query und zeigt sie als Notizen an.",
+   "tags": [
+    "seite",
+    "board",
+    "liste"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/board/page.tsx:BoardPage",
+   "type": "function",
+   "name": "BoardPage",
+   "filePath": "frontend/app/(app)/board/page.tsx",
+   "lineRange": [
+    12,
+    99
+   ],
+   "summary": "Lädt Board-Beiträge und rendert sie als Notizliste.",
+   "tags": [
+    "komponente",
+    "board",
+    "liste"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/care/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/care/page.tsx",
+   "summary": "Betreuungs-Seite (Care-Modul): betreute Personen verwalten ihre Helfer und deren Rechte, Betreuer sehen ihre Klienten, Freigaben, Schutzeinstellungen und können neue Klienten einladen.",
+   "tags": [
+    "seite",
+    "care",
+    "barrierefreiheit",
+    "berechtigungen",
+    "komponente"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/care/page.tsx:CarePage",
+   "type": "function",
+   "name": "CarePage",
+   "filePath": "frontend/app/(app)/care/page.tsx",
+   "lineRange": [
+    19,
+    48
+   ],
+   "summary": "Einstieg der Care-Seite, wählt je nach Rolle Helfer- oder Klienten-Sektion.",
+   "tags": [
+    "komponente",
+    "care"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/care/page.tsx:HelpersSection",
+   "type": "function",
+   "name": "HelpersSection",
+   "filePath": "frontend/app/(app)/care/page.tsx",
+   "lineRange": [
+    52,
+    61
+   ],
+   "summary": "Listet die Helfer einer betreuten Person.",
+   "tags": [
+    "komponente",
+    "care",
+    "liste"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/care/page.tsx:HelperCard",
+   "type": "function",
+   "name": "HelperCard",
+   "filePath": "frontend/app/(app)/care/page.tsx",
+   "lineRange": [
+    63,
+    157
+   ],
+   "summary": "Karte eines Helfers mit Annehmen, Entfernen und Rechte-Toggles (Chat lesen, Schutz setzen).",
+   "tags": [
+    "komponente",
+    "care",
+    "berechtigungen"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/care/page.tsx:RightsList",
+   "type": "function",
+   "name": "RightsList",
+   "filePath": "frontend/app/(app)/care/page.tsx",
+   "lineRange": [
+    159,
+    178
+   ],
+   "summary": "Zeigt die gewährten Rechte eines Helfers.",
+   "tags": [
+    "komponente",
+    "care"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/care/page.tsx:ClientsSection",
+   "type": "function",
+   "name": "ClientsSection",
+   "filePath": "frontend/app/(app)/care/page.tsx",
+   "lineRange": [
+    191,
+    250
+   ],
+   "summary": "Listet die betreuten Klienten eines Betreuers samt Einladungsformular.",
+   "tags": [
+    "komponente",
+    "care",
+    "liste"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/care/page.tsx:ClientPanel",
+   "type": "function",
+   "name": "ClientPanel",
+   "filePath": "frontend/app/(app)/care/page.tsx",
+   "lineRange": [
+    252,
+    385
+   ],
+   "summary": "Detailpanel eines Klienten mit Freigabe-Anfragen und Schutzeinstellungen.",
+   "tags": [
+    "komponente",
+    "care",
+    "freigaben"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/care/page.tsx:InviteForm",
+   "type": "function",
+   "name": "InviteForm",
+   "filePath": "frontend/app/(app)/care/page.tsx",
+   "lineRange": [
+    397,
+    476
+   ],
+   "summary": "Formular zum Einladen eines neuen Klienten in die Betreuung.",
+   "tags": [
+    "komponente",
+    "care",
+    "formular"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/chat/[id]/page.tsx",
+   "summary": "Konversationsansicht mit Echtzeit-Nachrichten über Socket, Nachrichtenblasen, Schnellantworten, Vorlesefunktion, Profanity-Filter, Melden und Online-Status.",
+   "tags": [
+    "seite",
+    "chat",
+    "echtzeit",
+    "websocket",
+    "messaging"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/chat/[id]/page.tsx:MessageBubble",
+   "type": "function",
+   "name": "MessageBubble",
+   "filePath": "frontend/app/(app)/chat/[id]/page.tsx",
+   "lineRange": [
+    33,
+    152
+   ],
+   "summary": "Rendert eine Chatnachricht inkl. Medien, Vorlesen und Status.",
+   "tags": [
+    "komponente",
+    "chat"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage",
+   "type": "function",
+   "name": "ConversationPage",
+   "filePath": "frontend/app/(app)/chat/[id]/page.tsx",
+   "lineRange": [
+    156,
+    1174
+   ],
+   "summary": "Konversationskomponente mit Socket-Events, Senden, Paginierung, Tippindikator und Melden.",
+   "tags": [
+    "komponente",
+    "chat",
+    "echtzeit"
+   ],
+   "complexity": "complex"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/app/(app)/admin/page.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/page.tsx",
+   "target": "file:frontend/components/admin/shared/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/page.tsx",
+   "target": "file:frontend/components/ui/BanModal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/page.tsx",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/page.tsx",
+   "target": "function:frontend/app/(app)/admin/page.tsx:getJwtRole",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/page.tsx",
+   "target": "function:frontend/app/(app)/admin/page.tsx:AdminPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/page.tsx",
+   "target": "function:frontend/app/(app)/admin/page.tsx:AdminPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/admin/page.tsx:AdminPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/admin/page.tsx:AdminPage",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/admin/page.tsx:AdminPage",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/admin/page.tsx:AdminPage",
+   "target": "function:frontend/components/TenantProvider.tsx:useModuleEnabled",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/admin/page.tsx:AdminPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/[id]/page.tsx",
+   "target": "file:frontend/components/beef/GameOverlay.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/[id]/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/[id]/page.tsx",
+   "target": "file:frontend/lib/hooks/useCountdown.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/[id]/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/[id]/page.tsx",
+   "target": "file:frontend/lib/socket.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/[id]/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/[id]/page.tsx",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage",
+   "target": "function:frontend/lib/hooks/useCountdown.ts:useCountdown",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage",
+   "target": "function:frontend/lib/socket.ts:connectHiddenBeef",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage",
+   "target": "function:frontend/lib/socket.ts:disconnectHiddenBeef",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/page.tsx",
+   "target": "file:frontend/components/beef/DevQuickFight.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/page.tsx",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/page.tsx",
+   "target": "function:frontend/app/(app)/beef/page.tsx:BeefPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/beef/page.tsx",
+   "target": "function:frontend/app/(app)/beef/page.tsx:BeefPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/beef/page.tsx:BeefPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/beef/page.tsx:BeefPage",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/beef/page.tsx:BeefPage",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/beef/page.tsx:BeefPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/board/[id]/page.tsx",
+   "target": "file:frontend/components/board/BoardNote.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/[id]/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/[id]/page.tsx",
+   "target": "file:frontend/lib/board.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/[id]/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/board/[id]/page.tsx:BoardPostPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/board/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/board/[id]/page.tsx:BoardPostPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/board/[id]/page.tsx:BoardPostPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/board/[id]/page.tsx:BoardPostPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/board/new/page.tsx",
+   "target": "file:frontend/components/board/BoardNote.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/new/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/new/page.tsx",
+   "target": "file:frontend/lib/board.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/new/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/new/page.tsx",
+   "target": "function:frontend/app/(app)/board/new/page.tsx:NewBoardPostPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/board/new/page.tsx",
+   "target": "function:frontend/app/(app)/board/new/page.tsx:NewBoardPostPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/board/new/page.tsx:NewBoardPostPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/board/new/page.tsx:NewBoardPostPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/board/new/page.tsx:NewBoardPostPage",
+   "target": "function:frontend/components/board/BoardNote.tsx:kindLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/board/new/page.tsx:NewBoardPostPage",
+   "target": "function:frontend/components/board/BoardNote.tsx:rangeLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/board/page.tsx",
+   "target": "file:frontend/components/board/BoardNote.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/page.tsx",
+   "target": "file:frontend/components/nav/useNavLabel.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/page.tsx",
+   "target": "file:frontend/lib/board.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/board/page.tsx",
+   "target": "function:frontend/app/(app)/board/page.tsx:BoardPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/board/page.tsx",
+   "target": "function:frontend/app/(app)/board/page.tsx:BoardPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/board/page.tsx:BoardPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/board/page.tsx:BoardPage",
+   "target": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/board/page.tsx:BoardPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/board/page.tsx:BoardPage",
+   "target": "function:frontend/components/board/BoardNote.tsx:rangeLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/board/page.tsx:BoardPage",
+   "target": "function:frontend/components/board/BoardNote.tsx:kindLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "file:frontend/components/assist/ReadAloud.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "file:frontend/lib/care.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "function:frontend/app/(app)/care/page.tsx:CarePage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "function:frontend/app/(app)/care/page.tsx:CarePage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:CarePage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:CarePage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "function:frontend/app/(app)/care/page.tsx:HelpersSection",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:HelpersSection",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "function:frontend/app/(app)/care/page.tsx:HelperCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:HelperCard",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:HelperCard",
+   "target": "function:frontend/lib/care.ts:fill",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:HelperCard",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:HelperCard",
+   "target": "function:frontend/lib/care.ts:formatDate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "function:frontend/app/(app)/care/page.tsx:RightsList",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:RightsList",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "function:frontend/app/(app)/care/page.tsx:ClientsSection",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:ClientsSection",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "function:frontend/app/(app)/care/page.tsx:ClientPanel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:ClientPanel",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:ClientPanel",
+   "target": "function:frontend/lib/care.ts:daysUntil",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:ClientPanel",
+   "target": "function:frontend/lib/care.ts:fill",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:ClientPanel",
+   "target": "function:frontend/lib/care.ts:formatDate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:ClientPanel",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/care/page.tsx",
+   "target": "function:frontend/app/(app)/care/page.tsx:InviteForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:InviteForm",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:InviteForm",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/care/page.tsx:InviteForm",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/components/assist/QuickReplies.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/components/assist/ReadAloud.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/components/ui/ReportModal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/lib/profanity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/lib/socket.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/lib/store/conversationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/chat/[id]/page.tsx:MessageBubble",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/[id]/page.tsx:MessageBubble",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/[id]/page.tsx:MessageBubble",
+   "target": "function:frontend/lib/profanity.ts:blurText",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage",
+   "target": "function:frontend/lib/store/conversationStore.ts:useConversationStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage",
+   "target": "function:frontend/lib/store/authStore.ts:selectUserId",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage",
+   "target": "function:frontend/lib/socket.ts:connect",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

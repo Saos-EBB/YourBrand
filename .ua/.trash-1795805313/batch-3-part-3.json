@@ -1,0 +1,1043 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/components/assist/ReadAloud.tsx",
+   "type": "file",
+   "name": "ReadAloud.tsx",
+   "filePath": "frontend/components/assist/ReadAloud.tsx",
+   "summary": "Vorlese-Button auf Basis der Web Speech API für Assistenz-Mandanten; rendert nichts ohne Browser-Unterstützung.",
+   "tags": [
+    "component",
+    "accessibility",
+    "assist",
+    "speech-synthesis"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/assist/ReadAloud.tsx:ReadAloud",
+   "type": "function",
+   "name": "ReadAloud",
+   "filePath": "frontend/components/assist/ReadAloud.tsx",
+   "lineRange": [
+    14,
+    55
+   ],
+   "summary": "Liest Text per Speech Synthesis vor.",
+   "tags": [
+    "component",
+    "exported",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/beef/DevQuickFight.tsx",
+   "type": "file",
+   "name": "DevQuickFight.tsx",
+   "filePath": "frontend/components/beef/DevQuickFight.tsx",
+   "summary": "Nur in Entwicklung sichtbares Werkzeug, das per Dev-Endpoint sofort einen Beef gegen einen Ziel-User mit gewähltem Spieltyp startet.",
+   "tags": [
+    "dev-tool",
+    "beef",
+    "component",
+    "api-client"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/beef/DevQuickFight.tsx:DevQuickFight",
+   "type": "function",
+   "name": "DevQuickFight",
+   "filePath": "frontend/components/beef/DevQuickFight.tsx",
+   "lineRange": [
+    14,
+    87
+   ],
+   "summary": "Startet in Dev-Umgebungen sofort einen Beef über den Quick-Fight-Endpoint.",
+   "tags": [
+    "component",
+    "exported",
+    "dev-tool"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/beef/GameOverlay.tsx",
+   "type": "file",
+   "name": "GameOverlay.tsx",
+   "filePath": "frontend/components/beef/GameOverlay.tsx",
+   "summary": "Haupt-Overlay eines Beef-Duells: zeigt Spieler, Pot und Countdown, wählt das passende Minispiel und blendet den Gewinnerbildschirm ein.",
+   "tags": [
+    "component",
+    "beef",
+    "game",
+    "overlay",
+    "realtime"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/beef/GameOverlay.tsx:Avatar",
+   "type": "function",
+   "name": "Avatar",
+   "filePath": "frontend/components/beef/GameOverlay.tsx",
+   "lineRange": [
+    49,
+    80
+   ],
+   "summary": "Avatar mit Bild oder Initialen-Fallback.",
+   "tags": [
+    "component",
+    "internal",
+    "beef"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/beef/GameOverlay.tsx:PlayerTile",
+   "type": "function",
+   "name": "PlayerTile",
+   "filePath": "frontend/components/beef/GameOverlay.tsx",
+   "lineRange": [
+    84,
+    137
+   ],
+   "summary": "Spielerkachel mit Avatar, Name und Status.",
+   "tags": [
+    "component",
+    "internal",
+    "beef"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/beef/GameOverlay.tsx:CountdownDisplay",
+   "type": "function",
+   "name": "CountdownDisplay",
+   "filePath": "frontend/components/beef/GameOverlay.tsx",
+   "lineRange": [
+    141,
+    155
+   ],
+   "summary": "Countdown-Anzeige vor Spielbeginn.",
+   "tags": [
+    "component",
+    "internal",
+    "beef"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/beef/GameOverlay.tsx:GameOverlay",
+   "type": "function",
+   "name": "GameOverlay",
+   "filePath": "frontend/components/beef/GameOverlay.tsx",
+   "lineRange": [
+    159,
+    437
+   ],
+   "summary": "Steuert den Ablauf eines Beef-Duells und rendert das passende Minispiel.",
+   "tags": [
+    "component",
+    "exported",
+    "beef"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/beef/WinnerScreen.tsx",
+   "type": "file",
+   "name": "WinnerScreen.tsx",
+   "filePath": "frontend/components/beef/WinnerScreen.tsx",
+   "summary": "Gewinnerbildschirm nach einem Beef mit Avatar, Münzgewinn-Anzeige und Countdown bis zum Schließen.",
+   "tags": [
+    "component",
+    "beef",
+    "game",
+    "animation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/beef/WinnerScreen.tsx:Avatar",
+   "type": "function",
+   "name": "Avatar",
+   "filePath": "frontend/components/beef/WinnerScreen.tsx",
+   "lineRange": [
+    25,
+    49
+   ],
+   "summary": "Avatar des Gewinners mit Initialen-Fallback.",
+   "tags": [
+    "component",
+    "internal",
+    "beef"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/beef/WinnerScreen.tsx:CoinRow",
+   "type": "function",
+   "name": "CoinRow",
+   "filePath": "frontend/components/beef/WinnerScreen.tsx",
+   "lineRange": [
+    53,
+    68
+   ],
+   "summary": "Zeile mit gewonnenen Münzen.",
+   "tags": [
+    "component",
+    "internal",
+    "beef"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/beef/WinnerScreen.tsx:WinnerScreen",
+   "type": "function",
+   "name": "WinnerScreen",
+   "filePath": "frontend/components/beef/WinnerScreen.tsx",
+   "lineRange": [
+    72,
+    182
+   ],
+   "summary": "Gewinnerbildschirm mit Münzgewinn und Auto-Close-Countdown.",
+   "tags": [
+    "component",
+    "exported",
+    "beef"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/beef/games/MastermindGame.tsx",
+   "type": "file",
+   "name": "MastermindGame.tsx",
+   "filePath": "frontend/components/beef/games/MastermindGame.tsx",
+   "summary": "Mastermind-Minispiel für Beef-Duelle mit Drag-and-Drop-Farbwahl, Spielerbrettern und Pins; Spielstand und Züge laufen über die API.",
+   "tags": [
+    "component",
+    "game",
+    "beef",
+    "drag-and-drop",
+    "api-client"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/beef/games/MastermindGame.tsx:ColorPalette",
+   "type": "function",
+   "name": "ColorPalette",
+   "filePath": "frontend/components/beef/games/MastermindGame.tsx",
+   "lineRange": [
+    64,
+    85
+   ],
+   "summary": "Auswahlpalette der spielbaren Farben.",
+   "tags": [
+    "component",
+    "internal",
+    "game"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/beef/games/MastermindGame.tsx:GuessSlot",
+   "type": "function",
+   "name": "GuessSlot",
+   "filePath": "frontend/components/beef/games/MastermindGame.tsx",
+   "lineRange": [
+    88,
+    127
+   ],
+   "summary": "Ablagefeld für eine Farbe im aktuellen Rateversuch.",
+   "tags": [
+    "component",
+    "internal",
+    "game"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/beef/games/MastermindGame.tsx:DraggableColor",
+   "type": "function",
+   "name": "DraggableColor",
+   "filePath": "frontend/components/beef/games/MastermindGame.tsx",
+   "lineRange": [
+    129,
+    141
+   ],
+   "summary": "Per Drag-and-Drop ziehbarer Farbstein.",
+   "tags": [
+    "component",
+    "internal",
+    "game"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/beef/games/MastermindGame.tsx:Pins",
+   "type": "function",
+   "name": "Pins",
+   "filePath": "frontend/components/beef/games/MastermindGame.tsx",
+   "lineRange": [
+    145,
+    165
+   ],
+   "summary": "Zeigt Treffer-Pins (richtige Farbe/Position).",
+   "tags": [
+    "component",
+    "internal",
+    "game"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/beef/games/MastermindGame.tsx:PlayerBoard",
+   "type": "function",
+   "name": "PlayerBoard",
+   "filePath": "frontend/components/beef/games/MastermindGame.tsx",
+   "lineRange": [
+    169,
+    310
+   ],
+   "summary": "Spielbrett eines Spielers mit Rateversuchen und Eingabe.",
+   "tags": [
+    "component",
+    "internal",
+    "game"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/beef/games/MastermindGame.tsx:MastermindGame",
+   "type": "function",
+   "name": "MastermindGame",
+   "filePath": "frontend/components/beef/games/MastermindGame.tsx",
+   "lineRange": [
+    314,
+    458
+   ],
+   "summary": "Lädt Spielstand, sendet Züge und rendert beide Spielerbretter.",
+   "tags": [
+    "component",
+    "exported",
+    "game"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/beef/games/ReactionGame.tsx",
+   "type": "file",
+   "name": "ReactionGame.tsx",
+   "filePath": "frontend/components/beef/games/ReactionGame.tsx",
+   "summary": "Reaktionszeit-Minispiel für Beef-Duelle, das die Reaktionsdauer in Millisekunden misst und auswertet.",
+   "tags": [
+    "component",
+    "game",
+    "beef",
+    "timing"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/beef/games/ReactionGame.tsx:ReactionGame",
+   "type": "function",
+   "name": "ReactionGame",
+   "filePath": "frontend/components/beef/games/ReactionGame.tsx",
+   "lineRange": [
+    36,
+    206
+   ],
+   "summary": "Misst die Reaktionszeit nach einem Startsignal.",
+   "tags": [
+    "component",
+    "exported",
+    "game"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/beef/games/RpsGame.tsx",
+   "type": "file",
+   "name": "RpsGame.tsx",
+   "filePath": "frontend/components/beef/games/RpsGame.tsx",
+   "summary": "Schere-Stein-Papier-Minispiel für Beef-Duelle mit Rundenlogik; Spielstand per Polling und Züge per API.",
+   "tags": [
+    "component",
+    "game",
+    "beef",
+    "api-client"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/beef/games/RpsGame.tsx:RpsGame",
+   "type": "function",
+   "name": "RpsGame",
+   "filePath": "frontend/components/beef/games/RpsGame.tsx",
+   "lineRange": [
+    41,
+    246
+   ],
+   "summary": "Schere-Stein-Papier mit Runden, Polling und Zugübermittlung.",
+   "tags": [
+    "component",
+    "exported",
+    "game"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/beef/games/TicTacToeGame.tsx",
+   "type": "file",
+   "name": "TicTacToeGame.tsx",
+   "filePath": "frontend/components/beef/games/TicTacToeGame.tsx",
+   "summary": "Tic-Tac-Toe-Minispiel für Beef-Duelle mit Gewinnlinien-Erkennung; Spielstand und Züge laufen über die API.",
+   "tags": [
+    "component",
+    "game",
+    "beef",
+    "api-client"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/beef/games/TicTacToeGame.tsx:TicTacToeGame",
+   "type": "function",
+   "name": "TicTacToeGame",
+   "filePath": "frontend/components/beef/games/TicTacToeGame.tsx",
+   "lineRange": [
+    56,
+    286
+   ],
+   "summary": "Tic-Tac-Toe-Brett mit Polling, Zügen und Gewinnlinie.",
+   "tags": [
+    "component",
+    "exported",
+    "game"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/board/BoardNote.tsx",
+   "type": "file",
+   "name": "BoardNote.tsx",
+   "filePath": "frontend/components/board/BoardNote.tsx",
+   "summary": "Rendert einen Aushang als schräg hängenden Zettel mit Klebestreifen und Abreißstreifen und exportiert Label- und Formatierungshelfer.",
+   "tags": [
+    "component",
+    "board",
+    "ui",
+    "formatting"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/board/BoardNote.tsx:BoardNote",
+   "type": "function",
+   "name": "BoardNote",
+   "filePath": "frontend/components/board/BoardNote.tsx",
+   "lineRange": [
+    9,
+    57
+   ],
+   "summary": "Rendert einen Aushang als Zettel mit stabilem Neigungswinkel.",
+   "tags": [
+    "component",
+    "exported",
+    "board"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/board/BoardNote.tsx:kindLabel",
+   "type": "function",
+   "name": "kindLabel",
+   "filePath": "frontend/components/board/BoardNote.tsx",
+   "lineRange": [
+    61,
+    63
+   ],
+   "summary": "Liefert das übersetzte Label einer Aushang-Art.",
+   "tags": [
+    "utility",
+    "exported",
+    "board"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/board/BoardNote.tsx:rangeLabel",
+   "type": "function",
+   "name": "rangeLabel",
+   "filePath": "frontend/components/board/BoardNote.tsx",
+   "lineRange": [
+    65,
+    69
+   ],
+   "summary": "Liefert das Label des Reichweitenbereichs.",
+   "tags": [
+    "utility",
+    "exported",
+    "board"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/board/BoardNote.tsx:formatDistance",
+   "type": "function",
+   "name": "formatDistance",
+   "filePath": "frontend/components/board/BoardNote.tsx",
+   "lineRange": [
+    71,
+    75
+   ],
+   "summary": "Formatiert eine Entfernungsangabe.",
+   "tags": [
+    "utility",
+    "exported",
+    "board"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/board/PublicBoardPreview.tsx",
+   "type": "file",
+   "name": "PublicBoardPreview.tsx",
+   "filePath": "frontend/components/board/PublicBoardPreview.tsx",
+   "summary": "Öffentliche Vorschau des Schwarzen Bretts, die ausgewählte Aushänge als BoardNote-Zettel zeigt, sofern das Modul aktiv ist.",
+   "tags": [
+    "component",
+    "board",
+    "public",
+    "preview"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/board/PublicBoardPreview.tsx:PublicBoardPreview",
+   "type": "function",
+   "name": "PublicBoardPreview",
+   "filePath": "frontend/components/board/PublicBoardPreview.tsx",
+   "lineRange": [
+    11,
+    37
+   ],
+   "summary": "Zeigt ausgewählte Aushänge als öffentliche Vorschau.",
+   "tags": [
+    "component",
+    "exported",
+    "board"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/components/assist/ReadAloud.tsx",
+   "target": "function:frontend/components/assist/ReadAloud.tsx:ReadAloud",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/assist/ReadAloud.tsx",
+   "target": "function:frontend/components/assist/ReadAloud.tsx:ReadAloud",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/assist/ReadAloud.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/assist/ReadAloud.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/DevQuickFight.tsx",
+   "target": "function:frontend/components/beef/DevQuickFight.tsx:DevQuickFight",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/DevQuickFight.tsx",
+   "target": "function:frontend/components/beef/DevQuickFight.tsx:DevQuickFight",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/beef/DevQuickFight.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/beef/DevQuickFight.tsx:DevQuickFight",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "function:frontend/components/beef/GameOverlay.tsx:Avatar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "function:frontend/components/beef/GameOverlay.tsx:PlayerTile",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "function:frontend/components/beef/GameOverlay.tsx:CountdownDisplay",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "function:frontend/components/beef/GameOverlay.tsx:GameOverlay",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "function:frontend/components/beef/GameOverlay.tsx:GameOverlay",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "file:frontend/components/beef/WinnerScreen.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "file:frontend/components/beef/games/MastermindGame.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "file:frontend/components/beef/games/ReactionGame.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "file:frontend/components/beef/games/RpsGame.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "file:frontend/components/beef/games/TicTacToeGame.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/GameOverlay.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/WinnerScreen.tsx",
+   "target": "function:frontend/components/beef/WinnerScreen.tsx:Avatar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/WinnerScreen.tsx",
+   "target": "function:frontend/components/beef/WinnerScreen.tsx:CoinRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/WinnerScreen.tsx",
+   "target": "function:frontend/components/beef/WinnerScreen.tsx:WinnerScreen",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/WinnerScreen.tsx",
+   "target": "function:frontend/components/beef/WinnerScreen.tsx:WinnerScreen",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/beef/WinnerScreen.tsx",
+   "target": "file:frontend/lib/hooks/useCountdown.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/WinnerScreen.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/games/MastermindGame.tsx",
+   "target": "function:frontend/components/beef/games/MastermindGame.tsx:ColorPalette",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/games/MastermindGame.tsx",
+   "target": "function:frontend/components/beef/games/MastermindGame.tsx:GuessSlot",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/games/MastermindGame.tsx",
+   "target": "function:frontend/components/beef/games/MastermindGame.tsx:DraggableColor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/games/MastermindGame.tsx",
+   "target": "function:frontend/components/beef/games/MastermindGame.tsx:Pins",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/games/MastermindGame.tsx",
+   "target": "function:frontend/components/beef/games/MastermindGame.tsx:PlayerBoard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/games/MastermindGame.tsx",
+   "target": "function:frontend/components/beef/games/MastermindGame.tsx:MastermindGame",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/games/MastermindGame.tsx",
+   "target": "function:frontend/components/beef/games/MastermindGame.tsx:MastermindGame",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/beef/games/MastermindGame.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/games/MastermindGame.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/beef/games/MastermindGame.tsx:MastermindGame",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/beef/games/ReactionGame.tsx",
+   "target": "function:frontend/components/beef/games/ReactionGame.tsx:ReactionGame",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/games/ReactionGame.tsx",
+   "target": "function:frontend/components/beef/games/ReactionGame.tsx:ReactionGame",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/beef/games/ReactionGame.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/games/RpsGame.tsx",
+   "target": "function:frontend/components/beef/games/RpsGame.tsx:RpsGame",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/games/RpsGame.tsx",
+   "target": "function:frontend/components/beef/games/RpsGame.tsx:RpsGame",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/beef/games/RpsGame.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/games/RpsGame.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/beef/games/RpsGame.tsx:RpsGame",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/beef/games/TicTacToeGame.tsx",
+   "target": "function:frontend/components/beef/games/TicTacToeGame.tsx:TicTacToeGame",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/beef/games/TicTacToeGame.tsx",
+   "target": "function:frontend/components/beef/games/TicTacToeGame.tsx:TicTacToeGame",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/beef/games/TicTacToeGame.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/beef/games/TicTacToeGame.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/beef/games/TicTacToeGame.tsx:TicTacToeGame",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/board/BoardNote.tsx",
+   "target": "function:frontend/components/board/BoardNote.tsx:BoardNote",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/board/BoardNote.tsx",
+   "target": "function:frontend/components/board/BoardNote.tsx:BoardNote",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/board/BoardNote.tsx",
+   "target": "function:frontend/components/board/BoardNote.tsx:kindLabel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/board/BoardNote.tsx",
+   "target": "function:frontend/components/board/BoardNote.tsx:kindLabel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/board/BoardNote.tsx",
+   "target": "function:frontend/components/board/BoardNote.tsx:rangeLabel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/board/BoardNote.tsx",
+   "target": "function:frontend/components/board/BoardNote.tsx:rangeLabel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/board/BoardNote.tsx",
+   "target": "function:frontend/components/board/BoardNote.tsx:formatDistance",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/board/BoardNote.tsx",
+   "target": "function:frontend/components/board/BoardNote.tsx:formatDistance",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/board/BoardNote.tsx",
+   "target": "file:frontend/lib/board.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/board/BoardNote.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/board/PublicBoardPreview.tsx",
+   "target": "function:frontend/components/board/PublicBoardPreview.tsx:PublicBoardPreview",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/board/PublicBoardPreview.tsx",
+   "target": "function:frontend/components/board/PublicBoardPreview.tsx:PublicBoardPreview",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/board/PublicBoardPreview.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/board/PublicBoardPreview.tsx",
+   "target": "file:frontend/components/board/BoardNote.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/board/PublicBoardPreview.tsx",
+   "target": "file:frontend/lib/board.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/board/PublicBoardPreview.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/beef/WinnerScreen.tsx:WinnerScreen",
+   "target": "function:frontend/lib/hooks/useCountdown.ts:useCountdown",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/board/PublicBoardPreview.tsx:PublicBoardPreview",
+   "target": "function:frontend/components/board/BoardNote.tsx:BoardNote",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/beef/GameOverlay.tsx:GameOverlay",
+   "target": "function:frontend/components/beef/WinnerScreen.tsx:WinnerScreen",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/beef/GameOverlay.tsx:GameOverlay",
+   "target": "function:frontend/components/beef/games/MastermindGame.tsx:MastermindGame",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/beef/GameOverlay.tsx:GameOverlay",
+   "target": "function:frontend/components/beef/games/ReactionGame.tsx:ReactionGame",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/beef/GameOverlay.tsx:GameOverlay",
+   "target": "function:frontend/components/beef/games/RpsGame.tsx:RpsGame",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/beef/GameOverlay.tsx:GameOverlay",
+   "target": "function:frontend/components/beef/games/TicTacToeGame.tsx:TicTacToeGame",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

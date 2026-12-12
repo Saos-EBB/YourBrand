@@ -1,0 +1,196 @@
+{
+ "nodes": [
+  {
+   "id": "config:.env.example",
+   "type": "config",
+   "name": ".env.example",
+   "filePath": ".env.example",
+   "summary": "Vorlage für Root-Umgebungsvariablen von Docker Compose (DB-Zugang, pgAdmin-Login u. a.).",
+   "tags": [
+    "configuration",
+    "environment",
+    "docker-compose"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "document:ASSETS.md",
+   "type": "document",
+   "name": "ASSETS.md",
+   "filePath": "ASSETS.md",
+   "summary": "Nachweis der Drittanbieter-Demo-Medien und -Daten (Musik, Sounds, Bilder, Daten) samt Quellen.",
+   "tags": [
+    "documentation",
+    "assets",
+    "licensing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "document:README.md",
+   "type": "document",
+   "name": "README.md",
+   "filePath": "README.md",
+   "summary": "Projekt-Überblick der White-Label-Community-Plattform: Tech-Stack, Repo-Struktur, lokaler Start, Tenant-Console und Loadtest.",
+   "tags": [
+    "documentation",
+    "entry-point",
+    "overview"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "document:ShopSession.md",
+   "type": "document",
+   "name": "ShopSession.md",
+   "filePath": "ShopSession.md",
+   "summary": "Sitzungsnotiz zum Shop-Modul mit Stand, getroffenen Entscheidungen, Arbeitsweise, Tests und offenen Punkten.",
+   "tags": [
+    "documentation",
+    "shop",
+    "notes"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "document:nextStep.md",
+   "type": "document",
+   "name": "nextStep.md",
+   "filePath": "nextStep.md",
+   "summary": "Statusdokument zum Shop-Modul mit erledigten Arbeiten, Testanleitung, nächsten Schritten und nicht gebauten Teilen.",
+   "tags": [
+    "documentation",
+    "shop",
+    "roadmap"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "document:need to fix.txt",
+   "type": "document",
+   "name": "need to fix.txt",
+   "filePath": "need to fix.txt",
+   "summary": "Liste gefundener Probleme vom 2026-10-22, entstanden beim Erstellen der API-Liste.",
+   "tags": [
+    "documentation",
+    "todo",
+    "bugs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "service:docker-compose.yml",
+   "type": "service",
+   "name": "docker-compose.yml",
+   "filePath": "docker-compose.yml",
+   "summary": "Haupt-Compose-Stack mit Datenbank, Redis, MinIO, pgAdmin, NestJS-Backend, Worker und Next.js-Frontend sowie Volumes und Netzwerk.",
+   "tags": [
+    "orchestration",
+    "infrastructure",
+    "docker-compose",
+    "deployment"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "service:docker-compose.tenant.yml",
+   "type": "service",
+   "name": "docker-compose.tenant.yml",
+   "filePath": "docker-compose.tenant.yml",
+   "summary": "Compose-Definition eines einzelnen Mandanten-Stacks (init, backend, worker, frontend) auf der geteilten Infra mit eigener DB, Bucket, Redis-Prefix und Secrets.",
+   "tags": [
+    "orchestration",
+    "multi-tenant",
+    "docker-compose",
+    "infrastructure"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "service:docker-compose.loadtest.yml",
+   "type": "service",
+   "name": "docker-compose.loadtest.yml",
+   "filePath": "docker-compose.loadtest.yml",
+   "summary": "Loadtest-Override mit eigener DB, Redis, MinIO, mehreren Backend-Replikas, Load-Balancer und Worker, ohne Demo-Services zu verändern.",
+   "tags": [
+    "orchestration",
+    "load-testing",
+    "docker-compose",
+    "infrastructure"
+   ],
+   "complexity": "complex"
+  }
+ ],
+ "edges": [
+  {
+   "source": "service:docker-compose.tenant.yml",
+   "target": "service:docker-compose.yml",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "service:docker-compose.loadtest.yml",
+   "target": "service:docker-compose.yml",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "service:docker-compose.yml",
+   "target": "service:backend/Dockerfile",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "service:docker-compose.yml",
+   "target": "service:frontend/Dockerfile",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "service:docker-compose.yml",
+   "target": "service:backend/db/Dockerfile",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:.env.example",
+   "target": "service:docker-compose.yml",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "document:README.md",
+   "target": "service:docker-compose.yml",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "document:backend/README.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "document:ASSETS.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:nextStep.md",
+   "target": "document:ShopSession.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

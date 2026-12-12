@@ -1,0 +1,703 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/core/care/care.service.ts",
+   "type": "file",
+   "name": "care.service.ts",
+   "filePath": "backend/src/modules/core/care/care.service.ts",
+   "summary": "Kernlogik der Betreuung (Eltern-Konto-Prinzip): Zustimmung und Widerruf, feingranulare Rechte wie Chat-Lesen und Schutz-Setzen, Kontakt-Freigaben bei vulnerablen Nutzern, Organisationsprüfung und Benachrichtigungen.",
+   "tags": [
+    "service",
+    "betreuung",
+    "berechtigungen",
+    "jugendschutz",
+    "sql"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/care.service.ts:CareService",
+   "type": "class",
+   "name": "CareService",
+   "filePath": "backend/src/modules/core/care/care.service.ts",
+   "lineRange": [
+    22,
+    287
+   ],
+   "summary": "Service mit Rechteprüfung, Freigaben und Chat-Einsicht für Betreuungen.",
+   "tags": [
+    "service",
+    "betreuung",
+    "class"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/care/org.controller.ts",
+   "type": "file",
+   "name": "org.controller.ts",
+   "filePath": "backend/src/modules/core/care/org.controller.ts",
+   "summary": "REST-Controller für Organisationen (Träger mit Team): eigene Orgs, Anlegen, Übersicht und Teammitglieder verwalten.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "organisation",
+    "rest"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/org.controller.ts:OrgController",
+   "type": "class",
+   "name": "OrgController",
+   "filePath": "backend/src/modules/core/care/org.controller.ts",
+   "lineRange": [
+    10,
+    41
+   ],
+   "summary": "Controller für Organisations-Routen.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/care/org.module.ts",
+   "type": "file",
+   "name": "org.module.ts",
+   "filePath": "backend/src/modules/core/care/org.module.ts",
+   "summary": "NestJS-Modul für Organisationen, das auf dem Care-Modul aufbaut.",
+   "tags": [
+    "nestjs-module",
+    "organisation",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/org.module.ts:OrgModule",
+   "type": "class",
+   "name": "OrgModule",
+   "filePath": "backend/src/modules/core/care/org.module.ts",
+   "lineRange": [
+    13,
+    13
+   ],
+   "summary": "Modulklasse der Organisationen.",
+   "tags": [
+    "nestjs-module",
+    "organisation",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/care/org.service.ts",
+   "type": "file",
+   "name": "org.service.ts",
+   "filePath": "backend/src/modules/core/care/org.service.ts",
+   "summary": "Service für Organisationen: Admins legen Träger an, verwalten Teammitglieder (Betreuer) und erhalten eine Übersicht aller Betreuungen der Organisation.",
+   "tags": [
+    "service",
+    "organisation",
+    "betreuung",
+    "sql"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/org.service.ts:OrgService",
+   "type": "class",
+   "name": "OrgService",
+   "filePath": "backend/src/modules/core/care/org.service.ts",
+   "lineRange": [
+    11,
+    119
+   ],
+   "summary": "Service zum Verwalten von Organisationen und Teams.",
+   "tags": [
+    "service",
+    "organisation",
+    "class"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/gdpr/gdpr.controller.ts",
+   "type": "file",
+   "name": "gdpr.controller.ts",
+   "filePath": "backend/src/modules/core/gdpr/gdpr.controller.ts",
+   "summary": "REST-Endpunkt, über den ein Nutzer den DSGVO-Datenexport anstößt.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "dsgvo"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/gdpr/gdpr.controller.ts:GdprController",
+   "type": "class",
+   "name": "GdprController",
+   "filePath": "backend/src/modules/core/gdpr/gdpr.controller.ts",
+   "lineRange": [
+    7,
+    19
+   ],
+   "summary": "Controller mit Export-Route.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/gdpr/gdpr.module.ts",
+   "type": "file",
+   "name": "gdpr.module.ts",
+   "filePath": "backend/src/modules/core/gdpr/gdpr.module.ts",
+   "summary": "NestJS-Modul für DSGVO-Funktionen, registriert die BullMQ-Queue für den Datenexport.",
+   "tags": [
+    "nestjs-module",
+    "dsgvo",
+    "queue"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/gdpr/gdpr.module.ts:GdprModule",
+   "type": "class",
+   "name": "GdprModule",
+   "filePath": "backend/src/modules/core/gdpr/gdpr.module.ts",
+   "lineRange": [
+    17,
+    17
+   ],
+   "summary": "Modulklasse für DSGVO.",
+   "tags": [
+    "nestjs-module",
+    "dsgvo",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/gdpr/gdpr.service.ts",
+   "type": "file",
+   "name": "gdpr.service.ts",
+   "filePath": "backend/src/modules/core/gdpr/gdpr.service.ts",
+   "summary": "Prüft das 30-Tage-Limit für DSGVO-Exporte und reiht den Export als Job in die Queue ein; die PDF-Erstellung läuft im Worker-Prozessor.",
+   "tags": [
+    "service",
+    "dsgvo",
+    "queue",
+    "rate-limit"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/gdpr/gdpr.service.ts:GdprService",
+   "type": "class",
+   "name": "GdprService",
+   "filePath": "backend/src/modules/core/gdpr/gdpr.service.ts",
+   "lineRange": [
+    11,
+    42
+   ],
+   "summary": "Service, der Exporte limitiert und in die Queue stellt.",
+   "tags": [
+    "service",
+    "dsgvo",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/badge/badge.controller.ts",
+   "type": "file",
+   "name": "badge.controller.ts",
+   "filePath": "backend/src/modules/hidden/badge/badge.controller.ts",
+   "summary": "REST-Controller, der die aktiven Abzeichen des eingeloggten Nutzers liefert.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "abzeichen"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/badge/badge.controller.ts:BadgeController",
+   "type": "class",
+   "name": "BadgeController",
+   "filePath": "backend/src/modules/hidden/badge/badge.controller.ts",
+   "lineRange": [
+    9,
+    16
+   ],
+   "summary": "Controller für eigene Abzeichen.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/badge/badge.module.ts",
+   "type": "file",
+   "name": "badge.module.ts",
+   "filePath": "backend/src/modules/hidden/badge/badge.module.ts",
+   "summary": "NestJS-Modul für Abzeichen mit TypeORM-Registrierung der Badge-, User- und Beef-Entities.",
+   "tags": [
+    "nestjs-module",
+    "abzeichen",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/badge/badge.module.ts:BadgeModule",
+   "type": "class",
+   "name": "BadgeModule",
+   "filePath": "backend/src/modules/hidden/badge/badge.module.ts",
+   "lineRange": [
+    18,
+    18
+   ],
+   "summary": "Modulklasse der Abzeichen.",
+   "tags": [
+    "nestjs-module",
+    "abzeichen",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/badge/badge.service.ts",
+   "type": "file",
+   "name": "badge.service.ts",
+   "filePath": "backend/src/modules/hidden/badge/badge.service.ts",
+   "summary": "Service zum Abfragen aktiver (nicht abgelaufener) Abzeichen und zum Vergeben neuer Abzeichen.",
+   "tags": [
+    "service",
+    "abzeichen",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/badge/badge.service.ts:BadgeService",
+   "type": "class",
+   "name": "BadgeService",
+   "filePath": "backend/src/modules/hidden/badge/badge.service.ts",
+   "lineRange": [
+    7,
+    28
+   ],
+   "summary": "Service zum Lesen und Vergeben von Abzeichen.",
+   "tags": [
+    "service",
+    "abzeichen",
+    "class"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/core/care/care.service.ts",
+   "target": "class:backend/src/modules/core/care/care.service.ts:CareService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.service.ts",
+   "target": "class:backend/src/modules/core/care/care.service.ts:CareService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.service.ts",
+   "target": "file:backend/src/modules/core/care/care.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.service.ts",
+   "target": "file:backend/src/modules/core/chat/conversations.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.service.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.controller.ts",
+   "target": "class:backend/src/modules/core/care/org.controller.ts:OrgController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.controller.ts",
+   "target": "class:backend/src/modules/core/care/org.controller.ts:OrgController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.controller.ts",
+   "target": "file:backend/src/modules/core/care/care.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.controller.ts",
+   "target": "file:backend/src/modules/core/care/org.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.module.ts",
+   "target": "class:backend/src/modules/core/care/org.module.ts:OrgModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.module.ts",
+   "target": "class:backend/src/modules/core/care/org.module.ts:OrgModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.module.ts",
+   "target": "file:backend/src/modules/core/care/care.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.module.ts",
+   "target": "file:backend/src/modules/core/care/org.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.module.ts",
+   "target": "file:backend/src/modules/core/care/org.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.service.ts",
+   "target": "class:backend/src/modules/core/care/org.service.ts:OrgService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.service.ts",
+   "target": "class:backend/src/modules/core/care/org.service.ts:OrgService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.service.ts",
+   "target": "file:backend/src/modules/core/care/care.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/org.service.ts",
+   "target": "file:backend/src/modules/core/care/care.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.controller.ts",
+   "target": "class:backend/src/modules/core/gdpr/gdpr.controller.ts:GdprController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.controller.ts",
+   "target": "class:backend/src/modules/core/gdpr/gdpr.controller.ts:GdprController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.controller.ts",
+   "target": "file:backend/src/modules/core/gdpr/gdpr.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.module.ts",
+   "target": "class:backend/src/modules/core/gdpr/gdpr.module.ts:GdprModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.module.ts",
+   "target": "class:backend/src/modules/core/gdpr/gdpr.module.ts:GdprModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.module.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.module.ts",
+   "target": "file:backend/src/modules/core/gdpr/gdpr.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.module.ts",
+   "target": "file:backend/src/modules/core/gdpr/gdpr.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.service.ts",
+   "target": "class:backend/src/modules/core/gdpr/gdpr.service.ts:GdprService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.service.ts",
+   "target": "class:backend/src/modules/core/gdpr/gdpr.service.ts:GdprService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr.service.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.controller.ts",
+   "target": "class:backend/src/modules/hidden/badge/badge.controller.ts:BadgeController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.controller.ts",
+   "target": "class:backend/src/modules/hidden/badge/badge.controller.ts:BadgeController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.controller.ts",
+   "target": "file:backend/src/modules/hidden/badge/badge.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.module.ts",
+   "target": "class:backend/src/modules/hidden/badge/badge.module.ts:BadgeModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.module.ts",
+   "target": "class:backend/src/modules/hidden/badge/badge.module.ts:BadgeModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.module.ts",
+   "target": "file:backend/src/modules/hidden/badge/badge.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.module.ts",
+   "target": "file:backend/src/modules/hidden/badge/badge.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.module.ts",
+   "target": "file:backend/src/modules/hidden/badge/entities/badge.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.service.ts",
+   "target": "class:backend/src/modules/hidden/badge/badge.service.ts:BadgeService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.service.ts",
+   "target": "class:backend/src/modules/hidden/badge/badge.service.ts:BadgeService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/badge.service.ts",
+   "target": "file:backend/src/modules/hidden/badge/entities/badge.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "class:backend/src/modules/core/care/care.service.ts:CareService",
+   "target": "class:backend/src/modules/core/chat/conversations.service.ts:ConversationsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/care/care.service.ts:CareService",
+   "target": "class:backend/src/modules/core/notifications/notifications.service.ts:NotificationsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/care/org.service.ts:OrgService",
+   "target": "class:backend/src/modules/core/care/care.service.ts:CareService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/care/org.controller.ts:OrgController",
+   "target": "class:backend/src/modules/core/care/org.service.ts:OrgService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/gdpr/gdpr.controller.ts:GdprController",
+   "target": "class:backend/src/modules/core/gdpr/gdpr.service.ts:GdprService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/badge/badge.controller.ts:BadgeController",
+   "target": "class:backend/src/modules/hidden/badge/badge.service.ts:BadgeService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

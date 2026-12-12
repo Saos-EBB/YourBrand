@@ -1,0 +1,1165 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/lib/i18n/types.ts",
+   "type": "file",
+   "name": "types.ts",
+   "filePath": "frontend/lib/i18n/types.ts",
+   "summary": "Großes TypeScript-Interface Translations, das die vollständige Schlüsselstruktur aller UI-Texte für sämtliche Sprachpakete festlegt.",
+   "tags": [
+    "type-definition",
+    "i18n",
+    "schema",
+    "lokalisierung"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/lib/notification-resolver.ts",
+   "type": "file",
+   "name": "notification-resolver.ts",
+   "filePath": "frontend/lib/notification-resolver.ts",
+   "summary": "Löst Benachrichtigungsinhalte auf, indem es Übersetzungsschlüssel und Platzhalter mit den Payload-Daten einer Notification interpoliert.",
+   "tags": [
+    "notification",
+    "i18n",
+    "utility",
+    "formatierung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/notification-resolver.ts:resolveNotificationContent",
+   "type": "function",
+   "name": "resolveNotificationContent",
+   "filePath": "frontend/lib/notification-resolver.ts",
+   "lineRange": [
+    12,
+    31
+   ],
+   "summary": "Ermittelt Titel und Text einer Notification aus Übersetzungen und Payload-Platzhaltern.",
+   "tags": [
+    "notification",
+    "i18n",
+    "funktion"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/lib/physics/letterPhysics.ts",
+   "type": "file",
+   "name": "letterPhysics.ts",
+   "filePath": "frontend/lib/physics/letterPhysics.ts",
+   "summary": "DOM-basierte Mini-Physik-Engine, die Logo- und Textbuchstaben zerlegt, schütteln, zerbrechen und explodieren lässt (Animationseffekt).",
+   "tags": [
+    "animation",
+    "physik",
+    "dom",
+    "effekt",
+    "easter-egg"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/lib/physics/letterPhysics.ts:createLetterEl",
+   "type": "function",
+   "name": "createLetterEl",
+   "filePath": "frontend/lib/physics/letterPhysics.ts",
+   "lineRange": [
+    36,
+    58
+   ],
+   "summary": "Erzeugt ein absolut positioniertes DOM-Element für einen einzelnen Buchstaben.",
+   "tags": [
+    "animation",
+    "physik",
+    "funktion"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/lib/physics/letterPhysics.ts:measureAndPlace",
+   "type": "function",
+   "name": "measureAndPlace",
+   "filePath": "frontend/lib/physics/letterPhysics.ts",
+   "lineRange": [
+    60,
+    103
+   ],
+   "summary": "Misst die Ausgangspositionen der Buchstaben und platziert die Physik-Körper.",
+   "tags": [
+    "animation",
+    "physik",
+    "funktion"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/lib/physics/letterPhysics.ts:startPhysicsLoop",
+   "type": "function",
+   "name": "startPhysicsLoop",
+   "filePath": "frontend/lib/physics/letterPhysics.ts",
+   "lineRange": [
+    107,
+    192
+   ],
+   "summary": "requestAnimationFrame-Schleife mit Schwerkraft, Reibung und Kollision am Bildschirmrand.",
+   "tags": [
+    "animation",
+    "physik",
+    "funktion"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/lib/physics/letterPhysics.ts:initLogoLetters",
+   "type": "function",
+   "name": "initLogoLetters",
+   "filePath": "frontend/lib/physics/letterPhysics.ts",
+   "lineRange": [
+    196,
+    200
+   ],
+   "summary": "Zerlegt das Logo in einzelne Buchstaben-Elemente.",
+   "tags": [
+    "animation",
+    "physik",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/physics/letterPhysics.ts:startShaking",
+   "type": "function",
+   "name": "startShaking",
+   "filePath": "frontend/lib/physics/letterPhysics.ts",
+   "lineRange": [
+    202,
+    219
+   ],
+   "summary": "Lässt die Logo-Buchstaben vor dem Zerbrechen zittern.",
+   "tags": [
+    "animation",
+    "physik",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/physics/letterPhysics.ts:triggerBreak",
+   "type": "function",
+   "name": "triggerBreak",
+   "filePath": "frontend/lib/physics/letterPhysics.ts",
+   "lineRange": [
+    221,
+    237
+   ],
+   "summary": "Löst die Buchstaben aus dem Logo und übergibt sie der Physik-Simulation.",
+   "tags": [
+    "animation",
+    "physik",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/physics/letterPhysics.ts:spawnTextLetters",
+   "type": "function",
+   "name": "spawnTextLetters",
+   "filePath": "frontend/lib/physics/letterPhysics.ts",
+   "lineRange": [
+    239,
+    258
+   ],
+   "summary": "Erzeugt zusätzliche fallende Buchstaben aus einem Text.",
+   "tags": [
+    "animation",
+    "physik",
+    "funktion"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/lib/physics/letterPhysics.ts:triggerExplosion",
+   "type": "function",
+   "name": "triggerExplosion",
+   "filePath": "frontend/lib/physics/letterPhysics.ts",
+   "lineRange": [
+    260,
+    271
+   ],
+   "summary": "Versetzt allen Buchstaben einen explosionsartigen Impuls.",
+   "tags": [
+    "animation",
+    "physik",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/physics/letterPhysics.ts:cleanup",
+   "type": "function",
+   "name": "cleanup",
+   "filePath": "frontend/lib/physics/letterPhysics.ts",
+   "lineRange": [
+    273,
+    278
+   ],
+   "summary": "Stoppt die Animation und entfernt alle erzeugten Elemente.",
+   "tags": [
+    "animation",
+    "physik",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/physics/letterPhysics.ts:runLogoBreak",
+   "type": "function",
+   "name": "runLogoBreak",
+   "filePath": "frontend/lib/physics/letterPhysics.ts",
+   "lineRange": [
+    280,
+    285
+   ],
+   "summary": "Orchestriert die komplette Logo-Zerbrech-Sequenz.",
+   "tags": [
+    "animation",
+    "physik",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/lib/profanity.ts",
+   "type": "file",
+   "name": "profanity.ts",
+   "filePath": "frontend/lib/profanity.ts",
+   "summary": "Schimpfwortfilter auf Basis von leo-profanity, der die Wortliste vom Moderations-Endpunkt lädt und Texte prüft bzw. unkenntlich macht.",
+   "tags": [
+    "moderation",
+    "profanity-filter",
+    "utility",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/profanity.ts:initProfanityFilter",
+   "type": "function",
+   "name": "initProfanityFilter",
+   "filePath": "frontend/lib/profanity.ts",
+   "lineRange": [
+    7,
+    17
+   ],
+   "summary": "Lädt die Wortliste vom Backend und initialisiert leo-profanity.",
+   "tags": [
+    "moderation",
+    "profanity-filter",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/profanity.ts:blurText",
+   "type": "function",
+   "name": "blurText",
+   "filePath": "frontend/lib/profanity.ts",
+   "lineRange": [
+    19,
+    21
+   ],
+   "summary": "Ersetzt Schimpfwörter im Text durch Platzhalter.",
+   "tags": [
+    "moderation",
+    "profanity-filter",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/profanity.ts:hasProfanity",
+   "type": "function",
+   "name": "hasProfanity",
+   "filePath": "frontend/lib/profanity.ts",
+   "lineRange": [
+    23,
+    25
+   ],
+   "summary": "Prüft, ob ein Text Schimpfwörter enthält.",
+   "tags": [
+    "moderation",
+    "profanity-filter",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/lib/socket.ts",
+   "type": "file",
+   "name": "socket.ts",
+   "filePath": "frontend/lib/socket.ts",
+   "summary": "Verwaltet die Socket.IO-Verbindungen des Frontends inklusive Auth-Token, Reconnect und separatem Hidden-Beef-Namespace.",
+   "tags": [
+    "websocket",
+    "echtzeit",
+    "socket-io",
+    "service",
+    "singleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/socket.ts:connect",
+   "type": "function",
+   "name": "connect",
+   "filePath": "frontend/lib/socket.ts",
+   "lineRange": [
+    6,
+    17
+   ],
+   "summary": "Baut die Socket.IO-Verbindung mit dem Access-Token aus dem Auth-Store auf.",
+   "tags": [
+    "websocket",
+    "echtzeit",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/socket.ts:reconnect",
+   "type": "function",
+   "name": "reconnect",
+   "filePath": "frontend/lib/socket.ts",
+   "lineRange": [
+    19,
+    25
+   ],
+   "summary": "Trennt und verbindet den Socket neu, z. B. nach Token-Wechsel.",
+   "tags": [
+    "websocket",
+    "echtzeit",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/socket.ts:disconnect",
+   "type": "function",
+   "name": "disconnect",
+   "filePath": "frontend/lib/socket.ts",
+   "lineRange": [
+    27,
+    32
+   ],
+   "summary": "Schließt die Socket-Verbindung.",
+   "tags": [
+    "websocket",
+    "echtzeit",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/socket.ts:getSocket",
+   "type": "function",
+   "name": "getSocket",
+   "filePath": "frontend/lib/socket.ts",
+   "lineRange": [
+    34,
+    36
+   ],
+   "summary": "Liefert die aktuelle Socket-Instanz.",
+   "tags": [
+    "websocket",
+    "echtzeit",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/socket.ts:connectHiddenBeef",
+   "type": "function",
+   "name": "connectHiddenBeef",
+   "filePath": "frontend/lib/socket.ts",
+   "lineRange": [
+    40,
+    48
+   ],
+   "summary": "Verbindet den separaten Socket für den versteckten Beef-Bereich.",
+   "tags": [
+    "websocket",
+    "echtzeit",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/socket.ts:disconnectHiddenBeef",
+   "type": "function",
+   "name": "disconnectHiddenBeef",
+   "filePath": "frontend/lib/socket.ts",
+   "lineRange": [
+    50,
+    52
+   ],
+   "summary": "Trennt den Hidden-Beef-Socket.",
+   "tags": [
+    "websocket",
+    "echtzeit",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/lib/store/accessibilityStore.ts",
+   "type": "file",
+   "name": "accessibilityStore.ts",
+   "filePath": "frontend/lib/store/accessibilityStore.ts",
+   "summary": "Zustand-Store für Barrierefreiheitseinstellungen (Schriftgröße, hoher Kontrast, Leichte Sprache), befüllt aus dem Nutzerprofil.",
+   "tags": [
+    "state-management",
+    "zustand",
+    "barrierefreiheit",
+    "store"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/lib/store/authStore.ts",
+   "type": "file",
+   "name": "authStore.ts",
+   "filePath": "frontend/lib/store/authStore.ts",
+   "summary": "Persistenter Zustand-Store für Access-/Refresh-Token und Nutzer, mit Selektoren für Rolle (aus JWT dekodiert) und Nutzer-ID.",
+   "tags": [
+    "state-management",
+    "zustand",
+    "auth",
+    "store",
+    "jwt"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/lib/store/authStore.ts:selectUserRole",
+   "type": "function",
+   "name": "selectUserRole",
+   "filePath": "frontend/lib/store/authStore.ts",
+   "lineRange": [
+    64,
+    67
+   ],
+   "summary": "Selektor, der die Nutzerrolle aus Store oder JWT ermittelt.",
+   "tags": [
+    "state-management",
+    "zustand",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/store/authStore.ts:selectUserId",
+   "type": "function",
+   "name": "selectUserId",
+   "filePath": "frontend/lib/store/authStore.ts",
+   "lineRange": [
+    71,
+    80
+   ],
+   "summary": "Selektor, der die Nutzer-ID aus Store oder JWT ermittelt.",
+   "tags": [
+    "state-management",
+    "zustand",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/lib/store/conversationStore.ts",
+   "type": "file",
+   "name": "conversationStore.ts",
+   "filePath": "frontend/lib/store/conversationStore.ts",
+   "summary": "Zustand-Store für Chat-Konversationen und Nachrichten mit Typdefinitionen und Aktualisierungsaktionen.",
+   "tags": [
+    "state-management",
+    "zustand",
+    "chat",
+    "store",
+    "data-model"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "file",
+   "name": "hiddenStore.ts",
+   "filePath": "frontend/lib/store/hiddenStore.ts",
+   "summary": "Persistenter Zustand-Store für den versteckten Bereich (Hidden-Modus): Klickzähler, Passwort-Overlay, Theme und Entsperrstatus.",
+   "tags": [
+    "state-management",
+    "zustand",
+    "hidden-modus",
+    "store",
+    "easter-egg"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/lib/store/languageStore.ts",
+   "type": "file",
+   "name": "languageStore.ts",
+   "filePath": "frontend/lib/store/languageStore.ts",
+   "summary": "Persistenter Zustand-Store für die gewählte UI-Sprache und Definition des UiLang-Typs.",
+   "tags": [
+    "state-management",
+    "zustand",
+    "i18n",
+    "store"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/lib/store/notificationStore.ts",
+   "type": "file",
+   "name": "notificationStore.ts",
+   "filePath": "frontend/lib/store/notificationStore.ts",
+   "summary": "Zustand-Store für Benachrichtigungen, Ungelesen-Zähler, aktive Konversation sowie Admin- und Shop-Alarmzähler, inklusive Merge-Logik für gruppierte Notifications.",
+   "tags": [
+    "state-management",
+    "zustand",
+    "notification",
+    "store",
+    "echtzeit"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/lib/store/notificationStore.ts:mergeNotification",
+   "type": "function",
+   "name": "mergeNotification",
+   "filePath": "frontend/lib/store/notificationStore.ts",
+   "lineRange": [
+    47,
+    87
+   ],
+   "summary": "Führt eine neue Notification mit einer bestehenden gruppierten zusammen (Zähler, Akteure, Zeitstempel).",
+   "tags": [
+    "state-management",
+    "zustand",
+    "funktion"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/lib/store/themeStore.ts",
+   "type": "file",
+   "name": "themeStore.ts",
+   "filePath": "frontend/lib/store/themeStore.ts",
+   "summary": "Persistenter Zustand-Store für Dark/Light-Theme und Farbpalette, der die Auswahl direkt auf das Dokument-Element anwendet.",
+   "tags": [
+    "state-management",
+    "zustand",
+    "theme",
+    "store"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/lib/store/toastStore.ts",
+   "type": "file",
+   "name": "toastStore.ts",
+   "filePath": "frontend/lib/store/toastStore.ts",
+   "summary": "Kleiner Zustand-Store zum Anzeigen und automatischen Entfernen von Toast-Meldungen.",
+   "tags": [
+    "state-management",
+    "zustand",
+    "toast",
+    "ui-feedback"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/lib/tenant/server.ts",
+   "type": "file",
+   "name": "server.ts",
+   "filePath": "frontend/lib/tenant/server.ts",
+   "summary": "Serverseitiger Abruf der Mandantenkonfiguration vom Backend (per React cache einmal pro Request), mit Fallback und Auffüllen fehlender Theme-/Modul-Defaults.",
+   "tags": [
+    "tenant",
+    "white-label",
+    "server-component",
+    "config",
+    "api-client"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/tenant/server.ts:getTenant",
+   "type": "function",
+   "name": "getTenant",
+   "filePath": "frontend/lib/tenant/server.ts",
+   "lineRange": [
+    9,
+    28
+   ],
+   "summary": "Gecachter serverseitiger Abruf der Tenant-Konfiguration mit Fallback.",
+   "tags": [
+    "tenant",
+    "white-label",
+    "funktion"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/lib/tenant/types.ts",
+   "type": "file",
+   "name": "types.ts",
+   "filePath": "frontend/lib/tenant/types.ts",
+   "summary": "Typen und Helfer für die Mandantenkonfiguration: Module, Layout, Theme-Tokens, Fallback-Tenant, Routen-zu-Modul-Zuordnung und Nav-Label-Auflösung.",
+   "tags": [
+    "tenant",
+    "white-label",
+    "type-definition",
+    "modul-schalter",
+    "theming"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/lib/tenant/types.ts:moduleForPath",
+   "type": "function",
+   "name": "moduleForPath",
+   "filePath": "frontend/lib/tenant/types.ts",
+   "lineRange": [
+    71,
+    75
+   ],
+   "summary": "Ermittelt das Feature-Modul, zu dem ein Routenpfad gehört.",
+   "tags": [
+    "tenant",
+    "white-label",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/tenant/types.ts:isRouteEnabled",
+   "type": "function",
+   "name": "isRouteEnabled",
+   "filePath": "frontend/lib/tenant/types.ts",
+   "lineRange": [
+    78,
+    81
+   ],
+   "summary": "Prüft, ob eine Route für den Mandanten freigeschaltet ist.",
+   "tags": [
+    "tenant",
+    "white-label",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/tenant/types.ts:themeTokensCss",
+   "type": "function",
+   "name": "themeTokensCss",
+   "filePath": "frontend/lib/tenant/types.ts",
+   "lineRange": [
+    102,
+    111
+   ],
+   "summary": "Erzeugt CSS-Custom-Properties aus den Theme-Tokens für Dark- und Light-Modus.",
+   "tags": [
+    "tenant",
+    "white-label",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/tenant/types.ts:hasTenantColors",
+   "type": "function",
+   "name": "hasTenantColors",
+   "filePath": "frontend/lib/tenant/types.ts",
+   "lineRange": [
+    113,
+    115
+   ],
+   "summary": "Prüft, ob der Mandant eigene Farben definiert.",
+   "tags": [
+    "tenant",
+    "white-label",
+    "funktion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/tenant/types.ts:navLabel",
+   "type": "function",
+   "name": "navLabel",
+   "filePath": "frontend/lib/tenant/types.ts",
+   "lineRange": [
+    119,
+    124
+   ],
+   "summary": "Liefert das mandantenspezifische, ggf. sprachabhängige Navigationslabel.",
+   "tags": [
+    "tenant",
+    "white-label",
+    "funktion"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/lib/notification-resolver.ts",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/lib/notification-resolver.ts",
+   "target": "function:frontend/lib/notification-resolver.ts:resolveNotificationContent",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/notification-resolver.ts",
+   "target": "function:frontend/lib/notification-resolver.ts:resolveNotificationContent",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:createLetterEl",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:measureAndPlace",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:startPhysicsLoop",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:initLogoLetters",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:initLogoLetters",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:startShaking",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:startShaking",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:triggerBreak",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:triggerBreak",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:spawnTextLetters",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:spawnTextLetters",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:triggerExplosion",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:triggerExplosion",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:cleanup",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:cleanup",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:runLogoBreak",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/physics/letterPhysics.ts",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:runLogoBreak",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/profanity.ts",
+   "target": "function:frontend/lib/profanity.ts:initProfanityFilter",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/profanity.ts",
+   "target": "function:frontend/lib/profanity.ts:initProfanityFilter",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/profanity.ts",
+   "target": "function:frontend/lib/profanity.ts:blurText",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/profanity.ts",
+   "target": "function:frontend/lib/profanity.ts:blurText",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/profanity.ts",
+   "target": "function:frontend/lib/profanity.ts:hasProfanity",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/profanity.ts",
+   "target": "function:frontend/lib/profanity.ts:hasProfanity",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:connect",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:connect",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:reconnect",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:reconnect",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:disconnect",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:disconnect",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:getSocket",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:getSocket",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:connectHiddenBeef",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:connectHiddenBeef",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:disconnectHiddenBeef",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/socket.ts",
+   "target": "function:frontend/lib/socket.ts:disconnectHiddenBeef",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/store/authStore.ts",
+   "target": "function:frontend/lib/store/authStore.ts:selectUserRole",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/store/authStore.ts",
+   "target": "function:frontend/lib/store/authStore.ts:selectUserRole",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/store/authStore.ts",
+   "target": "function:frontend/lib/store/authStore.ts:selectUserId",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/store/authStore.ts",
+   "target": "function:frontend/lib/store/authStore.ts:selectUserId",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/store/notificationStore.ts",
+   "target": "function:frontend/lib/store/notificationStore.ts:mergeNotification",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/store/notificationStore.ts",
+   "target": "function:frontend/lib/store/notificationStore.ts:mergeNotification",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/tenant/server.ts",
+   "target": "file:frontend/lib/tenant/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/lib/tenant/server.ts",
+   "target": "function:frontend/lib/tenant/server.ts:getTenant",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/tenant/server.ts",
+   "target": "function:frontend/lib/tenant/server.ts:getTenant",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "file:frontend/lib/store/languageStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "function:frontend/lib/tenant/types.ts:moduleForPath",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "function:frontend/lib/tenant/types.ts:moduleForPath",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "function:frontend/lib/tenant/types.ts:isRouteEnabled",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "function:frontend/lib/tenant/types.ts:isRouteEnabled",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "function:frontend/lib/tenant/types.ts:themeTokensCss",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "function:frontend/lib/tenant/types.ts:themeTokensCss",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "function:frontend/lib/tenant/types.ts:hasTenantColors",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "function:frontend/lib/tenant/types.ts:hasTenantColors",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "function:frontend/lib/tenant/types.ts:navLabel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "function:frontend/lib/tenant/types.ts:navLabel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/lib/physics/letterPhysics.ts:runLogoBreak",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:initLogoLetters",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/lib/physics/letterPhysics.ts:runLogoBreak",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:startShaking",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/lib/physics/letterPhysics.ts:runLogoBreak",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:triggerBreak",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/lib/physics/letterPhysics.ts:triggerBreak",
+   "target": "function:frontend/lib/physics/letterPhysics.ts:startPhysicsLoop",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/tenant/types.ts",
+   "target": "file:frontend/lib/store/languageStore.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

@@ -1,0 +1,1073 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/hidden/badge/entities/badge.entity.ts",
+   "type": "file",
+   "name": "badge.entity.ts",
+   "filePath": "backend/src/modules/hidden/badge/entities/badge.entity.ts",
+   "summary": "TypeORM-Entity eines Abzeichens, das einem Nutzer zeitlich begrenzt verliehen wird und optional auf einen Beef verweist.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "abzeichen"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/badge/entities/badge.entity.ts:Badge",
+   "type": "class",
+   "name": "Badge",
+   "filePath": "backend/src/modules/hidden/badge/entities/badge.entity.ts",
+   "lineRange": [
+    6,
+    32
+   ],
+   "summary": "Entity-Klasse eines verliehenen Abzeichens.",
+   "tags": [
+    "data-model",
+    "entity",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "type": "file",
+   "name": "beef-game.service.ts",
+   "filePath": "backend/src/modules/hidden/beef/beef-game.service.ts",
+   "summary": "Steuert die Minispiel-Phase eines Beefs: Ready-Handshake über Redis, Züge und Reaktions-Klicks über Spiel-Handler, Runden, Zug-Timeouts und TicTacToe-Zufallszüge, mit Events für den Gateway.",
+   "tags": [
+    "service",
+    "spiel-logik",
+    "echtzeit",
+    "redis",
+    "timer"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/beef-game.service.ts:BeefGameService",
+   "type": "class",
+   "name": "BeefGameService",
+   "filePath": "backend/src/modules/hidden/beef/beef-game.service.ts",
+   "lineRange": [
+    27,
+    369
+   ],
+   "summary": "Service für Spielablauf, Timer und Züge der Beef-Minispiele.",
+   "tags": [
+    "service",
+    "spiel-logik",
+    "class"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "type": "file",
+   "name": "beef-resolution.service.ts",
+   "filePath": "backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "summary": "Schließt einen Beef atomar ab: ermittelt den Gewinner, verteilt Pot und Wett-Coins, vergibt Abzeichen und Zähne, setzt Exil und benachrichtigt die Beteiligten.",
+   "tags": [
+    "service",
+    "transaktion",
+    "coins",
+    "auswertung"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/beef-resolution.service.ts:BeefResolutionService",
+   "type": "class",
+   "name": "BeefResolutionService",
+   "filePath": "backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "lineRange": [
+    30,
+    167
+   ],
+   "summary": "Service für Gewinnerermittlung und Auszahlung abgeschlossener Beefs.",
+   "tags": [
+    "service",
+    "transaktion",
+    "class"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "type": "file",
+   "name": "beef-state-machine.service.ts",
+   "filePath": "backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "summary": "Zustandsautomat für Beef-Status mit erlaubten Übergängen; wirft BadTransitionError bei ungültigen Wechseln.",
+   "tags": [
+    "state-machine",
+    "service",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/beef-state-machine.service.ts:BadTransitionError",
+   "type": "class",
+   "name": "BadTransitionError",
+   "filePath": "backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "lineRange": [
+    13,
+    17
+   ],
+   "summary": "Fehlerklasse für ungültige Statusübergänge.",
+   "tags": [
+    "state-machine",
+    "service",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/beef-state-machine.service.ts:BeefStateMachineService",
+   "type": "class",
+   "name": "BeefStateMachineService",
+   "filePath": "backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "lineRange": [
+    32,
+    39
+   ],
+   "summary": "Prüft und führt Statusübergänge eines Beefs aus.",
+   "tags": [
+    "state-machine",
+    "service",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "type": "file",
+   "name": "beef.controller.ts",
+   "filePath": "backend/src/modules/hidden/beef/beef.controller.ts",
+   "summary": "Umfangreicher REST-Controller für Beefs: Herausfordern, Antworten, Ablehnen, Listen, Highscore, Exil, Spielzüge, Abstimmung, Kommentare und Admin-Freigabe.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "beef",
+    "rest"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/beef.controller.ts:BeefController",
+   "type": "class",
+   "name": "BeefController",
+   "filePath": "backend/src/modules/hidden/beef/beef.controller.ts",
+   "lineRange": [
+    28,
+    159
+   ],
+   "summary": "Controller mit allen Beef-Routen.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "class"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/beef.gateway.ts",
+   "type": "file",
+   "name": "beef.gateway.ts",
+   "filePath": "backend/src/modules/hidden/beef/beef.gateway.ts",
+   "summary": "Socket.IO-Gateway für Beefs: authentifiziert Verbindungen, verwaltet Räume und leitet Reaktionsspiel-Eingaben weiter; sendet Votes, Kommentare und Spielstand-Events in Echtzeit.",
+   "tags": [
+    "websocket",
+    "gateway",
+    "echtzeit",
+    "event-handler"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/beef.gateway.ts:HiddenBeefGateway",
+   "type": "class",
+   "name": "HiddenBeefGateway",
+   "filePath": "backend/src/modules/hidden/beef/beef.gateway.ts",
+   "lineRange": [
+    24,
+    166
+   ],
+   "summary": "WebSocket-Gateway für Beef-Echtzeitereignisse.",
+   "tags": [
+    "websocket",
+    "gateway",
+    "class"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "type": "file",
+   "name": "beef.module.ts",
+   "filePath": "backend/src/modules/hidden/beef/beef.module.ts",
+   "summary": "NestJS-Modul des versteckten Beef-Features: registriert Entities, Services, Gateway, Scheduler und die Minispiel-Handler (TicTacToe, RPS, Mastermind, Reaktion) in der GameRegistry.",
+   "tags": [
+    "nestjs-module",
+    "beef",
+    "dependency-injection",
+    "factory"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/beef.module.ts:BeefModule",
+   "type": "class",
+   "name": "BeefModule",
+   "filePath": "backend/src/modules/hidden/beef/beef.module.ts",
+   "lineRange": [
+    67,
+    67
+   ],
+   "summary": "Modulklasse des Beef-Features.",
+   "tags": [
+    "nestjs-module",
+    "beef",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/beef.scheduler.ts",
+   "type": "file",
+   "name": "beef.scheduler.ts",
+   "filePath": "backend/src/modules/hidden/beef/beef.scheduler.ts",
+   "summary": "Cron-Jobs mit verteilter Sperre, die abgelaufene Beefs schließen, Ready- und Zug-Deadlines behandeln und nicht angenommene Beefs als Kneifen werten.",
+   "tags": [
+    "scheduler",
+    "cron",
+    "beef",
+    "verteilte-sperre"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/beef.scheduler.ts:BeefScheduler",
+   "type": "class",
+   "name": "BeefScheduler",
+   "filePath": "backend/src/modules/hidden/beef/beef.scheduler.ts",
+   "lineRange": [
+    12,
+    83
+   ],
+   "summary": "Klasse mit periodischen Beef-Aufräum- und Timeout-Jobs.",
+   "tags": [
+    "scheduler",
+    "cron",
+    "class"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "type": "file",
+   "name": "beef.service.ts",
+   "filePath": "backend/src/modules/hidden/beef/beef.service.ts",
+   "summary": "Hauptservice für Beefs (Duelle): Anlegen mit Coin-Einsatz in Transaktion, Annahme, Freigabe, Abstimmungen, Kommentare, Exil, Highscore und Übergang in die Spielphase.",
+   "tags": [
+    "service",
+    "beef",
+    "transaktion",
+    "coins",
+    "state-machine"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/beef.service.ts:BeefService",
+   "type": "class",
+   "name": "BeefService",
+   "filePath": "backend/src/modules/hidden/beef/beef.service.ts",
+   "lineRange": [
+    30,
+    490
+   ],
+   "summary": "Zentraler Service für den Beef-Lebenszyklus.",
+   "tags": [
+    "service",
+    "beef",
+    "class"
+   ],
+   "complexity": "complex"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/hidden/badge/entities/badge.entity.ts",
+   "target": "class:backend/src/modules/hidden/badge/entities/badge.entity.ts:Badge",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/entities/badge.entity.ts",
+   "target": "class:backend/src/modules/hidden/badge/entities/badge.entity.ts:Badge",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/entities/badge.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/badge/entities/badge.entity.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef-game.service.ts:BeefGameService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef-game.service.ts:BeefGameService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/game.registry.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "target": "file:backend/src/modules/shared/events/app-events.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef-resolution.service.ts:BeefResolutionService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef-resolution.service.ts:BeefResolutionService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "target": "file:backend/src/modules/hidden/badge/entities/badge.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "target": "file:backend/src/modules/hidden/coin/coin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "target": "file:backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef-state-machine.service.ts:BadTransitionError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef-state-machine.service.ts:BadTransitionError",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef-state-machine.service.ts:BeefStateMachineService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef-state-machine.service.ts:BeefStateMachineService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef.controller.ts:BeefController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef.controller.ts:BeefController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "file:backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "file:backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "file:backend/src/modules/hidden/beef/dto/game-move.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "file:backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "file:backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.gateway.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef.gateway.ts:HiddenBeefGateway",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.gateway.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef.gateway.ts:HiddenBeefGateway",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.gateway.ts",
+   "target": "file:backend/src/common/config/cors-origins.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.gateway.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.gateway.ts",
+   "target": "file:backend/src/modules/shared/events/app-events.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef.module.ts:BeefModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef.module.ts:BeefModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/badge/entities/badge.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef.gateway.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef.scheduler.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/game.registry.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/reaction.handler.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/rps.handler.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "target": "file:backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.scheduler.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef.scheduler.ts:BeefScheduler",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.scheduler.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef.scheduler.ts:BeefScheduler",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.scheduler.ts",
+   "target": "file:backend/src/common/redis/cron-lock.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.scheduler.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef-game.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.scheduler.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.scheduler.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.scheduler.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef.service.ts:BeefService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "class:backend/src/modules/hidden/beef/beef.service.ts:BeefService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef-resolution.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/game.registry.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/hidden/coin/coin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "target": "file:backend/src/modules/shared/events/app-events.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef.controller.ts:BeefController",
+   "target": "class:backend/src/modules/hidden/beef/beef.service.ts:BeefService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef.controller.ts:BeefController",
+   "target": "class:backend/src/modules/hidden/beef/beef-game.service.ts:BeefGameService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef.gateway.ts:HiddenBeefGateway",
+   "target": "class:backend/src/modules/hidden/beef/beef-game.service.ts:BeefGameService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef.scheduler.ts:BeefScheduler",
+   "target": "class:backend/src/modules/hidden/beef/beef.service.ts:BeefService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef.scheduler.ts:BeefScheduler",
+   "target": "class:backend/src/modules/hidden/beef/beef-game.service.ts:BeefGameService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef.scheduler.ts:BeefScheduler",
+   "target": "class:backend/src/common/redis/cron-lock.service.ts:CronLockService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef.service.ts:BeefService",
+   "target": "class:backend/src/modules/hidden/beef/beef-resolution.service.ts:BeefResolutionService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef.service.ts:BeefService",
+   "target": "class:backend/src/modules/hidden/beef/beef-state-machine.service.ts:BeefStateMachineService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef.service.ts:BeefService",
+   "target": "class:backend/src/modules/hidden/coin/coin.service.ts:CoinService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef-game.service.ts:BeefGameService",
+   "target": "class:backend/src/modules/hidden/beef/beef-state-machine.service.ts:BeefStateMachineService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef-game.service.ts:BeefGameService",
+   "target": "class:backend/src/modules/hidden/beef/games/game.registry.ts:GameRegistry",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef-resolution.service.ts:BeefResolutionService",
+   "target": "class:backend/src/modules/hidden/coin/coin.service.ts:CoinService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/beef-resolution.service.ts:BeefResolutionService",
+   "target": "class:backend/src/modules/core/notifications/notifications.service.ts:NotificationsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/badge/entities/badge.entity.ts:Badge",
+   "target": "class:backend/src/modules/core/auth/entities/user.entity.ts:User",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

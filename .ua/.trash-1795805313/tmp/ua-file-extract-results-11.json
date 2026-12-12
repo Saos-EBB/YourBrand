@@ -1,0 +1,4303 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 28,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 28,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 28,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/database/data-source.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 15,
+      "exports": [
+        {
+          "name": "AppDataSource",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/backfill-profile-locations.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 59,
+      "nonEmptyLines": 46,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 15,
+          "endLine": 54,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "AppDataSource.initialize",
+          "lineNumber": 16
+        },
+        {
+          "caller": "main",
+          "callee": "await AppDataSource.manager.query",
+          "lineNumber": 19
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "await AppDataSource.manager.query",
+          "lineNumber": 30
+        },
+        {
+          "caller": "main",
+          "callee": "AppDataSource.manager.query",
+          "lineNumber": 39
+        },
+        {
+          "caller": "main",
+          "callee": "parseFloat",
+          "lineNumber": 43
+        },
+        {
+          "caller": "main",
+          "callee": "parseFloat",
+          "lineNumber": 43
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 46
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "AppDataSource.destroy",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/delete-user.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 31,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/demo-full-reset.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 159,
+      "nonEmptyLines": 142,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 62,
+          "endLine": 125,
+          "params": []
+        },
+        {
+          "name": "repairStaleMediaUrls",
+          "startLine": 134,
+          "endLine": 154,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "ds.initialize",
+          "lineNumber": 63
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 64
+        },
+        {
+          "caller": "main",
+          "callee": "tenantInfra",
+          "lineNumber": 64
+        },
+        {
+          "caller": "main",
+          "callee": "demoSeedPath",
+          "lineNumber": 67
+        },
+        {
+          "caller": "main",
+          "callee": "yaml.load",
+          "lineNumber": 68
+        },
+        {
+          "caller": "main",
+          "callee": "fs.readFileSync",
+          "lineNumber": 68
+        },
+        {
+          "caller": "main",
+          "callee": "seed.users.map",
+          "lineNumber": 69
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 74
+        },
+        {
+          "caller": "main",
+          "callee": "toDelete.map",
+          "lineNumber": 81
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 84
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 93
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 94
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 95
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 96
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 97
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 99
+        },
+        {
+          "caller": "main",
+          "callee": "keyFromPublicUrl",
+          "lineNumber": 106
+        },
+        {
+          "caller": "main",
+          "callee": "deleteObject",
+          "lineNumber": 109
+        },
+        {
+          "caller": "main",
+          "callee": "console.error",
+          "lineNumber": 112
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 116
+        },
+        {
+          "caller": "main",
+          "callee": "repairStaleMediaUrls",
+          "lineNumber": 123
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 124
+        },
+        {
+          "caller": "repairStaleMediaUrls",
+          "callee": "(process.env.S3_PUBLIC_URL_BASE ?? '').replace",
+          "lineNumber": 135
+        },
+        {
+          "caller": "repairStaleMediaUrls",
+          "callee": "ds.query",
+          "lineNumber": 138
+        },
+        {
+          "caller": "repairStaleMediaUrls",
+          "callee": "row.file_url.match",
+          "lineNumber": 145
+        },
+        {
+          "caller": "repairStaleMediaUrls",
+          "callee": "ds.query",
+          "lineNumber": 147
+        },
+        {
+          "caller": "repairStaleMediaUrls",
+          "callee": "console.log",
+          "lineNumber": 152
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/demo-relations-seed.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 547,
+      "nonEmptyLines": 478,
+      "functions": [
+        {
+          "name": "getUserId",
+          "startLine": 118,
+          "endLine": 128,
+          "params": [
+            "nickname"
+          ]
+        },
+        {
+          "name": "getExistingRequest",
+          "startLine": 134,
+          "endLine": 146,
+          "params": [
+            "senderId",
+            "receiverId"
+          ]
+        },
+        {
+          "name": "getExistingConversation",
+          "startLine": 152,
+          "endLine": 164,
+          "params": [
+            "userAId",
+            "userBId"
+          ]
+        },
+        {
+          "name": "seedContactRequests",
+          "startLine": 170,
+          "endLine": 234,
+          "params": [
+            "requests"
+          ]
+        },
+        {
+          "name": "seedConversations",
+          "startLine": 236,
+          "endLine": 329,
+          "params": [
+            "conversations",
+            "requestIdMap"
+          ]
+        },
+        {
+          "name": "seedBeefs",
+          "startLine": 331,
+          "endLine": 399,
+          "params": [
+            "beefs"
+          ]
+        },
+        {
+          "name": "seedBeefInteractions",
+          "startLine": 401,
+          "endLine": 464,
+          "params": [
+            "interactions"
+          ]
+        },
+        {
+          "name": "seedBlocks",
+          "startLine": 466,
+          "endLine": 499,
+          "params": [
+            "blocks"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 505,
+          "endLine": 542,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getUserId",
+          "callee": "ds.query",
+          "lineNumber": 119
+        },
+        {
+          "caller": "getExistingRequest",
+          "callee": "ds.query",
+          "lineNumber": 138
+        },
+        {
+          "caller": "getExistingConversation",
+          "callee": "ds.query",
+          "lineNumber": 156
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "console.log",
+          "lineNumber": 177
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "getUserId",
+          "lineNumber": 182
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "getUserId",
+          "lineNumber": 183
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "getExistingRequest",
+          "lineNumber": 185
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "ds.query",
+          "lineNumber": 190
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "console.log",
+          "lineNumber": 196
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "console.log",
+          "lineNumber": 198
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "requestIdMap.set",
+          "lineNumber": 200
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "requestIdMap.set",
+          "lineNumber": 201
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "ds.query",
+          "lineNumber": 206
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "requestIdMap.set",
+          "lineNumber": 225
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "requestIdMap.set",
+          "lineNumber": 226
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "console.log",
+          "lineNumber": 228
+        },
+        {
+          "caller": "seedContactRequests",
+          "callee": "console.log",
+          "lineNumber": 232
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "console.log",
+          "lineNumber": 240
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "getUserId",
+          "lineNumber": 246
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "getUserId",
+          "lineNumber": 247
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "requestIdMap.get",
+          "lineNumber": 252
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "requestIdMap.get",
+          "lineNumber": 253
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "getExistingRequest",
+          "lineNumber": 258
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "console.warn",
+          "lineNumber": 263
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "getExistingConversation",
+          "lineNumber": 269
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "console.log",
+          "lineNumber": 273
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "c.messages.reduce",
+          "lineNumber": 278
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "Date.now",
+          "lineNumber": 282
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "ds.query",
+          "lineNumber": 284
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "console.log",
+          "lineNumber": 297
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "ds.query",
+          "lineNumber": 302
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "parseInt",
+          "lineNumber": 306
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "console.log",
+          "lineNumber": 307
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "getUserId",
+          "lineNumber": 312
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "Date.now",
+          "lineNumber": 313
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "ds.query",
+          "lineNumber": 315
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "console.log",
+          "lineNumber": 325
+        },
+        {
+          "caller": "seedConversations",
+          "callee": "console.log",
+          "lineNumber": 328
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "console.log",
+          "lineNumber": 332
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "getUserId",
+          "lineNumber": 337
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "getUserId",
+          "lineNumber": 338
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "ds.query",
+          "lineNumber": 347
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "console.log",
+          "lineNumber": 354
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "getUserId",
+          "lineNumber": 358
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "Date.now",
+          "lineNumber": 363
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "Date.now",
+          "lineNumber": 365
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "Date.now",
+          "lineNumber": 367
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "ds.query",
+          "lineNumber": 370
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "console.log",
+          "lineNumber": 394
+        },
+        {
+          "caller": "seedBeefs",
+          "callee": "console.log",
+          "lineNumber": 398
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "console.log",
+          "lineNumber": 402
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "getUserId",
+          "lineNumber": 409
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "getUserId",
+          "lineNumber": 410
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "ds.query",
+          "lineNumber": 412
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "console.warn",
+          "lineNumber": 417
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "getUserId",
+          "lineNumber": 423
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "ds.query",
+          "lineNumber": 424
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "ds.query",
+          "lineNumber": 432
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "getUserId",
+          "lineNumber": 441
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "ds.query",
+          "lineNumber": 442
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "Date.now",
+          "lineNumber": 450
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "ds.query",
+          "lineNumber": 451
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "console.log",
+          "lineNumber": 459
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "console.log",
+          "lineNumber": 462
+        },
+        {
+          "caller": "seedBeefInteractions",
+          "callee": "console.log",
+          "lineNumber": 463
+        },
+        {
+          "caller": "seedBlocks",
+          "callee": "console.log",
+          "lineNumber": 467
+        },
+        {
+          "caller": "seedBlocks",
+          "callee": "getUserId",
+          "lineNumber": 472
+        },
+        {
+          "caller": "seedBlocks",
+          "callee": "getUserId",
+          "lineNumber": 473
+        },
+        {
+          "caller": "seedBlocks",
+          "callee": "ds.query",
+          "lineNumber": 475
+        },
+        {
+          "caller": "seedBlocks",
+          "callee": "console.log",
+          "lineNumber": 483
+        },
+        {
+          "caller": "seedBlocks",
+          "callee": "ds.query",
+          "lineNumber": 488
+        },
+        {
+          "caller": "seedBlocks",
+          "callee": "console.log",
+          "lineNumber": 494
+        },
+        {
+          "caller": "seedBlocks",
+          "callee": "console.log",
+          "lineNumber": 498
+        },
+        {
+          "caller": "main",
+          "callee": "demoSeedPath",
+          "lineNumber": 507
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 509
+        },
+        {
+          "caller": "main",
+          "callee": "yaml.load",
+          "lineNumber": 512
+        },
+        {
+          "caller": "main",
+          "callee": "fs.readFileSync",
+          "lineNumber": 512
+        },
+        {
+          "caller": "main",
+          "callee": "ds.initialize",
+          "lineNumber": 522
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 523
+        },
+        {
+          "caller": "main",
+          "callee": "tenantInfra",
+          "lineNumber": 523
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 524
+        },
+        {
+          "caller": "main",
+          "callee": "seedContactRequests",
+          "lineNumber": 532
+        },
+        {
+          "caller": "main",
+          "callee": "seedConversations",
+          "lineNumber": 533
+        },
+        {
+          "caller": "main",
+          "callee": "seedBeefs",
+          "lineNumber": 534
+        },
+        {
+          "caller": "main",
+          "callee": "seedBlocks",
+          "lineNumber": 535
+        },
+        {
+          "caller": "main",
+          "callee": "seedBeefInteractions",
+          "lineNumber": 537
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 540
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 541
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 9,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/demo-seed-path.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 27,
+      "functions": [
+        {
+          "name": "demoSeedPath",
+          "startLine": 17,
+          "endLine": 30,
+          "params": [
+            "file",
+            "seed",
+            "dir"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "demoSeedPath",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "demoSeedPath",
+          "callee": "loadTenantConfig",
+          "lineNumber": 19
+        },
+        {
+          "caller": "demoSeedPath",
+          "callee": "tenantDir",
+          "lineNumber": 20
+        },
+        {
+          "caller": "demoSeedPath",
+          "callee": "path.join",
+          "lineNumber": 22
+        },
+        {
+          "caller": "demoSeedPath",
+          "callee": "path.join",
+          "lineNumber": 24
+        },
+        {
+          "caller": "demoSeedPath",
+          "callee": "fs.existsSync",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/demo-seed.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 323,
+      "nonEmptyLines": 289,
+      "functions": [
+        {
+          "name": "getOrCreateInterest",
+          "startLine": 81,
+          "endLine": 95,
+          "params": [
+            "ds",
+            "name"
+          ]
+        },
+        {
+          "name": "seedMediaFile",
+          "startLine": 114,
+          "endLine": 151,
+          "params": [
+            "ds",
+            "userId",
+            "srcPath",
+            "fileType",
+            "uploadSubDir"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 157,
+          "endLine": 318,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getOrCreateInterest",
+          "callee": "ds.query",
+          "lineNumber": 82
+        },
+        {
+          "caller": "getOrCreateInterest",
+          "callee": "ds.query",
+          "lineNumber": 88
+        },
+        {
+          "caller": "seedMediaFile",
+          "callee": "fs.existsSync",
+          "lineNumber": 121
+        },
+        {
+          "caller": "seedMediaFile",
+          "callee": "console.warn",
+          "lineNumber": 122
+        },
+        {
+          "caller": "seedMediaFile",
+          "callee": "path.basename",
+          "lineNumber": 126
+        },
+        {
+          "caller": "seedMediaFile",
+          "callee": "path.extname(filename).toLowerCase",
+          "lineNumber": 127
+        },
+        {
+          "caller": "seedMediaFile",
+          "callee": "path.extname",
+          "lineNumber": 127
+        },
+        {
+          "caller": "seedMediaFile",
+          "callee": "fs.readFileSync",
+          "lineNumber": 128
+        },
+        {
+          "caller": "seedMediaFile",
+          "callee": "uploadObject",
+          "lineNumber": 129
+        },
+        {
+          "caller": "seedMediaFile",
+          "callee": "Math.ceil",
+          "lineNumber": 130
+        },
+        {
+          "caller": "seedMediaFile",
+          "callee": "ds.query",
+          "lineNumber": 132
+        },
+        {
+          "caller": "main",
+          "callee": "demoSeedPath",
+          "lineNumber": 159
+        },
+        {
+          "caller": "main",
+          "callee": "yaml.load",
+          "lineNumber": 160
+        },
+        {
+          "caller": "main",
+          "callee": "fs.readFileSync",
+          "lineNumber": 160
+        },
+        {
+          "caller": "main",
+          "callee": "ds.initialize",
+          "lineNumber": 162
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 163
+        },
+        {
+          "caller": "main",
+          "callee": "tenantInfra",
+          "lineNumber": 163
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 166
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 168
+        },
+        {
+          "caller": "main",
+          "callee": "(process.env.S3_PUBLIC_URL_BASE ?? '').startsWith",
+          "lineNumber": 173
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 175
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 176
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 184
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 189
+        },
+        {
+          "caller": "main",
+          "callee": "hashEmail",
+          "lineNumber": 195
+        },
+        {
+          "caller": "main",
+          "callee": "encryptField",
+          "lineNumber": 196
+        },
+        {
+          "caller": "main",
+          "callee": "bcrypt.hash",
+          "lineNumber": 197
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 199
+        },
+        {
+          "caller": "main",
+          "callee": "Math.floor",
+          "lineNumber": 223
+        },
+        {
+          "caller": "main",
+          "callee": "Math.random",
+          "lineNumber": 223
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 224
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 230
+        },
+        {
+          "caller": "main",
+          "callee": "u.bio?.trim",
+          "lineNumber": 252
+        },
+        {
+          "caller": "main",
+          "callee": "getOrCreateInterest",
+          "lineNumber": 266
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 267
+        },
+        {
+          "caller": "main",
+          "callee": "path.join",
+          "lineNumber": 279
+        },
+        {
+          "caller": "main",
+          "callee": "seedMediaFile",
+          "lineNumber": 280
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 282
+        },
+        {
+          "caller": "main",
+          "callee": "path.join",
+          "lineNumber": 290
+        },
+        {
+          "caller": "main",
+          "callee": "seedMediaFile",
+          "lineNumber": 291
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 293
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 301
+        },
+        {
+          "caller": "main",
+          "callee": "(process.env.S3_PUBLIC_URL_BASE ?? '').startsWith",
+          "lineNumber": 307
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 308
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 309
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 311
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 312
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 316
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 317
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/run-sql.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 17,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/seed-backdate.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 236,
+      "nonEmptyLines": 219,
+      "functions": [
+        {
+          "name": "hash01",
+          "startLine": 98,
+          "endLine": 99,
+          "params": [
+            "col",
+            "salt"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 101,
+          "endLine": 212,
+          "params": []
+        },
+        {
+          "name": "compressIntoUserWindow",
+          "startLine": 217,
+          "endLine": 231,
+          "params": [
+            "tx",
+            "table",
+            "col",
+            "follow",
+            "floorSql"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 103
+        },
+        {
+          "caller": "main",
+          "callee": "loadTenantConfig",
+          "lineNumber": 106
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 108
+        },
+        {
+          "caller": "main",
+          "callee": "ds.initialize",
+          "lineNumber": 111
+        },
+        {
+          "caller": "main",
+          "callee": "ds.transaction",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "tx.query",
+          "lineNumber": 114
+        },
+        {
+          "caller": "main",
+          "callee": "ACTIVITY.flatMap(([table, cols]) =>\n            cols.map((col) => `SELECT MIN(${col}) AS t FROM ${table}`)).join",
+          "lineNumber": 118
+        },
+        {
+          "caller": "main",
+          "callee": "ACTIVITY.flatMap",
+          "lineNumber": 118
+        },
+        {
+          "caller": "main",
+          "callee": "cols.map",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "tx.query",
+          "lineNumber": 120
+        },
+        {
+          "caller": "main",
+          "callee": "Number",
+          "lineNumber": 126
+        },
+        {
+          "caller": "main",
+          "callee": "cols.map",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "Number",
+          "lineNumber": 129
+        },
+        {
+          "caller": "main",
+          "callee": "tx.query",
+          "lineNumber": 130
+        },
+        {
+          "caller": "main",
+          "callee": "sets.join",
+          "lineNumber": 130
+        },
+        {
+          "caller": "main",
+          "callee": "tx.query",
+          "lineNumber": 138
+        },
+        {
+          "caller": "main",
+          "callee": "ACTIVITY_OF_USER.map(([table, userCol, col]) =>\n            `SELECT ${userCol} AS user_id, MIN(${col}) AS t FROM ${table} GROUP BY ${userCol}`).join",
+          "lineNumber": 155
+        },
+        {
+          "caller": "main",
+          "callee": "ACTIVITY_OF_USER.map",
+          "lineNumber": 155
+        },
+        {
+          "caller": "main",
+          "callee": "tx.query",
+          "lineNumber": 157
+        },
+        {
+          "caller": "main",
+          "callee": "tx.query",
+          "lineNumber": 159
+        },
+        {
+          "caller": "main",
+          "callee": "hash01",
+          "lineNumber": 162
+        },
+        {
+          "caller": "main",
+          "callee": "hash01",
+          "lineNumber": 163
+        },
+        {
+          "caller": "main",
+          "callee": "tx.query",
+          "lineNumber": 169
+        },
+        {
+          "caller": "main",
+          "callee": "hash01",
+          "lineNumber": 172
+        },
+        {
+          "caller": "main",
+          "callee": "compressIntoUserWindow",
+          "lineNumber": 179
+        },
+        {
+          "caller": "main",
+          "callee": "compressIntoUserWindow",
+          "lineNumber": 181
+        },
+        {
+          "caller": "main",
+          "callee": "hash01",
+          "lineNumber": 190
+        },
+        {
+          "caller": "main",
+          "callee": "hash01",
+          "lineNumber": 191
+        },
+        {
+          "caller": "main",
+          "callee": "hash01",
+          "lineNumber": 191
+        },
+        {
+          "caller": "main",
+          "callee": "tx.query",
+          "lineNumber": 192
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 204
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 209
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 211
+        },
+        {
+          "caller": "compressIntoUserWindow",
+          "callee": "[col, ...follow].map",
+          "lineNumber": 221
+        },
+        {
+          "caller": "compressIntoUserWindow",
+          "callee": "tx.query",
+          "lineNumber": 222
+        },
+        {
+          "caller": "compressIntoUserWindow",
+          "callee": "sets.join",
+          "lineNumber": 223
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/seed-board-care.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 176,
+      "nonEmptyLines": 164,
+      "functions": [
+        {
+          "name": "userId",
+          "startLine": 43,
+          "endLine": 46,
+          "params": [
+            "nickname"
+          ]
+        },
+        {
+          "name": "seedBoard",
+          "startLine": 48,
+          "endLine": 93,
+          "params": []
+        },
+        {
+          "name": "seedCare",
+          "startLine": 95,
+          "endLine": 158,
+          "params": [
+            "withOrgs"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 160,
+          "endLine": 171,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "userId",
+          "callee": "ds.query",
+          "lineNumber": 44
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "userId",
+          "lineNumber": 49
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "POSTS.entries",
+          "lineNumber": 51
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "userId",
+          "lineNumber": 52
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "ds.query",
+          "lineNumber": 58
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "ds.query",
+          "lineNumber": 60
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "ds.query",
+          "lineNumber": 64
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "ds.query",
+          "lineNumber": 74
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "tearers.entries",
+          "lineNumber": 76
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "userId",
+          "lineNumber": 77
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "ds.query",
+          "lineNumber": 80
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "ds.query",
+          "lineNumber": 85
+        },
+        {
+          "caller": "seedBoard",
+          "callee": "console.log",
+          "lineNumber": 92
+        },
+        {
+          "caller": "seedCare",
+          "callee": "userId",
+          "lineNumber": 96
+        },
+        {
+          "caller": "seedCare",
+          "callee": "userId",
+          "lineNumber": 97
+        },
+        {
+          "caller": "seedCare",
+          "callee": "ds.query",
+          "lineNumber": 103
+        },
+        {
+          "caller": "seedCare",
+          "callee": "ds.query",
+          "lineNumber": 104
+        },
+        {
+          "caller": "seedCare",
+          "callee": "ds.query",
+          "lineNumber": 109
+        },
+        {
+          "caller": "seedCare",
+          "callee": "userId",
+          "lineNumber": 125
+        },
+        {
+          "caller": "seedCare",
+          "callee": "ds.query",
+          "lineNumber": 127
+        },
+        {
+          "caller": "seedCare",
+          "callee": "ds.query",
+          "lineNumber": 135
+        },
+        {
+          "caller": "seedCare",
+          "callee": "userId",
+          "lineNumber": 140
+        },
+        {
+          "caller": "seedCare",
+          "callee": "userId",
+          "lineNumber": 141
+        },
+        {
+          "caller": "seedCare",
+          "callee": "ds.query",
+          "lineNumber": 145
+        },
+        {
+          "caller": "seedCare",
+          "callee": "ds.query",
+          "lineNumber": 150
+        },
+        {
+          "caller": "seedCare",
+          "callee": "console.log",
+          "lineNumber": 157
+        },
+        {
+          "caller": "main",
+          "callee": "loadTenantConfig",
+          "lineNumber": 162
+        },
+        {
+          "caller": "main",
+          "callee": "ds.initialize",
+          "lineNumber": 164
+        },
+        {
+          "caller": "main",
+          "callee": "seedBoard",
+          "lineNumber": 166
+        },
+        {
+          "caller": "main",
+          "callee": "seedCare",
+          "lineNumber": 167
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 169
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/seed-cities.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 119,
+      "nonEmptyLines": 104,
+      "functions": [
+        {
+          "name": "chunk",
+          "startLine": 16,
+          "endLine": 22,
+          "params": [
+            "arr",
+            "size"
+          ]
+        },
+        {
+          "name": "splitCsvLine",
+          "startLine": 26,
+          "endLine": 44,
+          "params": [
+            "line"
+          ]
+        },
+        {
+          "name": "parseCsv",
+          "startLine": 46,
+          "endLine": 68,
+          "params": [
+            "filePath"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 70,
+          "endLine": 114,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "chunk",
+          "callee": "chunks.push",
+          "lineNumber": 19
+        },
+        {
+          "caller": "chunk",
+          "callee": "arr.slice",
+          "lineNumber": 19
+        },
+        {
+          "caller": "splitCsvLine",
+          "callee": "fields.push",
+          "lineNumber": 38
+        },
+        {
+          "caller": "splitCsvLine",
+          "callee": "fields.push",
+          "lineNumber": 42
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "fs.readFileSync(filePath, 'utf-8').replace",
+          "lineNumber": 47
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "fs.readFileSync",
+          "lineNumber": 47
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "content.split('\\n').filter",
+          "lineNumber": 48
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "content.split",
+          "lineNumber": 48
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "l.trim",
+          "lineNumber": 48
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "lines.slice(1).map",
+          "lineNumber": 51
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "lines.slice",
+          "lineNumber": 51
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "splitCsvLine",
+          "lineNumber": 53
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "einwohnerzahl?.trim",
+          "lineNumber": 55
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "region?.trim",
+          "lineNumber": 56
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "stadtName.trim",
+          "lineNumber": 59
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "land.trim",
+          "lineNumber": 60
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "parseInt",
+          "lineNumber": 62
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "parseFloat",
+          "lineNumber": 63
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "breitengrad.trim",
+          "lineNumber": 63
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "parseFloat",
+          "lineNumber": 64
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "laengengrad.trim",
+          "lineNumber": 64
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "istHauptstadt?.trim",
+          "lineNumber": 65
+        },
+        {
+          "caller": "main",
+          "callee": "AppDataSource.initialize",
+          "lineNumber": 71
+        },
+        {
+          "caller": "main",
+          "callee": "path.join",
+          "lineNumber": 73
+        },
+        {
+          "caller": "main",
+          "callee": "parseCsv",
+          "lineNumber": 74
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 75
+        },
+        {
+          "caller": "main",
+          "callee": "AppDataSource.createQueryRunner",
+          "lineNumber": 77
+        },
+        {
+          "caller": "main",
+          "callee": "qr.connect",
+          "lineNumber": 78
+        },
+        {
+          "caller": "main",
+          "callee": "qr.query",
+          "lineNumber": 84
+        },
+        {
+          "caller": "main",
+          "callee": "chunk",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "batch.map((row, i) => {\n                const base = i * 7;\n                params.push(\n                    row.name,\n                    row.country,\n                    row.region,\n                    row.population,\n                    row.lat,\n                    row.lng,\n                    row.is_capital,\n                );\n                return `($${base + 1}, $${base + 2}, $${base + 3}, $${base + 4}, $${base + 5}, $${base + 6}, $${base + 7})`;\n            }).join",
+          "lineNumber": 88
+        },
+        {
+          "caller": "main",
+          "callee": "batch.map",
+          "lineNumber": 88
+        },
+        {
+          "caller": "main",
+          "callee": "params.push",
+          "lineNumber": 90
+        },
+        {
+          "caller": "main",
+          "callee": "qr.query",
+          "lineNumber": 102
+        },
+        {
+          "caller": "main",
+          "callee": "qr.release",
+          "lineNumber": 109
+        },
+        {
+          "caller": "main",
+          "callee": "AppDataSource.destroy",
+          "lineNumber": 110
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 113
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/seed-coin-transactions.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 157,
+      "nonEmptyLines": 137,
+      "functions": [
+        {
+          "name": "randomCoinAmount",
+          "startLine": 57,
+          "endLine": 61,
+          "params": [
+            "rng",
+            "type"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 63,
+          "endLine": 152,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "randomCoinAmount",
+          "callee": "randomChoice",
+          "lineNumber": 58
+        },
+        {
+          "caller": "randomCoinAmount",
+          "callee": "randomInt",
+          "lineNumber": 59
+        },
+        {
+          "caller": "randomCoinAmount",
+          "callee": "NEGATIVE_TYPES.has",
+          "lineNumber": 60
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 65
+        },
+        {
+          "caller": "main",
+          "callee": "ds.initialize",
+          "lineNumber": 69
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 70
+        },
+        {
+          "caller": "main",
+          "callee": "tenantInfra",
+          "lineNumber": 70
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 74
+        },
+        {
+          "caller": "main",
+          "callee": "deletedSumByUser.set",
+          "lineNumber": 78
+        },
+        {
+          "caller": "main",
+          "callee": "deletedSumByUser.get",
+          "lineNumber": 78
+        },
+        {
+          "caller": "main",
+          "callee": "Number",
+          "lineNumber": 78
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 80
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 83
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "alreadySeeded.map",
+          "lineNumber": 89
+        },
+        {
+          "caller": "main",
+          "callee": "allUsers.filter",
+          "lineNumber": 90
+        },
+        {
+          "caller": "main",
+          "callee": "seededUserIds.has",
+          "lineNumber": 90
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 93
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 94
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 98
+        },
+        {
+          "caller": "main",
+          "callee": "targetUsers.map",
+          "lineNumber": 100
+        },
+        {
+          "caller": "main",
+          "callee": "existingBalances.map",
+          "lineNumber": 102
+        },
+        {
+          "caller": "main",
+          "callee": "Number",
+          "lineNumber": 102
+        },
+        {
+          "caller": "main",
+          "callee": "createRng",
+          "lineNumber": 108
+        },
+        {
+          "caller": "main",
+          "callee": "seedFromString",
+          "lineNumber": 108
+        },
+        {
+          "caller": "main",
+          "callee": "existingBalanceByUser.get",
+          "lineNumber": 111
+        },
+        {
+          "caller": "main",
+          "callee": "deletedSumByUser.get",
+          "lineNumber": 111
+        },
+        {
+          "caller": "main",
+          "callee": "randomChoice",
+          "lineNumber": 114
+        },
+        {
+          "caller": "main",
+          "callee": "randomCoinAmount",
+          "lineNumber": 115
+        },
+        {
+          "caller": "main",
+          "callee": "randomInt",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "randomInt",
+          "lineNumber": 120
+        },
+        {
+          "caller": "main",
+          "callee": "Date.now",
+          "lineNumber": 121
+        },
+        {
+          "caller": "main",
+          "callee": "txRows.push",
+          "lineNumber": 123
+        },
+        {
+          "caller": "main",
+          "callee": "createdAt.toISOString",
+          "lineNumber": 123
+        },
+        {
+          "caller": "main",
+          "callee": "finalBalances.set",
+          "lineNumber": 127
+        },
+        {
+          "caller": "main",
+          "callee": "ds.transaction",
+          "lineNumber": 133
+        },
+        {
+          "caller": "main",
+          "callee": "buildBulkInsert",
+          "lineNumber": 134
+        },
+        {
+          "caller": "main",
+          "callee": "manager.query",
+          "lineNumber": 135
+        },
+        {
+          "caller": "main",
+          "callee": "buildBulkInsert",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "[...finalBalances.entries()].map",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "finalBalances.entries",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "manager.query",
+          "lineNumber": 142
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 150
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 151
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/seed-extra-users.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 174,
+      "nonEmptyLines": 153,
+      "functions": [
+        {
+          "name": "pad",
+          "startLine": 49,
+          "endLine": 51,
+          "params": [
+            "n"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 53,
+          "endLine": 169,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "pad",
+          "callee": "String(n).padStart",
+          "lineNumber": 50
+        },
+        {
+          "caller": "pad",
+          "callee": "String",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 55
+        },
+        {
+          "caller": "main",
+          "callee": "ds.initialize",
+          "lineNumber": 59
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 60
+        },
+        {
+          "caller": "main",
+          "callee": "tenantInfra",
+          "lineNumber": 60
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 63
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 69
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 78
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 84
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 87
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 94
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 95
+        },
+        {
+          "caller": "main",
+          "callee": "bcrypt.hash",
+          "lineNumber": 99
+        },
+        {
+          "caller": "main",
+          "callee": "pad",
+          "lineNumber": 105
+        },
+        {
+          "caller": "main",
+          "callee": "createRng",
+          "lineNumber": 106
+        },
+        {
+          "caller": "main",
+          "callee": "seedFromString",
+          "lineNumber": 106
+        },
+        {
+          "caller": "main",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 108
+        },
+        {
+          "caller": "main",
+          "callee": "Math.floor",
+          "lineNumber": 111
+        },
+        {
+          "caller": "main",
+          "callee": "rng",
+          "lineNumber": 111
+        },
+        {
+          "caller": "main",
+          "callee": "randomInt",
+          "lineNumber": 117
+        },
+        {
+          "caller": "main",
+          "callee": "randomInt",
+          "lineNumber": 118
+        },
+        {
+          "caller": "main",
+          "callee": "birthdate.setFullYear",
+          "lineNumber": 120
+        },
+        {
+          "caller": "main",
+          "callee": "birthdate.getFullYear",
+          "lineNumber": 120
+        },
+        {
+          "caller": "main",
+          "callee": "birthdate.setDate",
+          "lineNumber": 121
+        },
+        {
+          "caller": "main",
+          "callee": "birthdate.getDate",
+          "lineNumber": 121
+        },
+        {
+          "caller": "main",
+          "callee": "userRows.push",
+          "lineNumber": 123
+        },
+        {
+          "caller": "main",
+          "callee": "encryptField",
+          "lineNumber": 124
+        },
+        {
+          "caller": "main",
+          "callee": "hashEmail",
+          "lineNumber": 124
+        },
+        {
+          "caller": "main",
+          "callee": "profileRows.push",
+          "lineNumber": 127
+        },
+        {
+          "caller": "main",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "birthdate.toISOString().slice",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "birthdate.toISOString",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "ds.transaction",
+          "lineNumber": 142
+        },
+        {
+          "caller": "main",
+          "callee": "chunk",
+          "lineNumber": 143
+        },
+        {
+          "caller": "main",
+          "callee": "buildBulkInsert",
+          "lineNumber": 144
+        },
+        {
+          "caller": "main",
+          "callee": "manager.query",
+          "lineNumber": 145
+        },
+        {
+          "caller": "main",
+          "callee": "chunk",
+          "lineNumber": 155
+        },
+        {
+          "caller": "main",
+          "callee": "buildBulkInsert",
+          "lineNumber": 156
+        },
+        {
+          "caller": "main",
+          "callee": "manager.query",
+          "lineNumber": 157
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 167
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 168
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/seed-media.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 126,
+      "nonEmptyLines": 107,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 43,
+          "endLine": 121,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 45
+        },
+        {
+          "caller": "main",
+          "callee": "ds.initialize",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "tenantInfra",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 53
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 56
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 59
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 64
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 67
+        },
+        {
+          "caller": "main",
+          "callee": "alreadySeeded.map",
+          "lineNumber": 70
+        },
+        {
+          "caller": "main",
+          "callee": "allUsers.filter",
+          "lineNumber": 71
+        },
+        {
+          "caller": "main",
+          "callee": "seededUserIds.has",
+          "lineNumber": 71
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 74
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 75
+        },
+        {
+          "caller": "main",
+          "callee": "createRng",
+          "lineNumber": 82
+        },
+        {
+          "caller": "main",
+          "callee": "seedFromString",
+          "lineNumber": 82
+        },
+        {
+          "caller": "main",
+          "callee": "Math.floor",
+          "lineNumber": 85
+        },
+        {
+          "caller": "main",
+          "callee": "rng",
+          "lineNumber": 85
+        },
+        {
+          "caller": "main",
+          "callee": "Math.floor",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "rng",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "randomInt",
+          "lineNumber": 87
+        },
+        {
+          "caller": "main",
+          "callee": "weightedChoice",
+          "lineNumber": 88
+        },
+        {
+          "caller": "main",
+          "callee": "randomInt",
+          "lineNumber": 89
+        },
+        {
+          "caller": "main",
+          "callee": "Date.now",
+          "lineNumber": 90
+        },
+        {
+          "caller": "main",
+          "callee": "new Date(uploadedAt.getTime() + randomInt(rng, 1, 72) * 3600000).toISOString",
+          "lineNumber": 94
+        },
+        {
+          "caller": "main",
+          "callee": "uploadedAt.getTime",
+          "lineNumber": 94
+        },
+        {
+          "caller": "main",
+          "callee": "randomInt",
+          "lineNumber": 94
+        },
+        {
+          "caller": "main",
+          "callee": "rows.push",
+          "lineNumber": 101
+        },
+        {
+          "caller": "main",
+          "callee": "uploadedAt.toISOString",
+          "lineNumber": 103
+        },
+        {
+          "caller": "main",
+          "callee": "buildBulkInsert",
+          "lineNumber": 109
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 110
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 120
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/seed-shared.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 82,
+      "nonEmptyLines": 74,
+      "functions": [
+        {
+          "name": "seedFromString",
+          "startLine": 16,
+          "endLine": 23,
+          "params": [
+            "key"
+          ]
+        },
+        {
+          "name": "createRng",
+          "startLine": 25,
+          "endLine": 34,
+          "params": [
+            "seed"
+          ]
+        },
+        {
+          "name": "randomInt",
+          "startLine": 36,
+          "endLine": 38,
+          "params": [
+            "rng",
+            "min",
+            "max"
+          ]
+        },
+        {
+          "name": "randomChoice",
+          "startLine": 40,
+          "endLine": 42,
+          "params": [
+            "rng",
+            "arr"
+          ]
+        },
+        {
+          "name": "weightedChoice",
+          "startLine": 44,
+          "endLine": 52,
+          "params": [
+            "rng",
+            "entries"
+          ]
+        },
+        {
+          "name": "chunk",
+          "startLine": 59,
+          "endLine": 63,
+          "params": [
+            "arr",
+            "size"
+          ]
+        },
+        {
+          "name": "buildBulkInsert",
+          "startLine": 70,
+          "endLine": 82,
+          "params": [
+            "rows",
+            "staticSuffix"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "seedFromString",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "createRng",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "randomInt",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "randomChoice",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "weightedChoice",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "chunk",
+          "line": 59,
+          "isDefault": false
+        },
+        {
+          "name": "buildBulkInsert",
+          "line": 70,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "seedFromString",
+          "callee": "key.charCodeAt",
+          "lineNumber": 19
+        },
+        {
+          "caller": "seedFromString",
+          "callee": "Math.imul",
+          "lineNumber": 20
+        },
+        {
+          "caller": "createRng",
+          "callee": "Math.imul",
+          "lineNumber": 30
+        },
+        {
+          "caller": "createRng",
+          "callee": "Math.imul",
+          "lineNumber": 31
+        },
+        {
+          "caller": "randomInt",
+          "callee": "Math.floor",
+          "lineNumber": 37
+        },
+        {
+          "caller": "randomInt",
+          "callee": "rng",
+          "lineNumber": 37
+        },
+        {
+          "caller": "randomChoice",
+          "callee": "Math.floor",
+          "lineNumber": 41
+        },
+        {
+          "caller": "randomChoice",
+          "callee": "rng",
+          "lineNumber": 41
+        },
+        {
+          "caller": "weightedChoice",
+          "callee": "entries.reduce",
+          "lineNumber": 45
+        },
+        {
+          "caller": "weightedChoice",
+          "callee": "rng",
+          "lineNumber": 46
+        },
+        {
+          "caller": "chunk",
+          "callee": "chunks.push",
+          "lineNumber": 61
+        },
+        {
+          "caller": "chunk",
+          "callee": "arr.slice",
+          "lineNumber": 61
+        },
+        {
+          "caller": "buildBulkInsert",
+          "callee": "rows\n        .map(row => {\n            const ph = row.map(v => { params.push(v); return `$${params.length}`; }).join(',');\n            return staticSuffix ? `(${ph},${staticSuffix})` : `(${ph})`;\n        })\n        .join",
+          "lineNumber": 75
+        },
+        {
+          "caller": "buildBulkInsert",
+          "callee": "rows\n        .map",
+          "lineNumber": 75
+        },
+        {
+          "caller": "buildBulkInsert",
+          "callee": "row.map(v => { params.push(v); return `$${params.length}`; }).join",
+          "lineNumber": 77
+        },
+        {
+          "caller": "buildBulkInsert",
+          "callee": "row.map",
+          "lineNumber": 77
+        },
+        {
+          "caller": "buildBulkInsert",
+          "callee": "params.push",
+          "lineNumber": 77
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 7,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/seed-shop.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 152,
+      "nonEmptyLines": 143,
+      "functions": [
+        {
+          "name": "rng",
+          "startLine": 53,
+          "endLine": 60,
+          "params": [
+            "seed"
+          ]
+        },
+        {
+          "name": "seedProducts",
+          "startLine": 62,
+          "endLine": 102,
+          "params": []
+        },
+        {
+          "name": "seedReviews",
+          "startLine": 104,
+          "endLine": 133,
+          "params": []
+        },
+        {
+          "name": "main",
+          "startLine": 135,
+          "endLine": 147,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "rng",
+          "callee": "Math.imul",
+          "lineNumber": 56
+        },
+        {
+          "caller": "rng",
+          "callee": "Math.imul",
+          "lineNumber": 57
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "rng",
+          "lineNumber": 63
+        },
+        {
+          "caller": "pick",
+          "callee": "Math.floor",
+          "lineNumber": 64
+        },
+        {
+          "caller": "pick",
+          "callee": "rand",
+          "lineNumber": 64
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "pick",
+          "lineNumber": 68
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "pick",
+          "lineNumber": 69
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "target.split",
+          "lineNumber": 70
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "pick",
+          "lineNumber": 70
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "Math.round",
+          "lineNumber": 72
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "rand",
+          "lineNumber": 72
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "rows.push",
+          "lineNumber": 73
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "String(i).padStart",
+          "lineNumber": 74
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "String",
+          "lineNumber": 74
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "pick",
+          "lineNumber": 75
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "Math.max",
+          "lineNumber": 80
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "Math.floor",
+          "lineNumber": 83
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "rand",
+          "lineNumber": 83
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "Math.floor",
+          "lineNumber": 84
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "rand",
+          "lineNumber": 84
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "rows.slice",
+          "lineNumber": 89
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "chunk.map",
+          "lineNumber": 90
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "p",
+          "lineNumber": 93
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "p",
+          "lineNumber": 93
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "p",
+          "lineNumber": 93
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "p",
+          "lineNumber": 93
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "p",
+          "lineNumber": 93
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "p",
+          "lineNumber": 93
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "p",
+          "lineNumber": 93
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "p",
+          "lineNumber": 93
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "p",
+          "lineNumber": 93
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "p",
+          "lineNumber": 93
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "ds.query",
+          "lineNumber": 95
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "values.join",
+          "lineNumber": 97
+        },
+        {
+          "caller": "seedProducts",
+          "callee": "chunk.flat",
+          "lineNumber": 99
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "ds.query",
+          "lineNumber": 105
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "ds.query",
+          "lineNumber": 110
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "rng",
+          "lineNumber": 111
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "rand",
+          "lineNumber": 116
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "rand",
+          "lineNumber": 117
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "Math.floor",
+          "lineNumber": 118
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "rand",
+          "lineNumber": 118
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "users.slice",
+          "lineNumber": 119
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "Math.min",
+          "lineNumber": 120
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "Math.max",
+          "lineNumber": 120
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "Math.round",
+          "lineNumber": 120
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "rand",
+          "lineNumber": 120
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "reviews.push",
+          "lineNumber": 121
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "reviews.slice",
+          "lineNumber": 125
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "chunk.map",
+          "lineNumber": 126
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "ds.query",
+          "lineNumber": 127
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "values.join",
+          "lineNumber": 128
+        },
+        {
+          "caller": "seedReviews",
+          "callee": "chunk.flat",
+          "lineNumber": 130
+        },
+        {
+          "caller": "main",
+          "callee": "loadTenantConfig",
+          "lineNumber": 137
+        },
+        {
+          "caller": "main",
+          "callee": "ds.initialize",
+          "lineNumber": 138
+        },
+        {
+          "caller": "main",
+          "callee": "seedProducts",
+          "lineNumber": 140
+        },
+        {
+          "caller": "main",
+          "callee": "seedReviews",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 142
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 143
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 145
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/seed-subscriptions-payments.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 172,
+      "nonEmptyLines": 152,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 55,
+          "endLine": 167,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "ds.initialize",
+          "lineNumber": 56
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 57
+        },
+        {
+          "caller": "main",
+          "callee": "tenantInfra",
+          "lineNumber": 57
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 60
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 63
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 66
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 70
+        },
+        {
+          "caller": "main",
+          "callee": "row.key.replace",
+          "lineNumber": 75
+        },
+        {
+          "caller": "main",
+          "callee": "parseFloat",
+          "lineNumber": 76
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 79
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 82
+        },
+        {
+          "caller": "main",
+          "callee": "alreadySeeded.map",
+          "lineNumber": 85
+        },
+        {
+          "caller": "main",
+          "callee": "allUsers.filter",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "seededUserIds.has",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 89
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 90
+        },
+        {
+          "caller": "main",
+          "callee": "createRng",
+          "lineNumber": 99
+        },
+        {
+          "caller": "main",
+          "callee": "seedFromString",
+          "lineNumber": 99
+        },
+        {
+          "caller": "main",
+          "callee": "rng",
+          "lineNumber": 100
+        },
+        {
+          "caller": "main",
+          "callee": "randomChoice",
+          "lineNumber": 103
+        },
+        {
+          "caller": "main",
+          "callee": "randomChoice",
+          "lineNumber": 104
+        },
+        {
+          "caller": "main",
+          "callee": "randomInt",
+          "lineNumber": 105
+        },
+        {
+          "caller": "main",
+          "callee": "Date.now",
+          "lineNumber": 106
+        },
+        {
+          "caller": "main",
+          "callee": "startedAt.getTime",
+          "lineNumber": 108
+        },
+        {
+          "caller": "main",
+          "callee": "weightedChoice",
+          "lineNumber": 111
+        },
+        {
+          "caller": "main",
+          "callee": "startedAt.getTime",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "randomInt",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "Math.max",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 116
+        },
+        {
+          "caller": "main",
+          "callee": "subRows.push",
+          "lineNumber": 117
+        },
+        {
+          "caller": "main",
+          "callee": "startedAt.toISOString",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "expiresAt?.toISOString",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "cancelledAt?.toISOString",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "randomInt",
+          "lineNumber": 122
+        },
+        {
+          "caller": "main",
+          "callee": "Math.round",
+          "lineNumber": 125
+        },
+        {
+          "caller": "main",
+          "callee": "Math.round",
+          "lineNumber": 126
+        },
+        {
+          "caller": "main",
+          "callee": "weightedChoice",
+          "lineNumber": 127
+        },
+        {
+          "caller": "main",
+          "callee": "startedAt.getTime",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "randomInt",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "Math.max",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "paymentRows.push",
+          "lineNumber": 130
+        },
+        {
+          "caller": "main",
+          "callee": "paidAt.toISOString",
+          "lineNumber": 131
+        },
+        {
+          "caller": "main",
+          "callee": "ds.transaction",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "chunk",
+          "lineNumber": 142
+        },
+        {
+          "caller": "main",
+          "callee": "buildBulkInsert",
+          "lineNumber": 143
+        },
+        {
+          "caller": "main",
+          "callee": "manager.query",
+          "lineNumber": 144
+        },
+        {
+          "caller": "main",
+          "callee": "chunk",
+          "lineNumber": 153
+        },
+        {
+          "caller": "main",
+          "callee": "buildBulkInsert",
+          "lineNumber": 154
+        },
+        {
+          "caller": "main",
+          "callee": "manager.query",
+          "lineNumber": 155
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 165
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 166
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/database/tenant-init.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 158,
+      "nonEmptyLines": 147,
+      "functions": [
+        {
+          "name": "pgClient",
+          "startLine": 28,
+          "endLine": 36,
+          "params": [
+            "database"
+          ]
+        },
+        {
+          "name": "ensureDatabase",
+          "startLine": 38,
+          "endLine": 58,
+          "params": [
+            "database"
+          ]
+        },
+        {
+          "name": "statementsOf",
+          "startLine": 64,
+          "endLine": 73,
+          "params": [
+            "sql"
+          ]
+        },
+        {
+          "name": "applyMigrations",
+          "startLine": 75,
+          "endLine": 119,
+          "params": [
+            "database"
+          ]
+        },
+        {
+          "name": "ensureBucket",
+          "startLine": 121,
+          "endLine": 140,
+          "params": [
+            "bucket"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 142,
+          "endLine": 153,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "pgClient",
+          "callee": "parseInt",
+          "lineNumber": 31
+        },
+        {
+          "caller": "ensureDatabase",
+          "callee": "/^[a-z_][a-z0-9_]{0,62}$/.test",
+          "lineNumber": 41
+        },
+        {
+          "caller": "ensureDatabase",
+          "callee": "pgClient",
+          "lineNumber": 43
+        },
+        {
+          "caller": "ensureDatabase",
+          "callee": "admin.connect",
+          "lineNumber": 44
+        },
+        {
+          "caller": "ensureDatabase",
+          "callee": "admin.query",
+          "lineNumber": 46
+        },
+        {
+          "caller": "ensureDatabase",
+          "callee": "console.log",
+          "lineNumber": 48
+        },
+        {
+          "caller": "ensureDatabase",
+          "callee": "admin.query",
+          "lineNumber": 50
+        },
+        {
+          "caller": "ensureDatabase",
+          "callee": "console.log",
+          "lineNumber": 51
+        },
+        {
+          "caller": "ensureDatabase",
+          "callee": "admin.end",
+          "lineNumber": 54
+        },
+        {
+          "caller": "ensureDatabase",
+          "callee": "applyMigrations",
+          "lineNumber": 57
+        },
+        {
+          "caller": "statementsOf",
+          "callee": "sql.includes",
+          "lineNumber": 65
+        },
+        {
+          "caller": "statementsOf",
+          "callee": "sql\n        .split('\\n')\n        .filter((line) => !line.trim().startsWith('--'))\n        .join('\\n')\n        .split(';')\n        .map((stmt) => stmt.trim())\n        .filter",
+          "lineNumber": 66
+        },
+        {
+          "caller": "statementsOf",
+          "callee": "sql\n        .split('\\n')\n        .filter((line) => !line.trim().startsWith('--'))\n        .join('\\n')\n        .split(';')\n        .map",
+          "lineNumber": 66
+        },
+        {
+          "caller": "statementsOf",
+          "callee": "sql\n        .split('\\n')\n        .filter((line) => !line.trim().startsWith('--'))\n        .join('\\n')\n        .split",
+          "lineNumber": 66
+        },
+        {
+          "caller": "statementsOf",
+          "callee": "sql\n        .split('\\n')\n        .filter((line) => !line.trim().startsWith('--'))\n        .join",
+          "lineNumber": 66
+        },
+        {
+          "caller": "statementsOf",
+          "callee": "sql\n        .split('\\n')\n        .filter",
+          "lineNumber": 66
+        },
+        {
+          "caller": "statementsOf",
+          "callee": "sql\n        .split",
+          "lineNumber": 66
+        },
+        {
+          "caller": "statementsOf",
+          "callee": "line.trim().startsWith",
+          "lineNumber": 68
+        },
+        {
+          "caller": "statementsOf",
+          "callee": "line.trim",
+          "lineNumber": 68
+        },
+        {
+          "caller": "statementsOf",
+          "callee": "stmt.trim",
+          "lineNumber": 71
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "pgClient",
+          "lineNumber": 76
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "db.connect",
+          "lineNumber": 77
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "await db.query",
+          "lineNumber": 80
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "console.log",
+          "lineNumber": 85
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "db.query",
+          "lineNumber": 88
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "await db.query",
+          "lineNumber": 92
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "done.rows.map",
+          "lineNumber": 93
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "db.end",
+          "lineNumber": 95
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "fs.readdirSync(MIGRATIONS_DIR).filter((f) => /^\\d{3}_.*\\.sql$/.test(f)).sort",
+          "lineNumber": 98
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "fs.readdirSync(MIGRATIONS_DIR).filter",
+          "lineNumber": 98
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "fs.readdirSync",
+          "lineNumber": 98
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "/^\\d{3}_.*\\.sql$/.test",
+          "lineNumber": 98
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "files.filter",
+          "lineNumber": 99
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "applied.has",
+          "lineNumber": 99
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "console.log",
+          "lineNumber": 101
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "pgClient",
+          "lineNumber": 107
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "client.connect",
+          "lineNumber": 108
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "statementsOf",
+          "lineNumber": 110
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "fs.readFileSync",
+          "lineNumber": 110
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "path.join",
+          "lineNumber": 110
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "client.query",
+          "lineNumber": 111
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "client.query",
+          "lineNumber": 113
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "client.end",
+          "lineNumber": 115
+        },
+        {
+          "caller": "applyMigrations",
+          "callee": "console.log",
+          "lineNumber": 117
+        },
+        {
+          "caller": "ensureBucket",
+          "callee": "s3.send",
+          "lineNumber": 132
+        },
+        {
+          "caller": "ensureBucket",
+          "callee": "console.log",
+          "lineNumber": 133
+        },
+        {
+          "caller": "ensureBucket",
+          "callee": "s3.send",
+          "lineNumber": 137
+        },
+        {
+          "caller": "ensureBucket",
+          "callee": "console.log",
+          "lineNumber": 138
+        },
+        {
+          "caller": "main",
+          "callee": "loadTenantConfig",
+          "lineNumber": 143
+        },
+        {
+          "caller": "main",
+          "callee": "tenantSecretErrors",
+          "lineNumber": 144
+        },
+        {
+          "caller": "main",
+          "callee": "secretErrors.join",
+          "lineNumber": 146
+        },
+        {
+          "caller": "main",
+          "callee": "tenantInfra",
+          "lineNumber": 148
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 149
+        },
+        {
+          "caller": "main",
+          "callee": "ensureDatabase",
+          "lineNumber": 150
+        },
+        {
+          "caller": "main",
+          "callee": "ensureBucket",
+          "lineNumber": 151
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 152
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/main.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 96,
+      "nonEmptyLines": 81,
+      "functions": [
+        {
+          "name": "bootstrap",
+          "startLine": 15,
+          "endLine": 95,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "bootstrap",
+          "callee": "getCorsOrigins",
+          "lineNumber": 17
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "await NestFactory.create",
+          "lineNumber": 20
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.use",
+          "lineNumber": 27
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "/^[A-Za-z0-9_-]{1,64}$/.test",
+          "lineNumber": 29
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "randomUUID",
+          "lineNumber": 29
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "res.setHeader",
+          "lineNumber": 31
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "next",
+          "lineNumber": 32
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.use",
+          "lineNumber": 35
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "loadShed",
+          "lineNumber": 35
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.use",
+          "lineNumber": 37
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "cookieParser",
+          "lineNumber": 37
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.use",
+          "lineNumber": 45
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "helmet",
+          "lineNumber": 45
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.enableCors",
+          "lineNumber": 47
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "ioAdapter.connectToRedis",
+          "lineNumber": 54
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.useWebSocketAdapter",
+          "lineNumber": 55
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.useGlobalFilters",
+          "lineNumber": 57
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.useGlobalPipes",
+          "lineNumber": 59
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.setGlobalPrefix",
+          "lineNumber": 68
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "process.once",
+          "lineNumber": 77
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.use",
+          "lineNumber": 78
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "res.setHeader",
+          "lineNumber": 79
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "next",
+          "lineNumber": 80
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.enableShutdownHooks",
+          "lineNumber": 82
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.useStaticAssets",
+          "lineNumber": 84
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "join",
+          "lineNumber": 84
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "process.cwd",
+          "lineNumber": 84
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.getHttpAdapter().getInstance().set",
+          "lineNumber": 86
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.getHttpAdapter().getInstance",
+          "lineNumber": 86
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.getHttpAdapter",
+          "lineNumber": 86
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.listen",
+          "lineNumber": 88
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.getHttpServer",
+          "lineNumber": 91
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "new Logger('Tenant').log",
+          "lineNumber": 94
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "describeTenantInfra",
+          "lineNumber": 94
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/tasks/pseudonymization.task.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 30,
+      "classes": [
+        {
+          "name": "PseudonymizationTask",
+          "startLine": 7,
+          "endLine": 35,
+          "methods": [
+            "constructor",
+            "run"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PseudonymizationTask",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "run",
+          "callee": "this.cronLock.runOnce",
+          "lineNumber": 17
+        },
+        {
+          "caller": "run",
+          "callee": "this.dataSource.query",
+          "lineNumber": 18
+        },
+        {
+          "caller": "run",
+          "callee": "this.dataSource.query",
+          "lineNumber": 25
+        },
+        {
+          "caller": "run",
+          "callee": "this.logger.error",
+          "lineNumber": 28
+        },
+        {
+          "caller": "run",
+          "callee": "this.logger.log",
+          "lineNumber": 32
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/cities/cities.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 11,
+      "classes": [
+        {
+          "name": "CitiesModule",
+          "startLine": 12,
+          "endLine": 12,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CitiesModule",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/cities/city.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 16,
+      "classes": [
+        {
+          "name": "CityController",
+          "startLine": 5,
+          "endLine": 18,
+          "methods": [
+            "constructor",
+            "search"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CityController",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "search",
+          "callee": "Query",
+          "lineNumber": 10
+        },
+        {
+          "caller": "search",
+          "callee": "Query",
+          "lineNumber": 11
+        },
+        {
+          "caller": "search",
+          "callee": "q.trim",
+          "lineNumber": 13
+        },
+        {
+          "caller": "search",
+          "callee": "this.cityService.search",
+          "lineNumber": 16
+        },
+        {
+          "caller": "search",
+          "callee": "q.trim",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/cities/city.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 23,
+      "classes": [
+        {
+          "name": "CityService",
+          "startLine": 7,
+          "endLine": 27,
+          "methods": [
+            "constructor",
+            "search"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CityService",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 9
+        },
+        {
+          "caller": "search",
+          "callee": "this.cityRepo\n            .createQueryBuilder('c')\n            .select(['c.id', 'c.name', 'c.country', 'c.region', 'c.lat', 'c.lng'])\n            .where('c.name ILIKE :q', { q: `%${q}%` })\n            .orderBy('c.population', 'DESC', 'NULLS LAST')\n            .limit",
+          "lineNumber": 14
+        },
+        {
+          "caller": "search",
+          "callee": "this.cityRepo\n            .createQueryBuilder('c')\n            .select(['c.id', 'c.name', 'c.country', 'c.region', 'c.lat', 'c.lng'])\n            .where('c.name ILIKE :q', { q: `%${q}%` })\n            .orderBy",
+          "lineNumber": 14
+        },
+        {
+          "caller": "search",
+          "callee": "this.cityRepo\n            .createQueryBuilder('c')\n            .select(['c.id', 'c.name', 'c.country', 'c.region', 'c.lat', 'c.lng'])\n            .where",
+          "lineNumber": 14
+        },
+        {
+          "caller": "search",
+          "callee": "this.cityRepo\n            .createQueryBuilder('c')\n            .select",
+          "lineNumber": 14
+        },
+        {
+          "caller": "search",
+          "callee": "this.cityRepo\n            .createQueryBuilder",
+          "lineNumber": 14
+        },
+        {
+          "caller": "search",
+          "callee": "qb.andWhere",
+          "lineNumber": 22
+        },
+        {
+          "caller": "search",
+          "callee": "qb.getMany",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/entities/city.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 20,
+      "classes": [
+        {
+          "name": "City",
+          "startLine": 4,
+          "endLine": 28,
+          "methods": [],
+          "properties": [
+            "id",
+            "name",
+            "country",
+            "region",
+            "population",
+            "lat",
+            "lng",
+            "is_capital"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "City",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/support/dto/contact-support.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 18,
+      "classes": [
+        {
+          "name": "ContactSupportDto",
+          "startLine": 3,
+          "endLine": 22,
+          "methods": [],
+          "properties": [
+            "email",
+            "nickname",
+            "public_id",
+            "message"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ContactSupportDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/support/support.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 16,
+      "classes": [
+        {
+          "name": "SupportController",
+          "startLine": 7,
+          "endLine": 18,
+          "methods": [
+            "constructor",
+            "contact"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SupportController",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "contact",
+          "callee": "Body",
+          "lineNumber": 14
+        },
+        {
+          "caller": "contact",
+          "callee": "this.supportService.createSupportTicket",
+          "lineNumber": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/support/support.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 8,
+      "classes": [
+        {
+          "name": "SupportModule",
+          "startLine": 9,
+          "endLine": 9,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SupportModule",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/support/support.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 26,
+      "classes": [
+        {
+          "name": "SupportService",
+          "startLine": 8,
+          "endLine": 29,
+          "methods": [
+            "constructor",
+            "createSupportTicket"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SupportService",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 10
+        },
+        {
+          "caller": "createSupportTicket",
+          "callee": "this.dataSource.query",
+          "lineNumber": 23
+        },
+        {
+          "caller": "createSupportTicket",
+          "callee": "JSON.stringify",
+          "lineNumber": 25
+        },
+        {
+          "caller": "createSupportTicket",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

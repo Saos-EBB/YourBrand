@@ -1,0 +1,1127 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/app/(app)/profile/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/profile/page.tsx",
+   "summary": "Eigene Profilbearbeitung: Stammdaten, Fotos/Medien, Sprachnachricht, Interessen, Stadt und Sichtbarkeit des Profils.",
+   "tags": [
+    "seite",
+    "profil",
+    "formular",
+    "medien-upload"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/profile/page.tsx:ProfilePage",
+   "type": "function",
+   "name": "ProfilePage",
+   "filePath": "frontend/app/(app)/profile/page.tsx",
+   "lineRange": [
+    68,
+    1178
+   ],
+   "summary": "Editor für das eigene Profil inkl. Medien-Upload und Sprachaufnahme.",
+   "tags": [
+    "komponente",
+    "profil",
+    "formular"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/app/(app)/requests/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/requests/page.tsx",
+   "summary": "Seite für eingehende und ausgehende Verbindungsanfragen mit Annehmen/Ablehnen, Statusbadges und relativer Zeitangabe.",
+   "tags": [
+    "seite",
+    "verbindungsanfragen",
+    "liste",
+    "komponente"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/requests/page.tsx:relativeTime",
+   "type": "function",
+   "name": "relativeTime",
+   "filePath": "frontend/app/(app)/requests/page.tsx",
+   "lineRange": [
+    27,
+    39
+   ],
+   "summary": "Formatiert einen Zeitstempel als relative Zeitangabe.",
+   "tags": [
+    "utility",
+    "datum",
+    "formatierung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/requests/page.tsx:IncomingCard",
+   "type": "function",
+   "name": "IncomingCard",
+   "filePath": "frontend/app/(app)/requests/page.tsx",
+   "lineRange": [
+    45,
+    174
+   ],
+   "summary": "Karte einer eingehenden Anfrage mit Annehmen/Ablehnen.",
+   "tags": [
+    "komponente",
+    "verbindungsanfragen"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/requests/page.tsx:StatusBadge",
+   "type": "function",
+   "name": "StatusBadge",
+   "filePath": "frontend/app/(app)/requests/page.tsx",
+   "lineRange": [
+    178,
+    201
+   ],
+   "summary": "Badge für den Status einer Anfrage.",
+   "tags": [
+    "komponente",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/requests/page.tsx:OutgoingCard",
+   "type": "function",
+   "name": "OutgoingCard",
+   "filePath": "frontend/app/(app)/requests/page.tsx",
+   "lineRange": [
+    205,
+    238
+   ],
+   "summary": "Karte einer ausgehenden Anfrage.",
+   "tags": [
+    "komponente",
+    "verbindungsanfragen"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/requests/page.tsx:SkeletonCard",
+   "type": "function",
+   "name": "SkeletonCard",
+   "filePath": "frontend/app/(app)/requests/page.tsx",
+   "lineRange": [
+    242,
+    259
+   ],
+   "summary": "Lade-Platzhalter für eine Anfragekarte.",
+   "tags": [
+    "komponente",
+    "skeleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/requests/page.tsx:RequestsPage",
+   "type": "function",
+   "name": "RequestsPage",
+   "filePath": "frontend/app/(app)/requests/page.tsx",
+   "lineRange": [
+    265,
+    438
+   ],
+   "summary": "Lädt ein- und ausgehende Anfragen und rendert beide Listen.",
+   "tags": [
+    "komponente",
+    "verbindungsanfragen",
+    "seite"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/settings/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/settings/page.tsx",
+   "summary": "Umfangreiche Einstellungsseite: Konto, Passwort, Benachrichtigungen, Barrierefreiheit, Theme, Sprache, Abo-/Stripe-Zahlungen, blockierte Nutzer und Kontolöschung in Akkordeon-Sektionen.",
+   "tags": [
+    "seite",
+    "einstellungen",
+    "zahlung",
+    "barrierefreiheit",
+    "formular"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/settings/page.tsx:Toggle",
+   "type": "function",
+   "name": "Toggle",
+   "filePath": "frontend/app/(app)/settings/page.tsx",
+   "lineRange": [
+    87,
+    114
+   ],
+   "summary": "Barrierearmer Ein/Aus-Schalter.",
+   "tags": [
+    "komponente",
+    "ui",
+    "barrierefreiheit"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/settings/page.tsx:ToggleRow",
+   "type": "function",
+   "name": "ToggleRow",
+   "filePath": "frontend/app/(app)/settings/page.tsx",
+   "lineRange": [
+    118,
+    149
+   ],
+   "summary": "Einstellungszeile mit Label, Beschreibung und Toggle.",
+   "tags": [
+    "komponente",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/settings/page.tsx:AccordionItem",
+   "type": "function",
+   "name": "AccordionItem",
+   "filePath": "frontend/app/(app)/settings/page.tsx",
+   "lineRange": [
+    169,
+    205
+   ],
+   "summary": "Auf-/zuklappbare Einstellungssektion.",
+   "tags": [
+    "komponente",
+    "ui",
+    "akkordeon"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/settings/page.tsx:SettingsPage",
+   "type": "function",
+   "name": "SettingsPage",
+   "filePath": "frontend/app/(app)/settings/page.tsx",
+   "lineRange": [
+    209,
+    1396
+   ],
+   "summary": "Einstellungskomponente für Profil, Benachrichtigungen, Abo, Passwort, Blockliste und Kontolöschung.",
+   "tags": [
+    "komponente",
+    "einstellungen",
+    "zahlung"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "summary": "Bestelldetailseite des Shops mit Status-Polling alle 15 s, Positionen, Rechnungen, Reklamationen und Einlösung von Codes.",
+   "tags": [
+    "seite",
+    "shop",
+    "bestellung",
+    "polling"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:ShopOrderPage",
+   "type": "function",
+   "name": "ShopOrderPage",
+   "filePath": "frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "lineRange": [
+    19,
+    22
+   ],
+   "summary": "Seitenwrapper, der die Bestell-ID an die Bestellansicht übergibt.",
+   "tags": [
+    "komponente",
+    "shop",
+    "seite"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Order",
+   "type": "function",
+   "name": "Order",
+   "filePath": "frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "lineRange": [
+    24,
+    77
+   ],
+   "summary": "Lädt die Bestellung und pollt sie, solange sie in Bearbeitung ist.",
+   "tags": [
+    "komponente",
+    "shop",
+    "polling"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Detail",
+   "type": "function",
+   "name": "Detail",
+   "filePath": "frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "lineRange": [
+    79,
+    149
+   ],
+   "summary": "Zeigt Positionen, Preise, Status, Rechnungen und Reklamationen einer Bestellung.",
+   "tags": [
+    "komponente",
+    "shop",
+    "bestellung"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Codes",
+   "type": "function",
+   "name": "Codes",
+   "filePath": "frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "lineRange": [
+    151,
+    232
+   ],
+   "summary": "Zeigt und löst Gutschein-/Abholcodes einer Bestellung ein.",
+   "tags": [
+    "komponente",
+    "shop",
+    "codes"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(auth)/consent/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(auth)/consent/page.tsx",
+   "summary": "DSGVO-Einwilligungsseite, auf der Nutzer AGB/Datenschutz zustimmen; leitet abhängig von der JWT-Rolle weiter.",
+   "tags": [
+    "seite",
+    "auth",
+    "dsgvo",
+    "einwilligung"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(auth)/consent/page.tsx:getJwtRole",
+   "type": "function",
+   "name": "getJwtRole",
+   "filePath": "frontend/app/(auth)/consent/page.tsx",
+   "lineRange": [
+    10,
+    20
+   ],
+   "summary": "Liest die Nutzerrolle aus dem JWT für die Weiterleitung.",
+   "tags": [
+    "utility",
+    "jwt",
+    "auth"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(auth)/consent/page.tsx:ConsentPage",
+   "type": "function",
+   "name": "ConsentPage",
+   "filePath": "frontend/app/(auth)/consent/page.tsx",
+   "lineRange": [
+    29,
+    159
+   ],
+   "summary": "Einwilligungsformular, sendet die Zustimmung an /auth/consent.",
+   "tags": [
+    "komponente",
+    "dsgvo",
+    "formular"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(auth)/forgot-password/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(auth)/forgot-password/page.tsx",
+   "summary": "Formular zum Anfordern einer Passwort-Zurücksetzen-E-Mail.",
+   "tags": [
+    "seite",
+    "auth",
+    "passwort",
+    "formular"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(auth)/forgot-password/page.tsx:ForgotPasswordPage",
+   "type": "function",
+   "name": "ForgotPasswordPage",
+   "filePath": "frontend/app/(auth)/forgot-password/page.tsx",
+   "lineRange": [
+    7,
+    86
+   ],
+   "summary": "Formular, das eine Reset-E-Mail anfordert.",
+   "tags": [
+    "komponente",
+    "auth",
+    "formular"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(auth)/layout.tsx",
+   "type": "file",
+   "name": "layout.tsx",
+   "filePath": "frontend/app/(auth)/layout.tsx",
+   "summary": "Layout der Auth-Routen mit zentrierter Karte und Mandanten-Branding (Logo/Name).",
+   "tags": [
+    "layout",
+    "auth",
+    "branding"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(auth)/layout.tsx:AuthLayout",
+   "type": "function",
+   "name": "AuthLayout",
+   "filePath": "frontend/app/(auth)/layout.tsx",
+   "lineRange": [
+    4,
+    33
+   ],
+   "summary": "Rendert das Auth-Layout mit Mandanten-Branding.",
+   "tags": [
+    "layout",
+    "komponente",
+    "branding"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/app/(auth)/login/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(auth)/login/page.tsx",
+   "summary": "Login-Seite mit Anmeldeformular, Hinweisbanner nach abgeschlossenem Setup, öffentlicher Board-Vorschau und Support-Kontaktmodal.",
+   "tags": [
+    "seite",
+    "auth",
+    "login",
+    "formular"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(auth)/login/page.tsx:SetupDoneBanner",
+   "type": "function",
+   "name": "SetupDoneBanner",
+   "filePath": "frontend/app/(auth)/login/page.tsx",
+   "lineRange": [
+    23,
+    35
+   ],
+   "summary": "Banner nach erfolgreichem Setup, liest den Query-Parameter setup=done.",
+   "tags": [
+    "komponente",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(auth)/login/page.tsx:LoginPage",
+   "type": "function",
+   "name": "LoginPage",
+   "filePath": "frontend/app/(auth)/login/page.tsx",
+   "lineRange": [
+    45,
+    170
+   ],
+   "summary": "Login-Formular mit Token-Speicherung und Weiterleitung.",
+   "tags": [
+    "komponente",
+    "auth",
+    "login"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/app/(app)/profile/page.tsx",
+   "target": "file:frontend/components/ui/AudioPlayer.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/page.tsx",
+   "target": "file:frontend/components/ui/AuthedMedia.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/page.tsx",
+   "target": "file:frontend/components/ui/CityAutocomplete.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/page.tsx",
+   "target": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/page.tsx",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/page.tsx",
+   "target": "function:frontend/app/(app)/profile/page.tsx:ProfilePage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/page.tsx",
+   "target": "function:frontend/app/(app)/profile/page.tsx:ProfilePage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/profile/page.tsx:ProfilePage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/profile/page.tsx:ProfilePage",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/profile/page.tsx:ProfilePage",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/profile/page.tsx:ProfilePage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/requests/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/requests/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/requests/page.tsx",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/requests/page.tsx",
+   "target": "function:frontend/app/(app)/requests/page.tsx:relativeTime",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/requests/page.tsx",
+   "target": "function:frontend/app/(app)/requests/page.tsx:IncomingCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/requests/page.tsx:IncomingCard",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/requests/page.tsx",
+   "target": "function:frontend/app/(app)/requests/page.tsx:StatusBadge",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/requests/page.tsx",
+   "target": "function:frontend/app/(app)/requests/page.tsx:OutgoingCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/requests/page.tsx",
+   "target": "function:frontend/app/(app)/requests/page.tsx:SkeletonCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/requests/page.tsx",
+   "target": "function:frontend/app/(app)/requests/page.tsx:RequestsPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/requests/page.tsx",
+   "target": "function:frontend/app/(app)/requests/page.tsx:RequestsPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/requests/page.tsx:RequestsPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "file:frontend/components/ui/ReportModal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "file:frontend/components/ui/StripeCheckoutModal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "file:frontend/lib/store/accessibilityStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "file:frontend/lib/store/languageStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "file:frontend/lib/store/themeStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "file:frontend/lib/tenant/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "function:frontend/app/(app)/settings/page.tsx:Toggle",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "function:frontend/app/(app)/settings/page.tsx:ToggleRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "function:frontend/app/(app)/settings/page.tsx:AccordionItem",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "function:frontend/app/(app)/settings/page.tsx:SettingsPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/settings/page.tsx",
+   "target": "function:frontend/app/(app)/settings/page.tsx:SettingsPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/settings/page.tsx:SettingsPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/settings/page.tsx:SettingsPage",
+   "target": "function:frontend/lib/store/languageStore.ts:useLanguageStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/settings/page.tsx:SettingsPage",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/settings/page.tsx:SettingsPage",
+   "target": "function:frontend/lib/store/themeStore.ts:useThemeStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/settings/page.tsx:SettingsPage",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/settings/page.tsx:SettingsPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/settings/page.tsx:SettingsPage",
+   "target": "function:frontend/lib/tenant/types.ts:hasTenantColors",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "file:frontend/components/shop/OrderCases.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "file:frontend/components/shop/OrderInvoices.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "file:frontend/components/shop/OrderStatus.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "file:frontend/lib/store/shopCartStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:ShopOrderPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:ShopOrderPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Order",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Order",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Order",
+   "target": "function:frontend/lib/store/shopCartStore.ts:useShopCartStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Detail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Detail",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Detail",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:buyerStatus",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Detail",
+   "target": "function:frontend/lib/shop.ts:orderNumber",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Detail",
+   "target": "function:frontend/lib/shop.ts:formatDate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Detail",
+   "target": "function:frontend/lib/shop.ts:formatPrice",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Codes",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/orders/[id]/page.tsx:Codes",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(auth)/consent/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/consent/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/consent/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/consent/page.tsx",
+   "target": "function:frontend/app/(auth)/consent/page.tsx:getJwtRole",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(auth)/consent/page.tsx",
+   "target": "function:frontend/app/(auth)/consent/page.tsx:ConsentPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(auth)/consent/page.tsx",
+   "target": "function:frontend/app/(auth)/consent/page.tsx:ConsentPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(auth)/consent/page.tsx:ConsentPage",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(auth)/consent/page.tsx:ConsentPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(auth)/consent/page.tsx:ConsentPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(auth)/forgot-password/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/forgot-password/page.tsx",
+   "target": "function:frontend/app/(auth)/forgot-password/page.tsx:ForgotPasswordPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(auth)/forgot-password/page.tsx",
+   "target": "function:frontend/app/(auth)/forgot-password/page.tsx:ForgotPasswordPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(auth)/layout.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/layout.tsx",
+   "target": "function:frontend/app/(auth)/layout.tsx:AuthLayout",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(auth)/layout.tsx",
+   "target": "function:frontend/app/(auth)/layout.tsx:AuthLayout",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(auth)/login/page.tsx",
+   "target": "file:frontend/components/board/PublicBoardPreview.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/login/page.tsx",
+   "target": "file:frontend/components/ui/ContactSupportModal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/login/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/login/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/login/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/login/page.tsx",
+   "target": "function:frontend/app/(auth)/login/page.tsx:SetupDoneBanner",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(auth)/login/page.tsx:SetupDoneBanner",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(auth)/login/page.tsx",
+   "target": "function:frontend/app/(auth)/login/page.tsx:LoginPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(auth)/login/page.tsx",
+   "target": "function:frontend/app/(auth)/login/page.tsx:LoginPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(auth)/login/page.tsx:LoginPage",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(auth)/login/page.tsx:LoginPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

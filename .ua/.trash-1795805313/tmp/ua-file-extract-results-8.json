@@ -1,0 +1,1639 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 29,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 29,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 29,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "CommentBeefDto",
+          "startLine": 3,
+          "endLine": 8,
+          "methods": [],
+          "properties": [
+            "content"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CommentBeefDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 23,
+      "classes": [
+        {
+          "name": "CreateBeefDto",
+          "startLine": 6,
+          "endLine": 29,
+          "methods": [],
+          "properties": [
+            "target_id",
+            "tldr",
+            "chat_passage",
+            "duration_seconds",
+            "game_type"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateBeefDto",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/dto/game-move.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "classes": [
+        {
+          "name": "GameMoveDto",
+          "startLine": 3,
+          "endLine": 6,
+          "methods": [],
+          "properties": [
+            "move"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GameMoveDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "classes": [
+        {
+          "name": "RespondBeefDto",
+          "startLine": 3,
+          "endLine": 7,
+          "methods": [],
+          "properties": [
+            "response"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RespondBeefDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 9,
+      "classes": [
+        {
+          "name": "VoteBeefDto",
+          "startLine": 3,
+          "endLine": 11,
+          "methods": [],
+          "properties": [
+            "side",
+            "coins_wagered"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "VoteBeefDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 22,
+      "classes": [
+        {
+          "name": "BeefComment",
+          "startLine": 6,
+          "endLine": 29,
+          "methods": [],
+          "properties": [
+            "id",
+            "beef_id",
+            "beef",
+            "user_id",
+            "user",
+            "content",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BeefComment",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 44,
+      "nonEmptyLines": 32,
+      "classes": [
+        {
+          "name": "BeefGame",
+          "startLine": 6,
+          "endLine": 44,
+          "methods": [],
+          "properties": [
+            "id",
+            "beef_id",
+            "beef",
+            "game_type",
+            "state",
+            "move_deadline_at",
+            "initiator_ready",
+            "target_ready",
+            "winner_id",
+            "winner",
+            "created_at",
+            "updated_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BeefGame",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 24,
+      "classes": [
+        {
+          "name": "BeefVote",
+          "startLine": 6,
+          "endLine": 32,
+          "methods": [],
+          "properties": [
+            "id",
+            "beef_id",
+            "beef",
+            "voter_id",
+            "voter",
+            "side",
+            "coins_wagered",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BeefVote",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 79,
+      "nonEmptyLines": 59,
+      "classes": [
+        {
+          "name": "Beef",
+          "startLine": 22,
+          "endLine": 79,
+          "methods": [],
+          "properties": [
+            "id",
+            "initiator_id",
+            "initiator",
+            "target_id",
+            "target",
+            "tldr",
+            "chat_passage",
+            "status",
+            "admin_approved",
+            "winner_id",
+            "winner",
+            "duration_seconds",
+            "ends_at",
+            "pot_coins",
+            "game_type",
+            "game_deadline_at",
+            "comment_window_until",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Beef",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 14,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/games/game.registry.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 20,
+      "classes": [
+        {
+          "name": "GameRegistry",
+          "startLine": 5,
+          "endLine": 25,
+          "methods": [
+            "register",
+            "get",
+            "has",
+            "allTypes"
+          ],
+          "properties": [
+            "handlers"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GameRegistry",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "register",
+          "callee": "this.handlers.set",
+          "lineNumber": 9
+        },
+        {
+          "caller": "get",
+          "callee": "this.handlers.get",
+          "lineNumber": 13
+        },
+        {
+          "caller": "has",
+          "callee": "this.handlers.has",
+          "lineNumber": 19
+        },
+        {
+          "caller": "allTypes",
+          "callee": "Array.from",
+          "lineNumber": 23
+        },
+        {
+          "caller": "allTypes",
+          "callee": "this.handlers.keys",
+          "lineNumber": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 134,
+      "nonEmptyLines": 115,
+      "functions": [
+        {
+          "name": "generateCode",
+          "startLine": 24,
+          "endLine": 26,
+          "params": []
+        },
+        {
+          "name": "score",
+          "startLine": 28,
+          "endLine": 42,
+          "params": [
+            "secret",
+            "guess"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "MastermindHandler",
+          "startLine": 45,
+          "endLine": 134,
+          "methods": [
+            "createInitialState",
+            "applyMove",
+            "getWinner",
+            "getPlayerToMove",
+            "shapeBoardUpdate",
+            "newRound"
+          ],
+          "properties": [
+            "gameType",
+            "realtime"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MastermindHandler",
+          "line": 44,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "generateCode",
+          "callee": "Array.from",
+          "lineNumber": 25
+        },
+        {
+          "caller": "generateCode",
+          "callee": "Math.floor",
+          "lineNumber": 25
+        },
+        {
+          "caller": "generateCode",
+          "callee": "Math.random",
+          "lineNumber": 25
+        },
+        {
+          "caller": "score",
+          "callee": "sl.indexOf",
+          "lineNumber": 38
+        },
+        {
+          "caller": "createInitialState",
+          "callee": "generateCode",
+          "lineNumber": 51
+        },
+        {
+          "caller": "applyMove",
+          "callee": "Date.now",
+          "lineNumber": 69
+        },
+        {
+          "caller": "applyMove",
+          "callee": "score",
+          "lineNumber": 70
+        },
+        {
+          "caller": "applyMove",
+          "callee": "next.initiator_guesses.push",
+          "lineNumber": 73
+        },
+        {
+          "caller": "applyMove",
+          "callee": "next.target_guesses.push",
+          "lineNumber": 74
+        },
+        {
+          "caller": "applyMove",
+          "callee": "next.initiator_guesses.some",
+          "lineNumber": 76
+        },
+        {
+          "caller": "applyMove",
+          "callee": "next.target_guesses.some",
+          "lineNumber": 77
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.newRound",
+          "lineNumber": 89
+        },
+        {
+          "caller": "applyMove",
+          "callee": "next.initiator_guesses.find",
+          "lineNumber": 93
+        },
+        {
+          "caller": "applyMove",
+          "callee": "next.target_guesses.find",
+          "lineNumber": 94
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.newRound",
+          "lineNumber": 99
+        },
+        {
+          "caller": "toPlayerState",
+          "callee": "guesses.map",
+          "lineNumber": 115
+        },
+        {
+          "caller": "toPlayerState",
+          "callee": "guesses.some",
+          "lineNumber": 116
+        },
+        {
+          "caller": "shapeBoardUpdate",
+          "callee": "toPlayerState",
+          "lineNumber": 120
+        },
+        {
+          "caller": "shapeBoardUpdate",
+          "callee": "toPlayerState",
+          "lineNumber": 121
+        },
+        {
+          "caller": "newRound",
+          "callee": "generateCode",
+          "lineNumber": 127
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/games/reaction.handler.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 59,
+      "nonEmptyLines": 50,
+      "classes": [
+        {
+          "name": "ReactionHandler",
+          "startLine": 12,
+          "endLine": 59,
+          "methods": [
+            "createInitialState",
+            "applyMove",
+            "getWinner",
+            "getPlayerToMove",
+            "shapeBoardUpdate"
+          ],
+          "properties": [
+            "gameType",
+            "realtime"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ReactionHandler",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/games/rps.handler.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 62,
+      "nonEmptyLines": 52,
+      "classes": [
+        {
+          "name": "RpsHandler",
+          "startLine": 22,
+          "endLine": 62,
+          "methods": [
+            "createInitialState",
+            "applyMove",
+            "getWinner",
+            "getPlayerToMove",
+            "shapeBoardUpdate"
+          ],
+          "properties": [
+            "gameType",
+            "realtime"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RpsHandler",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getWinner",
+          "callee": "BEATS[i].includes",
+          "lineNumber": 43
+        },
+        {
+          "caller": "shapeBoardUpdate",
+          "callee": "this.getWinner",
+          "lineNumber": 58
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 127,
+      "nonEmptyLines": 110,
+      "functions": [
+        {
+          "name": "checkBoardWinner",
+          "startLine": 22,
+          "endLine": 29,
+          "params": [
+            "board"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "TicTacToeHandler",
+          "startLine": 32,
+          "endLine": 127,
+          "methods": [
+            "createInitialState",
+            "applyMove",
+            "startNextRound",
+            "getWinner",
+            "getPlayerToMove",
+            "shapeBoardUpdate"
+          ],
+          "properties": [
+            "gameType",
+            "realtime"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "TicTacToeHandler",
+          "line": 31,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "checkBoardWinner",
+          "callee": "board.every",
+          "lineNumber": 27
+        },
+        {
+          "caller": "createInitialState",
+          "callee": "Array(9).fill",
+          "lineNumber": 38
+        },
+        {
+          "caller": "createInitialState",
+          "callee": "Array",
+          "lineNumber": 38
+        },
+        {
+          "caller": "applyMove",
+          "callee": "checkBoardWinner",
+          "lineNumber": 60
+        },
+        {
+          "caller": "startNextRound",
+          "callee": "Array(9).fill",
+          "lineNumber": 89
+        },
+        {
+          "caller": "startNextRound",
+          "callee": "Array",
+          "lineNumber": 89
+        },
+        {
+          "caller": "shapeBoardUpdate",
+          "callee": "this.getWinner",
+          "lineNumber": 110
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 18,
+      "classes": [
+        {
+          "name": "CoinTestPurchaseController",
+          "startLine": 13,
+          "endLine": 20,
+          "methods": [
+            "constructor",
+            "testPurchase"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CoinTestPurchaseController",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "testPurchase",
+          "callee": "Request",
+          "lineNumber": 17
+        },
+        {
+          "caller": "testPurchase",
+          "callee": "Body",
+          "lineNumber": 17
+        },
+        {
+          "caller": "testPurchase",
+          "callee": "this.coinService.testPurchase",
+          "lineNumber": 18
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/coin/coin-unlock.provider.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 16,
+      "classes": [
+        {
+          "name": "CoinUnlockProvider",
+          "startLine": 8,
+          "endLine": 18,
+          "methods": [
+            "constructor",
+            "onModuleInit"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CoinUnlockProvider",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "onModuleInit",
+          "callee": "this.broker.provideUnlock",
+          "lineNumber": 15
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "this.coins.addCoins",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/coin/coin.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 22,
+      "classes": [
+        {
+          "name": "CoinController",
+          "startLine": 9,
+          "endLine": 26,
+          "methods": [
+            "constructor",
+            "getBalance",
+            "purchase",
+            "confirm"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CoinController",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getBalance",
+          "callee": "Request",
+          "lineNumber": 13
+        },
+        {
+          "caller": "getBalance",
+          "callee": "this.coinService.getBalance",
+          "lineNumber": 14
+        },
+        {
+          "caller": "purchase",
+          "callee": "Request",
+          "lineNumber": 18
+        },
+        {
+          "caller": "purchase",
+          "callee": "Body",
+          "lineNumber": 18
+        },
+        {
+          "caller": "purchase",
+          "callee": "this.coinService.createCoinCheckout",
+          "lineNumber": 19
+        },
+        {
+          "caller": "confirm",
+          "callee": "Request",
+          "lineNumber": 23
+        },
+        {
+          "caller": "confirm",
+          "callee": "Body",
+          "lineNumber": 23
+        },
+        {
+          "caller": "confirm",
+          "callee": "this.coinService.confirmCoinPurchase",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/coin/coin.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 26,
+      "classes": [
+        {
+          "name": "CoinModule",
+          "startLine": 28,
+          "endLine": 28,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CoinModule",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/coin/coin.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 190,
+      "nonEmptyLines": 173,
+      "classes": [
+        {
+          "name": "CoinService",
+          "startLine": 21,
+          "endLine": 190,
+          "methods": [
+            "constructor",
+            "getStripe",
+            "inTransaction",
+            "ensureBalance",
+            "getBalance",
+            "addCoins",
+            "spendCoins",
+            "createCoinCheckout",
+            "confirmCoinPurchase",
+            "testPurchase"
+          ],
+          "properties": [
+            "stripeClient"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CoinService",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 23
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 25
+        },
+        {
+          "caller": "getStripe",
+          "callee": "this.configService.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "inTransaction",
+          "callee": "fn",
+          "lineNumber": 46
+        },
+        {
+          "caller": "inTransaction",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 46
+        },
+        {
+          "caller": "ensureBalance",
+          "callee": "(outer ?? this.dataSource.manager).findOne",
+          "lineNumber": 53
+        },
+        {
+          "caller": "ensureBalance",
+          "callee": "this.inTransaction",
+          "lineNumber": 55
+        },
+        {
+          "caller": "ensureBalance",
+          "callee": "manager.query",
+          "lineNumber": 56
+        },
+        {
+          "caller": "ensureBalance",
+          "callee": "manager.save",
+          "lineNumber": 64
+        },
+        {
+          "caller": "ensureBalance",
+          "callee": "manager.create",
+          "lineNumber": 65
+        },
+        {
+          "caller": "getBalance",
+          "callee": "this.ensureBalance",
+          "lineNumber": 74
+        },
+        {
+          "caller": "getBalance",
+          "callee": "this.balanceRepo.findOne",
+          "lineNumber": 75
+        },
+        {
+          "caller": "addCoins",
+          "callee": "this.ensureBalance",
+          "lineNumber": 80
+        },
+        {
+          "caller": "addCoins",
+          "callee": "this.inTransaction",
+          "lineNumber": 81
+        },
+        {
+          "caller": "addCoins",
+          "callee": "manager.findOne",
+          "lineNumber": 83
+        },
+        {
+          "caller": "addCoins",
+          "callee": "manager.query",
+          "lineNumber": 86
+        },
+        {
+          "caller": "addCoins",
+          "callee": "manager.save",
+          "lineNumber": 93
+        },
+        {
+          "caller": "addCoins",
+          "callee": "manager.create",
+          "lineNumber": 94
+        },
+        {
+          "caller": "spendCoins",
+          "callee": "this.ensureBalance",
+          "lineNumber": 100
+        },
+        {
+          "caller": "spendCoins",
+          "callee": "this.inTransaction",
+          "lineNumber": 101
+        },
+        {
+          "caller": "spendCoins",
+          "callee": "manager.findOne",
+          "lineNumber": 103
+        },
+        {
+          "caller": "spendCoins",
+          "callee": "await manager.query",
+          "lineNumber": 106
+        },
+        {
+          "caller": "spendCoins",
+          "callee": "manager.query",
+          "lineNumber": 112
+        },
+        {
+          "caller": "spendCoins",
+          "callee": "manager.save",
+          "lineNumber": 116
+        },
+        {
+          "caller": "spendCoins",
+          "callee": "manager.create",
+          "lineNumber": 117
+        },
+        {
+          "caller": "createCoinCheckout",
+          "callee": "this.getStripe",
+          "lineNumber": 125
+        },
+        {
+          "caller": "createCoinCheckout",
+          "callee": "stripe.checkout.sessions.create",
+          "lineNumber": 126
+        },
+        {
+          "caller": "createCoinCheckout",
+          "callee": "this.configService.get('STRIPE_RETURN_URL')?.replace",
+          "lineNumber": 137
+        },
+        {
+          "caller": "createCoinCheckout",
+          "callee": "this.configService.get",
+          "lineNumber": 137
+        },
+        {
+          "caller": "createCoinCheckout",
+          "callee": "this.configService.get('STRIPE_RETURN_URL')?.replace",
+          "lineNumber": 138
+        },
+        {
+          "caller": "createCoinCheckout",
+          "callee": "this.configService.get",
+          "lineNumber": 138
+        },
+        {
+          "caller": "createCoinCheckout",
+          "callee": "String",
+          "lineNumber": 139
+        },
+        {
+          "caller": "confirmCoinPurchase",
+          "callee": "this.getStripe",
+          "lineNumber": 145
+        },
+        {
+          "caller": "confirmCoinPurchase",
+          "callee": "stripe.checkout.sessions.retrieve",
+          "lineNumber": 146
+        },
+        {
+          "caller": "confirmCoinPurchase",
+          "callee": "this.txRepo.findOne",
+          "lineNumber": 153
+        },
+        {
+          "caller": "confirmCoinPurchase",
+          "callee": "parseInt",
+          "lineNumber": 158
+        },
+        {
+          "caller": "confirmCoinPurchase",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 161
+        },
+        {
+          "caller": "confirmCoinPurchase",
+          "callee": "manager.query",
+          "lineNumber": 162
+        },
+        {
+          "caller": "confirmCoinPurchase",
+          "callee": "manager.save",
+          "lineNumber": 167
+        },
+        {
+          "caller": "confirmCoinPurchase",
+          "callee": "manager.create",
+          "lineNumber": 167
+        },
+        {
+          "caller": "testPurchase",
+          "callee": "Object.keys",
+          "lineNumber": 181
+        },
+        {
+          "caller": "testPurchase",
+          "callee": "Math.floor",
+          "lineNumber": 182
+        },
+        {
+          "caller": "testPurchase",
+          "callee": "Math.random",
+          "lineNumber": 182
+        },
+        {
+          "caller": "testPurchase",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 184
+        },
+        {
+          "caller": "testPurchase",
+          "callee": "this.addCoins",
+          "lineNumber": 186
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 26,
+      "classes": [
+        {
+          "name": "CoinTransaction",
+          "startLine": 6,
+          "endLine": 35,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "user",
+            "amount",
+            "type",
+            "beef_id",
+            "beef",
+            "idempotency_key",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CoinTransaction",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 12,
+      "classes": [
+        {
+          "name": "UserCoinBalance",
+          "startLine": 5,
+          "endLine": 15,
+          "methods": [],
+          "properties": [
+            "user_id",
+            "user",
+            "balance"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UserCoinBalance",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 14,
+      "classes": [
+        {
+          "name": "ToothChain",
+          "startLine": 5,
+          "endLine": 18,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "user",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ToothChain",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 27,
+      "classes": [
+        {
+          "name": "Tooth",
+          "startLine": 6,
+          "endLine": 36,
+          "methods": [],
+          "properties": [
+            "id",
+            "owner_id",
+            "owner",
+            "from_user_id",
+            "from_user",
+            "beef_id",
+            "beef",
+            "converted_to_chain",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Tooth",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/teeth/teeth.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 22,
+      "classes": [
+        {
+          "name": "TeethController",
+          "startLine": 9,
+          "endLine": 26,
+          "methods": [
+            "constructor",
+            "getTeeth",
+            "getChains",
+            "transform"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TeethController",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getTeeth",
+          "callee": "Request",
+          "lineNumber": 13
+        },
+        {
+          "caller": "getTeeth",
+          "callee": "this.teethService.getTeeth",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getChains",
+          "callee": "Request",
+          "lineNumber": 18
+        },
+        {
+          "caller": "getChains",
+          "callee": "this.teethService.getChains",
+          "lineNumber": 19
+        },
+        {
+          "caller": "transform",
+          "callee": "Request",
+          "lineNumber": 23
+        },
+        {
+          "caller": "transform",
+          "callee": "this.teethService.transform",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/teeth/teeth.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 18,
+      "classes": [
+        {
+          "name": "TeethModule",
+          "startLine": 19,
+          "endLine": 19,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TeethModule",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/teeth/teeth.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 66,
+      "nonEmptyLines": 60,
+      "classes": [
+        {
+          "name": "TeethService",
+          "startLine": 9,
+          "endLine": 66,
+          "methods": [
+            "constructor",
+            "getTeeth",
+            "getChains",
+            "awardTooth",
+            "transform"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TeethService",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 11
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 13
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 15
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 17
+        },
+        {
+          "caller": "getTeeth",
+          "callee": "this.toothRepo.find",
+          "lineNumber": 22
+        },
+        {
+          "caller": "getChains",
+          "callee": "this.chainRepo.find",
+          "lineNumber": 28
+        },
+        {
+          "caller": "awardTooth",
+          "callee": "this.toothRepo.save",
+          "lineNumber": 32
+        },
+        {
+          "caller": "awardTooth",
+          "callee": "this.toothRepo.create",
+          "lineNumber": 33
+        },
+        {
+          "caller": "transform",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 47
+        },
+        {
+          "caller": "transform",
+          "callee": "await manager.query",
+          "lineNumber": 48
+        },
+        {
+          "caller": "transform",
+          "callee": "manager.query",
+          "lineNumber": 59
+        },
+        {
+          "caller": "transform",
+          "callee": "rows.map",
+          "lineNumber": 61
+        },
+        {
+          "caller": "transform",
+          "callee": "manager.save",
+          "lineNumber": 63
+        },
+        {
+          "caller": "transform",
+          "callee": "manager.create",
+          "lineNumber": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/shared/events/app-events.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 121,
+      "nonEmptyLines": 104,
+      "classes": [
+        {
+          "name": "TypedEventBus",
+          "startLine": 115,
+          "endLine": 121,
+          "methods": [
+            "constructor",
+            "emit"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AppEvents",
+          "line": 79,
+          "isDefault": false
+        },
+        {
+          "name": "TypedEventBus",
+          "line": 114,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "emit",
+          "callee": "this.emitter.emit",
+          "lineNumber": 119
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/shared/shared.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 9,
+      "classes": [
+        {
+          "name": "SharedModule",
+          "startLine": 10,
+          "endLine": 10,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SharedModule",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

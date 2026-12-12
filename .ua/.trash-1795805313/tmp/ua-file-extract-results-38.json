@@ -1,0 +1,2374 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 13,
+  "filesSkipped": [
+    "backend/.gitattributes",
+    "backend/Postman Agent.lnk",
+    "backend/Postman.lnk",
+    "backend/scripts/loadtest/dashboard/public/index.html",
+    "backend/scripts/loadtest/dashboard/public/style.css",
+    "backend/scripts/loadtest/nginx-lb.conf",
+    "backend/src/console/index.html",
+    "backend/src/database/seeds/.gitkeep",
+    "demo",
+    "docs/mockups/mandanten-designs.html",
+    "frontend/app/globals.css"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 13,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 9,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": "backend/docs/adr/0001-beef-game-system.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 77,
+      "nonEmptyLines": 48,
+      "sections": [
+        {
+          "heading": "ADR 0001 — Beef Game System",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Decisions",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "1. Game result determines the winner — not vote totals",
+          "level": 3,
+          "line": 18
+        },
+        {
+          "heading": "2. One `beef_games` table with JSONB `state`",
+          "level": 3,
+          "line": 22
+        },
+        {
+          "heading": "3. Hybrid transport: REST for turn-based, WebSocket for Reaction Test",
+          "level": 3,
+          "line": 28
+        },
+        {
+          "heading": "4. Server measures Reaction Test timing — no client timestamps trusted",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "5. Both players must press Ready (explicit handshake) before `in_game`",
+          "level": 3,
+          "line": 39
+        },
+        {
+          "heading": "6. Move timeout per turn, duration via `SystemSettings`",
+          "level": 3,
+          "line": 44
+        },
+        {
+          "heading": "7. Client derives viewer role — no socket authentication",
+          "level": 3,
+          "line": 50
+        },
+        {
+          "heading": "8. Emote-only community interaction during `in_game`",
+          "level": 3,
+          "line": 55
+        },
+        {
+          "heading": "New states added to BeefStatus",
+          "level": 2,
+          "line": 62
+        },
+        {
+          "heading": "Consequences",
+          "level": 2,
+          "line": 71
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 13
+      }
+    },
+    {
+      "path": "backend/docs/adr/0001-matching-engine-isolated-module.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 23,
+      "nonEmptyLines": 14,
+      "sections": [
+        {
+          "heading": "ADR 0001 — Matching Engine as isolated, swappable module",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Decision",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Consequences",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Alternatives considered",
+          "level": 2,
+          "line": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "backend/eslint.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 34,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/package.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 10,
+      "nonEmptyLines": 10,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "private",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "description",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "main",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "scripts",
+          "level": 1,
+          "line": 7
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/public/app.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 1296,
+      "nonEmptyLines": 1154,
+      "functions": [
+        {
+          "name": "el",
+          "startLine": 10,
+          "endLine": 10,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "setTab",
+          "startLine": 18,
+          "endLine": 27,
+          "params": [
+            "tab"
+          ]
+        },
+        {
+          "name": "formatElapsed",
+          "startLine": 36,
+          "endLine": 41,
+          "params": [
+            "ms"
+          ]
+        },
+        {
+          "name": "cssVar",
+          "startLine": 43,
+          "endLine": 45,
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "formatHistDate",
+          "startLine": 48,
+          "endLine": 52,
+          "params": [
+            "ts"
+          ]
+        },
+        {
+          "name": "showShortfall",
+          "startLine": 76,
+          "endLine": 84,
+          "params": [
+            "shortfall"
+          ]
+        },
+        {
+          "name": "showPrefetch",
+          "startLine": 107,
+          "endLine": 115,
+          "params": [
+            "loaded",
+            "total"
+          ]
+        },
+        {
+          "name": "hidePrefetch",
+          "startLine": 117,
+          "endLine": 122,
+          "params": []
+        },
+        {
+          "name": "setRunningUI",
+          "startLine": 137,
+          "endLine": 142,
+          "params": [
+            "active"
+          ]
+        },
+        {
+          "name": "setState2",
+          "startLine": 147,
+          "endLine": 152,
+          "params": [
+            "status",
+            "elapsedMs",
+            "hasError"
+          ]
+        },
+        {
+          "name": "updateHealthAndNumbers",
+          "startLine": 158,
+          "endLine": 182,
+          "params": [
+            "categories",
+            "total",
+            "throughput",
+            "durationSecFallback"
+          ]
+        },
+        {
+          "name": "renderEndpointTable2",
+          "startLine": 198,
+          "endLine": 225,
+          "params": [
+            "perPath"
+          ]
+        },
+        {
+          "name": "updateEndpointSortIndicators",
+          "startLine": 229,
+          "endLine": 235,
+          "params": []
+        },
+        {
+          "name": "setEndpointSort",
+          "startLine": 237,
+          "endLine": 243,
+          "params": [
+            "key"
+          ]
+        },
+        {
+          "name": "renderErrorRows",
+          "startLine": 259,
+          "endLine": 273,
+          "params": [
+            "errors",
+            "tbody"
+          ]
+        },
+        {
+          "name": "renderErrorsPanel",
+          "startLine": 280,
+          "endLine": 286,
+          "params": [
+            "errors"
+          ]
+        },
+        {
+          "name": "renderDockerStats",
+          "startLine": 288,
+          "endLine": 296,
+          "params": [
+            "docker"
+          ]
+        },
+        {
+          "name": "pushPoint",
+          "startLine": 359,
+          "endLine": 363,
+          "params": [
+            "name",
+            "value"
+          ]
+        },
+        {
+          "name": "resetSeries",
+          "startLine": 365,
+          "endLine": 368,
+          "params": []
+        },
+        {
+          "name": "drawLineChart",
+          "startLine": 370,
+          "endLine": 411,
+          "params": [
+            "canvas",
+            "points",
+            "color"
+          ]
+        },
+        {
+          "name": "attachCrosshair",
+          "startLine": 413,
+          "endLine": 457,
+          "params": [
+            "canvas"
+          ]
+        },
+        {
+          "name": "applyTick2",
+          "startLine": 462,
+          "endLine": 476,
+          "params": [
+            "tick"
+          ]
+        },
+        {
+          "name": "setCapRunningUI",
+          "startLine": 538,
+          "endLine": 544,
+          "params": [
+            "active"
+          ]
+        },
+        {
+          "name": "setCapState",
+          "startLine": 546,
+          "endLine": 551,
+          "params": [
+            "status",
+            "hasError"
+          ]
+        },
+        {
+          "name": "successClass",
+          "startLine": 556,
+          "endLine": 560,
+          "params": [
+            "successPct",
+            "threshold"
+          ]
+        },
+        {
+          "name": "renderCapRow",
+          "startLine": 562,
+          "endLine": 573,
+          "params": [
+            "row",
+            "threshold",
+            "maxRate"
+          ]
+        },
+        {
+          "name": "renderCapTable",
+          "startLine": 575,
+          "endLine": 580,
+          "params": [
+            "rows",
+            "tbody"
+          ]
+        },
+        {
+          "name": "computeCapVerdict",
+          "startLine": 587,
+          "endLine": 596,
+          "params": [
+            "rows",
+            "threshold"
+          ]
+        },
+        {
+          "name": "renderCapSummary",
+          "startLine": 598,
+          "endLine": 613,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "appendCapConsoleLine",
+          "startLine": 615,
+          "endLine": 618,
+          "params": [
+            "line"
+          ]
+        },
+        {
+          "name": "getSelectedEndpoints",
+          "startLine": 762,
+          "endLine": 764,
+          "params": []
+        },
+        {
+          "name": "setSelectedEndpoints",
+          "startLine": 766,
+          "endLine": 769,
+          "params": [
+            "keys"
+          ]
+        },
+        {
+          "name": "setRateRunningUI",
+          "startLine": 779,
+          "endLine": 786,
+          "params": [
+            "active"
+          ]
+        },
+        {
+          "name": "setRateState",
+          "startLine": 788,
+          "endLine": 793,
+          "params": [
+            "status",
+            "hasError"
+          ]
+        },
+        {
+          "name": "updateRateHealthAndNumbers",
+          "startLine": 797,
+          "endLine": 816,
+          "params": [
+            "categories",
+            "total",
+            "throughput"
+          ]
+        },
+        {
+          "name": "renderRateEndpointTable",
+          "startLine": 824,
+          "endLine": 851,
+          "params": [
+            "perPath"
+          ]
+        },
+        {
+          "name": "updateRateSortIndicators",
+          "startLine": 855,
+          "endLine": 861,
+          "params": []
+        },
+        {
+          "name": "setRateSort",
+          "startLine": 863,
+          "endLine": 869,
+          "params": [
+            "key"
+          ]
+        },
+        {
+          "name": "renderRateErrorsPanel",
+          "startLine": 882,
+          "endLine": 887,
+          "params": [
+            "errors"
+          ]
+        },
+        {
+          "name": "renderRateRow",
+          "startLine": 891,
+          "endLine": 901,
+          "params": [
+            "row",
+            "threshold",
+            "maxRate"
+          ]
+        },
+        {
+          "name": "renderRateTable",
+          "startLine": 903,
+          "endLine": 908,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "appendRateConsoleLine",
+          "startLine": 910,
+          "endLine": 913,
+          "params": [
+            "line"
+          ]
+        },
+        {
+          "name": "loadPastRunIntoMode3",
+          "startLine": 1023,
+          "endLine": 1045,
+          "params": [
+            "ts"
+          ]
+        },
+        {
+          "name": "loadPastRunIntoMode2",
+          "startLine": 1057,
+          "endLine": 1084,
+          "params": [
+            "ts"
+          ]
+        },
+        {
+          "name": "loadPastRunIntoMode1",
+          "startLine": 1088,
+          "endLine": 1110,
+          "params": [
+            "ts"
+          ]
+        },
+        {
+          "name": "historyCapVerdict",
+          "startLine": 1116,
+          "endLine": 1118,
+          "params": [
+            "rows",
+            "threshold"
+          ]
+        },
+        {
+          "name": "renderHistRow",
+          "startLine": 1120,
+          "endLine": 1209,
+          "params": [
+            "run"
+          ]
+        },
+        {
+          "name": "loadHistoryList",
+          "startLine": 1211,
+          "endLine": 1229,
+          "params": []
+        },
+        {
+          "name": "appendResetConsoleLine",
+          "startLine": 1244,
+          "endLine": 1248,
+          "params": [
+            "line"
+          ]
+        },
+        {
+          "name": "setResetState",
+          "startLine": 1250,
+          "endLine": 1255,
+          "params": [
+            "state",
+            "stepLabel"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "el",
+          "callee": "document.getElementById",
+          "lineNumber": 10
+        },
+        {
+          "caller": "setTab",
+          "callee": "String",
+          "lineNumber": 20
+        },
+        {
+          "caller": "setTab",
+          "callee": "btn.classList.toggle",
+          "lineNumber": 21
+        },
+        {
+          "caller": "setTab",
+          "callee": "btn.setAttribute",
+          "lineNumber": 22
+        },
+        {
+          "caller": "setTab",
+          "callee": "String",
+          "lineNumber": 22
+        },
+        {
+          "caller": "setTab",
+          "callee": "Object.keys",
+          "lineNumber": 24
+        },
+        {
+          "caller": "setTab",
+          "callee": "String",
+          "lineNumber": 24
+        },
+        {
+          "caller": "setTab",
+          "callee": "localStorage.setItem",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setTab",
+          "callee": "String",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setTab",
+          "callee": "loadHistoryList",
+          "lineNumber": 26
+        },
+        {
+          "caller": "formatElapsed",
+          "callee": "Math.max",
+          "lineNumber": 37
+        },
+        {
+          "caller": "formatElapsed",
+          "callee": "Math.floor",
+          "lineNumber": 37
+        },
+        {
+          "caller": "formatElapsed",
+          "callee": "Math.floor",
+          "lineNumber": 38
+        },
+        {
+          "caller": "formatElapsed",
+          "callee": "String(s).padStart",
+          "lineNumber": 40
+        },
+        {
+          "caller": "formatElapsed",
+          "callee": "String",
+          "lineNumber": 40
+        },
+        {
+          "caller": "cssVar",
+          "callee": "getComputedStyle(document.documentElement).getPropertyValue(name).trim",
+          "lineNumber": 44
+        },
+        {
+          "caller": "cssVar",
+          "callee": "getComputedStyle(document.documentElement).getPropertyValue",
+          "lineNumber": 44
+        },
+        {
+          "caller": "cssVar",
+          "callee": "getComputedStyle",
+          "lineNumber": 44
+        },
+        {
+          "caller": "formatHistDate",
+          "callee": "Number",
+          "lineNumber": 49
+        },
+        {
+          "caller": "pad",
+          "callee": "String(n).padStart",
+          "lineNumber": 50
+        },
+        {
+          "caller": "pad",
+          "callee": "String",
+          "lineNumber": 50
+        },
+        {
+          "caller": "formatHistDate",
+          "callee": "pad",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatHistDate",
+          "callee": "d.getDate",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatHistDate",
+          "callee": "pad",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatHistDate",
+          "callee": "d.getMonth",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatHistDate",
+          "callee": "pad",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatHistDate",
+          "callee": "d.getHours",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatHistDate",
+          "callee": "pad",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatHistDate",
+          "callee": "d.getMinutes",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatHistDate",
+          "callee": "pad",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatHistDate",
+          "callee": "d.getSeconds",
+          "lineNumber": 51
+        },
+        {
+          "caller": "showShortfall",
+          "callee": "shortfallBanner.classList.add",
+          "lineNumber": 78
+        },
+        {
+          "caller": "showShortfall",
+          "callee": "shortfallBanner.classList.remove",
+          "lineNumber": 82
+        },
+        {
+          "caller": "showPrefetch",
+          "callee": "prefetchStatusEl.classList.remove",
+          "lineNumber": 108
+        },
+        {
+          "caller": "showPrefetch",
+          "callee": "statusbarEl.classList.add",
+          "lineNumber": 109
+        },
+        {
+          "caller": "showPrefetch",
+          "callee": "healthBarEl.classList.add",
+          "lineNumber": 110
+        },
+        {
+          "caller": "showPrefetch",
+          "callee": "healthLegendEl.classList.add",
+          "lineNumber": 111
+        },
+        {
+          "caller": "showPrefetch",
+          "callee": "Math.min",
+          "lineNumber": 114
+        },
+        {
+          "caller": "hidePrefetch",
+          "callee": "prefetchStatusEl.classList.add",
+          "lineNumber": 118
+        },
+        {
+          "caller": "hidePrefetch",
+          "callee": "statusbarEl.classList.remove",
+          "lineNumber": 119
+        },
+        {
+          "caller": "hidePrefetch",
+          "callee": "healthBarEl.classList.remove",
+          "lineNumber": 120
+        },
+        {
+          "caller": "hidePrefetch",
+          "callee": "healthLegendEl.classList.remove",
+          "lineNumber": 121
+        },
+        {
+          "caller": "setState2",
+          "callee": "formatElapsed",
+          "lineNumber": 149
+        },
+        {
+          "caller": "setState2",
+          "callee": "statusbarEl.classList.toggle",
+          "lineNumber": 150
+        },
+        {
+          "caller": "setState2",
+          "callee": "statusbarEl.classList.toggle",
+          "lineNumber": 151
+        },
+        {
+          "caller": "updateHealthAndNumbers",
+          "callee": "throughput.toFixed",
+          "lineNumber": 164
+        },
+        {
+          "caller": "updateHealthAndNumbers",
+          "callee": "(total / durationSecFallback).toFixed",
+          "lineNumber": 165
+        },
+        {
+          "caller": "updateHealthAndNumbers",
+          "callee": "successPct.toFixed",
+          "lineNumber": 168
+        },
+        {
+          "caller": "updateHealthAndNumbers",
+          "callee": "String",
+          "lineNumber": 171
+        },
+        {
+          "caller": "updateHealthAndNumbers",
+          "callee": "String",
+          "lineNumber": 174
+        },
+        {
+          "caller": "updateHealthAndNumbers",
+          "callee": "String",
+          "lineNumber": 175
+        },
+        {
+          "caller": "updateHealthAndNumbers",
+          "callee": "String",
+          "lineNumber": 176
+        },
+        {
+          "caller": "renderEndpointTable2",
+          "callee": "Object.entries(lastPerPath).sort",
+          "lineNumber": 203
+        },
+        {
+          "caller": "renderEndpointTable2",
+          "callee": "Object.entries",
+          "lineNumber": 203
+        },
+        {
+          "caller": "renderEndpointTable2",
+          "callee": "accessor",
+          "lineNumber": 204
+        },
+        {
+          "caller": "renderEndpointTable2",
+          "callee": "accessor",
+          "lineNumber": 205
+        },
+        {
+          "caller": "renderEndpointTable2",
+          "callee": "Math.max",
+          "lineNumber": 210
+        },
+        {
+          "caller": "renderEndpointTable2",
+          "callee": "paths.map",
+          "lineNumber": 210
+        },
+        {
+          "caller": "renderEndpointTable2",
+          "callee": "document.createElement",
+          "lineNumber": 215
+        },
+        {
+          "caller": "renderEndpointTable2",
+          "callee": "cell",
+          "lineNumber": 220
+        },
+        {
+          "caller": "renderEndpointTable2",
+          "callee": "cell",
+          "lineNumber": 221
+        },
+        {
+          "caller": "renderEndpointTable2",
+          "callee": "cell",
+          "lineNumber": 222
+        },
+        {
+          "caller": "renderEndpointTable2",
+          "callee": "endpointBody.appendChild",
+          "lineNumber": 223
+        },
+        {
+          "caller": "updateEndpointSortIndicators",
+          "callee": "th.setAttribute",
+          "lineNumber": 231
+        },
+        {
+          "caller": "setEndpointSort",
+          "callee": "updateEndpointSortIndicators",
+          "lineNumber": 241
+        },
+        {
+          "caller": "setEndpointSort",
+          "callee": "renderEndpointTable2",
+          "lineNumber": 242
+        },
+        {
+          "caller": "renderErrorRows",
+          "callee": "[...errors].reverse",
+          "lineNumber": 261
+        },
+        {
+          "caller": "renderErrorRows",
+          "callee": "document.createElement",
+          "lineNumber": 262
+        },
+        {
+          "caller": "renderErrorRows",
+          "callee": "cells.forEach",
+          "lineNumber": 264
+        },
+        {
+          "caller": "renderErrorRows",
+          "callee": "document.createElement",
+          "lineNumber": 265
+        },
+        {
+          "caller": "renderErrorRows",
+          "callee": "tr.appendChild",
+          "lineNumber": 269
+        },
+        {
+          "caller": "renderErrorRows",
+          "callee": "tbody.appendChild",
+          "lineNumber": 271
+        },
+        {
+          "caller": "renderErrorsPanel",
+          "callee": "errorsClean.classList.toggle",
+          "lineNumber": 282
+        },
+        {
+          "caller": "renderErrorsPanel",
+          "callee": "errorsTable.classList.toggle",
+          "lineNumber": 283
+        },
+        {
+          "caller": "renderErrorsPanel",
+          "callee": "renderErrorRows",
+          "lineNumber": 284
+        },
+        {
+          "caller": "renderErrorsPanel",
+          "callee": "(hasErrors ? errorsAnchorTop : errorsAnchorBottom).insertAdjacentElement",
+          "lineNumber": 285
+        },
+        {
+          "caller": "renderDockerStats",
+          "callee": "document.createElement",
+          "lineNumber": 291
+        },
+        {
+          "caller": "renderDockerStats",
+          "callee": "dockerStatsEl.appendChild",
+          "lineNumber": 294
+        },
+        {
+          "caller": "pushPoint",
+          "callee": "arr.push",
+          "lineNumber": 361
+        },
+        {
+          "caller": "pushPoint",
+          "callee": "Date.now",
+          "lineNumber": 361
+        },
+        {
+          "caller": "pushPoint",
+          "callee": "arr.shift",
+          "lineNumber": 362
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "canvas.getContext",
+          "lineNumber": 375
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.clearRect",
+          "lineNumber": 378
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "points.map",
+          "lineNumber": 381
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "Math.max",
+          "lineNumber": 382
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "cssVar",
+          "lineNumber": 386
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.beginPath",
+          "lineNumber": 388
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.moveTo",
+          "lineNumber": 389
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.lineTo",
+          "lineNumber": 390
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.stroke",
+          "lineNumber": 391
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.beginPath",
+          "lineNumber": 395
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "points.map",
+          "lineNumber": 396
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.moveTo",
+          "lineNumber": 399
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.lineTo",
+          "lineNumber": 399
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.stroke",
+          "lineNumber": 402
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.beginPath",
+          "lineNumber": 406
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.arc",
+          "lineNumber": 407
+        },
+        {
+          "caller": "drawLineChart",
+          "callee": "ctx.fill",
+          "lineNumber": 408
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "canvas.addEventListener",
+          "lineNumber": 414
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "canvas.getBoundingClientRect",
+          "lineNumber": 417
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "Math.abs",
+          "lineNumber": 422
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "drawLineChart",
+          "lineNumber": 426
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "canvas.getContext",
+          "lineNumber": 427
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "cssVar",
+          "lineNumber": 428
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "ctx.beginPath",
+          "lineNumber": 430
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "ctx.moveTo",
+          "lineNumber": 431
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "ctx.lineTo",
+          "lineNumber": 432
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "ctx.stroke",
+          "lineNumber": 433
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "ctx.beginPath",
+          "lineNumber": 435
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "ctx.arc",
+          "lineNumber": 436
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "ctx.fill",
+          "lineNumber": 437
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "cssVar",
+          "lineNumber": 439
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "ctx.stroke",
+          "lineNumber": 440
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "Math.max",
+          "lineNumber": 442
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "Math.round",
+          "lineNumber": 442
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "Date.now",
+          "lineNumber": 442
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "document.createElement",
+          "lineNumber": 444
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "String",
+          "lineNumber": 445
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "Math.round",
+          "lineNumber": 445
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "chartTooltip.appendChild",
+          "lineNumber": 446
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "chartTooltip.appendChild",
+          "lineNumber": 447
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "document.createTextNode",
+          "lineNumber": 447
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "canvas.addEventListener",
+          "lineNumber": 453
+        },
+        {
+          "caller": "attachCrosshair",
+          "callee": "drawLineChart",
+          "lineNumber": 455
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "chartHistoricalNote.classList.add",
+          "lineNumber": 463
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "Date.now",
+          "lineNumber": 464
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "updateHealthAndNumbers",
+          "lineNumber": 465
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "setState2",
+          "lineNumber": 466
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "renderEndpointTable2",
+          "lineNumber": 468
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "renderErrorsPanel",
+          "lineNumber": 469
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "renderDockerStats",
+          "lineNumber": 470
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "pushPoint",
+          "lineNumber": 472
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "pushPoint",
+          "lineNumber": 473
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "drawLineChart",
+          "lineNumber": 474
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "cssVar",
+          "lineNumber": 474
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "drawLineChart",
+          "lineNumber": 475
+        },
+        {
+          "caller": "applyTick2",
+          "callee": "cssVar",
+          "lineNumber": 475
+        },
+        {
+          "caller": "setCapState",
+          "callee": "capStatusbarEl.classList.toggle",
+          "lineNumber": 549
+        },
+        {
+          "caller": "setCapState",
+          "callee": "capStatusbarEl.classList.toggle",
+          "lineNumber": 550
+        },
+        {
+          "caller": "renderCapRow",
+          "callee": "document.createElement",
+          "lineNumber": 563
+        },
+        {
+          "caller": "renderCapRow",
+          "callee": "successClass",
+          "lineNumber": 569
+        },
+        {
+          "caller": "renderCapRow",
+          "callee": "row.successPct.toFixed",
+          "lineNumber": 569
+        },
+        {
+          "caller": "renderCapTable",
+          "callee": "Number",
+          "lineNumber": 577
+        },
+        {
+          "caller": "renderCapTable",
+          "callee": "rows.reduce",
+          "lineNumber": 578
+        },
+        {
+          "caller": "renderCapTable",
+          "callee": "Math.max",
+          "lineNumber": 578
+        },
+        {
+          "caller": "renderCapTable",
+          "callee": "tbody.appendChild",
+          "lineNumber": 579
+        },
+        {
+          "caller": "renderCapTable",
+          "callee": "renderCapRow",
+          "lineNumber": 579
+        },
+        {
+          "caller": "computeCapVerdict",
+          "callee": "[...rows].sort",
+          "lineNumber": 588
+        },
+        {
+          "caller": "renderCapSummary",
+          "callee": "Number",
+          "lineNumber": 599
+        },
+        {
+          "caller": "renderCapSummary",
+          "callee": "computeCapVerdict",
+          "lineNumber": 600
+        },
+        {
+          "caller": "renderCapSummary",
+          "callee": "String",
+          "lineNumber": 606
+        },
+        {
+          "caller": "getSelectedEndpoints",
+          "callee": "[...rateEndpointCheckboxes].filter((cb) => cb.checked).map",
+          "lineNumber": 763
+        },
+        {
+          "caller": "getSelectedEndpoints",
+          "callee": "[...rateEndpointCheckboxes].filter",
+          "lineNumber": 763
+        },
+        {
+          "caller": "setSelectedEndpoints",
+          "callee": "set.has",
+          "lineNumber": 768
+        },
+        {
+          "caller": "setRateState",
+          "callee": "rateStatusbarEl.classList.toggle",
+          "lineNumber": 791
+        },
+        {
+          "caller": "setRateState",
+          "callee": "rateStatusbarEl.classList.toggle",
+          "lineNumber": 792
+        },
+        {
+          "caller": "updateRateHealthAndNumbers",
+          "callee": "throughput.toFixed",
+          "lineNumber": 802
+        },
+        {
+          "caller": "updateRateHealthAndNumbers",
+          "callee": "successPct.toFixed",
+          "lineNumber": 803
+        },
+        {
+          "caller": "updateRateHealthAndNumbers",
+          "callee": "String",
+          "lineNumber": 805
+        },
+        {
+          "caller": "updateRateHealthAndNumbers",
+          "callee": "String",
+          "lineNumber": 808
+        },
+        {
+          "caller": "updateRateHealthAndNumbers",
+          "callee": "String",
+          "lineNumber": 809
+        },
+        {
+          "caller": "updateRateHealthAndNumbers",
+          "callee": "String",
+          "lineNumber": 810
+        },
+        {
+          "caller": "renderRateEndpointTable",
+          "callee": "Object.entries(rateLastPerPath).sort",
+          "lineNumber": 829
+        },
+        {
+          "caller": "renderRateEndpointTable",
+          "callee": "Object.entries",
+          "lineNumber": 829
+        },
+        {
+          "caller": "renderRateEndpointTable",
+          "callee": "accessor",
+          "lineNumber": 830
+        },
+        {
+          "caller": "renderRateEndpointTable",
+          "callee": "accessor",
+          "lineNumber": 831
+        },
+        {
+          "caller": "renderRateEndpointTable",
+          "callee": "Math.max",
+          "lineNumber": 836
+        },
+        {
+          "caller": "renderRateEndpointTable",
+          "callee": "paths.map",
+          "lineNumber": 836
+        },
+        {
+          "caller": "renderRateEndpointTable",
+          "callee": "document.createElement",
+          "lineNumber": 841
+        },
+        {
+          "caller": "renderRateEndpointTable",
+          "callee": "cell",
+          "lineNumber": 846
+        },
+        {
+          "caller": "renderRateEndpointTable",
+          "callee": "cell",
+          "lineNumber": 847
+        },
+        {
+          "caller": "renderRateEndpointTable",
+          "callee": "cell",
+          "lineNumber": 848
+        },
+        {
+          "caller": "renderRateEndpointTable",
+          "callee": "rateEndpointBody.appendChild",
+          "lineNumber": 849
+        },
+        {
+          "caller": "updateRateSortIndicators",
+          "callee": "th.setAttribute",
+          "lineNumber": 857
+        },
+        {
+          "caller": "setRateSort",
+          "callee": "updateRateSortIndicators",
+          "lineNumber": 867
+        },
+        {
+          "caller": "setRateSort",
+          "callee": "renderRateEndpointTable",
+          "lineNumber": 868
+        },
+        {
+          "caller": "renderRateErrorsPanel",
+          "callee": "rateErrorsClean.classList.toggle",
+          "lineNumber": 884
+        },
+        {
+          "caller": "renderRateErrorsPanel",
+          "callee": "rateErrorsTable.classList.toggle",
+          "lineNumber": 885
+        },
+        {
+          "caller": "renderRateErrorsPanel",
+          "callee": "renderErrorRows",
+          "lineNumber": 886
+        },
+        {
+          "caller": "renderRateRow",
+          "callee": "document.createElement",
+          "lineNumber": 892
+        },
+        {
+          "caller": "renderRateRow",
+          "callee": "successClass",
+          "lineNumber": 897
+        },
+        {
+          "caller": "renderRateRow",
+          "callee": "row.successPct.toFixed",
+          "lineNumber": 897
+        },
+        {
+          "caller": "renderRateTable",
+          "callee": "Number",
+          "lineNumber": 905
+        },
+        {
+          "caller": "renderRateTable",
+          "callee": "rows.reduce",
+          "lineNumber": 906
+        },
+        {
+          "caller": "renderRateTable",
+          "callee": "Math.max",
+          "lineNumber": 906
+        },
+        {
+          "caller": "renderRateTable",
+          "callee": "rateTableBody.appendChild",
+          "lineNumber": 907
+        },
+        {
+          "caller": "renderRateTable",
+          "callee": "renderRateRow",
+          "lineNumber": 907
+        },
+        {
+          "caller": "loadPastRunIntoMode3",
+          "callee": "fetch",
+          "lineNumber": 1024
+        },
+        {
+          "caller": "loadPastRunIntoMode3",
+          "callee": "res.json",
+          "lineNumber": 1026
+        },
+        {
+          "caller": "loadPastRunIntoMode3",
+          "callee": "setSelectedEndpoints",
+          "lineNumber": 1029
+        },
+        {
+          "caller": "loadPastRunIntoMode3",
+          "callee": "run.params.endpoints.split",
+          "lineNumber": 1029
+        },
+        {
+          "caller": "loadPastRunIntoMode3",
+          "callee": "updateRateHealthAndNumbers",
+          "lineNumber": 1038
+        },
+        {
+          "caller": "loadPastRunIntoMode3",
+          "callee": "setRateState",
+          "lineNumber": 1039
+        },
+        {
+          "caller": "loadPastRunIntoMode3",
+          "callee": "renderRateEndpointTable",
+          "lineNumber": 1041
+        },
+        {
+          "caller": "loadPastRunIntoMode3",
+          "callee": "renderRateErrorsPanel",
+          "lineNumber": 1042
+        },
+        {
+          "caller": "loadPastRunIntoMode3",
+          "callee": "renderRateTable",
+          "lineNumber": 1043
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "fetch",
+          "lineNumber": 1058
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "res.json",
+          "lineNumber": 1060
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "hidePrefetch",
+          "lineNumber": 1062
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "resetSeries",
+          "lineNumber": 1069
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "drawLineChart",
+          "lineNumber": 1070
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "cssVar",
+          "lineNumber": 1070
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "drawLineChart",
+          "lineNumber": 1071
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "cssVar",
+          "lineNumber": 1071
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "chartHistoricalNote.classList.remove",
+          "lineNumber": 1072
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "updateHealthAndNumbers",
+          "lineNumber": 1077
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "showShortfall",
+          "lineNumber": 1078
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "setState2",
+          "lineNumber": 1079
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "renderEndpointTable2",
+          "lineNumber": 1081
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "renderErrorsPanel",
+          "lineNumber": 1082
+        },
+        {
+          "caller": "loadPastRunIntoMode2",
+          "callee": "renderDockerStats",
+          "lineNumber": 1083
+        },
+        {
+          "caller": "loadPastRunIntoMode1",
+          "callee": "fetch",
+          "lineNumber": 1089
+        },
+        {
+          "caller": "loadPastRunIntoMode1",
+          "callee": "res.json",
+          "lineNumber": 1091
+        },
+        {
+          "caller": "loadPastRunIntoMode1",
+          "callee": "rows.map",
+          "lineNumber": 1104
+        },
+        {
+          "caller": "loadPastRunIntoMode1",
+          "callee": "renderCapTable",
+          "lineNumber": 1105
+        },
+        {
+          "caller": "loadPastRunIntoMode1",
+          "callee": "renderCapSummary",
+          "lineNumber": 1106
+        },
+        {
+          "caller": "loadPastRunIntoMode1",
+          "callee": "setCapState",
+          "lineNumber": 1107
+        },
+        {
+          "caller": "loadPastRunIntoMode1",
+          "callee": "(run.lines || []).join",
+          "lineNumber": 1108
+        },
+        {
+          "caller": "historyCapVerdict",
+          "callee": "computeCapVerdict",
+          "lineNumber": 1117
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "document.createElement",
+          "lineNumber": 1121
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "(total / run.params.durationSec).toFixed",
+          "lineNumber": 1141
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "((cats.success / total) * 100).toFixed",
+          "lineNumber": 1142
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "String",
+          "lineNumber": 1146
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "historyCapVerdict",
+          "lineNumber": 1153
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "rows.reduce",
+          "lineNumber": 1163
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "rows.reduce",
+          "lineNumber": 1164
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "Math.max",
+          "lineNumber": 1166
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "run.params.endpoints.split",
+          "lineNumber": 1175
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "(total / durationSec).toFixed",
+          "lineNumber": 1181
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "((cats.success / total) * 100).toFixed",
+          "lineNumber": 1182
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "String",
+          "lineNumber": 1186
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "stats3.map(([k, v, tip]) => `<div class=\"hist-stat\"><span class=\"k\" data-tip=\"${tip}\">${k}</span>${v}</div>`).join",
+          "lineNumber": 1197
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "stats3.map",
+          "lineNumber": 1197
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "formatHistDate",
+          "lineNumber": 1199
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "btn.addEventListener",
+          "lineNumber": 1203
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "setTab",
+          "lineNumber": 1204
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "loadPastRunIntoMode2",
+          "lineNumber": 1204
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "setTab",
+          "lineNumber": 1205
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "loadPastRunIntoMode1",
+          "lineNumber": 1205
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "setTab",
+          "lineNumber": 1206
+        },
+        {
+          "caller": "renderHistRow",
+          "callee": "loadPastRunIntoMode3",
+          "lineNumber": 1206
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "Promise.all",
+          "lineNumber": 1212
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "fetch('/api/runs').then((r) => r.json()).catch",
+          "lineNumber": 1213
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "fetch('/api/runs').then",
+          "lineNumber": 1213
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "fetch",
+          "lineNumber": 1213
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "r.json",
+          "lineNumber": 1213
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "fetch('/api/capacity/runs').then((r) => r.json()).catch",
+          "lineNumber": 1214
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "fetch('/api/capacity/runs').then",
+          "lineNumber": 1214
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "fetch",
+          "lineNumber": 1214
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "r.json",
+          "lineNumber": 1214
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "fetch('/api/rate/runs').then((r) => r.json()).catch",
+          "lineNumber": 1215
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "fetch('/api/rate/runs').then",
+          "lineNumber": 1215
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "fetch",
+          "lineNumber": 1215
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "r.json",
+          "lineNumber": 1215
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "[\n    ...runs2.map((r) => ({ mode: 2, ...r })),\n    ...runs1.map((r) => ({ mode: 1, ...r })),\n    ...runs3.map((r) => ({ mode: 3, ...r })),\n  ].sort",
+          "lineNumber": 1217
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "runs2.map",
+          "lineNumber": 1218
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "runs1.map",
+          "lineNumber": 1219
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "runs3.map",
+          "lineNumber": 1220
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "Number",
+          "lineNumber": 1221
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "Number",
+          "lineNumber": 1221
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "historyList.appendChild",
+          "lineNumber": 1228
+        },
+        {
+          "caller": "loadHistoryList",
+          "callee": "renderHistRow",
+          "lineNumber": 1228
+        },
+        {
+          "caller": "appendResetConsoleLine",
+          "callee": "resetConsole.classList.remove",
+          "lineNumber": 1245
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 50,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/public/tooltips.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 185,
+      "nonEmptyLines": 164,
+      "callGraph": [
+        {
+          "caller": "place",
+          "callee": "trigger.getBoundingClientRect",
+          "lineNumber": 111
+        },
+        {
+          "caller": "place",
+          "callee": "Math.max",
+          "lineNumber": 115
+        },
+        {
+          "caller": "place",
+          "callee": "Math.min",
+          "lineNumber": 115
+        },
+        {
+          "caller": "show",
+          "callee": "place",
+          "lineNumber": 127
+        },
+        {
+          "caller": "show",
+          "callee": "bubble.classList.add",
+          "lineNumber": 128
+        },
+        {
+          "caller": "hide",
+          "callee": "bubble.classList.remove",
+          "lineNumber": 132
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/common/bcrypt/bcrypt.worker.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "hash",
+          "startLine": 9,
+          "endLine": 11,
+          "params": [
+            "{ password, rounds }"
+          ]
+        },
+        {
+          "name": "compare",
+          "startLine": 13,
+          "endLine": 15,
+          "params": [
+            "{ password, encrypted }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "hash",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "compare",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "hash",
+          "callee": "bcrypt.hashSync",
+          "lineNumber": 10
+        },
+        {
+          "caller": "compare",
+          "callee": "bcrypt.compareSync",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/app/error.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 45,
+      "nonEmptyLines": 41,
+      "functions": [
+        {
+          "name": "Error",
+          "startLine": 6,
+          "endLine": 45,
+          "params": [
+            "{\n  reset,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Error",
+          "line": 6,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/app/global-error.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 116,
+      "nonEmptyLines": 112,
+      "functions": [
+        {
+          "name": "GlobalError",
+          "startLine": 5,
+          "endLine": 116,
+          "params": [
+            "{\n  reset,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GlobalError",
+          "line": 5,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/app/not-found.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 35,
+      "functions": [
+        {
+          "name": "NotFound",
+          "startLine": 4,
+          "endLine": 38,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotFound",
+          "line": 4,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/app/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "RootPage",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "RootPage",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RootPage",
+          "callee": "redirect",
+          "lineNumber": 4
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/config/translations.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 72,
+      "nonEmptyLines": 65,
+      "exports": [
+        {
+          "name": "translations",
+          "line": 68,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/docs/build-log.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 426,
+      "nonEmptyLines": 395,
+      "sections": [
+        {
+          "heading": "2026-10-19 — feat(shop): Meldung nach dem Einloesen eines Premium-Codes",
+          "level": 2,
+          "line": 1
+        },
+        {
+          "heading": "2026-10-12 — fix(shop): Bestand-Labels",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "2026-10-12 — feat(shop): Haltegruende + Rueckbuchungen anzeigen — Shop Schritt 5",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Belege herunterladen — Shop Schritt 8",
+          "level": 2,
+          "line": 15
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Shop-Alarme live — Shop Schritt 6c",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Erstatten + Shop-Sperre im Bestell-Panel — Shop Schritt 6b",
+          "level": 2,
+          "line": 36
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Faelle im Frontend — Shop Schritt 9",
+          "level": 2,
+          "line": 47
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Codes einloesen — Shop Schritt 7b",
+          "level": 2,
+          "line": 60
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Meine Bestellungen und Lieferstand — Shop Schritt 7a",
+          "level": 2,
+          "line": 68
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Bestellungs-Konsole fuer Admins — Shop Schritt 6 (Teil 1)",
+          "level": 2,
+          "line": 80
+        },
+        {
+          "heading": "2026-10-10 — feat(shop): Admin-Seite fuer Artikel — Shop Schritt 11",
+          "level": 2,
+          "line": 92
+        },
+        {
+          "heading": "2026-10-10 — feat(shop): Warenkorb und Kasse — Shop Schritt 10b",
+          "level": 2,
+          "line": 105
+        },
+        {
+          "heading": "2026-10-10 — feat(shop): Shop-Seite mit Filtern, Artikel und Bewertungen — Shop Schritt 10a",
+          "level": 2,
+          "line": 125
+        },
+        {
+          "heading": "2026-10-09 — fix(settings, auth): GDPR-Export-Bestaetigung + /reset-password",
+          "level": 2,
+          "line": 140
+        },
+        {
+          "heading": "2026-10-07 — feat(tenant): Logo + Favicon des Mandanten in der App — Console Schritt 8",
+          "level": 2,
+          "line": 150
+        },
+        {
+          "heading": "2026-10-06 — fix(media): Rewrite fuer /api/v1/media/file — Profilbilder waren lokal kaputt",
+          "level": 2,
+          "line": 161
+        },
+        {
+          "heading": "2026-10-06 — fix(tenant): Abo-Kachel im Dashboard nur mit Modul payments",
+          "level": 2,
+          "line": 172
+        },
+        {
+          "heading": "2026-10-06 — feat(tenant): Frontend liest die Mandanten-Config — Schritt 4 des Multitenant-Umbaus",
+          "level": 2,
+          "line": 178
+        },
+        {
+          "heading": "2026-10-05 — chore(deploy): ngrok/Vercel-Reste entfernt — nur noch Docker",
+          "level": 2,
+          "line": 205
+        },
+        {
+          "heading": "2026-09-17 — fix(media): loading=\"lazy\" gegen ngrok-Free-Concurrency-Refusals",
+          "level": 2,
+          "line": 212
+        },
+        {
+          "heading": "2026-09-17 — fix(admin): Media-Bilder/Audio im Admin-Tool zeigten nichts",
+          "level": 2,
+          "line": 230
+        },
+        {
+          "heading": "2026-09-17 — feat(auth): /forgot-password Seite gegen den 404 aus login/page.tsx",
+          "level": 2,
+          "line": 250
+        },
+        {
+          "heading": "2026-09-17 — feat(legal): Impressum/Datenschutz/AGB ausfuehrlich + verifiziert",
+          "level": 2,
+          "line": 268
+        },
+        {
+          "heading": "2026-09-17 — feat(register): Demo-Hinweis am E-Mail-Feld",
+          "level": 2,
+          "line": 293
+        },
+        {
+          "heading": "2026-09-17 — feat(demo): fixierter Demo-Banner auf allen Seiten",
+          "level": 2,
+          "line": 301
+        },
+        {
+          "heading": "2026-09-17 — chore(branding): YourBrand -> YourDemo auf Anzeige-Ebene",
+          "level": 2,
+          "line": 318
+        },
+        {
+          "heading": "2026-09-17 — fix(auth): kaputtes Cookie-Gate aus der Middleware entfernt",
+          "level": 2,
+          "line": 333
+        },
+        {
+          "heading": "2026-09-17 — fix(verify): useSearchParams in Suspense-Boundary gewrappt",
+          "level": 2,
+          "line": 362
+        },
+        {
+          "heading": "2026-09-17 — fix(login): useSearchParams in Suspense-Boundary gewrappt",
+          "level": 2,
+          "line": 377
+        },
+        {
+          "heading": "2026-09-15 — feat(offline): Fullscreen-Fallback wenn Backend nicht erreichbar",
+          "level": 2,
+          "line": 390
+        },
+        {
+          "heading": "2026-09-15 — feat(api): NEXT_PUBLIC_WS_URL + zentraler ngrok-Header",
+          "level": 2,
+          "line": 407
+        },
+        {
+          "heading": "2026-09-12 — delete: verwaiste ErrorCard-Komponente entfernt",
+          "level": 2,
+          "line": 421
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 32
+      }
+    }
+  ]
+}

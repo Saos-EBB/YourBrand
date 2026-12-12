@@ -1,0 +1,251 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 19,
+   "files": [
+    {
+     "path": "frontend/components/BackendHealthGate.tsx",
+     "language": "typescript",
+     "sizeLines": 12,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/OfflineFallback.tsx",
+     "language": "typescript",
+     "sizeLines": 108,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/hooks/useBackendHealth.ts",
+     "language": "typescript",
+     "sizeLines": 43,
+     "fileCategory": "code"
+    }
+   ],
+   "batchImportData": {
+    "frontend/components/BackendHealthGate.tsx": [
+     "frontend/components/OfflineFallback.tsx",
+     "frontend/hooks/useBackendHealth.ts"
+    ],
+    "frontend/components/OfflineFallback.tsx": [],
+    "frontend/hooks/useBackendHealth.ts": []
+   },
+   "neighborMap": {
+    "frontend/components/BackendHealthGate.tsx": [
+     {
+      "path": "frontend/app/layout.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "generateMetadata",
+       "RootLayout"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "batchIndex": 20,
+   "files": [
+    {
+     "path": "backend/.dockerignore",
+     "language": "unknown",
+     "sizeLines": 22,
+     "fileCategory": "infra"
+    },
+    {
+     "path": "backend/Dockerfile",
+     "language": "dockerfile",
+     "sizeLines": 39,
+     "fileCategory": "infra"
+    }
+   ],
+   "batchImportData": {
+    "backend/.dockerignore": [],
+    "backend/Dockerfile": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 21,
+   "files": [
+    {
+     "path": "backend/db/Dockerfile",
+     "language": "dockerfile",
+     "sizeLines": 35,
+     "fileCategory": "infra"
+    }
+   ],
+   "batchImportData": {
+    "backend/db/Dockerfile": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 22,
+   "files": [
+    {
+     "path": "frontend/Dockerfile",
+     "language": "dockerfile",
+     "sizeLines": 17,
+     "fileCategory": "infra"
+    }
+   ],
+   "batchImportData": {
+    "frontend/Dockerfile": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 24,
+   "files": [
+    {
+     "path": ".env.example",
+     "language": "config",
+     "sizeLines": 23,
+     "fileCategory": "config"
+    },
+    {
+     "path": "ASSETS.md",
+     "language": "markdown",
+     "sizeLines": 52,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "README.md",
+     "language": "markdown",
+     "sizeLines": 198,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "ShopSession.md",
+     "language": "markdown",
+     "sizeLines": 94,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "docker-compose.loadtest.yml",
+     "language": "yaml",
+     "sizeLines": 357,
+     "fileCategory": "infra"
+    },
+    {
+     "path": "docker-compose.tenant.yml",
+     "language": "yaml",
+     "sizeLines": 115,
+     "fileCategory": "infra"
+    },
+    {
+     "path": "docker-compose.yml",
+     "language": "yaml",
+     "sizeLines": 213,
+     "fileCategory": "infra"
+    },
+    {
+     "path": "need to fix.txt",
+     "language": "txt",
+     "sizeLines": 55,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "nextStep.md",
+     "language": "markdown",
+     "sizeLines": 133,
+     "fileCategory": "docs"
+    }
+   ],
+   "batchImportData": {
+    ".env.example": [],
+    "ASSETS.md": [],
+    "README.md": [],
+    "ShopSession.md": [],
+    "docker-compose.loadtest.yml": [],
+    "docker-compose.tenant.yml": [],
+    "docker-compose.yml": [],
+    "need to fix.txt": [],
+    "nextStep.md": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 25,
+   "files": [
+    {
+     "path": "backend/.env.example",
+     "language": "config",
+     "sizeLines": 91,
+     "fileCategory": "config"
+    },
+    {
+     "path": "backend/CONTEXT.md",
+     "language": "markdown",
+     "sizeLines": 171,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "backend/README.md",
+     "language": "markdown",
+     "sizeLines": 1245,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "backend/claude-woweiter.txt",
+     "language": "txt",
+     "sizeLines": 31,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "backend/docker-entrypoint.sh",
+     "language": "shell",
+     "sizeLines": 50,
+     "fileCategory": "script"
+    },
+    {
+     "path": "backend/kill-port.ps1",
+     "language": "powershell",
+     "sizeLines": 4,
+     "fileCategory": "script"
+    },
+    {
+     "path": "backend/nest-cli.json",
+     "language": "json",
+     "sizeLines": 8,
+     "fileCategory": "config"
+    },
+    {
+     "path": "backend/package.json",
+     "language": "json",
+     "sizeLines": 117,
+     "fileCategory": "config"
+    },
+    {
+     "path": "backend/tsconfig.build.json",
+     "language": "json",
+     "sizeLines": 4,
+     "fileCategory": "config"
+    },
+    {
+     "path": "backend/tsconfig.json",
+     "language": "json",
+     "sizeLines": 25,
+     "fileCategory": "config"
+    }
+   ],
+   "batchImportData": {
+    "backend/.env.example": [],
+    "backend/CONTEXT.md": [],
+    "backend/README.md": [],
+    "backend/claude-woweiter.txt": [],
+    "backend/docker-entrypoint.sh": [],
+    "backend/kill-port.ps1": [],
+    "backend/nest-cli.json": [],
+    "backend/package.json": [],
+    "backend/tsconfig.build.json": [],
+    "backend/tsconfig.json": []
+   },
+   "neighborMap": {}
+  }
+ ]
+}

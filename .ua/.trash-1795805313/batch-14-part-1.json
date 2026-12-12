@@ -1,0 +1,1200 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "file",
+   "name": "crypto.helper.ts",
+   "filePath": "backend/src/common/crypto/crypto.helper.ts",
+   "summary": "Hilfsfunktionen zur AES-Feldverschlüsselung sensibler Daten (z. B. E-Mails) sowie deterministisches Hashing von E-Mails für Suche ohne Klartext.",
+   "tags": [
+    "utility",
+    "security",
+    "verschluesselung",
+    "dsgvo"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/crypto/crypto.helper.ts:encryptField",
+   "type": "function",
+   "name": "encryptField",
+   "filePath": "backend/src/common/crypto/crypto.helper.ts",
+   "lineRange": [
+    8,
+    14
+   ],
+   "summary": "Verschlüsselt ein Feld mit dem konfigurierten Schlüssel.",
+   "tags": [
+    "utility",
+    "security",
+    "verschluesselung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/crypto/crypto.helper.ts:decryptField",
+   "type": "function",
+   "name": "decryptField",
+   "filePath": "backend/src/common/crypto/crypto.helper.ts",
+   "lineRange": [
+    16,
+    27
+   ],
+   "summary": "Entschlüsselt ein verschlüsseltes Feld, tolerant gegenüber Klartext-Altwerten.",
+   "tags": [
+    "utility",
+    "security",
+    "verschluesselung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/crypto/crypto.helper.ts:decryptEmail",
+   "type": "function",
+   "name": "decryptEmail",
+   "filePath": "backend/src/common/crypto/crypto.helper.ts",
+   "lineRange": [
+    30,
+    32
+   ],
+   "summary": "Entschlüsselt eine gespeicherte E-Mail-Adresse.",
+   "tags": [
+    "utility",
+    "security",
+    "verschluesselung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/crypto/crypto.helper.ts:hashEmail",
+   "type": "function",
+   "name": "hashEmail",
+   "filePath": "backend/src/common/crypto/crypto.helper.ts",
+   "lineRange": [
+    34,
+    39
+   ],
+   "summary": "Erzeugt einen deterministischen Hash einer E-Mail für Suche ohne Klartext.",
+   "tags": [
+    "utility",
+    "security",
+    "verschluesselung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "type": "file",
+   "name": "admin-order.dto.ts",
+   "filePath": "backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "summary": "DTOs und Validierung für die Admin-Bestellverwaltung: Listenfilter, Annehmen, Ablehnen, Lieferfortschritt, Erstattung und Käufer-Sperre.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "shop",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:AdminListOrdersQuery",
+   "type": "class",
+   "name": "AdminListOrdersQuery",
+   "filePath": "backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "lineRange": [
+    11,
+    21
+   ],
+   "summary": "DTO-Klasse AdminListOrdersQuery mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:ApproveOrderDto",
+   "type": "class",
+   "name": "ApproveOrderDto",
+   "filePath": "backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "lineRange": [
+    23,
+    26
+   ],
+   "summary": "DTO-Klasse ApproveOrderDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:RejectOrderDto",
+   "type": "class",
+   "name": "RejectOrderDto",
+   "filePath": "backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "lineRange": [
+    29,
+    32
+   ],
+   "summary": "DTO-Klasse RejectOrderDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:SetProgressDto",
+   "type": "class",
+   "name": "SetProgressDto",
+   "filePath": "backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "lineRange": [
+    34,
+    41
+   ],
+   "summary": "DTO-Klasse SetProgressDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:RefundOrderDto",
+   "type": "class",
+   "name": "RefundOrderDto",
+   "filePath": "backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "lineRange": [
+    43,
+    53
+   ],
+   "summary": "DTO-Klasse RefundOrderDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:BlockBuyerDto",
+   "type": "class",
+   "name": "BlockBuyerDto",
+   "filePath": "backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "lineRange": [
+    56,
+    62
+   ],
+   "summary": "DTO-Klasse BlockBuyerDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "type": "file",
+   "name": "admin-product.dto.ts",
+   "filePath": "backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "summary": "DTOs und Validierungsmuster (SKU, Kategorie, Preisgrenzen) für Anlegen, Bearbeiten, CSV-Import und Code-Hinzufügen von Shop-Artikeln im Admin-Bereich.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "shop",
+    "admin"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:UpdateProductDto",
+   "type": "class",
+   "name": "UpdateProductDto",
+   "filePath": "backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "lineRange": [
+    19,
+    47
+   ],
+   "summary": "DTO-Klasse UpdateProductDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:CreateProductDto",
+   "type": "class",
+   "name": "CreateProductDto",
+   "filePath": "backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "lineRange": [
+    51,
+    84
+   ],
+   "summary": "DTO-Klasse CreateProductDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:AdminListProductsQuery",
+   "type": "class",
+   "name": "AdminListProductsQuery",
+   "filePath": "backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "lineRange": [
+    86,
+    99
+   ],
+   "summary": "DTO-Klasse AdminListProductsQuery mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:ImportProductsDto",
+   "type": "class",
+   "name": "ImportProductsDto",
+   "filePath": "backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "lineRange": [
+    101,
+    109
+   ],
+   "summary": "DTO-Klasse ImportProductsDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:AddCodesDto",
+   "type": "class",
+   "name": "AddCodesDto",
+   "filePath": "backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "lineRange": [
+    111,
+    114
+   ],
+   "summary": "DTO-Klasse AddCodesDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "type": "file",
+   "name": "case.dto.ts",
+   "filePath": "backend/src/modules/core/shop/dto/case.dto.ts",
+   "summary": "DTOs und Konstanten für Shop-Fälle: Problemmeldungen von Käufern, Nachrichten, Lösung, Käufer-Meldungen und Admin-Fallliste.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "shop",
+    "support"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/case.dto.ts:OpenProblemDto",
+   "type": "class",
+   "name": "OpenProblemDto",
+   "filePath": "backend/src/modules/core/shop/dto/case.dto.ts",
+   "lineRange": [
+    11,
+    17
+   ],
+   "summary": "DTO-Klasse OpenProblemDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/case.dto.ts:CaseMessageDto",
+   "type": "class",
+   "name": "CaseMessageDto",
+   "filePath": "backend/src/modules/core/shop/dto/case.dto.ts",
+   "lineRange": [
+    19,
+    22
+   ],
+   "summary": "DTO-Klasse CaseMessageDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/case.dto.ts:AdminCaseMessageDto",
+   "type": "class",
+   "name": "AdminCaseMessageDto",
+   "filePath": "backend/src/modules/core/shop/dto/case.dto.ts",
+   "lineRange": [
+    24,
+    28
+   ],
+   "summary": "DTO-Klasse AdminCaseMessageDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/case.dto.ts:ResolveCaseDto",
+   "type": "class",
+   "name": "ResolveCaseDto",
+   "filePath": "backend/src/modules/core/shop/dto/case.dto.ts",
+   "lineRange": [
+    30,
+    33
+   ],
+   "summary": "DTO-Klasse ResolveCaseDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/case.dto.ts:ReportBuyerDto",
+   "type": "class",
+   "name": "ReportBuyerDto",
+   "filePath": "backend/src/modules/core/shop/dto/case.dto.ts",
+   "lineRange": [
+    35,
+    41
+   ],
+   "summary": "DTO-Klasse ReportBuyerDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/case.dto.ts:AdminListCasesQuery",
+   "type": "class",
+   "name": "AdminListCasesQuery",
+   "filePath": "backend/src/modules/core/shop/dto/case.dto.ts",
+   "lineRange": [
+    43,
+    53
+   ],
+   "summary": "DTO-Klasse AdminListCasesQuery mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/dto/checkout.dto.ts",
+   "type": "file",
+   "name": "checkout.dto.ts",
+   "filePath": "backend/src/modules/core/shop/dto/checkout.dto.ts",
+   "summary": "Checkout-DTO mit Warenkorbpositionen, Lieferart und Lieferangaben für den Kassenvorgang.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "checkout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/checkout.dto.ts:CheckoutDto",
+   "type": "class",
+   "name": "CheckoutDto",
+   "filePath": "backend/src/modules/core/shop/dto/checkout.dto.ts",
+   "lineRange": [
+    18,
+    44
+   ],
+   "summary": "DTO-Klasse CheckoutDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/dto/create-review.dto.ts",
+   "type": "file",
+   "name": "create-review.dto.ts",
+   "filePath": "backend/src/modules/core/shop/dto/create-review.dto.ts",
+   "summary": "Kleines DTO zur Validierung einer Produktbewertung (Sterne und Text).",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "review"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/create-review.dto.ts:CreateReviewDto",
+   "type": "class",
+   "name": "CreateReviewDto",
+   "filePath": "backend/src/modules/core/shop/dto/create-review.dto.ts",
+   "lineRange": [
+    3,
+    9
+   ],
+   "summary": "DTO-Klasse CreateReviewDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/dto/list-products.query.ts",
+   "type": "file",
+   "name": "list-products.query.ts",
+   "filePath": "backend/src/modules/core/shop/dto/list-products.query.ts",
+   "summary": "Query-DTO für die öffentliche Produktliste mit Filtern, Sortierung und Paginierung.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "query",
+    "shop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/list-products.query.ts:ListProductsQuery",
+   "type": "class",
+   "name": "ListProductsQuery",
+   "filePath": "backend/src/modules/core/shop/dto/list-products.query.ts",
+   "lineRange": [
+    7,
+    37
+   ],
+   "summary": "DTO-Klasse ListProductsQuery mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/dto/my-orders.query.ts",
+   "type": "file",
+   "name": "my-orders.query.ts",
+   "filePath": "backend/src/modules/core/shop/dto/my-orders.query.ts",
+   "summary": "Minimales Query-DTO für die Paginierung der eigenen Bestellungen des Käufers.",
+   "tags": [
+    "data-model",
+    "dto",
+    "query",
+    "shop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/my-orders.query.ts:MyOrdersQuery",
+   "type": "class",
+   "name": "MyOrdersQuery",
+   "filePath": "backend/src/modules/core/shop/dto/my-orders.query.ts",
+   "lineRange": [
+    4,
+    7
+   ],
+   "summary": "DTO-Klasse MyOrdersQuery mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/dto/redeem.dto.ts",
+   "type": "file",
+   "name": "redeem.dto.ts",
+   "filePath": "backend/src/modules/core/shop/dto/redeem.dto.ts",
+   "summary": "Minimales DTO zum Einlösen eines Freischalt-Codes.",
+   "tags": [
+    "data-model",
+    "dto",
+    "validation",
+    "shop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/dto/redeem.dto.ts:RedeemCodeDto",
+   "type": "class",
+   "name": "RedeemCodeDto",
+   "filePath": "backend/src/modules/core/shop/dto/redeem.dto.ts",
+   "lineRange": [
+    3,
+    6
+   ],
+   "summary": "DTO-Klasse RedeemCodeDto mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "type": "file",
+   "name": "shop-admin.controller.ts",
+   "filePath": "backend/src/modules/core/shop/shop-admin.controller.ts",
+   "summary": "NestJS-Controller für die Shop-Administration (nur Admins): Artikelpflege, CSV-Import, Bestellungen annehmen/ablehnen/erstatten, Rechnungen, Käufersperren und Fallbearbeitung.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "shop",
+    "admin",
+    "rbac"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop-admin.controller.ts:pdfFile",
+   "type": "function",
+   "name": "pdfFile",
+   "filePath": "backend/src/modules/core/shop/shop-admin.controller.ts",
+   "lineRange": [
+    154,
+    157
+   ],
+   "summary": "Liefert ein PDF als nicht cachebaren Download (Rechnungen mit personenbezogenen Daten).",
+   "tags": [
+    "utility",
+    "shop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop-admin.controller.ts:ShopAdminController",
+   "type": "class",
+   "name": "ShopAdminController",
+   "filePath": "backend/src/modules/core/shop/shop-admin.controller.ts",
+   "lineRange": [
+    26,
+    151
+   ],
+   "summary": "Admin-Controller mit Endpunkten für Artikel, Bestellungen, Rechnungen, Sperren und Fälle.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "shop"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/common/crypto/crypto.helper.ts",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:encryptField",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/crypto/crypto.helper.ts",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:encryptField",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/crypto/crypto.helper.ts",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:decryptField",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/crypto/crypto.helper.ts",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:decryptField",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/crypto/crypto.helper.ts",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:decryptEmail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/crypto/crypto.helper.ts",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:decryptEmail",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/crypto/crypto.helper.ts",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:hashEmail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/crypto/crypto.helper.ts",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:hashEmail",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "file:backend/src/modules/core/shop/shop-fulfillment.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:AdminListOrdersQuery",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:AdminListOrdersQuery",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:ApproveOrderDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:ApproveOrderDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:RejectOrderDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:RejectOrderDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:SetProgressDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:SetProgressDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:RefundOrderDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:RefundOrderDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:BlockBuyerDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-order.dto.ts:BlockBuyerDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "target": "file:backend/src/modules/core/shop/shop.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:UpdateProductDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:UpdateProductDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:CreateProductDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:CreateProductDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:AdminListProductsQuery",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:AdminListProductsQuery",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:ImportProductsDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:ImportProductsDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:AddCodesDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/admin-product.dto.ts:AddCodesDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:OpenProblemDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:OpenProblemDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:CaseMessageDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:CaseMessageDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:AdminCaseMessageDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:AdminCaseMessageDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:ResolveCaseDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:ResolveCaseDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:ReportBuyerDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:ReportBuyerDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:AdminListCasesQuery",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/case.dto.ts:AdminListCasesQuery",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/checkout.dto.ts",
+   "target": "file:backend/src/modules/core/shop/shop.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/checkout.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/checkout.dto.ts:CheckoutDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/checkout.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/checkout.dto.ts:CheckoutDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/create-review.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/create-review.dto.ts:CreateReviewDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/create-review.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/create-review.dto.ts:CreateReviewDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/list-products.query.ts",
+   "target": "file:backend/src/modules/core/shop/shop.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/list-products.query.ts",
+   "target": "class:backend/src/modules/core/shop/dto/list-products.query.ts:ListProductsQuery",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/list-products.query.ts",
+   "target": "class:backend/src/modules/core/shop/dto/list-products.query.ts:ListProductsQuery",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/my-orders.query.ts",
+   "target": "class:backend/src/modules/core/shop/dto/my-orders.query.ts:MyOrdersQuery",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/my-orders.query.ts",
+   "target": "class:backend/src/modules/core/shop/dto/my-orders.query.ts:MyOrdersQuery",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/redeem.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/redeem.dto.ts:RedeemCodeDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/dto/redeem.dto.ts",
+   "target": "class:backend/src/modules/core/shop/dto/redeem.dto.ts:RedeemCodeDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/common/decorators/roles.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/common/guards/roles.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/common/route-class/route-class.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/modules/core/shop/dto/admin-order.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-cases.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-invoice.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-orders-admin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-refund.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "function:backend/src/modules/core/shop/shop-admin.controller.ts:pdfFile",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "function:backend/src/modules/core/shop/shop-admin.controller.ts:pdfFile",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "class:backend/src/modules/core/shop/shop-admin.controller.ts:ShopAdminController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "target": "class:backend/src/modules/core/shop/shop-admin.controller.ts:ShopAdminController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-admin.controller.ts:ShopAdminController",
+   "target": "class:backend/src/modules/core/shop/shop-admin.service.ts:ShopAdminService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-admin.controller.ts:ShopAdminController",
+   "target": "class:backend/src/modules/core/shop/shop-cases.service.ts:ShopCasesService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-admin.controller.ts:ShopAdminController",
+   "target": "class:backend/src/modules/core/shop/shop-fulfillment.service.ts:ShopFulfillmentService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-admin.controller.ts:ShopAdminController",
+   "target": "class:backend/src/modules/core/shop/shop-alert.service.ts:ShopAlertService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-admin.controller.ts:ShopAdminController",
+   "target": "class:backend/src/modules/core/shop/shop-orders-admin.service.ts:ShopOrdersAdminService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-admin.controller.ts:ShopAdminController",
+   "target": "class:backend/src/modules/core/shop/shop-refund.service.ts:ShopRefundService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-admin.controller.ts:ShopAdminController",
+   "target": "class:backend/src/modules/core/shop/shop-invoice.service.ts:ShopInvoiceService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

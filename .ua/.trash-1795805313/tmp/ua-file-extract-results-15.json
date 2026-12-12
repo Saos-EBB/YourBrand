@@ -1,0 +1,3574 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 18,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 18,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 18,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/modules/core/shop/shop-intake.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 100,
+      "nonEmptyLines": 92,
+      "classes": [
+        {
+          "name": "ShopIntakeService",
+          "startLine": 16,
+          "endLine": 100,
+          "methods": [
+            "constructor",
+            "onAuthorized",
+            "autoApprove",
+            "hold",
+            "holdIn"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopIntakeService",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 20
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "this.risk.thresholds",
+          "lineNumber": 29
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 30
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "m.query",
+          "lineNumber": 31
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "this.logger.warn",
+          "lineNumber": 35
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "m.query",
+          "lineNumber": 39
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "m.query",
+          "lineNumber": 45
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "JSON.stringify",
+          "lineNumber": 47
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "holdReasons",
+          "lineNumber": 49
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "this.risk.facts",
+          "lineNumber": 50
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "reasons.push",
+          "lineNumber": 53
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "this.holdIn",
+          "lineNumber": 55
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "decideMinutes",
+          "lineNumber": 55
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "this.buyerMail.received",
+          "lineNumber": 59
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "this.alerts.send",
+          "lineNumber": 60
+        },
+        {
+          "caller": "onAuthorized",
+          "callee": "this.autoApprove",
+          "lineNumber": 61
+        },
+        {
+          "caller": "autoApprove",
+          "callee": "this.orders.approveBySystem",
+          "lineNumber": 67
+        },
+        {
+          "caller": "autoApprove",
+          "callee": "/Keys/.test",
+          "lineNumber": 71
+        },
+        {
+          "caller": "autoApprove",
+          "callee": "/Bestand/.test",
+          "lineNumber": 72
+        },
+        {
+          "caller": "autoApprove",
+          "callee": "this.logger.warn",
+          "lineNumber": 76
+        },
+        {
+          "caller": "autoApprove",
+          "callee": "this.hold",
+          "lineNumber": 77
+        },
+        {
+          "caller": "hold",
+          "callee": "this.risk.thresholds",
+          "lineNumber": 83
+        },
+        {
+          "caller": "hold",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 84
+        },
+        {
+          "caller": "hold",
+          "callee": "m.query",
+          "lineNumber": 85
+        },
+        {
+          "caller": "hold",
+          "callee": "this.holdIn",
+          "lineNumber": 87
+        },
+        {
+          "caller": "hold",
+          "callee": "decideMinutes",
+          "lineNumber": 87
+        },
+        {
+          "caller": "hold",
+          "callee": "this.alerts.send",
+          "lineNumber": 90
+        },
+        {
+          "caller": "holdIn",
+          "callee": "m.query",
+          "lineNumber": 94
+        },
+        {
+          "caller": "holdIn",
+          "callee": "m.query",
+          "lineNumber": 98
+        },
+        {
+          "caller": "holdIn",
+          "callee": "JSON.stringify",
+          "lineNumber": 98
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-invoice-pdf.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 133,
+      "nonEmptyLines": 120,
+      "functions": [
+        {
+          "name": "formatDate",
+          "startLine": 28,
+          "endLine": 28,
+          "params": [
+            "d"
+          ]
+        },
+        {
+          "name": "renderInvoicePdf",
+          "startLine": 31,
+          "endLine": 133,
+          "params": [
+            "d"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "formatDate",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "renderInvoicePdf",
+          "line": 31,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "formatDate",
+          "callee": "d.toLocaleDateString",
+          "lineNumber": 28
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.on",
+          "lineNumber": 35
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "chunks.push",
+          "lineNumber": 35
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.on",
+          "lineNumber": 36
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "resolve",
+          "lineNumber": 36
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "Buffer.concat",
+          "lineNumber": 36
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.on",
+          "lineNumber": 37
+        },
+        {
+          "caller": "right",
+          "callee": "doc.text",
+          "lineNumber": 40
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica-Bold').fontSize(16).fillColor(INK).text",
+          "lineNumber": 43
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica-Bold').fontSize(16).fillColor",
+          "lineNumber": 43
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica-Bold').fontSize",
+          "lineNumber": 43
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font",
+          "lineNumber": 43
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fontSize(9).fillColor",
+          "lineNumber": 44
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fontSize",
+          "lineNumber": 44
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font",
+          "lineNumber": 44
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "right",
+          "lineNumber": 45
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "[d.seller.name, ...d.seller.address.split(/,\\s*|\\n/), d.seller.email].join",
+          "lineNumber": 45
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "d.seller.address.split",
+          "lineNumber": 45
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.fontSize(7).fillColor(MUTED).text",
+          "lineNumber": 49
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.fontSize(7).fillColor",
+          "lineNumber": 49
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.fontSize",
+          "lineNumber": 49
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "d.seller.address.replace",
+          "lineNumber": 49
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.fontSize(10).fillColor(INK).text",
+          "lineNumber": 50
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.fontSize(10).fillColor",
+          "lineNumber": 50
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.fontSize",
+          "lineNumber": 50
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "[d.buyer.name, d.buyer.address].filter(Boolean).join",
+          "lineNumber": 50
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "[d.buyer.name, d.buyer.address].filter",
+          "lineNumber": 50
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica-Bold').fontSize(18).fillColor(INK).text",
+          "lineNumber": 54
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica-Bold').fontSize(18).fillColor",
+          "lineNumber": 54
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica-Bold').fontSize",
+          "lineNumber": 54
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font",
+          "lineNumber": 54
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "formatDate",
+          "lineNumber": 59
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.fontSize",
+          "lineNumber": 63
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fillColor(MUTED).text",
+          "lineNumber": 65
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fillColor",
+          "lineNumber": 65
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font",
+          "lineNumber": 65
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fillColor(INK).text",
+          "lineNumber": 66
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fillColor",
+          "lineNumber": 66
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font",
+          "lineNumber": 66
+        },
+        {
+          "caller": "header",
+          "callee": "doc.font('Helvetica-Bold').fontSize(8).fillColor",
+          "lineNumber": 74
+        },
+        {
+          "caller": "header",
+          "callee": "doc.font('Helvetica-Bold').fontSize",
+          "lineNumber": 74
+        },
+        {
+          "caller": "header",
+          "callee": "doc.font",
+          "lineNumber": 74
+        },
+        {
+          "caller": "header",
+          "callee": "doc.text",
+          "lineNumber": 75
+        },
+        {
+          "caller": "header",
+          "callee": "doc.text",
+          "lineNumber": 76
+        },
+        {
+          "caller": "header",
+          "callee": "doc.text",
+          "lineNumber": 77
+        },
+        {
+          "caller": "header",
+          "callee": "doc.text",
+          "lineNumber": 78
+        },
+        {
+          "caller": "header",
+          "callee": "doc.text",
+          "lineNumber": 79
+        },
+        {
+          "caller": "header",
+          "callee": "doc.moveTo(M, y - 3).lineTo(M + W, y - 3).strokeColor(LINE).lineWidth(0.5).stroke",
+          "lineNumber": 81
+        },
+        {
+          "caller": "header",
+          "callee": "doc.moveTo(M, y - 3).lineTo(M + W, y - 3).strokeColor(LINE).lineWidth",
+          "lineNumber": 81
+        },
+        {
+          "caller": "header",
+          "callee": "doc.moveTo(M, y - 3).lineTo(M + W, y - 3).strokeColor",
+          "lineNumber": 81
+        },
+        {
+          "caller": "header",
+          "callee": "doc.moveTo(M, y - 3).lineTo",
+          "lineNumber": 81
+        },
+        {
+          "caller": "header",
+          "callee": "doc.moveTo",
+          "lineNumber": 81
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "header",
+          "lineNumber": 83
+        },
+        {
+          "caller": "row",
+          "callee": "doc.font('Helvetica').fontSize",
+          "lineNumber": 85
+        },
+        {
+          "caller": "row",
+          "callee": "doc.font",
+          "lineNumber": 85
+        },
+        {
+          "caller": "row",
+          "callee": "Math.max",
+          "lineNumber": 87
+        },
+        {
+          "caller": "row",
+          "callee": "doc.heightOfString",
+          "lineNumber": 87
+        },
+        {
+          "caller": "row",
+          "callee": "doc.addPage",
+          "lineNumber": 88
+        },
+        {
+          "caller": "row",
+          "callee": "header",
+          "lineNumber": 88
+        },
+        {
+          "caller": "row",
+          "callee": "doc.fillColor(INK).text",
+          "lineNumber": 89
+        },
+        {
+          "caller": "row",
+          "callee": "doc.fillColor",
+          "lineNumber": 89
+        },
+        {
+          "caller": "row",
+          "callee": "doc.text",
+          "lineNumber": 90
+        },
+        {
+          "caller": "row",
+          "callee": "doc.fontSize(7).fillColor(MUTED).text(sub, cols.title, doc.y, { width: titleW }).fontSize(9).fillColor",
+          "lineNumber": 91
+        },
+        {
+          "caller": "row",
+          "callee": "doc.fontSize(7).fillColor(MUTED).text(sub, cols.title, doc.y, { width: titleW }).fontSize",
+          "lineNumber": 91
+        },
+        {
+          "caller": "row",
+          "callee": "doc.fontSize(7).fillColor(MUTED).text",
+          "lineNumber": 91
+        },
+        {
+          "caller": "row",
+          "callee": "doc.fontSize(7).fillColor",
+          "lineNumber": 91
+        },
+        {
+          "caller": "row",
+          "callee": "doc.fontSize",
+          "lineNumber": 91
+        },
+        {
+          "caller": "row",
+          "callee": "doc.text",
+          "lineNumber": 92
+        },
+        {
+          "caller": "row",
+          "callee": "doc.text",
+          "lineNumber": 93
+        },
+        {
+          "caller": "row",
+          "callee": "doc.text",
+          "lineNumber": 94
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "row",
+          "lineNumber": 97
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "euro",
+          "lineNumber": 97
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "euro",
+          "lineNumber": 97
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "row",
+          "lineNumber": 98
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "euro",
+          "lineNumber": 98
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.moveTo(M + W / 2, y).lineTo(M + W, y).strokeColor(LINE).lineWidth(0.5).stroke",
+          "lineNumber": 102
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.moveTo(M + W / 2, y).lineTo(M + W, y).strokeColor(LINE).lineWidth",
+          "lineNumber": 102
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.moveTo(M + W / 2, y).lineTo(M + W, y).strokeColor",
+          "lineNumber": 102
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.moveTo(M + W / 2, y).lineTo",
+          "lineNumber": 102
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.moveTo",
+          "lineNumber": 102
+        },
+        {
+          "caller": "sum",
+          "callee": "doc.font(bold ? 'Helvetica-Bold' : 'Helvetica').fontSize(bold ? 11 : 9).fillColor",
+          "lineNumber": 105
+        },
+        {
+          "caller": "sum",
+          "callee": "doc.font(bold ? 'Helvetica-Bold' : 'Helvetica').fontSize",
+          "lineNumber": 105
+        },
+        {
+          "caller": "sum",
+          "callee": "doc.font",
+          "lineNumber": 105
+        },
+        {
+          "caller": "sum",
+          "callee": "doc.text",
+          "lineNumber": 106
+        },
+        {
+          "caller": "sum",
+          "callee": "doc.fillColor(INK).text",
+          "lineNumber": 107
+        },
+        {
+          "caller": "sum",
+          "callee": "doc.fillColor",
+          "lineNumber": 107
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "sum",
+          "lineNumber": 111
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "euro",
+          "lineNumber": 111
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "sum",
+          "lineNumber": 112
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "euro",
+          "lineNumber": 112
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "sum",
+          "lineNumber": 115
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "euro",
+          "lineNumber": 115
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fontSize(9).fillColor(INK).text",
+          "lineNumber": 118
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fontSize(9).fillColor",
+          "lineNumber": 118
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fontSize",
+          "lineNumber": 118
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font",
+          "lineNumber": 118
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "[d.seller.name, d.seller.address.replace(/\\n/g, ', '), d.seller.email, tax].filter(Boolean).join",
+          "lineNumber": 122
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "[d.seller.name, d.seller.address.replace(/\\n/g, ', '), d.seller.email, tax].filter",
+          "lineNumber": 122
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "d.seller.address.replace",
+          "lineNumber": 122
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.bufferedPageRange",
+          "lineNumber": 123
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.switchToPage",
+          "lineNumber": 125
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fontSize(7).fillColor(MUTED)\n                .text",
+          "lineNumber": 128
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fontSize(7).fillColor",
+          "lineNumber": 128
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font('Helvetica').fontSize",
+          "lineNumber": 128
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.font",
+          "lineNumber": 128
+        },
+        {
+          "caller": "renderInvoicePdf",
+          "callee": "doc.end",
+          "lineNumber": 131
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-invoice.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 217,
+      "nonEmptyLines": 198,
+      "functions": [
+        {
+          "name": "rowsOf",
+          "startLine": 23,
+          "endLine": 23,
+          "params": [
+            "r"
+          ]
+        },
+        {
+          "name": "orderNo",
+          "startLine": 198,
+          "endLine": 198,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "berlinYear",
+          "startLine": 200,
+          "endLine": 202,
+          "params": [
+            "d"
+          ]
+        },
+        {
+          "name": "serviceDate",
+          "startLine": 205,
+          "endLine": 209,
+          "params": [
+            "o",
+            "issuedAt"
+          ]
+        },
+        {
+          "name": "buyerOf",
+          "startLine": 212,
+          "endLine": 217,
+          "params": [
+            "o"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ShopInvoiceProcessor",
+          "startLine": 30,
+          "endLine": 196,
+          "methods": [
+            "constructor",
+            "seller",
+            "process",
+            "onFailed",
+            "issueInvoice",
+            "issueCreditNote",
+            "loadOrder",
+            "nextNumber",
+            "insert",
+            "sendPending"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopInvoiceProcessor",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "buyerOf",
+          "line": 212,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "rowsOf",
+          "callee": "Array.isArray",
+          "lineNumber": 23
+        },
+        {
+          "caller": "rowsOf",
+          "callee": "Array.isArray",
+          "lineNumber": 23
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 34
+        },
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 37
+        },
+        {
+          "caller": "seller",
+          "callee": "loadTenantConfig",
+          "lineNumber": 42
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 47
+        },
+        {
+          "caller": "process",
+          "callee": "m.query",
+          "lineNumber": 48
+        },
+        {
+          "caller": "process",
+          "callee": "CAPTURED.includes",
+          "lineNumber": 50
+        },
+        {
+          "caller": "process",
+          "callee": "this.logger.warn",
+          "lineNumber": 51
+        },
+        {
+          "caller": "process",
+          "callee": "this.issueInvoice",
+          "lineNumber": 55
+        },
+        {
+          "caller": "process",
+          "callee": "this.issueCreditNote",
+          "lineNumber": 56
+        },
+        {
+          "caller": "process",
+          "callee": "this.sendPending",
+          "lineNumber": 60
+        },
+        {
+          "caller": "onFailed",
+          "callee": "this.logger.error",
+          "lineNumber": 68
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "m.query",
+          "lineNumber": 73
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "this.loadOrder",
+          "lineNumber": 77
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "invoiceNumber",
+          "lineNumber": 82
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "berlinYear",
+          "lineNumber": 82
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "this.nextNumber",
+          "lineNumber": 82
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "this.seller",
+          "lineNumber": 83
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "renderInvoicePdf",
+          "lineNumber": 84
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "serviceDate",
+          "lineNumber": 85
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "orderNo",
+          "lineNumber": 85
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "buyerOf",
+          "lineNumber": 86
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "items.map",
+          "lineNumber": 87
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "formatDate",
+          "lineNumber": 92
+        },
+        {
+          "caller": "issueInvoice",
+          "callee": "this.insert",
+          "lineNumber": 94
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "m.query",
+          "lineNumber": 98
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "this.issueInvoice",
+          "lineNumber": 101
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "this.loadOrder",
+          "lineNumber": 102
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "creditNoteBreakdown",
+          "lineNumber": 103
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "invoiceNumber",
+          "lineNumber": 105
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "berlinYear",
+          "lineNumber": 105
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "this.nextNumber",
+          "lineNumber": 105
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "this.seller",
+          "lineNumber": 106
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "renderInvoicePdf",
+          "lineNumber": 107
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "serviceDate",
+          "lineNumber": 108
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "orderNo",
+          "lineNumber": 109
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "buyerOf",
+          "lineNumber": 110
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "breakdown.rows.map",
+          "lineNumber": 111
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "euro",
+          "lineNumber": 116
+        },
+        {
+          "caller": "issueCreditNote",
+          "callee": "this.insert",
+          "lineNumber": 118
+        },
+        {
+          "caller": "loadOrder",
+          "callee": "m.query",
+          "lineNumber": 125
+        },
+        {
+          "caller": "loadOrder",
+          "callee": "m.query",
+          "lineNumber": 131
+        },
+        {
+          "caller": "loadOrder",
+          "callee": "vatBreakdown",
+          "lineNumber": 135
+        },
+        {
+          "caller": "loadOrder",
+          "callee": "items.map",
+          "lineNumber": 136
+        },
+        {
+          "caller": "nextNumber",
+          "callee": "rowsOf",
+          "lineNumber": 143
+        },
+        {
+          "caller": "nextNumber",
+          "callee": "m.query",
+          "lineNumber": 143
+        },
+        {
+          "caller": "nextNumber",
+          "callee": "berlinYear",
+          "lineNumber": 147
+        },
+        {
+          "caller": "insert",
+          "callee": "rowsOf",
+          "lineNumber": 156
+        },
+        {
+          "caller": "insert",
+          "callee": "m.query",
+          "lineNumber": 156
+        },
+        {
+          "caller": "insert",
+          "callee": "JSON.stringify",
+          "lineNumber": 159
+        },
+        {
+          "caller": "insert",
+          "callee": "m.query",
+          "lineNumber": 161
+        },
+        {
+          "caller": "insert",
+          "callee": "JSON.stringify",
+          "lineNumber": 163
+        },
+        {
+          "caller": "sendPending",
+          "callee": "this.dataSource.query",
+          "lineNumber": 170
+        },
+        {
+          "caller": "sendPending",
+          "callee": "decryptField",
+          "lineNumber": 178
+        },
+        {
+          "caller": "sendPending",
+          "callee": "this.logger.warn",
+          "lineNumber": 180
+        },
+        {
+          "caller": "sendPending",
+          "callee": "this.mail.sendShopInvoiceEmail",
+          "lineNumber": 184
+        },
+        {
+          "caller": "sendPending",
+          "callee": "orderNo",
+          "lineNumber": 188
+        },
+        {
+          "caller": "sendPending",
+          "callee": "orderNo",
+          "lineNumber": 189
+        },
+        {
+          "caller": "sendPending",
+          "callee": "this.dataSource.query",
+          "lineNumber": 193
+        },
+        {
+          "caller": "orderNo",
+          "callee": "id.slice(0, 8).toUpperCase",
+          "lineNumber": 198
+        },
+        {
+          "caller": "orderNo",
+          "callee": "id.slice",
+          "lineNumber": 198
+        },
+        {
+          "caller": "berlinYear",
+          "callee": "Number",
+          "lineNumber": 201
+        },
+        {
+          "caller": "berlinYear",
+          "callee": "d.toLocaleString",
+          "lineNumber": 201
+        },
+        {
+          "caller": "serviceDate",
+          "callee": "formatDate",
+          "lineNumber": 206
+        },
+        {
+          "caller": "serviceDate",
+          "callee": "formatDate",
+          "lineNumber": 207
+        },
+        {
+          "caller": "serviceDate",
+          "callee": "new Date(issuedAt).toLocaleDateString",
+          "lineNumber": 208
+        },
+        {
+          "caller": "buyerOf",
+          "callee": "address?.split('\\n')[0].trim",
+          "lineNumber": 215
+        },
+        {
+          "caller": "buyerOf",
+          "callee": "address?.split",
+          "lineNumber": 215
+        },
+        {
+          "caller": "buyerOf",
+          "callee": "name.trim",
+          "lineNumber": 216
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 2,
+        "functionCount": 5,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-invoice.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 53,
+      "classes": [
+        {
+          "name": "ShopInvoiceService",
+          "startLine": 14,
+          "endLine": 61,
+          "methods": [
+            "constructor",
+            "enqueue",
+            "resend",
+            "listForOrder",
+            "listMine",
+            "pdf"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopInvoiceService",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 18
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectQueue",
+          "lineNumber": 19
+        },
+        {
+          "caller": "enqueue",
+          "callee": "this.queue.add",
+          "lineNumber": 26
+        },
+        {
+          "caller": "enqueue",
+          "callee": "this.logger.error",
+          "lineNumber": 28
+        },
+        {
+          "caller": "resend",
+          "callee": "this.dataSource.query",
+          "lineNumber": 34
+        },
+        {
+          "caller": "resend",
+          "callee": "CAPTURED.includes",
+          "lineNumber": 36
+        },
+        {
+          "caller": "resend",
+          "callee": "this.queue.add",
+          "lineNumber": 37
+        },
+        {
+          "caller": "listForOrder",
+          "callee": "this.dataSource.query",
+          "lineNumber": 42
+        },
+        {
+          "caller": "listMine",
+          "callee": "this.dataSource.query",
+          "lineNumber": 46
+        },
+        {
+          "caller": "listMine",
+          "callee": "this.listForOrder",
+          "lineNumber": 48
+        },
+        {
+          "caller": "pdf",
+          "callee": "this.dataSource.query",
+          "lineNumber": 53
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-invoice.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 65,
+      "nonEmptyLines": 57,
+      "functions": [
+        {
+          "name": "vatOf",
+          "startLine": 7,
+          "endLine": 7,
+          "params": [
+            "grossCents",
+            "rate"
+          ]
+        },
+        {
+          "name": "distribute",
+          "startLine": 10,
+          "endLine": 23,
+          "params": [
+            "total",
+            "weights"
+          ]
+        },
+        {
+          "name": "breakdown",
+          "startLine": 25,
+          "endLine": 35,
+          "params": [
+            "byRate"
+          ]
+        },
+        {
+          "name": "vatBreakdown",
+          "startLine": 38,
+          "endLine": 45,
+          "params": [
+            "lines",
+            "shippingCents"
+          ]
+        },
+        {
+          "name": "creditNoteBreakdown",
+          "startLine": 48,
+          "endLine": 56,
+          "params": [
+            "original",
+            "amountCents"
+          ]
+        },
+        {
+          "name": "invoiceNumber",
+          "startLine": 59,
+          "endLine": 61,
+          "params": [
+            "kind",
+            "year",
+            "no"
+          ]
+        },
+        {
+          "name": "euro",
+          "startLine": 63,
+          "endLine": 65,
+          "params": [
+            "cents"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "distribute",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "vatBreakdown",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "creditNoteBreakdown",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "invoiceNumber",
+          "line": 59,
+          "isDefault": false
+        },
+        {
+          "name": "euro",
+          "line": 63,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "vatOf",
+          "callee": "Math.round",
+          "lineNumber": 7
+        },
+        {
+          "caller": "distribute",
+          "callee": "weights.reduce",
+          "lineNumber": 11
+        },
+        {
+          "caller": "distribute",
+          "callee": "weights.map",
+          "lineNumber": 12
+        },
+        {
+          "caller": "distribute",
+          "callee": "weights.map",
+          "lineNumber": 13
+        },
+        {
+          "caller": "distribute",
+          "callee": "exact.map",
+          "lineNumber": 14
+        },
+        {
+          "caller": "distribute",
+          "callee": "parts.reduce",
+          "lineNumber": 15
+        },
+        {
+          "caller": "distribute",
+          "callee": "exact.map((e, i) => ({ i, frac: e - Math.floor(e) })).sort",
+          "lineNumber": 16
+        },
+        {
+          "caller": "distribute",
+          "callee": "exact.map",
+          "lineNumber": 16
+        },
+        {
+          "caller": "distribute",
+          "callee": "Math.floor",
+          "lineNumber": 16
+        },
+        {
+          "caller": "breakdown",
+          "callee": "[...byRate.entries()]\n        .filter(([, gross]) => gross !== 0)\n        .sort(([a], [b]) => b - a)\n        .map",
+          "lineNumber": 26
+        },
+        {
+          "caller": "breakdown",
+          "callee": "[...byRate.entries()]\n        .filter(([, gross]) => gross !== 0)\n        .sort",
+          "lineNumber": 26
+        },
+        {
+          "caller": "breakdown",
+          "callee": "[...byRate.entries()]\n        .filter",
+          "lineNumber": 26
+        },
+        {
+          "caller": "breakdown",
+          "callee": "byRate.entries",
+          "lineNumber": 26
+        },
+        {
+          "caller": "breakdown",
+          "callee": "vatOf",
+          "lineNumber": 30
+        },
+        {
+          "caller": "total",
+          "callee": "rows.reduce",
+          "lineNumber": 33
+        },
+        {
+          "caller": "breakdown",
+          "callee": "total",
+          "lineNumber": 34
+        },
+        {
+          "caller": "breakdown",
+          "callee": "total",
+          "lineNumber": 34
+        },
+        {
+          "caller": "breakdown",
+          "callee": "total",
+          "lineNumber": 34
+        },
+        {
+          "caller": "vatBreakdown",
+          "callee": "byRate.set",
+          "lineNumber": 40
+        },
+        {
+          "caller": "vatBreakdown",
+          "callee": "byRate.get",
+          "lineNumber": 40
+        },
+        {
+          "caller": "vatBreakdown",
+          "callee": "byRate.keys",
+          "lineNumber": 41
+        },
+        {
+          "caller": "vatBreakdown",
+          "callee": "distribute",
+          "lineNumber": 42
+        },
+        {
+          "caller": "vatBreakdown",
+          "callee": "rates.map",
+          "lineNumber": 42
+        },
+        {
+          "caller": "vatBreakdown",
+          "callee": "byRate.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "vatBreakdown",
+          "callee": "rates.forEach",
+          "lineNumber": 43
+        },
+        {
+          "caller": "vatBreakdown",
+          "callee": "byRate.set",
+          "lineNumber": 43
+        },
+        {
+          "caller": "vatBreakdown",
+          "callee": "byRate.get",
+          "lineNumber": 43
+        },
+        {
+          "caller": "vatBreakdown",
+          "callee": "breakdown",
+          "lineNumber": 44
+        },
+        {
+          "caller": "creditNoteBreakdown",
+          "callee": "distribute",
+          "lineNumber": 49
+        },
+        {
+          "caller": "creditNoteBreakdown",
+          "callee": "original.rows.map",
+          "lineNumber": 49
+        },
+        {
+          "caller": "creditNoteBreakdown",
+          "callee": "breakdown",
+          "lineNumber": 50
+        },
+        {
+          "caller": "creditNoteBreakdown",
+          "callee": "original.rows.map",
+          "lineNumber": 50
+        },
+        {
+          "caller": "creditNoteBreakdown",
+          "callee": "b.rows.map",
+          "lineNumber": 53
+        },
+        {
+          "caller": "creditNoteBreakdown",
+          "callee": "neg",
+          "lineNumber": 53
+        },
+        {
+          "caller": "creditNoteBreakdown",
+          "callee": "neg",
+          "lineNumber": 53
+        },
+        {
+          "caller": "creditNoteBreakdown",
+          "callee": "neg",
+          "lineNumber": 53
+        },
+        {
+          "caller": "creditNoteBreakdown",
+          "callee": "neg",
+          "lineNumber": 54
+        },
+        {
+          "caller": "creditNoteBreakdown",
+          "callee": "neg",
+          "lineNumber": 54
+        },
+        {
+          "caller": "creditNoteBreakdown",
+          "callee": "neg",
+          "lineNumber": 54
+        },
+        {
+          "caller": "invoiceNumber",
+          "callee": "String(no).padStart",
+          "lineNumber": 60
+        },
+        {
+          "caller": "invoiceNumber",
+          "callee": "String",
+          "lineNumber": 60
+        },
+        {
+          "caller": "euro",
+          "callee": "(cents / 100).toLocaleString",
+          "lineNumber": 64
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-orders-admin.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 192,
+      "nonEmptyLines": 178,
+      "classes": [
+        {
+          "name": "ShopOrdersAdminService",
+          "startLine": 17,
+          "endLine": 192,
+          "methods": [
+            "constructor",
+            "listOrders",
+            "getOrder",
+            "approve",
+            "reject",
+            "approveBySystem",
+            "decide"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopOrdersAdminService",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 21
+        },
+        {
+          "caller": "listOrders",
+          "callee": "query.q?.trim",
+          "lineNumber": 31
+        },
+        {
+          "caller": "listOrders",
+          "callee": "query.q.trim",
+          "lineNumber": 32
+        },
+        {
+          "caller": "listOrders",
+          "callee": "params.push",
+          "lineNumber": 33
+        },
+        {
+          "caller": "listOrders",
+          "callee": "q.replace",
+          "lineNumber": 33
+        },
+        {
+          "caller": "listOrders",
+          "callee": "params.push",
+          "lineNumber": 35
+        },
+        {
+          "caller": "listOrders",
+          "callee": "q.toLowerCase().replace",
+          "lineNumber": 35
+        },
+        {
+          "caller": "listOrders",
+          "callee": "q.toLowerCase",
+          "lineNumber": 35
+        },
+        {
+          "caller": "listOrders",
+          "callee": "conditions.push",
+          "lineNumber": 36
+        },
+        {
+          "caller": "listOrders",
+          "callee": "params.push",
+          "lineNumber": 40
+        },
+        {
+          "caller": "listOrders",
+          "callee": "conditions.push",
+          "lineNumber": 40
+        },
+        {
+          "caller": "listOrders",
+          "callee": "conditions.join",
+          "lineNumber": 41
+        },
+        {
+          "caller": "listOrders",
+          "callee": "Promise.all",
+          "lineNumber": 47
+        },
+        {
+          "caller": "listOrders",
+          "callee": "this.dataSource.query",
+          "lineNumber": 48
+        },
+        {
+          "caller": "listOrders",
+          "callee": "this.dataSource.query",
+          "lineNumber": 58
+        },
+        {
+          "caller": "listOrders",
+          "callee": "this.dataSource.query",
+          "lineNumber": 59
+        },
+        {
+          "caller": "listOrders",
+          "callee": "Object.fromEntries",
+          "lineNumber": 63
+        },
+        {
+          "caller": "listOrders",
+          "callee": "counts.map",
+          "lineNumber": 63
+        },
+        {
+          "caller": "getOrder",
+          "callee": "this.dataSource.query",
+          "lineNumber": 68
+        },
+        {
+          "caller": "getOrder",
+          "callee": "Promise.all",
+          "lineNumber": 78
+        },
+        {
+          "caller": "getOrder",
+          "callee": "this.dataSource.query",
+          "lineNumber": 79
+        },
+        {
+          "caller": "getOrder",
+          "callee": "this.dataSource.query",
+          "lineNumber": 85
+        },
+        {
+          "caller": "getOrder",
+          "callee": "this.dataSource.query",
+          "lineNumber": 93
+        },
+        {
+          "caller": "getOrder",
+          "callee": "Promise.resolve",
+          "lineNumber": 101
+        },
+        {
+          "caller": "getOrder",
+          "callee": "this.dataSource.query",
+          "lineNumber": 102
+        },
+        {
+          "caller": "getOrder",
+          "callee": "this.dataSource.query",
+          "lineNumber": 106
+        },
+        {
+          "caller": "getOrder",
+          "callee": "Promise.resolve",
+          "lineNumber": 112
+        },
+        {
+          "caller": "getOrder",
+          "callee": "this.invoices.listForOrder",
+          "lineNumber": 113
+        },
+        {
+          "caller": "approve",
+          "callee": "this.decide",
+          "lineNumber": 120
+        },
+        {
+          "caller": "approve",
+          "callee": "note?.trim",
+          "lineNumber": 120
+        },
+        {
+          "caller": "approve",
+          "callee": "this.broker.payments().capture",
+          "lineNumber": 121
+        },
+        {
+          "caller": "approve",
+          "callee": "this.broker.payments",
+          "lineNumber": 121
+        },
+        {
+          "caller": "reject",
+          "callee": "this.decide",
+          "lineNumber": 127
+        },
+        {
+          "caller": "reject",
+          "callee": "note.trim",
+          "lineNumber": 127
+        },
+        {
+          "caller": "reject",
+          "callee": "this.broker.payments().cancel",
+          "lineNumber": 128
+        },
+        {
+          "caller": "reject",
+          "callee": "this.broker.payments",
+          "lineNumber": 128
+        },
+        {
+          "caller": "reject",
+          "callee": "this.buyerMail.declined",
+          "lineNumber": 130
+        },
+        {
+          "caller": "approveBySystem",
+          "callee": "this.decide",
+          "lineNumber": 137
+        },
+        {
+          "caller": "approveBySystem",
+          "callee": "this.broker.payments().capture",
+          "lineNumber": 138
+        },
+        {
+          "caller": "approveBySystem",
+          "callee": "this.broker.payments",
+          "lineNumber": 138
+        },
+        {
+          "caller": "decide",
+          "callee": "this.dataSource.query",
+          "lineNumber": 147
+        },
+        {
+          "caller": "decide",
+          "callee": "this.fulfillment.checkAvailability",
+          "lineNumber": 156
+        },
+        {
+          "caller": "decide",
+          "callee": "stripeCall",
+          "lineNumber": 160
+        },
+        {
+          "caller": "decide",
+          "callee": "this.logger.error",
+          "lineNumber": 162
+        },
+        {
+          "caller": "decide",
+          "callee": "this.dataSource.query",
+          "lineNumber": 163
+        },
+        {
+          "caller": "decide",
+          "callee": "JSON.stringify",
+          "lineNumber": 165
+        },
+        {
+          "caller": "decide",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 172
+        },
+        {
+          "caller": "decide",
+          "callee": "m.query",
+          "lineNumber": 173
+        },
+        {
+          "caller": "decide",
+          "callee": "Array.isArray",
+          "lineNumber": 179
+        },
+        {
+          "caller": "decide",
+          "callee": "m.query",
+          "lineNumber": 181
+        },
+        {
+          "caller": "decide",
+          "callee": "JSON.stringify",
+          "lineNumber": 183
+        },
+        {
+          "caller": "decide",
+          "callee": "this.fulfillment.onApproved",
+          "lineNumber": 186
+        },
+        {
+          "caller": "decide",
+          "callee": "this.invoices.enqueue",
+          "lineNumber": 189
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-orders.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 70,
+      "nonEmptyLines": 65,
+      "classes": [
+        {
+          "name": "ShopOrdersService",
+          "startLine": 14,
+          "endLine": 70,
+          "methods": [
+            "constructor",
+            "listMine",
+            "getMine"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopOrdersService",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 15
+        },
+        {
+          "caller": "listMine",
+          "callee": "Promise.all",
+          "lineNumber": 18
+        },
+        {
+          "caller": "listMine",
+          "callee": "this.dataSource.query",
+          "lineNumber": 19
+        },
+        {
+          "caller": "listMine",
+          "callee": "this.dataSource.query",
+          "lineNumber": 28
+        },
+        {
+          "caller": "getMine",
+          "callee": "this.dataSource.query",
+          "lineNumber": 37
+        },
+        {
+          "caller": "getMine",
+          "callee": "this.dataSource.query",
+          "lineNumber": 46
+        },
+        {
+          "caller": "getMine",
+          "callee": "DELIVERED.includes",
+          "lineNumber": 54
+        },
+        {
+          "caller": "getMine",
+          "callee": "this.dataSource.query",
+          "lineNumber": 55
+        },
+        {
+          "caller": "getMine",
+          "callee": "items.map",
+          "lineNumber": 58
+        },
+        {
+          "caller": "getMine",
+          "callee": "items.map",
+          "lineNumber": 63
+        },
+        {
+          "caller": "getMine",
+          "callee": "codes.filter((c) => c.order_item_id === i.id)\n                    .map",
+          "lineNumber": 65
+        },
+        {
+          "caller": "getMine",
+          "callee": "codes.filter",
+          "lineNumber": 65
+        },
+        {
+          "caller": "getMine",
+          "callee": "decryptField",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-payment-events.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 79,
+      "nonEmptyLines": 74,
+      "classes": [
+        {
+          "name": "ShopPaymentEventsService",
+          "startLine": 15,
+          "endLine": 79,
+          "methods": [
+            "constructor",
+            "onModuleInit",
+            "handle",
+            "close"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopPaymentEventsService",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 19
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "this.broker.handlePaymentEvents",
+          "lineNumber": 29
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "this.handle",
+          "lineNumber": 29
+        },
+        {
+          "caller": "handle",
+          "callee": "this.logger.warn",
+          "lineNumber": 34
+        },
+        {
+          "caller": "handle",
+          "callee": "this.intake.onAuthorized",
+          "lineNumber": 37
+        },
+        {
+          "caller": "handle",
+          "callee": "this.close",
+          "lineNumber": 39
+        },
+        {
+          "caller": "handle",
+          "callee": "this.close",
+          "lineNumber": 43
+        },
+        {
+          "caller": "handle",
+          "callee": "this.buyerMail.declined",
+          "lineNumber": 45
+        },
+        {
+          "caller": "handle",
+          "callee": "this.alerts.send",
+          "lineNumber": 46
+        },
+        {
+          "caller": "handle",
+          "callee": "this.refunds.applyExternal",
+          "lineNumber": 51
+        },
+        {
+          "caller": "handle",
+          "callee": "this.cases.openDispute",
+          "lineNumber": 53
+        },
+        {
+          "caller": "handle",
+          "callee": "this.alerts.send",
+          "lineNumber": 54
+        },
+        {
+          "caller": "handle",
+          "callee": "this.cases.noteDisputeClosed",
+          "lineNumber": 58
+        },
+        {
+          "caller": "handle",
+          "callee": "this.alerts.send",
+          "lineNumber": 59
+        },
+        {
+          "caller": "close",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 67
+        },
+        {
+          "caller": "close",
+          "callee": "m.query",
+          "lineNumber": 68
+        },
+        {
+          "caller": "close",
+          "callee": "from.includes",
+          "lineNumber": 69
+        },
+        {
+          "caller": "close",
+          "callee": "m.query",
+          "lineNumber": 71
+        },
+        {
+          "caller": "close",
+          "callee": "m.query",
+          "lineNumber": 72
+        },
+        {
+          "caller": "close",
+          "callee": "JSON.stringify",
+          "lineNumber": 74
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-redeem.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 71,
+      "nonEmptyLines": 62,
+      "functions": [
+        {
+          "name": "normalizeUnlockCode",
+          "startLine": 8,
+          "endLine": 11,
+          "params": [
+            "raw"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ShopRedeemService",
+          "startLine": 17,
+          "endLine": 71,
+          "methods": [
+            "constructor",
+            "redeem"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "normalizeUnlockCode",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "ShopRedeemService",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "normalizeUnlockCode",
+          "callee": "raw.toUpperCase().replace",
+          "lineNumber": 9
+        },
+        {
+          "caller": "normalizeUnlockCode",
+          "callee": "raw.toUpperCase",
+          "lineNumber": 9
+        },
+        {
+          "caller": "normalizeUnlockCode",
+          "callee": "plain.slice",
+          "lineNumber": 10
+        },
+        {
+          "caller": "normalizeUnlockCode",
+          "callee": "plain.slice",
+          "lineNumber": 10
+        },
+        {
+          "caller": "normalizeUnlockCode",
+          "callee": "plain.slice",
+          "lineNumber": 10
+        },
+        {
+          "caller": "normalizeUnlockCode",
+          "callee": "raw.trim",
+          "lineNumber": 10
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 21
+        },
+        {
+          "caller": "redeem",
+          "callee": "this.dataSource.query",
+          "lineNumber": 28
+        },
+        {
+          "caller": "redeem",
+          "callee": "hashShopCode",
+          "lineNumber": 35
+        },
+        {
+          "caller": "redeem",
+          "callee": "normalizeUnlockCode",
+          "lineNumber": 35
+        },
+        {
+          "caller": "redeem",
+          "callee": "VALID_ORDER.includes",
+          "lineNumber": 40
+        },
+        {
+          "caller": "redeem",
+          "callee": "String(code.unlock_target).split",
+          "lineNumber": 42
+        },
+        {
+          "caller": "redeem",
+          "callee": "String",
+          "lineNumber": 42
+        },
+        {
+          "caller": "redeem",
+          "callee": "Number",
+          "lineNumber": 43
+        },
+        {
+          "caller": "redeem",
+          "callee": "this.broker.canUnlock",
+          "lineNumber": 45
+        },
+        {
+          "caller": "redeem",
+          "callee": "this.dataSource.query",
+          "lineNumber": 47
+        },
+        {
+          "caller": "redeem",
+          "callee": "Array.isArray",
+          "lineNumber": 53
+        },
+        {
+          "caller": "redeem",
+          "callee": "this.broker.unlock",
+          "lineNumber": 56
+        },
+        {
+          "caller": "redeem",
+          "callee": "this.logger.error",
+          "lineNumber": 58
+        },
+        {
+          "caller": "redeem",
+          "callee": "this.dataSource.query",
+          "lineNumber": 59
+        },
+        {
+          "caller": "redeem",
+          "callee": "this.dataSource.query",
+          "lineNumber": 65
+        },
+        {
+          "caller": "redeem",
+          "callee": "JSON.stringify",
+          "lineNumber": 67
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-refund.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 174,
+      "nonEmptyLines": 164,
+      "classes": [
+        {
+          "name": "PaymentFailed",
+          "startLine": 10,
+          "endLine": 12,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ShopRefundService",
+          "startLine": 16,
+          "endLine": 174,
+          "methods": [
+            "constructor",
+            "refund",
+            "applyExternal",
+            "block",
+            "unblock"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopRefundService",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 11
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 20
+        },
+        {
+          "caller": "refund",
+          "callee": "note.trim",
+          "lineNumber": 28
+        },
+        {
+          "caller": "refund",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 34
+        },
+        {
+          "caller": "refund",
+          "callee": "m.query",
+          "lineNumber": 35
+        },
+        {
+          "caller": "refund",
+          "callee": "REFUNDABLE.includes",
+          "lineNumber": 39
+        },
+        {
+          "caller": "refund",
+          "callee": "(left / 100).toFixed(2).replace",
+          "lineNumber": 42
+        },
+        {
+          "caller": "refund",
+          "callee": "(left / 100).toFixed",
+          "lineNumber": 42
+        },
+        {
+          "caller": "refund",
+          "callee": "this.broker.payments().refund",
+          "lineNumber": 48
+        },
+        {
+          "caller": "refund",
+          "callee": "this.broker.payments",
+          "lineNumber": 48
+        },
+        {
+          "caller": "refund",
+          "callee": "m.query",
+          "lineNumber": 56
+        },
+        {
+          "caller": "refund",
+          "callee": "m.query",
+          "lineNumber": 62
+        },
+        {
+          "caller": "refund",
+          "callee": "Array.isArray",
+          "lineNumber": 69
+        },
+        {
+          "caller": "refund",
+          "callee": "m.query",
+          "lineNumber": 70
+        },
+        {
+          "caller": "refund",
+          "callee": "m.query",
+          "lineNumber": 76
+        },
+        {
+          "caller": "refund",
+          "callee": "JSON.stringify",
+          "lineNumber": 78
+        },
+        {
+          "caller": "refund",
+          "callee": "this.logger.error",
+          "lineNumber": 86
+        },
+        {
+          "caller": "refund",
+          "callee": "this.dataSource.query",
+          "lineNumber": 88
+        },
+        {
+          "caller": "refund",
+          "callee": "JSON.stringify",
+          "lineNumber": 90
+        },
+        {
+          "caller": "refund",
+          "callee": "this.invoices.enqueue",
+          "lineNumber": 95
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 102
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "m.query",
+          "lineNumber": 103
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "[...REFUNDABLE, 'refunded'].includes",
+          "lineNumber": 106
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "(await m.query(\n                `SELECT data->>'refund_id' AS id FROM shop_order_events WHERE order_id = $1 AND type = 'refunded'`, [orderId],\n            )).map",
+          "lineNumber": 107
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "m.query",
+          "lineNumber": 107
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "known.has",
+          "lineNumber": 113
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "Math.min",
+          "lineNumber": 114
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "fresh.push",
+          "lineNumber": 117
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "m.query",
+          "lineNumber": 121
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "m.query",
+          "lineNumber": 127
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "Array.isArray",
+          "lineNumber": 133
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "fresh.entries",
+          "lineNumber": 135
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "m.query",
+          "lineNumber": 136
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "JSON.stringify",
+          "lineNumber": 138
+        },
+        {
+          "caller": "applyExternal",
+          "callee": "this.invoices.enqueue",
+          "lineNumber": 146
+        },
+        {
+          "caller": "block",
+          "callee": "this.dataSource.query",
+          "lineNumber": 151
+        },
+        {
+          "caller": "block",
+          "callee": "this.dataSource.query",
+          "lineNumber": 153
+        },
+        {
+          "caller": "block",
+          "callee": "reason.trim",
+          "lineNumber": 159
+        },
+        {
+          "caller": "unblock",
+          "callee": "this.dataSource.query",
+          "lineNumber": 166
+        },
+        {
+          "caller": "unblock",
+          "callee": "Array.isArray",
+          "lineNumber": 171
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-risk.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 33,
+      "classes": [
+        {
+          "name": "ShopRiskService",
+          "startLine": 8,
+          "endLine": 36,
+          "methods": [
+            "constructor",
+            "thresholds",
+            "facts"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopRiskService",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "thresholds",
+          "callee": "Object.keys",
+          "lineNumber": 12
+        },
+        {
+          "caller": "thresholds",
+          "callee": "Promise.all",
+          "lineNumber": 13
+        },
+        {
+          "caller": "thresholds",
+          "callee": "keys.map",
+          "lineNumber": 13
+        },
+        {
+          "caller": "thresholds",
+          "callee": "this.settings.getNumber",
+          "lineNumber": 13
+        },
+        {
+          "caller": "thresholds",
+          "callee": "Object.fromEntries",
+          "lineNumber": 14
+        },
+        {
+          "caller": "thresholds",
+          "callee": "keys.map",
+          "lineNumber": 14
+        },
+        {
+          "caller": "facts",
+          "callee": "m.query",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-risk.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 44,
+      "nonEmptyLines": 39,
+      "functions": [
+        {
+          "name": "holdReasons",
+          "startLine": 29,
+          "endLine": 39,
+          "params": [
+            "f",
+            "t"
+          ]
+        },
+        {
+          "name": "decideMinutes",
+          "startLine": 42,
+          "endLine": 44,
+          "params": [
+            "deliveryMode",
+            "t"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RISK_DEFAULTS",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "holdReasons",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "decideMinutes",
+          "line": 42,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "holdReasons",
+          "callee": "reasons.push",
+          "lineNumber": 31
+        },
+        {
+          "caller": "holdReasons",
+          "callee": "reasons.push",
+          "lineNumber": 32
+        },
+        {
+          "caller": "holdReasons",
+          "callee": "reasons.push",
+          "lineNumber": 33
+        },
+        {
+          "caller": "holdReasons",
+          "callee": "reasons.push",
+          "lineNumber": 34
+        },
+        {
+          "caller": "holdReasons",
+          "callee": "reasons.push",
+          "lineNumber": 35
+        },
+        {
+          "caller": "holdReasons",
+          "callee": "reasons.push",
+          "lineNumber": 36
+        },
+        {
+          "caller": "holdReasons",
+          "callee": "reasons.push",
+          "lineNumber": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop.constants.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 20,
+      "exports": [
+        {
+          "name": "SHOP_FULFILLMENTS",
+          "line": 2,
+          "isDefault": false
+        },
+        {
+          "name": "SHOP_SORTS",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "SHOP_PAGE_SIZE_MAX",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "SHOP_BOUGHT_STATUSES",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "SHOP_DELIVERY_MODES",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "MODES_BY_FULFILLMENT",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "SHOP_SHIPPING_CENTS_DEFAULT",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "SHOP_VAT_RATES",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 8,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 106,
+      "nonEmptyLines": 92,
+      "classes": [
+        {
+          "name": "ShopController",
+          "startLine": 23,
+          "endLine": 106,
+          "methods": [
+            "constructor",
+            "settings",
+            "list",
+            "get",
+            "review",
+            "checkout",
+            "myOrders",
+            "myOrder",
+            "myInvoices",
+            "myInvoicePdf",
+            "redeem",
+            "myCases",
+            "openProblem",
+            "replyCase"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopController",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "settings",
+          "callee": "this.shop.getSettings",
+          "lineNumber": 36
+        },
+        {
+          "caller": "list",
+          "callee": "Query",
+          "lineNumber": 40
+        },
+        {
+          "caller": "list",
+          "callee": "this.shop.listProducts",
+          "lineNumber": 41
+        },
+        {
+          "caller": "get",
+          "callee": "Req",
+          "lineNumber": 45
+        },
+        {
+          "caller": "get",
+          "callee": "Param",
+          "lineNumber": 45
+        },
+        {
+          "caller": "get",
+          "callee": "this.shop.getProduct",
+          "lineNumber": 46
+        },
+        {
+          "caller": "review",
+          "callee": "Req",
+          "lineNumber": 52
+        },
+        {
+          "caller": "review",
+          "callee": "Param",
+          "lineNumber": 52
+        },
+        {
+          "caller": "review",
+          "callee": "Body",
+          "lineNumber": 52
+        },
+        {
+          "caller": "review",
+          "callee": "this.shop.upsertReview",
+          "lineNumber": 53
+        },
+        {
+          "caller": "checkout",
+          "callee": "Req",
+          "lineNumber": 58
+        },
+        {
+          "caller": "checkout",
+          "callee": "Body",
+          "lineNumber": 58
+        },
+        {
+          "caller": "checkout",
+          "callee": "this.checkoutService.checkout",
+          "lineNumber": 59
+        },
+        {
+          "caller": "myOrders",
+          "callee": "Req",
+          "lineNumber": 63
+        },
+        {
+          "caller": "myOrders",
+          "callee": "Query",
+          "lineNumber": 63
+        },
+        {
+          "caller": "myOrders",
+          "callee": "this.orders.listMine",
+          "lineNumber": 64
+        },
+        {
+          "caller": "myOrder",
+          "callee": "Req",
+          "lineNumber": 68
+        },
+        {
+          "caller": "myOrder",
+          "callee": "Param",
+          "lineNumber": 68
+        },
+        {
+          "caller": "myOrder",
+          "callee": "this.orders.getMine",
+          "lineNumber": 69
+        },
+        {
+          "caller": "myInvoices",
+          "callee": "Req",
+          "lineNumber": 73
+        },
+        {
+          "caller": "myInvoices",
+          "callee": "Param",
+          "lineNumber": 73
+        },
+        {
+          "caller": "myInvoices",
+          "callee": "this.invoices.listMine",
+          "lineNumber": 74
+        },
+        {
+          "caller": "myInvoicePdf",
+          "callee": "Req",
+          "lineNumber": 78
+        },
+        {
+          "caller": "myInvoicePdf",
+          "callee": "Param",
+          "lineNumber": 78
+        },
+        {
+          "caller": "myInvoicePdf",
+          "callee": "Res",
+          "lineNumber": 78
+        },
+        {
+          "caller": "myInvoicePdf",
+          "callee": "this.invoices.pdf",
+          "lineNumber": 79
+        },
+        {
+          "caller": "myInvoicePdf",
+          "callee": "pdfFile",
+          "lineNumber": 80
+        },
+        {
+          "caller": "redeem",
+          "callee": "Req",
+          "lineNumber": 86
+        },
+        {
+          "caller": "redeem",
+          "callee": "Body",
+          "lineNumber": 86
+        },
+        {
+          "caller": "redeem",
+          "callee": "this.redeemService.redeem",
+          "lineNumber": 87
+        },
+        {
+          "caller": "myCases",
+          "callee": "Req",
+          "lineNumber": 91
+        },
+        {
+          "caller": "myCases",
+          "callee": "Param",
+          "lineNumber": 91
+        },
+        {
+          "caller": "myCases",
+          "callee": "this.cases.buyerCases",
+          "lineNumber": 92
+        },
+        {
+          "caller": "openProblem",
+          "callee": "Req",
+          "lineNumber": 97
+        },
+        {
+          "caller": "openProblem",
+          "callee": "Param",
+          "lineNumber": 97
+        },
+        {
+          "caller": "openProblem",
+          "callee": "Body",
+          "lineNumber": 97
+        },
+        {
+          "caller": "openProblem",
+          "callee": "this.cases.openProblem",
+          "lineNumber": 98
+        },
+        {
+          "caller": "replyCase",
+          "callee": "Req",
+          "lineNumber": 103
+        },
+        {
+          "caller": "replyCase",
+          "callee": "Param",
+          "lineNumber": 103
+        },
+        {
+          "caller": "replyCase",
+          "callee": "Body",
+          "lineNumber": 103
+        },
+        {
+          "caller": "replyCase",
+          "callee": "this.cases.buyerReply",
+          "lineNumber": 104
+        }
+      ],
+      "metrics": {
+        "importCount": 15,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 38,
+      "classes": [
+        {
+          "name": "ShopModule",
+          "startLine": 39,
+          "endLine": 39,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopModule",
+          "line": 29,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 22,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 147,
+      "nonEmptyLines": 135,
+      "functions": [
+        {
+          "name": "buildProductFilter",
+          "startLine": 51,
+          "endLine": 70,
+          "params": [
+            "query"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ShopService",
+          "startLine": 73,
+          "endLine": 147,
+          "methods": [
+            "constructor",
+            "getSettings",
+            "listProducts",
+            "getProduct",
+            "upsertReview",
+            "hasBought"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "buildProductFilter",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "ShopService",
+          "line": 72,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "add",
+          "callee": "params.push",
+          "lineNumber": 55
+        },
+        {
+          "caller": "add",
+          "callee": "conditions.push",
+          "lineNumber": 56
+        },
+        {
+          "caller": "add",
+          "callee": "sql",
+          "lineNumber": 56
+        },
+        {
+          "caller": "buildProductFilter",
+          "callee": "query.q?.trim",
+          "lineNumber": 58
+        },
+        {
+          "caller": "buildProductFilter",
+          "callee": "add",
+          "lineNumber": 60
+        },
+        {
+          "caller": "buildProductFilter",
+          "callee": "query.q.trim().replace",
+          "lineNumber": 60
+        },
+        {
+          "caller": "buildProductFilter",
+          "callee": "query.q.trim",
+          "lineNumber": 60
+        },
+        {
+          "caller": "buildProductFilter",
+          "callee": "add",
+          "lineNumber": 62
+        },
+        {
+          "caller": "buildProductFilter",
+          "callee": "add",
+          "lineNumber": 63
+        },
+        {
+          "caller": "buildProductFilter",
+          "callee": "add",
+          "lineNumber": 64
+        },
+        {
+          "caller": "buildProductFilter",
+          "callee": "add",
+          "lineNumber": 65
+        },
+        {
+          "caller": "buildProductFilter",
+          "callee": "add",
+          "lineNumber": 66
+        },
+        {
+          "caller": "buildProductFilter",
+          "callee": "conditions.push",
+          "lineNumber": 67
+        },
+        {
+          "caller": "buildProductFilter",
+          "callee": "conditions.join",
+          "lineNumber": 69
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 75
+        },
+        {
+          "caller": "getSettings",
+          "callee": "this.settings.getNumber",
+          "lineNumber": 81
+        },
+        {
+          "caller": "listProducts",
+          "callee": "buildProductFilter",
+          "lineNumber": 87
+        },
+        {
+          "caller": "listProducts",
+          "callee": "Promise.all",
+          "lineNumber": 90
+        },
+        {
+          "caller": "listProducts",
+          "callee": "this.dataSource.query",
+          "lineNumber": 91
+        },
+        {
+          "caller": "listProducts",
+          "callee": "this.dataSource.query",
+          "lineNumber": 96
+        },
+        {
+          "caller": "listProducts",
+          "callee": "this.dataSource.query",
+          "lineNumber": 97
+        },
+        {
+          "caller": "listProducts",
+          "callee": "this.dataSource.query",
+          "lineNumber": 100
+        },
+        {
+          "caller": "getProduct",
+          "callee": "this.dataSource.query",
+          "lineNumber": 108
+        },
+        {
+          "caller": "getProduct",
+          "callee": "Promise.all",
+          "lineNumber": 113
+        },
+        {
+          "caller": "getProduct",
+          "callee": "this.dataSource.query",
+          "lineNumber": 114
+        },
+        {
+          "caller": "getProduct",
+          "callee": "this.hasBought",
+          "lineNumber": 120
+        },
+        {
+          "caller": "upsertReview",
+          "callee": "this.dataSource.query",
+          "lineNumber": 127
+        },
+        {
+          "caller": "upsertReview",
+          "callee": "this.hasBought",
+          "lineNumber": 129
+        },
+        {
+          "caller": "upsertReview",
+          "callee": "this.dataSource.query",
+          "lineNumber": 132
+        },
+        {
+          "caller": "upsertReview",
+          "callee": "dto.body?.trim",
+          "lineNumber": 135
+        },
+        {
+          "caller": "hasBought",
+          "callee": "this.dataSource.query",
+          "lineNumber": 140
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/shared/broker/module-broker.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 101,
+      "nonEmptyLines": 87,
+      "classes": [
+        {
+          "name": "ModuleUnavailableError",
+          "startLine": 51,
+          "endLine": 55,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ModuleBroker",
+          "startLine": 58,
+          "endLine": 101,
+          "methods": [
+            "providePayments",
+            "payments",
+            "provideUnlock",
+            "canUnlock",
+            "unlock",
+            "handlePaymentEvents",
+            "dispatchPaymentEvent"
+          ],
+          "properties": [
+            "paymentGateway",
+            "unlocks",
+            "paymentEventHandlers"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ModuleUnavailableError",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "ModuleBroker",
+          "line": 57,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 53
+        },
+        {
+          "caller": "provideUnlock",
+          "callee": "this.unlocks.has",
+          "lineNumber": 74
+        },
+        {
+          "caller": "provideUnlock",
+          "callee": "this.unlocks.set",
+          "lineNumber": 75
+        },
+        {
+          "caller": "canUnlock",
+          "callee": "this.unlocks.has",
+          "lineNumber": 79
+        },
+        {
+          "caller": "unlock",
+          "callee": "this.unlocks.get",
+          "lineNumber": 83
+        },
+        {
+          "caller": "unlock",
+          "callee": "handler",
+          "lineNumber": 85
+        },
+        {
+          "caller": "handlePaymentEvents",
+          "callee": "this.paymentEventHandlers.has",
+          "lineNumber": 90
+        },
+        {
+          "caller": "handlePaymentEvents",
+          "callee": "this.paymentEventHandlers.set",
+          "lineNumber": 91
+        },
+        {
+          "caller": "dispatchPaymentEvent",
+          "callee": "this.paymentEventHandlers.get",
+          "lineNumber": 96
+        },
+        {
+          "caller": "dispatchPaymentEvent",
+          "callee": "handler",
+          "lineNumber": 98
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "scripts/shop-demo/seed-orders.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 131,
+      "nonEmptyLines": 122,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 39,
+          "endLine": 129,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "new DataSource({\n        type: 'postgres',\n        host: process.env.DB_HOST, port: Number(process.env.DB_PORT),\n        username: process.env.DB_USER, password: process.env.DB_PASSWORD, database: process.env.SHOP_DEMO_DB,\n    }).initialize",
+          "lineNumber": 40
+        },
+        {
+          "caller": "main",
+          "callee": "Number",
+          "lineNumber": 42
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 46
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 47
+        },
+        {
+          "caller": "main",
+          "callee": "Object.fromEntries",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "(await ds.query(`SELECT user_id, nickname FROM profiles WHERE nickname = ANY($1)`, [[ME, ...OTHERS]]))\n                .map",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 57
+        },
+        {
+          "caller": "main",
+          "callee": "String(i).padStart",
+          "lineNumber": 60
+        },
+        {
+          "caller": "main",
+          "callee": "String",
+          "lineNumber": 60
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 61
+        },
+        {
+          "caller": "main",
+          "callee": "encryptField",
+          "lineNumber": 63
+        },
+        {
+          "caller": "main",
+          "callee": "hashShopCode",
+          "lineNumber": 63
+        },
+        {
+          "caller": "main",
+          "callee": "s.product.includes",
+          "lineNumber": 75
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 76
+        },
+        {
+          "caller": "main",
+          "callee": "licenses.map",
+          "lineNumber": 79
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 84
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 100
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 105
+        },
+        {
+          "caller": "main",
+          "callee": "JSON.stringify",
+          "lineNumber": 108
+        },
+        {
+          "caller": "main",
+          "callee": "JSON.stringify",
+          "lineNumber": 108
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "ds.query",
+          "lineNumber": 114
+        },
+        {
+          "caller": "main",
+          "callee": "JSON.stringify",
+          "lineNumber": 114
+        },
+        {
+          "caller": "main",
+          "callee": "ds.transaction",
+          "lineNumber": 117
+        },
+        {
+          "caller": "main",
+          "callee": "m.query",
+          "lineNumber": 118
+        },
+        {
+          "caller": "main",
+          "callee": "m.query",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "fulfillment.onApproved",
+          "lineNumber": 120
+        },
+        {
+          "caller": "main",
+          "callee": "cases.openProblem",
+          "lineNumber": 123
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 125
+        },
+        {
+          "caller": "main",
+          "callee": "ds.destroy",
+          "lineNumber": 127
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

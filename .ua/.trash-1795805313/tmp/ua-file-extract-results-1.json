@@ -1,0 +1,4573 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 30,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 30,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 30,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/common/decorators/roles.decorator.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "functions": [
+        {
+          "name": "Roles",
+          "startLine": 3,
+          "endLine": 3,
+          "params": [
+            "...roles"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Roles",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Roles",
+          "callee": "SetMetadata",
+          "lineNumber": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/common/guards/owner.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 10,
+      "classes": [
+        {
+          "name": "OwnerGuard",
+          "startLine": 4,
+          "endLine": 13,
+          "methods": [
+            "canActivate"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OwnerGuard",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp().getRequest",
+          "lineNumber": 6
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp",
+          "lineNumber": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/common/guards/roles.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 19,
+      "classes": [
+        {
+          "name": "RolesGuard",
+          "startLine": 5,
+          "endLine": 24,
+          "methods": [
+            "constructor",
+            "canActivate"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "RolesGuard",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "canActivate",
+          "callee": "this.reflector.getAllAndOverride",
+          "lineNumber": 9
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.getHandler",
+          "lineNumber": 10
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.getClass",
+          "lineNumber": 11
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp().getRequest",
+          "lineNumber": 15
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp",
+          "lineNumber": 15
+        },
+        {
+          "caller": "canActivate",
+          "callee": "roles.includes",
+          "lineNumber": 18
+        },
+        {
+          "caller": "canActivate",
+          "callee": "roles.includes",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/common/mail/mail.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "MailModule",
+          "startLine": 8,
+          "endLine": 8,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MailModule",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/common/mail/mail.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 151,
+      "nonEmptyLines": 138,
+      "classes": [
+        {
+          "name": "MailService",
+          "startLine": 5,
+          "endLine": 151,
+          "methods": [
+            "sendVerificationEmail",
+            "sendPasswordResetEmail",
+            "sendBanEmail",
+            "sendGdprExportEmail",
+            "sendAutoSuspendEmail",
+            "sendShopAlertEmail",
+            "sendShopInvoiceEmail",
+            "sendShopOrderReceivedEmail",
+            "sendShopOrderDeclinedEmail"
+          ],
+          "properties": [
+            "resend"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MailService",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "this.resend.emails.send",
+          "lineNumber": 11
+        },
+        {
+          "caller": "sendPasswordResetEmail",
+          "callee": "this.resend.emails.send",
+          "lineNumber": 28
+        },
+        {
+          "caller": "sendBanEmail",
+          "callee": "expiresAt.toLocaleDateString",
+          "lineNumber": 44
+        },
+        {
+          "caller": "sendBanEmail",
+          "callee": "this.resend.emails.send",
+          "lineNumber": 47
+        },
+        {
+          "caller": "sendGdprExportEmail",
+          "callee": "this.resend.emails.send",
+          "lineNumber": 63
+        },
+        {
+          "caller": "sendAutoSuspendEmail",
+          "callee": "this.resend.emails.send",
+          "lineNumber": 80
+        },
+        {
+          "caller": "sendShopAlertEmail",
+          "callee": "this.resend.emails.send",
+          "lineNumber": 94
+        },
+        {
+          "caller": "sendShopInvoiceEmail",
+          "callee": "this.resend.emails.send",
+          "lineNumber": 109
+        },
+        {
+          "caller": "sendShopOrderReceivedEmail",
+          "callee": "this.resend.emails.send",
+          "lineNumber": 121
+        },
+        {
+          "caller": "sendShopOrderDeclinedEmail",
+          "callee": "this.resend.emails.send",
+          "lineNumber": 139
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/common/queue/queue.constants.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 16,
+      "exports": [
+        {
+          "name": "MEDIA_PROCESSING_QUEUE",
+          "line": 1,
+          "isDefault": false
+        },
+        {
+          "name": "AUTO_SUSPEND_QUEUE",
+          "line": 2,
+          "isDefault": false
+        },
+        {
+          "name": "MEDIA_TICKET_QUEUE",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "GDPR_EXPORT_QUEUE",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "DEFAULT_JOB_OPTIONS",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "SHOP_INVOICE_QUEUE",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/common/queue/queue.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 31,
+      "nonEmptyLines": 30,
+      "classes": [
+        {
+          "name": "QueueModule",
+          "startLine": 31,
+          "endLine": 31,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "QueueModule",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/common/redis/ban-list.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 28,
+      "functions": [
+        {
+          "name": "bannedKey",
+          "startLine": 6,
+          "endLine": 6,
+          "params": [
+            "userId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "BanListService",
+          "startLine": 15,
+          "endLine": 33,
+          "methods": [
+            "constructor",
+            "ban",
+            "unban"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "bannedKey",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "BanListService",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "Inject",
+          "lineNumber": 18
+        },
+        {
+          "caller": "ban",
+          "callee": "loadtestEnabled",
+          "lineNumber": 21
+        },
+        {
+          "caller": "ban",
+          "callee": "Math.max",
+          "lineNumber": 21
+        },
+        {
+          "caller": "ban",
+          "callee": "loadtestTokenTtlSeconds",
+          "lineNumber": 21
+        },
+        {
+          "caller": "ban",
+          "callee": "Math.ceil",
+          "lineNumber": 22
+        },
+        {
+          "caller": "ban",
+          "callee": "new Date(until).getTime",
+          "lineNumber": 22
+        },
+        {
+          "caller": "ban",
+          "callee": "Date.now",
+          "lineNumber": 22
+        },
+        {
+          "caller": "ban",
+          "callee": "Math.min",
+          "lineNumber": 23
+        },
+        {
+          "caller": "ban",
+          "callee": "this.redis.set(bannedKey(userId), '1', 'EX', ttl)\n            .catch",
+          "lineNumber": 25
+        },
+        {
+          "caller": "ban",
+          "callee": "this.redis.set",
+          "lineNumber": 25
+        },
+        {
+          "caller": "ban",
+          "callee": "bannedKey",
+          "lineNumber": 25
+        },
+        {
+          "caller": "ban",
+          "callee": "this.logger.warn",
+          "lineNumber": 26
+        },
+        {
+          "caller": "unban",
+          "callee": "this.redis.del(bannedKey(userId))\n            .catch",
+          "lineNumber": 30
+        },
+        {
+          "caller": "unban",
+          "callee": "this.redis.del",
+          "lineNumber": 30
+        },
+        {
+          "caller": "unban",
+          "callee": "bannedKey",
+          "lineNumber": 30
+        },
+        {
+          "caller": "unban",
+          "callee": "this.logger.warn",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/config/app.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 9,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/config/database.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 18,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/admin.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 303,
+      "nonEmptyLines": 260,
+      "classes": [
+        {
+          "name": "AdminController",
+          "startLine": 26,
+          "endLine": 303,
+          "methods": [
+            "constructor",
+            "getMediaPending",
+            "approveMedia",
+            "rejectMedia",
+            "createAdminUser",
+            "getUsers",
+            "banUser",
+            "unbanUser",
+            "setUserRole",
+            "setVulnerableFlag",
+            "exportUserData",
+            "sendPasswordReset",
+            "updateUserEmail",
+            "getReports",
+            "updateReport",
+            "getStrikes",
+            "createStrike",
+            "getProfanityWords",
+            "addProfanityWord",
+            "removeProfanityWord",
+            "createDirectConversation",
+            "getAdminTickets",
+            "updateAdminTicketStatus",
+            "getUserDashboardStats",
+            "getAdminStats",
+            "getDashboardStats",
+            "getDashboardAnalytics",
+            "getAdmins",
+            "getCoinTransactions",
+            "getCashTransactions",
+            "getSettings",
+            "updateSetting"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminController",
+          "line": 23,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getMediaPending",
+          "callee": "Query",
+          "lineNumber": 33
+        },
+        {
+          "caller": "getMediaPending",
+          "callee": "Query",
+          "lineNumber": 34
+        },
+        {
+          "caller": "getMediaPending",
+          "callee": "this.adminService.getMediaPending",
+          "lineNumber": 36
+        },
+        {
+          "caller": "getMediaPending",
+          "callee": "Math.min",
+          "lineNumber": 37
+        },
+        {
+          "caller": "getMediaPending",
+          "callee": "Math.max",
+          "lineNumber": 37
+        },
+        {
+          "caller": "getMediaPending",
+          "callee": "parseInt",
+          "lineNumber": 37
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "Request",
+          "lineNumber": 43
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "Param",
+          "lineNumber": 43
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "this.adminService.approveMedia",
+          "lineNumber": 44
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "Request",
+          "lineNumber": 49
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "Param",
+          "lineNumber": 50
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "Body",
+          "lineNumber": 51
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.adminService.rejectMedia",
+          "lineNumber": 53
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "Body",
+          "lineNumber": 60
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "this.adminService.createAdminUser",
+          "lineNumber": 61
+        },
+        {
+          "caller": "getUsers",
+          "callee": "Query",
+          "lineNumber": 67
+        },
+        {
+          "caller": "getUsers",
+          "callee": "Query",
+          "lineNumber": 68
+        },
+        {
+          "caller": "getUsers",
+          "callee": "Query",
+          "lineNumber": 69
+        },
+        {
+          "caller": "getUsers",
+          "callee": "Query",
+          "lineNumber": 70
+        },
+        {
+          "caller": "getUsers",
+          "callee": "Query",
+          "lineNumber": 71
+        },
+        {
+          "caller": "getUsers",
+          "callee": "this.adminService.getUsers",
+          "lineNumber": 73
+        },
+        {
+          "caller": "getUsers",
+          "callee": "Math.max",
+          "lineNumber": 77
+        },
+        {
+          "caller": "getUsers",
+          "callee": "parseInt",
+          "lineNumber": 77
+        },
+        {
+          "caller": "getUsers",
+          "callee": "Math.min",
+          "lineNumber": 78
+        },
+        {
+          "caller": "getUsers",
+          "callee": "parseInt",
+          "lineNumber": 78
+        },
+        {
+          "caller": "banUser",
+          "callee": "Request",
+          "lineNumber": 84
+        },
+        {
+          "caller": "banUser",
+          "callee": "Param",
+          "lineNumber": 85
+        },
+        {
+          "caller": "banUser",
+          "callee": "Body",
+          "lineNumber": 86
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.adminService.banUser",
+          "lineNumber": 88
+        },
+        {
+          "caller": "unbanUser",
+          "callee": "Param",
+          "lineNumber": 92
+        },
+        {
+          "caller": "unbanUser",
+          "callee": "this.adminService.unbanUser",
+          "lineNumber": 93
+        },
+        {
+          "caller": "setUserRole",
+          "callee": "Request",
+          "lineNumber": 99
+        },
+        {
+          "caller": "setUserRole",
+          "callee": "Param",
+          "lineNumber": 100
+        },
+        {
+          "caller": "setUserRole",
+          "callee": "Body",
+          "lineNumber": 101
+        },
+        {
+          "caller": "setUserRole",
+          "callee": "this.adminService.setUserRole",
+          "lineNumber": 103
+        },
+        {
+          "caller": "setVulnerableFlag",
+          "callee": "Param",
+          "lineNumber": 108
+        },
+        {
+          "caller": "setVulnerableFlag",
+          "callee": "Body",
+          "lineNumber": 109
+        },
+        {
+          "caller": "setVulnerableFlag",
+          "callee": "this.adminService.setVulnerableFlag",
+          "lineNumber": 111
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "Param",
+          "lineNumber": 115
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.adminService.exportUserData",
+          "lineNumber": 116
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "Param",
+          "lineNumber": 121
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "this.adminService.sendPasswordReset",
+          "lineNumber": 122
+        },
+        {
+          "caller": "updateUserEmail",
+          "callee": "Param",
+          "lineNumber": 127
+        },
+        {
+          "caller": "updateUserEmail",
+          "callee": "Body",
+          "lineNumber": 128
+        },
+        {
+          "caller": "updateUserEmail",
+          "callee": "this.adminService.updateUserEmail",
+          "lineNumber": 130
+        },
+        {
+          "caller": "getReports",
+          "callee": "Query",
+          "lineNumber": 137
+        },
+        {
+          "caller": "getReports",
+          "callee": "Query",
+          "lineNumber": 138
+        },
+        {
+          "caller": "getReports",
+          "callee": "Query",
+          "lineNumber": 139
+        },
+        {
+          "caller": "getReports",
+          "callee": "this.adminService.getAdminReports",
+          "lineNumber": 141
+        },
+        {
+          "caller": "getReports",
+          "callee": "Math.max",
+          "lineNumber": 143
+        },
+        {
+          "caller": "getReports",
+          "callee": "parseInt",
+          "lineNumber": 143
+        },
+        {
+          "caller": "getReports",
+          "callee": "Math.min",
+          "lineNumber": 144
+        },
+        {
+          "caller": "getReports",
+          "callee": "parseInt",
+          "lineNumber": 144
+        },
+        {
+          "caller": "updateReport",
+          "callee": "Request",
+          "lineNumber": 150
+        },
+        {
+          "caller": "updateReport",
+          "callee": "Param",
+          "lineNumber": 151
+        },
+        {
+          "caller": "updateReport",
+          "callee": "Body",
+          "lineNumber": 152
+        },
+        {
+          "caller": "updateReport",
+          "callee": "this.adminService.updateReport",
+          "lineNumber": 154
+        },
+        {
+          "caller": "getStrikes",
+          "callee": "Query",
+          "lineNumber": 161
+        },
+        {
+          "caller": "getStrikes",
+          "callee": "Query",
+          "lineNumber": 162
+        },
+        {
+          "caller": "getStrikes",
+          "callee": "this.adminService.getAdminStrikes",
+          "lineNumber": 164
+        },
+        {
+          "caller": "getStrikes",
+          "callee": "Math.max",
+          "lineNumber": 165
+        },
+        {
+          "caller": "getStrikes",
+          "callee": "parseInt",
+          "lineNumber": 165
+        },
+        {
+          "caller": "getStrikes",
+          "callee": "Math.min",
+          "lineNumber": 166
+        },
+        {
+          "caller": "getStrikes",
+          "callee": "parseInt",
+          "lineNumber": 166
+        },
+        {
+          "caller": "createStrike",
+          "callee": "Request",
+          "lineNumber": 171
+        },
+        {
+          "caller": "createStrike",
+          "callee": "Body",
+          "lineNumber": 171
+        },
+        {
+          "caller": "createStrike",
+          "callee": "this.adminService.createAdminStrike",
+          "lineNumber": 172
+        },
+        {
+          "caller": "getProfanityWords",
+          "callee": "this.adminService.getProfanityWords",
+          "lineNumber": 179
+        },
+        {
+          "caller": "addProfanityWord",
+          "callee": "Request",
+          "lineNumber": 183
+        },
+        {
+          "caller": "addProfanityWord",
+          "callee": "Body",
+          "lineNumber": 183
+        },
+        {
+          "caller": "addProfanityWord",
+          "callee": "this.adminService.addProfanityWord",
+          "lineNumber": 184
+        },
+        {
+          "caller": "removeProfanityWord",
+          "callee": "Param",
+          "lineNumber": 188
+        },
+        {
+          "caller": "removeProfanityWord",
+          "callee": "this.adminService.removeProfanityWord",
+          "lineNumber": 189
+        },
+        {
+          "caller": "createDirectConversation",
+          "callee": "Request",
+          "lineNumber": 196
+        },
+        {
+          "caller": "createDirectConversation",
+          "callee": "Body",
+          "lineNumber": 197
+        },
+        {
+          "caller": "createDirectConversation",
+          "callee": "this.adminService.createDirectConversation",
+          "lineNumber": 199
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "Query",
+          "lineNumber": 206
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "Query",
+          "lineNumber": 207
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "Query",
+          "lineNumber": 208
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "Query",
+          "lineNumber": 209
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "this.adminService.getAdminTickets",
+          "lineNumber": 211
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "Math.max",
+          "lineNumber": 214
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "parseInt",
+          "lineNumber": 214
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "Math.min",
+          "lineNumber": 215
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "parseInt",
+          "lineNumber": 215
+        },
+        {
+          "caller": "updateAdminTicketStatus",
+          "callee": "Param",
+          "lineNumber": 221
+        },
+        {
+          "caller": "updateAdminTicketStatus",
+          "callee": "Body",
+          "lineNumber": 222
+        },
+        {
+          "caller": "updateAdminTicketStatus",
+          "callee": "this.adminService.updateAdminTicketStatus",
+          "lineNumber": 224
+        },
+        {
+          "caller": "getUserDashboardStats",
+          "callee": "Request",
+          "lineNumber": 231
+        },
+        {
+          "caller": "getUserDashboardStats",
+          "callee": "this.adminService.getUserDashboardStats",
+          "lineNumber": 232
+        },
+        {
+          "caller": "getAdminStats",
+          "callee": "this.adminService.getAdminStats",
+          "lineNumber": 239
+        },
+        {
+          "caller": "getDashboardStats",
+          "callee": "this.adminService.getDashboardStats",
+          "lineNumber": 246
+        },
+        {
+          "caller": "getDashboardAnalytics",
+          "callee": "Query",
+          "lineNumber": 252
+        },
+        {
+          "caller": "getDashboardAnalytics",
+          "callee": "this.adminService.getDashboardAnalytics",
+          "lineNumber": 253
+        },
+        {
+          "caller": "getDashboardAnalytics",
+          "callee": "parseAnalyticsRange",
+          "lineNumber": 253
+        },
+        {
+          "caller": "getAdmins",
+          "callee": "Query",
+          "lineNumber": 261
+        },
+        {
+          "caller": "getAdmins",
+          "callee": "Query",
+          "lineNumber": 262
+        },
+        {
+          "caller": "getAdmins",
+          "callee": "this.adminService.getAdmins",
+          "lineNumber": 264
+        },
+        {
+          "caller": "getAdmins",
+          "callee": "Math.max",
+          "lineNumber": 265
+        },
+        {
+          "caller": "getAdmins",
+          "callee": "parseInt",
+          "lineNumber": 265
+        },
+        {
+          "caller": "getAdmins",
+          "callee": "Math.min",
+          "lineNumber": 266
+        },
+        {
+          "caller": "getAdmins",
+          "callee": "parseInt",
+          "lineNumber": 266
+        },
+        {
+          "caller": "getCoinTransactions",
+          "callee": "Query",
+          "lineNumber": 275
+        },
+        {
+          "caller": "getCoinTransactions",
+          "callee": "this.adminService.getCoinTransactions",
+          "lineNumber": 276
+        },
+        {
+          "caller": "getCashTransactions",
+          "callee": "Query",
+          "lineNumber": 282
+        },
+        {
+          "caller": "getCashTransactions",
+          "callee": "this.adminService.getCashTransactions",
+          "lineNumber": 283
+        },
+        {
+          "caller": "getSettings",
+          "callee": "this.adminService.getSettings",
+          "lineNumber": 291
+        },
+        {
+          "caller": "updateSetting",
+          "callee": "Request",
+          "lineNumber": 297
+        },
+        {
+          "caller": "updateSetting",
+          "callee": "Param",
+          "lineNumber": 298
+        },
+        {
+          "caller": "updateSetting",
+          "callee": "Body",
+          "lineNumber": 299
+        },
+        {
+          "caller": "updateSetting",
+          "callee": "this.adminService.updateSetting",
+          "lineNumber": 301
+        }
+      ],
+      "metrics": {
+        "importCount": 17,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/admin.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 31,
+      "classes": [
+        {
+          "name": "AdminModule",
+          "startLine": 32,
+          "endLine": 32,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminModule",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 16,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/admin.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 836,
+      "nonEmptyLines": 716,
+      "classes": [
+        {
+          "name": "AdminService",
+          "startLine": 46,
+          "endLine": 836,
+          "methods": [
+            "constructor",
+            "calcBanExpiry",
+            "setVulnerableFlag",
+            "exportUserData",
+            "getMediaPending",
+            "approveMedia",
+            "rejectMedia",
+            "getUsers",
+            "banUser",
+            "unbanUser",
+            "setUserRole",
+            "createAdminUser",
+            "sendPasswordReset",
+            "updateUserEmail",
+            "generatePublicId",
+            "getAdmins",
+            "getAdminReports",
+            "updateReport",
+            "getAdminStrikes",
+            "createAdminStrike",
+            "getProfanityWords",
+            "addProfanityWord",
+            "removeProfanityWord",
+            "createDirectConversation",
+            "getAdminTickets",
+            "updateAdminTicketStatus",
+            "getSettings",
+            "updateSetting",
+            "cachedDashboard",
+            "getDashboardStats",
+            "getDashboardAnalytics",
+            "getUserDashboardStats",
+            "getAdminStats",
+            "getCoinTransactions",
+            "getCashTransactions",
+            "ownerPage"
+          ],
+          "properties": [
+            "logger",
+            "dashboardCache"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminService",
+          "line": 45,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 50
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 52
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 54
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 56
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 58
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 60
+        },
+        {
+          "caller": "calcBanExpiry",
+          "callee": "Date.now",
+          "lineNumber": 77
+        },
+        {
+          "caller": "setVulnerableFlag",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 83
+        },
+        {
+          "caller": "setVulnerableFlag",
+          "callee": "this.userRepo.save",
+          "lineNumber": 87
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 94
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "Promise.all",
+          "lineNumber": 127
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 128
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 129
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 135
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 140
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 141
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 146
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 147
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 148
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 149
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 150
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 151
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 152
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 153
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 154
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 155
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 156
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "this.dataSource.query",
+          "lineNumber": 157
+        },
+        {
+          "caller": "exportUserData",
+          "callee": "sensitiveRows.map",
+          "lineNumber": 164
+        },
+        {
+          "caller": "getMediaPending",
+          "callee": "this.dataSource.query",
+          "lineNumber": 196
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "this.mediaRepo.findOne",
+          "lineNumber": 210
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "this.mediaRepo.update",
+          "lineNumber": 213
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "this.dataSource.query",
+          "lineNumber": 220
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "this.notificationsService.createNotification",
+          "lineNumber": 225
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.mediaRepo.findOne",
+          "lineNumber": 238
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.mediaRepo.update",
+          "lineNumber": 241
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.dataSource.query",
+          "lineNumber": 249
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.profileRepo.update",
+          "lineNumber": 254
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.notificationsService.createNotification",
+          "lineNumber": 259
+        },
+        {
+          "caller": "push",
+          "callee": "params.push",
+          "lineNumber": 284
+        },
+        {
+          "caller": "getUsers",
+          "callee": "push",
+          "lineNumber": 286
+        },
+        {
+          "caller": "getUsers",
+          "callee": "push",
+          "lineNumber": 287
+        },
+        {
+          "caller": "getUsers",
+          "callee": "push",
+          "lineNumber": 288
+        },
+        {
+          "caller": "getUsers",
+          "callee": "push",
+          "lineNumber": 289
+        },
+        {
+          "caller": "getUsers",
+          "callee": "push",
+          "lineNumber": 290
+        },
+        {
+          "caller": "getUsers",
+          "callee": "this.dataSource.query",
+          "lineNumber": 292
+        },
+        {
+          "caller": "getUsers",
+          "callee": "this.dataSource.query",
+          "lineNumber": 307
+        },
+        {
+          "caller": "getUsers",
+          "callee": "params.slice",
+          "lineNumber": 314
+        },
+        {
+          "caller": "getUsers",
+          "callee": "parseInt",
+          "lineNumber": 317
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 321
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.calcBanExpiry",
+          "lineNumber": 328
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.userRepo.save",
+          "lineNumber": 334
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.banList.ban",
+          "lineNumber": 335
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.strikeRepo.create",
+          "lineNumber": 337
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.strikeRepo.save",
+          "lineNumber": 345
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.notificationsService.notifyBanTemp",
+          "lineNumber": 348
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.notificationsService.notifyBanPermanent",
+          "lineNumber": 350
+        },
+        {
+          "caller": "banUser",
+          "callee": "decryptEmail",
+          "lineNumber": 353
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.mailService.sendBanEmail",
+          "lineNumber": 356
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.logger.error",
+          "lineNumber": 358
+        },
+        {
+          "caller": "banUser",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 362
+        },
+        {
+          "caller": "unbanUser",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 368
+        },
+        {
+          "caller": "unbanUser",
+          "callee": "this.userRepo.save",
+          "lineNumber": 375
+        },
+        {
+          "caller": "unbanUser",
+          "callee": "this.banList.unban",
+          "lineNumber": 376
+        },
+        {
+          "caller": "unbanUser",
+          "callee": "this.dataSource.query",
+          "lineNumber": 378
+        },
+        {
+          "caller": "unbanUser",
+          "callee": "this.notificationsService.notifyBanRevoked",
+          "lineNumber": 389
+        },
+        {
+          "caller": "unbanUser",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 391
+        },
+        {
+          "caller": "setUserRole",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 397
+        },
+        {
+          "caller": "setUserRole",
+          "callee": "this.userRepo.save",
+          "lineNumber": 405
+        },
+        {
+          "caller": "setUserRole",
+          "callee": "this.profileRepo.update",
+          "lineNumber": 408
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "hashEmail",
+          "lineNumber": 417
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 419
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "this.profileRepo.findOne",
+          "lineNumber": 422
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "hashPassword",
+          "lineNumber": 425
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "this.generatePublicId",
+          "lineNumber": 426
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "this.userRepo.create",
+          "lineNumber": 428
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "encryptField",
+          "lineNumber": 430
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "this.userRepo.save",
+          "lineNumber": 437
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "this.profileRepo.create",
+          "lineNumber": 439
+        },
+        {
+          "caller": "createAdminUser",
+          "callee": "this.profileRepo.save",
+          "lineNumber": 446
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 452
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "crypto.randomBytes(32).toString",
+          "lineNumber": 455
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "crypto.randomBytes",
+          "lineNumber": 455
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "crypto.createHash('sha256').update(token).digest",
+          "lineNumber": 456
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "crypto.createHash('sha256').update",
+          "lineNumber": 456
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "crypto.createHash",
+          "lineNumber": 456
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "this.userRepo.update",
+          "lineNumber": 458
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "Date.now",
+          "lineNumber": 460
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "decryptEmail",
+          "lineNumber": 463
+        },
+        {
+          "caller": "sendPasswordReset",
+          "callee": "this.mailService.sendPasswordResetEmail",
+          "lineNumber": 466
+        },
+        {
+          "caller": "updateUserEmail",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 475
+        },
+        {
+          "caller": "updateUserEmail",
+          "callee": "hashEmail",
+          "lineNumber": 478
+        },
+        {
+          "caller": "updateUserEmail",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 479
+        },
+        {
+          "caller": "updateUserEmail",
+          "callee": "encryptField",
+          "lineNumber": 483
+        },
+        {
+          "caller": "updateUserEmail",
+          "callee": "this.userRepo.save",
+          "lineNumber": 485
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Array.from({ length: 4 }, () => charset[Math.floor(Math.random() * 36)]).join",
+          "lineNumber": 493
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Array.from",
+          "lineNumber": 493
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Math.floor",
+          "lineNumber": 493
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Math.random",
+          "lineNumber": 493
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 494
+        },
+        {
+          "caller": "getAdmins",
+          "callee": "this.dataSource.query",
+          "lineNumber": 504
+        },
+        {
+          "caller": "getAdmins",
+          "callee": "this.dataSource.query",
+          "lineNumber": 515
+        },
+        {
+          "caller": "getAdmins",
+          "callee": "parseInt",
+          "lineNumber": 519
+        },
+        {
+          "caller": "getAdminReports",
+          "callee": "this.dataSource.query",
+          "lineNumber": 528
+        },
+        {
+          "caller": "getAdminReports",
+          "callee": "this.dataSource.query",
+          "lineNumber": 542
+        },
+        {
+          "caller": "getAdminReports",
+          "callee": "parseInt",
+          "lineNumber": 548
+        },
+        {
+          "caller": "updateReport",
+          "callee": "this.reportRepo.findOne",
+          "lineNumber": 552
+        },
+        {
+          "caller": "updateReport",
+          "callee": "this.reportRepo.save",
+          "lineNumber": 561
+        },
+        {
+          "caller": "getAdminStrikes",
+          "callee": "this.dataSource.query",
+          "lineNumber": 570
+        },
+        {
+          "caller": "getAdminStrikes",
+          "callee": "this.dataSource.query",
+          "lineNumber": 579
+        },
+        {
+          "caller": "getAdminStrikes",
+          "callee": "parseInt",
+          "lineNumber": 581
+        },
+        {
+          "caller": "createAdminStrike",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 592
+        },
+        {
+          "caller": "createAdminStrike",
+          "callee": "this.strikeRepo.create",
+          "lineNumber": 595
+        },
+        {
+          "caller": "createAdminStrike",
+          "callee": "this.strikeRepo.save",
+          "lineNumber": 603
+        },
+        {
+          "caller": "createAdminStrike",
+          "callee": "this.userRepo.save",
+          "lineNumber": 609
+        },
+        {
+          "caller": "createAdminStrike",
+          "callee": "this.banList.ban",
+          "lineNumber": 610
+        },
+        {
+          "caller": "createAdminStrike",
+          "callee": "this.notificationsService.notifyBanPermanent",
+          "lineNumber": 613
+        },
+        {
+          "caller": "createAdminStrike",
+          "callee": "this.notificationsService.notifyBanTemp",
+          "lineNumber": 615
+        },
+        {
+          "caller": "getProfanityWords",
+          "callee": "this.profanityService.getCustomWords",
+          "lineNumber": 625
+        },
+        {
+          "caller": "addProfanityWord",
+          "callee": "this.profanityService.addCustomWord",
+          "lineNumber": 629
+        },
+        {
+          "caller": "removeProfanityWord",
+          "callee": "this.profanityService.removeCustomWord",
+          "lineNumber": 633
+        },
+        {
+          "caller": "createDirectConversation",
+          "callee": "this.conversationsService.getOrCreate",
+          "lineNumber": 641
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "this.dataSource.query",
+          "lineNumber": 651
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "this.dataSource.query",
+          "lineNumber": 661
+        },
+        {
+          "caller": "getAdminTickets",
+          "callee": "parseInt",
+          "lineNumber": 668
+        },
+        {
+          "caller": "updateAdminTicketStatus",
+          "callee": "this.dataSource.query",
+          "lineNumber": 672
+        },
+        {
+          "caller": "getSettings",
+          "callee": "this.systemSettingsService.getAll",
+          "lineNumber": 681
+        },
+        {
+          "caller": "updateSetting",
+          "callee": "this.systemSettingsService.set",
+          "lineNumber": 685
+        },
+        {
+          "caller": "cachedDashboard",
+          "callee": "this.dashboardCache.get",
+          "lineNumber": 696
+        },
+        {
+          "caller": "cachedDashboard",
+          "callee": "Date.now",
+          "lineNumber": 697
+        },
+        {
+          "caller": "cachedDashboard",
+          "callee": "load",
+          "lineNumber": 698
+        },
+        {
+          "caller": "cachedDashboard",
+          "callee": "this.dashboardCache.set",
+          "lineNumber": 699
+        },
+        {
+          "caller": "cachedDashboard",
+          "callee": "Date.now",
+          "lineNumber": 699
+        },
+        {
+          "caller": "cachedDashboard",
+          "callee": "value.catch",
+          "lineNumber": 700
+        },
+        {
+          "caller": "cachedDashboard",
+          "callee": "this.dashboardCache.delete",
+          "lineNumber": 700
+        },
+        {
+          "caller": "getDashboardStats",
+          "callee": "this.cachedDashboard",
+          "lineNumber": 705
+        },
+        {
+          "caller": "getDashboardStats",
+          "callee": "collectDashboardStats",
+          "lineNumber": 705
+        },
+        {
+          "caller": "getDashboardStats",
+          "callee": "this.dataSource.query",
+          "lineNumber": 705
+        },
+        {
+          "caller": "getDashboardAnalytics",
+          "callee": "this.cachedDashboard",
+          "lineNumber": 709
+        },
+        {
+          "caller": "getDashboardAnalytics",
+          "callee": "collectDashboardAnalytics",
+          "lineNumber": 710
+        },
+        {
+          "caller": "getDashboardAnalytics",
+          "callee": "this.dataSource.query",
+          "lineNumber": 710
+        },
+        {
+          "caller": "getDashboardAnalytics",
+          "callee": "isModuleEnabled",
+          "lineNumber": 711
+        },
+        {
+          "caller": "getUserDashboardStats",
+          "callee": "Promise.all",
+          "lineNumber": 723
+        },
+        {
+          "caller": "getUserDashboardStats",
+          "callee": "this.dataSource.query",
+          "lineNumber": 724
+        },
+        {
+          "caller": "getUserDashboardStats",
+          "callee": "this.dataSource.query",
+          "lineNumber": 728
+        },
+        {
+          "caller": "getUserDashboardStats",
+          "callee": "this.dataSource.query",
+          "lineNumber": 732
+        },
+        {
+          "caller": "getUserDashboardStats",
+          "callee": "parseInt",
+          "lineNumber": 739
+        },
+        {
+          "caller": "getUserDashboardStats",
+          "callee": "parseInt",
+          "lineNumber": 740
+        },
+        {
+          "caller": "getAdminStats",
+          "callee": "Promise.all",
+          "lineNumber": 755
+        },
+        {
+          "caller": "getAdminStats",
+          "callee": "this.dataSource.query",
+          "lineNumber": 756
+        },
+        {
+          "caller": "getAdminStats",
+          "callee": "this.dataSource.query",
+          "lineNumber": 759
+        },
+        {
+          "caller": "getAdminStats",
+          "callee": "this.dataSource.query",
+          "lineNumber": 762
+        },
+        {
+          "caller": "getAdminStats",
+          "callee": "this.dataSource.query",
+          "lineNumber": 765
+        },
+        {
+          "caller": "getAdminStats",
+          "callee": "parseInt",
+          "lineNumber": 771
+        },
+        {
+          "caller": "getAdminStats",
+          "callee": "parseInt",
+          "lineNumber": 772
+        },
+        {
+          "caller": "getAdminStats",
+          "callee": "parseInt",
+          "lineNumber": 773
+        },
+        {
+          "caller": "getAdminStats",
+          "callee": "parseInt",
+          "lineNumber": 774
+        },
+        {
+          "caller": "getCoinTransactions",
+          "callee": "this.ownerPage",
+          "lineNumber": 783
+        },
+        {
+          "caller": "getCashTransactions",
+          "callee": "this.ownerPage",
+          "lineNumber": 801
+        },
+        {
+          "caller": "ownerPage",
+          "callee": "JSON.parse",
+          "lineNumber": 824
+        },
+        {
+          "caller": "ownerPage",
+          "callee": "Buffer.from(cursor, 'base64url').toString",
+          "lineNumber": 824
+        },
+        {
+          "caller": "ownerPage",
+          "callee": "Buffer.from",
+          "lineNumber": 824
+        },
+        {
+          "caller": "ownerPage",
+          "callee": "this.dataSource.query",
+          "lineNumber": 828
+        },
+        {
+          "caller": "ownerPage",
+          "callee": "rows.slice",
+          "lineNumber": 829
+        },
+        {
+          "caller": "ownerPage",
+          "callee": "Buffer.from(JSON.stringify([last.cursor_ts, last.id])).toString",
+          "lineNumber": 832
+        },
+        {
+          "caller": "ownerPage",
+          "callee": "Buffer.from",
+          "lineNumber": 832
+        },
+        {
+          "caller": "ownerPage",
+          "callee": "JSON.stringify",
+          "lineNumber": 832
+        },
+        {
+          "caller": "ownerPage",
+          "callee": "page.map",
+          "lineNumber": 834
+        }
+      ],
+      "metrics": {
+        "importCount": 28,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dashboard-analytics.query.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 207,
+      "nonEmptyLines": 191,
+      "functions": [
+        {
+          "name": "eventsSql",
+          "startLine": 42,
+          "endLine": 46,
+          "params": [
+            "coins"
+          ]
+        },
+        {
+          "name": "parseAnalyticsRange",
+          "startLine": 48,
+          "endLine": 51,
+          "params": [
+            "raw"
+          ]
+        },
+        {
+          "name": "collectDashboardAnalytics",
+          "startLine": 53,
+          "endLine": 191,
+          "params": [
+            "rows",
+            "days",
+            "opts"
+          ]
+        },
+        {
+          "name": "sequential",
+          "startLine": 193,
+          "endLine": 197,
+          "params": [
+            "steps"
+          ]
+        },
+        {
+          "name": "toIsoLocal",
+          "startLine": 202,
+          "endLine": 207,
+          "params": [
+            "v"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ANALYTICS_RANGES",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "parseAnalyticsRange",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "collectDashboardAnalytics",
+          "line": 53,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseAnalyticsRange",
+          "callee": "Number",
+          "lineNumber": 49
+        },
+        {
+          "caller": "parseAnalyticsRange",
+          "callee": "(ANALYTICS_RANGES as readonly number[]).includes",
+          "lineNumber": 50
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "eventsSql",
+          "lineNumber": 56
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "rows",
+          "lineNumber": 59
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "to.getTime",
+          "lineNumber": 68
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "from.getTime",
+          "lineNumber": 68
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "from.toISOString",
+          "lineNumber": 70
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "to.toISOString",
+          "lineNumber": 70
+        },
+        {
+          "caller": "perBucket",
+          "callee": "rows",
+          "lineNumber": 76
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "sequential",
+          "lineNumber": 87
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "perBucket",
+          "lineNumber": 88
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "rows",
+          "lineNumber": 89
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "perBucket",
+          "lineNumber": 99
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "signups.map",
+          "lineNumber": 102
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "toIsoLocal",
+          "lineNumber": 102
+        },
+        {
+          "caller": "byKind",
+          "callee": "events.filter((r) => r.kind === kind).map",
+          "lineNumber": 103
+        },
+        {
+          "caller": "byKind",
+          "callee": "events.filter",
+          "lineNumber": 103
+        },
+        {
+          "caller": "byKind",
+          "callee": "Number",
+          "lineNumber": 103
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "sequential",
+          "lineNumber": 105
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "rows",
+          "lineNumber": 106
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "rows",
+          "lineNumber": 107
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "rows",
+          "lineNumber": 122
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "rows",
+          "lineNumber": 140
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "rows",
+          "lineNumber": 146
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "rows",
+          "lineNumber": 147
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "rows",
+          "lineNumber": 151
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Array.from",
+          "lineNumber": 157
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Array<number>(24).fill",
+          "lineNumber": 157
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Array",
+          "lineNumber": 157
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 158
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 158
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 158
+        },
+        {
+          "caller": "planCount",
+          "callee": "Number",
+          "lineNumber": 161
+        },
+        {
+          "caller": "planCount",
+          "callee": "planRows.find",
+          "lineNumber": 161
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "from.toISOString",
+          "lineNumber": 165
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "to.toISOString",
+          "lineNumber": 165
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "new Date(win.launched as string).toISOString",
+          "lineNumber": 166
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "signups.map",
+          "lineNumber": 170
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 170
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "byKind",
+          "lineNumber": 171
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "byKind",
+          "lineNumber": 172
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "byKind",
+          "lineNumber": 173
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "byKind",
+          "lineNumber": 174
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "revenue.map",
+          "lineNumber": 175
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Math.round",
+          "lineNumber": 175
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 175
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 177
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 179
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 179
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 180
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 180
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 181
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 181
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 182
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 182
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "(['registered', 'verified', 'photo', 'contacted', 'conversation', 'premium'] as const)\n            .map",
+          "lineNumber": 184
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 185
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "(['monthly', 'yearly', 'lifetime'] as const).map",
+          "lineNumber": 187
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "planCount",
+          "lineNumber": 187
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "interestRows.map",
+          "lineNumber": 188
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "String",
+          "lineNumber": 188
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 188
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "cityRows.map",
+          "lineNumber": 189
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "String",
+          "lineNumber": 189
+        },
+        {
+          "caller": "collectDashboardAnalytics",
+          "callee": "Number",
+          "lineNumber": 189
+        },
+        {
+          "caller": "sequential",
+          "callee": "out.push",
+          "lineNumber": 195
+        },
+        {
+          "caller": "sequential",
+          "callee": "step",
+          "lineNumber": 195
+        },
+        {
+          "caller": "toIsoLocal",
+          "callee": "v.replace(' ', 'T').slice",
+          "lineNumber": 203
+        },
+        {
+          "caller": "toIsoLocal",
+          "callee": "v.replace",
+          "lineNumber": 203
+        },
+        {
+          "caller": "pad",
+          "callee": "String(n).padStart",
+          "lineNumber": 205
+        },
+        {
+          "caller": "pad",
+          "callee": "String",
+          "lineNumber": 205
+        },
+        {
+          "caller": "toIsoLocal",
+          "callee": "d.getFullYear",
+          "lineNumber": 206
+        },
+        {
+          "caller": "toIsoLocal",
+          "callee": "pad",
+          "lineNumber": 206
+        },
+        {
+          "caller": "toIsoLocal",
+          "callee": "d.getMonth",
+          "lineNumber": 206
+        },
+        {
+          "caller": "toIsoLocal",
+          "callee": "pad",
+          "lineNumber": 206
+        },
+        {
+          "caller": "toIsoLocal",
+          "callee": "d.getDate",
+          "lineNumber": 206
+        },
+        {
+          "caller": "toIsoLocal",
+          "callee": "pad",
+          "lineNumber": 206
+        },
+        {
+          "caller": "toIsoLocal",
+          "callee": "d.getHours",
+          "lineNumber": 206
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dashboard-stats.query.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 33,
+      "functions": [
+        {
+          "name": "collectDashboardStats",
+          "startLine": 27,
+          "endLine": 36,
+          "params": [
+            "query"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "collectDashboardStats",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "collectDashboardStats",
+          "callee": "Object.keys",
+          "lineNumber": 28
+        },
+        {
+          "caller": "collectDashboardStats",
+          "callee": "Promise.all",
+          "lineNumber": 29
+        },
+        {
+          "caller": "collectDashboardStats",
+          "callee": "keys.map",
+          "lineNumber": 29
+        },
+        {
+          "caller": "collectDashboardStats",
+          "callee": "query",
+          "lineNumber": 29
+        },
+        {
+          "caller": "collectDashboardStats",
+          "callee": "keys.forEach",
+          "lineNumber": 32
+        },
+        {
+          "caller": "collectDashboardStats",
+          "callee": "parseFloat",
+          "lineNumber": 33
+        },
+        {
+          "caller": "collectDashboardStats",
+          "callee": "parseInt",
+          "lineNumber": 33
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/add-profanity-word.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 8,
+      "classes": [
+        {
+          "name": "AddProfanityWordDto",
+          "startLine": 3,
+          "endLine": 9,
+          "methods": [],
+          "properties": [
+            "word"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AddProfanityWordDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/admin-create-strike.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 17,
+      "classes": [
+        {
+          "name": "AdminCreateStrikeDto",
+          "startLine": 5,
+          "endLine": 21,
+          "methods": [],
+          "properties": [
+            "user_id",
+            "type",
+            "reason",
+            "expires_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminCreateStrikeDto",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/admin-dashboard-stats.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 18,
+      "classes": [
+        {
+          "name": "AdminDashboardStatsDto",
+          "startLine": 1,
+          "endLine": 18,
+          "methods": [],
+          "properties": [
+            "totalUsers",
+            "activeUsers",
+            "bannedUsers",
+            "newUsersToday",
+            "newUsersThisWeek",
+            "activeSubscriptions",
+            "totalRevenue",
+            "onlineUsers",
+            "messagesToday",
+            "messagesThisWeek",
+            "contactRequestsToday",
+            "contactRequestsThisWeek",
+            "openReports",
+            "strikesThisWeek",
+            "openTickets",
+            "pendingMedia"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminDashboardStatsDto",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/admin-stats.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 6,
+      "classes": [
+        {
+          "name": "AdminStatsDto",
+          "startLine": 1,
+          "endLine": 6,
+          "methods": [],
+          "properties": [
+            "openReports",
+            "openTickets",
+            "strikesThisWeek",
+            "pendingMedia"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminStatsDto",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/ban-user.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 13,
+      "classes": [
+        {
+          "name": "BanUserDto",
+          "startLine": 5,
+          "endLine": 17,
+          "methods": [],
+          "properties": [
+            "duration",
+            "reason",
+            "report_id"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BanUserDto",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/create-admin-user.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 11,
+      "classes": [
+        {
+          "name": "CreateAdminUserDto",
+          "startLine": 3,
+          "endLine": 14,
+          "methods": [],
+          "properties": [
+            "email",
+            "password",
+            "nickname"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateAdminUserDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/set-vulnerable-flag.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "classes": [
+        {
+          "name": "SetVulnerableFlagDto",
+          "startLine": 3,
+          "endLine": 6,
+          "methods": [],
+          "properties": [
+            "vulnerable_flag"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SetVulnerableFlagDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/update-report.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 13,
+      "classes": [
+        {
+          "name": "UpdateReportDto",
+          "startLine": 8,
+          "endLine": 16,
+          "methods": [],
+          "properties": [
+            "status",
+            "note"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UpdateReportDto",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/update-setting.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "UpdateSettingDto",
+          "startLine": 3,
+          "endLine": 8,
+          "methods": [],
+          "properties": [
+            "value"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UpdateSettingDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/update-user-email.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "classes": [
+        {
+          "name": "UpdateUserEmailDto",
+          "startLine": 3,
+          "endLine": 6,
+          "methods": [],
+          "properties": [
+            "new_email"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UpdateUserEmailDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/update-user-role.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 13,
+      "classes": [
+        {
+          "name": "UpdateUserRoleDto",
+          "startLine": 12,
+          "endLine": 15,
+          "methods": [],
+          "properties": [
+            "role"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UpdateUserRoleDto",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/admin/dto/user-dashboard-stats.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 5,
+      "classes": [
+        {
+          "name": "UserDashboardStatsDto",
+          "startLine": 1,
+          "endLine": 5,
+          "methods": [],
+          "properties": [
+            "pendingRequests",
+            "activeConversations",
+            "subscription"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UserDashboardStatsDto",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/gdpr/gdpr-export.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 455,
+      "nonEmptyLines": 419,
+      "classes": [
+        {
+          "name": "GdprExportProcessor",
+          "startLine": 21,
+          "endLine": 455,
+          "methods": [
+            "constructor",
+            "process",
+            "buildPdf"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GdprExportProcessor",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 25
+        },
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 29
+        },
+        {
+          "caller": "process",
+          "callee": "Promise.all",
+          "lineNumber": 51
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 52
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 58
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 67
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 72
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 80
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 87
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 92
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 97
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 102
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 107
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 113
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 117
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 121
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 125
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 130
+        },
+        {
+          "caller": "process",
+          "callee": "this.buildPdf",
+          "lineNumber": 137
+        },
+        {
+          "caller": "process",
+          "callee": "decryptField",
+          "lineNumber": 143
+        },
+        {
+          "caller": "process",
+          "callee": "this.logger.warn",
+          "lineNumber": 148
+        },
+        {
+          "caller": "process",
+          "callee": "this.mailService.sendGdprExportEmail",
+          "lineNumber": 152
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 154
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.on",
+          "lineNumber": 170
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "chunks.push",
+          "lineNumber": 170
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.on",
+          "lineNumber": 171
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "resolve",
+          "lineNumber": 171
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "Buffer.concat",
+          "lineNumber": 171
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.on",
+          "lineNumber": 172
+        },
+        {
+          "caller": "fmt",
+          "callee": "new Date(d as string).toLocaleString",
+          "lineNumber": 177
+        },
+        {
+          "caller": "trunc",
+          "callee": "String",
+          "lineNumber": 183
+        },
+        {
+          "caller": "trunc",
+          "callee": "s.slice",
+          "lineNumber": 184
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(24).fillColor('#111827').text",
+          "lineNumber": 188
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(24).fillColor",
+          "lineNumber": 188
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize",
+          "lineNumber": 188
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 189
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(11).fillColor('#6b7280').text",
+          "lineNumber": 190
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(11).fillColor",
+          "lineNumber": 190
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize",
+          "lineNumber": 190
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "new Date().toLocaleString",
+          "lineNumber": 191
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 194
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.strokeColor('#73db9a').lineWidth(2).moveTo(M, doc.y).lineTo(M + pageW, doc.y).stroke",
+          "lineNumber": 195
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.strokeColor('#73db9a').lineWidth(2).moveTo(M, doc.y).lineTo",
+          "lineNumber": 195
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.strokeColor('#73db9a').lineWidth(2).moveTo",
+          "lineNumber": 195
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.strokeColor('#73db9a').lineWidth",
+          "lineNumber": 195
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.strokeColor",
+          "lineNumber": 195
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 196
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(10).fillColor('#374151').text",
+          "lineNumber": 197
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(10).fillColor",
+          "lineNumber": 197
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize",
+          "lineNumber": 197
+        },
+        {
+          "caller": "section",
+          "callee": "doc.addPage",
+          "lineNumber": 206
+        },
+        {
+          "caller": "section",
+          "callee": "doc.moveDown",
+          "lineNumber": 208
+        },
+        {
+          "caller": "section",
+          "callee": "doc.rect(M, headerY, pageW, 22).fill",
+          "lineNumber": 211
+        },
+        {
+          "caller": "section",
+          "callee": "doc.rect",
+          "lineNumber": 211
+        },
+        {
+          "caller": "section",
+          "callee": "doc.fontSize(12).fillColor('#111827')\n                   .text",
+          "lineNumber": 212
+        },
+        {
+          "caller": "section",
+          "callee": "doc.fontSize(12).fillColor",
+          "lineNumber": 212
+        },
+        {
+          "caller": "section",
+          "callee": "doc.fontSize",
+          "lineNumber": 212
+        },
+        {
+          "caller": "section",
+          "callee": "doc.strokeColor('#73db9a').lineWidth(1)\n                   .moveTo(M, doc.y).lineTo(M + pageW, doc.y).stroke",
+          "lineNumber": 215
+        },
+        {
+          "caller": "section",
+          "callee": "doc.strokeColor('#73db9a').lineWidth(1)\n                   .moveTo(M, doc.y).lineTo",
+          "lineNumber": 215
+        },
+        {
+          "caller": "section",
+          "callee": "doc.strokeColor('#73db9a').lineWidth(1)\n                   .moveTo",
+          "lineNumber": 215
+        },
+        {
+          "caller": "section",
+          "callee": "doc.strokeColor('#73db9a').lineWidth",
+          "lineNumber": 215
+        },
+        {
+          "caller": "section",
+          "callee": "doc.strokeColor",
+          "lineNumber": 215
+        },
+        {
+          "caller": "section",
+          "callee": "doc.moveDown",
+          "lineNumber": 217
+        },
+        {
+          "caller": "kv",
+          "callee": "doc.addPage",
+          "lineNumber": 222
+        },
+        {
+          "caller": "kv",
+          "callee": "doc.fontSize(10).fillColor('#6b7280').text",
+          "lineNumber": 225
+        },
+        {
+          "caller": "kv",
+          "callee": "doc.fontSize(10).fillColor",
+          "lineNumber": 225
+        },
+        {
+          "caller": "kv",
+          "callee": "doc.fontSize",
+          "lineNumber": 225
+        },
+        {
+          "caller": "kv",
+          "callee": "doc.fontSize(10).fillColor('#1f2937').text",
+          "lineNumber": 227
+        },
+        {
+          "caller": "kv",
+          "callee": "doc.fontSize(10).fillColor",
+          "lineNumber": 227
+        },
+        {
+          "caller": "kv",
+          "callee": "doc.fontSize",
+          "lineNumber": 227
+        },
+        {
+          "caller": "kv",
+          "callee": "String",
+          "lineNumber": 227
+        },
+        {
+          "caller": "kv",
+          "callee": "Math.max",
+          "lineNumber": 228
+        },
+        {
+          "caller": "kv",
+          "callee": "doc.moveDown",
+          "lineNumber": 229
+        },
+        {
+          "caller": "subheading",
+          "callee": "doc.moveDown",
+          "lineNumber": 233
+        },
+        {
+          "caller": "subheading",
+          "callee": "doc.fontSize(11).fillColor('#374151').text",
+          "lineNumber": 234
+        },
+        {
+          "caller": "subheading",
+          "callee": "doc.fontSize(11).fillColor",
+          "lineNumber": 234
+        },
+        {
+          "caller": "subheading",
+          "callee": "doc.fontSize",
+          "lineNumber": 234
+        },
+        {
+          "caller": "subheading",
+          "callee": "doc.moveDown",
+          "lineNumber": 235
+        },
+        {
+          "caller": "empty",
+          "callee": "doc.fontSize(10).fillColor('#6b7280').text",
+          "lineNumber": 239
+        },
+        {
+          "caller": "empty",
+          "callee": "doc.fontSize(10).fillColor",
+          "lineNumber": 239
+        },
+        {
+          "caller": "empty",
+          "callee": "doc.fontSize",
+          "lineNumber": 239
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 243
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 245
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "decryptField",
+          "lineNumber": 245
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 246
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 247
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 247
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 248
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 248
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 250
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "trunc",
+          "lineNumber": 250
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 251
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 251
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 253
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 253
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 254
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 254
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 255
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 255
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 256
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 256
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 259
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 261
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 262
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "trunc",
+          "lineNumber": 262
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 263
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 264
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "new Date(p.birthdate).toLocaleDateString",
+          "lineNumber": 264
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 265
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 265
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 266
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 266
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 267
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 267
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 268
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 268
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 269
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 269
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 270
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 270
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 271
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 271
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 275
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 277
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "decryptField",
+          "lineNumber": 277
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 278
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 278
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 279
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 279
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 280
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 280
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 284
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "empty",
+          "lineNumber": 286
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "consentRows.forEach",
+          "lineNumber": 288
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 289
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 290
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 291
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 292
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 292
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 293
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 293
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 298
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "empty",
+          "lineNumber": 300
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "interestRows.forEach",
+          "lineNumber": 303
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "byCategory[ir.category].push",
+          "lineNumber": 305
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "Object.entries(byCategory).forEach",
+          "lineNumber": 307
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "Object.entries",
+          "lineNumber": 307
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "subheading",
+          "lineNumber": 308
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(10).fillColor('#1f2937').text",
+          "lineNumber": 309
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(10).fillColor",
+          "lineNumber": 309
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize",
+          "lineNumber": 309
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "names.join",
+          "lineNumber": 309
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 310
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 316
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "mediaRows.forEach",
+          "lineNumber": 317
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 318
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 319
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 320
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 321
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 321
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 322
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 322
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 328
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "subscriptionRows.forEach",
+          "lineNumber": 329
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 330
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 331
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 332
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 333
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 333
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 334
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 334
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 335
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 335
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 341
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "paymentRows.forEach",
+          "lineNumber": 342
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 343
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 344
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 345
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 346
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 346
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 352
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(9).fillColor('#6b7280').text",
+          "lineNumber": 353
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(9).fillColor",
+          "lineNumber": 353
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize",
+          "lineNumber": 353
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 357
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "messageRows.forEach",
+          "lineNumber": 358
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 359
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 360
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 361
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 361
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 362
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 362
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 363
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "trunc",
+          "lineNumber": 363
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 368
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "subheading",
+          "lineNumber": 370
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 371
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 371
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 372
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 372
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 373
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 373
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "subheading",
+          "lineNumber": 374
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 375
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 375
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 376
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 376
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 377
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "bool",
+          "lineNumber": 377
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 380
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "subheading",
+          "lineNumber": 381
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "empty",
+          "lineNumber": 383
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "contactSentRows.forEach",
+          "lineNumber": 385
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 386
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 387
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 388
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 388
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "subheading",
+          "lineNumber": 391
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "empty",
+          "lineNumber": 393
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "contactReceivedRows.forEach",
+          "lineNumber": 395
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 396
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 397
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 398
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 398
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 404
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(9).fillColor('#6b7280').text",
+          "lineNumber": 405
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(9).fillColor",
+          "lineNumber": 405
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize",
+          "lineNumber": 405
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 409
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "blockRows.forEach",
+          "lineNumber": 410
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 411
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 412
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 412
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 418
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "reportRows.forEach",
+          "lineNumber": 419
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 420
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 421
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "trunc",
+          "lineNumber": 421
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 422
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "trunc",
+          "lineNumber": 422
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 423
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 424
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 424
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "section",
+          "lineNumber": 430
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "strikeRows.forEach",
+          "lineNumber": 431
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.moveDown",
+          "lineNumber": 432
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 433
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 434
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "trunc",
+          "lineNumber": 434
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 435
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 435
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "kv",
+          "lineNumber": 436
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "fmt",
+          "lineNumber": 436
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.flushPages",
+          "lineNumber": 440
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.bufferedPageRange",
+          "lineNumber": 441
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.switchToPage",
+          "lineNumber": 443
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(8).fillColor('#9ca3af')\n                   .text",
+          "lineNumber": 445
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize(8).fillColor",
+          "lineNumber": 445
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.fontSize",
+          "lineNumber": 445
+        },
+        {
+          "caller": "buildPdf",
+          "callee": "doc.end",
+          "lineNumber": 452
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/media/entities/media-upload.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 75,
+      "nonEmptyLines": 54,
+      "classes": [
+        {
+          "name": "MediaUpload",
+          "startLine": 21,
+          "endLine": 75,
+          "methods": [],
+          "properties": [
+            "id",
+            "uploaded_by",
+            "file_url",
+            "file_type",
+            "file_use_for",
+            "context",
+            "conversation_id",
+            "org_id",
+            "moderation_status",
+            "is_encrypted",
+            "file_size_kb",
+            "uploaded_at",
+            "needs_review",
+            "reviewed_at",
+            "reviewed_by",
+            "review_rejected_reason",
+            "deleted_at",
+            "purged_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MediaUpload",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/media/media.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 114,
+      "nonEmptyLines": 107,
+      "classes": [
+        {
+          "name": "MediaDebugFilter",
+          "startLine": 31,
+          "endLine": 42,
+          "methods": [
+            "catch"
+          ],
+          "properties": []
+        },
+        {
+          "name": "MediaController",
+          "startLine": 46,
+          "endLine": 114,
+          "methods": [
+            "constructor",
+            "uploadProfilePhoto",
+            "serveFile"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MediaController",
+          "line": 44,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "catch",
+          "callee": "host.switchToHttp().getResponse",
+          "lineNumber": 34
+        },
+        {
+          "caller": "catch",
+          "callee": "host.switchToHttp",
+          "lineNumber": 34
+        },
+        {
+          "caller": "catch",
+          "callee": "exception.getStatus",
+          "lineNumber": 35
+        },
+        {
+          "caller": "catch",
+          "callee": "res.status(status).json",
+          "lineNumber": 36
+        },
+        {
+          "caller": "catch",
+          "callee": "res.status",
+          "lineNumber": 36
+        },
+        {
+          "caller": "catch",
+          "callee": "exception.getResponse",
+          "lineNumber": 38
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "Request",
+          "lineNumber": 68
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "UploadedFile",
+          "lineNumber": 69
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "this.mediaService.uploadProfilePhoto",
+          "lineNumber": 72
+        },
+        {
+          "caller": "serveFile",
+          "callee": "Req",
+          "lineNumber": 87
+        },
+        {
+          "caller": "serveFile",
+          "callee": "Res",
+          "lineNumber": 87
+        },
+        {
+          "caller": "serveFile",
+          "callee": "req.path.indexOf",
+          "lineNumber": 89
+        },
+        {
+          "caller": "serveFile",
+          "callee": "decodeURIComponent",
+          "lineNumber": 90
+        },
+        {
+          "caller": "serveFile",
+          "callee": "req.path.slice",
+          "lineNumber": 90
+        },
+        {
+          "caller": "serveFile",
+          "callee": "this.mediaService.fileAccess",
+          "lineNumber": 93
+        },
+        {
+          "caller": "serveFile",
+          "callee": "publicUrlForKey",
+          "lineNumber": 93
+        },
+        {
+          "caller": "serveFile",
+          "callee": "streamObject",
+          "lineNumber": 102
+        },
+        {
+          "caller": "serveFile",
+          "callee": "res.set",
+          "lineNumber": 107
+        },
+        {
+          "caller": "serveFile",
+          "callee": "guessContentType",
+          "lineNumber": 107
+        },
+        {
+          "caller": "serveFile",
+          "callee": "res.set",
+          "lineNumber": 108
+        },
+        {
+          "caller": "serveFile",
+          "callee": "res.set",
+          "lineNumber": 109
+        },
+        {
+          "caller": "serveFile",
+          "callee": "res.set",
+          "lineNumber": 110
+        },
+        {
+          "caller": "serveFile",
+          "callee": "String",
+          "lineNumber": 110
+        },
+        {
+          "caller": "serveFile",
+          "callee": "object.body.on",
+          "lineNumber": 111
+        },
+        {
+          "caller": "serveFile",
+          "callee": "res.destroy",
+          "lineNumber": 111
+        },
+        {
+          "caller": "serveFile",
+          "callee": "object.body.pipe",
+          "lineNumber": 112
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    }
+  ]
+}

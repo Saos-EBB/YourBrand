@@ -1,0 +1,895 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/common/common.module.ts",
+   "type": "file",
+   "name": "common.module.ts",
+   "filePath": "backend/src/common/common.module.ts",
+   "summary": "NestJS-Modul, das den PremiumGuard samt Subscription-Repository bereitstellt und anwendungsweit exportiert.",
+   "tags": [
+    "nestjs-module",
+    "dependency-injection",
+    "config"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/decorators/requires-premium.decorator.ts",
+   "type": "file",
+   "name": "requires-premium.decorator.ts",
+   "filePath": "backend/src/common/decorators/requires-premium.decorator.ts",
+   "summary": "Komponierter Decorator, der JwtGuard und PremiumGuard kombiniert, um Endpunkte auf Premium-Nutzer zu beschränken.",
+   "tags": [
+    "decorator",
+    "authorization",
+    "premium",
+    "guard"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/guards/premium.guard.ts",
+   "type": "file",
+   "name": "premium.guard.ts",
+   "filePath": "backend/src/common/guards/premium.guard.ts",
+   "summary": "NestJS-Guard, der prüft, ob der angemeldete Nutzer ein aktives, unbefristetes oder noch nicht abgelaufenes Abo besitzt, sonst ForbiddenException.",
+   "tags": [
+    "guard",
+    "authorization",
+    "premium",
+    "middleware"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/payment/dto/create-subscription.dto.ts",
+   "type": "file",
+   "name": "create-subscription.dto.ts",
+   "filePath": "backend/src/modules/core/payment/dto/create-subscription.dto.ts",
+   "summary": "DTO mit Validierung für die Anlage eines Abos (Plan-Auswahl) beim Checkout.",
+   "tags": [
+    "dto",
+    "validation",
+    "payment",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/payment/entities/payment-log.entity.ts",
+   "type": "file",
+   "name": "payment-log.entity.ts",
+   "filePath": "backend/src/modules/core/payment/entities/payment-log.entity.ts",
+   "summary": "TypeORM-Entity für Zahlungsprotokolle eines Nutzers (Betrag, Status, Provider-Referenzen) mit Relation zu User.",
+   "tags": [
+    "entity",
+    "data-model",
+    "payment",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "type": "file",
+   "name": "subscription.entity.ts",
+   "filePath": "backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "summary": "TypeORM-Entity für Nutzer-Abos mit Plan, Status, Zahlungsanbieter, Provider-ID sowie Start- und Ablaufdatum.",
+   "tags": [
+    "entity",
+    "data-model",
+    "payment",
+    "premium",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/payment/payment-events.ts",
+   "type": "file",
+   "name": "payment-events.ts",
+   "filePath": "backend/src/modules/core/payment/payment-events.ts",
+   "summary": "Übersetzt Stripe-Webhook-Events (Reservierung, Capture, Storno, Refund) anhand von metadata.kind in neutrale PaymentEvents für Feature-Module über den Broker.",
+   "tags": [
+    "adapter",
+    "payment",
+    "stripe",
+    "webhook",
+    "broker"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Stripe-Abhängigkeit wird über das schmale Interface StripeLookups injiziert, damit Tests leicht ersetzbar sind."
+  },
+  {
+   "id": "file:backend/src/modules/core/payment/payment-gateway.provider.ts",
+   "type": "file",
+   "name": "payment-gateway.provider.ts",
+   "filePath": "backend/src/modules/core/payment/payment-gateway.provider.ts",
+   "summary": "Stripe-basierter Zahlungs-Gateway, der sich beim ModuleBroker registriert und Modulen reservierte Checkouts, Capture, Cancel und Refund bereitstellt.",
+   "tags": [
+    "provider",
+    "payment",
+    "stripe",
+    "broker",
+    "adapter"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/payment/payment.controller.ts",
+   "type": "file",
+   "name": "payment.controller.ts",
+   "filePath": "backend/src/modules/core/payment/payment.controller.ts",
+   "summary": "REST-Controller für Abos und Zahlungen: aktives Abo abrufen, Abo anlegen/kündigen, Zahlungsprotokolle lesen und Stripe-Webhooks empfangen.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "payment",
+    "nestjs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/payment/payment.module.ts",
+   "type": "file",
+   "name": "payment.module.ts",
+   "filePath": "backend/src/modules/core/payment/payment.module.ts",
+   "summary": "NestJS-Modul der Zahlungsfunktion, das Entities, Controller, PaymentService, StripeService, Gateway- und Premium-Unlock-Provider zusammenführt.",
+   "tags": [
+    "nestjs-module",
+    "payment",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/payment/payment.service.ts",
+   "type": "file",
+   "name": "payment.service.ts",
+   "filePath": "backend/src/modules/core/payment/payment.service.ts",
+   "summary": "Kernlogik der Zahlungen: Stripe-Checkout für Abos, Kündigung, Zahlungslogs, Webhook-Verarbeitung mit Weiterleitung an Module via Broker sowie täglicher Cron für Abo-Ablauf.",
+   "tags": [
+    "service",
+    "payment",
+    "stripe",
+    "webhook",
+    "cron"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/payment/premium-unlock.provider.ts",
+   "type": "file",
+   "name": "premium-unlock.provider.ts",
+   "filePath": "backend/src/modules/core/payment/premium-unlock.provider.ts",
+   "summary": "Registriert beim Broker den Unlock „premium“: Shop-Codes schalten Premium für N Tage frei, gestapelt an bestehende befristete Abos, idempotent und per Advisory-Lock serialisiert.",
+   "tags": [
+    "provider",
+    "premium",
+    "broker",
+    "transaction",
+    "idempotenz"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Nutzt pg_advisory_xact_lock innerhalb einer Transaktion, um gleichzeitige Einlösungen zu serialisieren."
+  },
+  {
+   "id": "file:backend/src/modules/core/payment/stripe.service.ts",
+   "type": "file",
+   "name": "stripe.service.ts",
+   "filePath": "backend/src/modules/core/payment/stripe.service.ts",
+   "summary": "Dünner Wrapper, der den Stripe-Client mit dem Secret-Key aus der Konfiguration instanziiert und bereitstellt.",
+   "tags": [
+    "service",
+    "stripe",
+    "payment",
+    "singleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/common.module.ts:CommonModule",
+   "type": "class",
+   "name": "CommonModule",
+   "filePath": "backend/src/common/common.module.ts",
+   "lineRange": [
+    11,
+    11
+   ],
+   "summary": "NestJS-Modul, das PremiumGuard bereitstellt und exportiert.",
+   "tags": [
+    "nestjs-module"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/decorators/requires-premium.decorator.ts:RequiresPremium",
+   "type": "function",
+   "name": "RequiresPremium",
+   "filePath": "backend/src/common/decorators/requires-premium.decorator.ts",
+   "lineRange": [
+    5,
+    7
+   ],
+   "summary": "Decorator-Factory, die UseGuards(JwtGuard, PremiumGuard) anwendet.",
+   "tags": [
+    "decorator",
+    "authorization"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/guards/premium.guard.ts:PremiumGuard",
+   "type": "class",
+   "name": "PremiumGuard",
+   "filePath": "backend/src/common/guards/premium.guard.ts",
+   "lineRange": [
+    7,
+    28
+   ],
+   "summary": "Guard, der den Zugriff nur bei aktivem, gültigem Abo des Nutzers erlaubt.",
+   "tags": [
+    "guard",
+    "authorization",
+    "premium"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/payment/dto/create-subscription.dto.ts:CreateSubscriptionDto",
+   "type": "class",
+   "name": "CreateSubscriptionDto",
+   "filePath": "backend/src/modules/core/payment/dto/create-subscription.dto.ts",
+   "lineRange": [
+    3,
+    9
+   ],
+   "summary": "Validiertes DTO für die Abo-Anlage.",
+   "tags": [
+    "dto",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/payment/entities/payment-log.entity.ts:PaymentLog",
+   "type": "class",
+   "name": "PaymentLog",
+   "filePath": "backend/src/modules/core/payment/entities/payment-log.entity.ts",
+   "lineRange": [
+    5,
+    36
+   ],
+   "summary": "Entity für einen Zahlungsprotokolleintrag.",
+   "tags": [
+    "entity",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/payment/entities/subscription.entity.ts:Subscription",
+   "type": "class",
+   "name": "Subscription",
+   "filePath": "backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "lineRange": [
+    5,
+    36
+   ],
+   "summary": "Entity für ein Nutzer-Abo mit Status und Laufzeit.",
+   "tags": [
+    "entity",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/payment/payment-events.ts:toPaymentEvent",
+   "type": "function",
+   "name": "toPaymentEvent",
+   "filePath": "backend/src/modules/core/payment/payment-events.ts",
+   "lineRange": [
+    12,
+    71
+   ],
+   "summary": "Mappt Stripe-Events auf neutrale PaymentEvents mit Modul-kind, inklusive Nachladen von Charge, PaymentIntent und Refunds; null für Nicht-Modul-Events.",
+   "tags": [
+    "adapter",
+    "stripe",
+    "mapping"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/payment/payment-gateway.provider.ts:StripePaymentGateway",
+   "type": "class",
+   "name": "StripePaymentGateway",
+   "filePath": "backend/src/modules/core/payment/payment-gateway.provider.ts",
+   "lineRange": [
+    8,
+    51
+   ],
+   "summary": "Registriert beim Broker ein Stripe-Gateway für reservierte Checkouts (manual capture), Capture, Cancel und Refund.",
+   "tags": [
+    "provider",
+    "stripe",
+    "broker"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/payment/payment.controller.ts:PaymentController",
+   "type": "class",
+   "name": "PaymentController",
+   "filePath": "backend/src/modules/core/payment/payment.controller.ts",
+   "lineRange": [
+    18,
+    54
+   ],
+   "summary": "Controller mit Endpunkten für Abos, Zahlungslogs und Stripe-Webhook.",
+   "tags": [
+    "controller",
+    "api-handler"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/payment/payment.module.ts:PaymentModule",
+   "type": "class",
+   "name": "PaymentModule",
+   "filePath": "backend/src/modules/core/payment/payment.module.ts",
+   "lineRange": [
+    21,
+    21
+   ],
+   "summary": "NestJS-Modul der Zahlungsfunktion.",
+   "tags": [
+    "nestjs-module"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/payment/payment.service.ts:PaymentService",
+   "type": "class",
+   "name": "PaymentService",
+   "filePath": "backend/src/modules/core/payment/payment.service.ts",
+   "lineRange": [
+    22,
+    195
+   ],
+   "summary": "Service für Stripe-Checkout, Abo-Kündigung, Zahlungslogs, Webhook-Verarbeitung und täglichen Ablauf-Cron mit Benachrichtigung.",
+   "tags": [
+    "service",
+    "stripe",
+    "webhook",
+    "cron"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/core/payment/premium-unlock.provider.ts:PremiumUnlockProvider",
+   "type": "class",
+   "name": "PremiumUnlockProvider",
+   "filePath": "backend/src/modules/core/payment/premium-unlock.provider.ts",
+   "lineRange": [
+    11,
+    38
+   ],
+   "summary": "Broker-Unlock-Provider, der Premium-Tage idempotent und gestapelt per SQL-Transaktion gewährt.",
+   "tags": [
+    "provider",
+    "premium",
+    "transaction"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/payment/stripe.service.ts:StripeService",
+   "type": "class",
+   "name": "StripeService",
+   "filePath": "backend/src/modules/core/payment/stripe.service.ts",
+   "lineRange": [
+    5,
+    14
+   ],
+   "summary": "Hält die konfigurierte Stripe-Client-Instanz.",
+   "tags": [
+    "stripe",
+    "service"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/common/common.module.ts",
+   "target": "file:backend/src/common/guards/premium.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/common.module.ts",
+   "target": "file:backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/decorators/requires-premium.decorator.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/decorators/requires-premium.decorator.ts",
+   "target": "file:backend/src/common/guards/premium.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/guards/premium.guard.ts",
+   "target": "file:backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/entities/payment-log.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment-events.ts",
+   "target": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment-gateway.provider.ts",
+   "target": "file:backend/src/modules/core/payment/stripe.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment-gateway.provider.ts",
+   "target": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.controller.ts",
+   "target": "file:backend/src/common/decorators/requires-premium.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.controller.ts",
+   "target": "file:backend/src/modules/core/payment/dto/create-subscription.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.controller.ts",
+   "target": "file:backend/src/modules/core/payment/payment.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.module.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.module.ts",
+   "target": "file:backend/src/modules/core/payment/entities/payment-log.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.module.ts",
+   "target": "file:backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.module.ts",
+   "target": "file:backend/src/modules/core/payment/payment-gateway.provider.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.module.ts",
+   "target": "file:backend/src/modules/core/payment/payment.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.module.ts",
+   "target": "file:backend/src/modules/core/payment/payment.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.module.ts",
+   "target": "file:backend/src/modules/core/payment/premium-unlock.provider.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.module.ts",
+   "target": "file:backend/src/modules/core/payment/stripe.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.service.ts",
+   "target": "file:backend/src/common/redis/cron-lock.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.service.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.service.ts",
+   "target": "file:backend/src/modules/core/payment/dto/create-subscription.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.service.ts",
+   "target": "file:backend/src/modules/core/payment/entities/payment-log.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.service.ts",
+   "target": "file:backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.service.ts",
+   "target": "file:backend/src/modules/core/payment/payment-events.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.service.ts",
+   "target": "file:backend/src/modules/core/payment/stripe.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.service.ts",
+   "target": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/premium-unlock.provider.ts",
+   "target": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/common.module.ts",
+   "target": "class:backend/src/common/common.module.ts:CommonModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/common.module.ts",
+   "target": "class:backend/src/common/common.module.ts:CommonModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/decorators/requires-premium.decorator.ts",
+   "target": "function:backend/src/common/decorators/requires-premium.decorator.ts:RequiresPremium",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/decorators/requires-premium.decorator.ts",
+   "target": "function:backend/src/common/decorators/requires-premium.decorator.ts:RequiresPremium",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/guards/premium.guard.ts",
+   "target": "class:backend/src/common/guards/premium.guard.ts:PremiumGuard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/guards/premium.guard.ts",
+   "target": "class:backend/src/common/guards/premium.guard.ts:PremiumGuard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/dto/create-subscription.dto.ts",
+   "target": "class:backend/src/modules/core/payment/dto/create-subscription.dto.ts:CreateSubscriptionDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/dto/create-subscription.dto.ts",
+   "target": "class:backend/src/modules/core/payment/dto/create-subscription.dto.ts:CreateSubscriptionDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/entities/payment-log.entity.ts",
+   "target": "class:backend/src/modules/core/payment/entities/payment-log.entity.ts:PaymentLog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/entities/payment-log.entity.ts",
+   "target": "class:backend/src/modules/core/payment/entities/payment-log.entity.ts:PaymentLog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "target": "class:backend/src/modules/core/payment/entities/subscription.entity.ts:Subscription",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "target": "class:backend/src/modules/core/payment/entities/subscription.entity.ts:Subscription",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment-events.ts",
+   "target": "function:backend/src/modules/core/payment/payment-events.ts:toPaymentEvent",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment-events.ts",
+   "target": "function:backend/src/modules/core/payment/payment-events.ts:toPaymentEvent",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment-gateway.provider.ts",
+   "target": "class:backend/src/modules/core/payment/payment-gateway.provider.ts:StripePaymentGateway",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment-gateway.provider.ts",
+   "target": "class:backend/src/modules/core/payment/payment-gateway.provider.ts:StripePaymentGateway",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.controller.ts",
+   "target": "class:backend/src/modules/core/payment/payment.controller.ts:PaymentController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.controller.ts",
+   "target": "class:backend/src/modules/core/payment/payment.controller.ts:PaymentController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.module.ts",
+   "target": "class:backend/src/modules/core/payment/payment.module.ts:PaymentModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.module.ts",
+   "target": "class:backend/src/modules/core/payment/payment.module.ts:PaymentModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.service.ts",
+   "target": "class:backend/src/modules/core/payment/payment.service.ts:PaymentService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/payment.service.ts",
+   "target": "class:backend/src/modules/core/payment/payment.service.ts:PaymentService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/premium-unlock.provider.ts",
+   "target": "class:backend/src/modules/core/payment/premium-unlock.provider.ts:PremiumUnlockProvider",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/premium-unlock.provider.ts",
+   "target": "class:backend/src/modules/core/payment/premium-unlock.provider.ts:PremiumUnlockProvider",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/stripe.service.ts",
+   "target": "class:backend/src/modules/core/payment/stripe.service.ts:StripeService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/payment/stripe.service.ts",
+   "target": "class:backend/src/modules/core/payment/stripe.service.ts:StripeService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/common/decorators/requires-premium.decorator.ts:RequiresPremium",
+   "target": "class:backend/src/common/guards/premium.guard.ts:PremiumGuard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/common/decorators/requires-premium.decorator.ts:RequiresPremium",
+   "target": "class:backend/src/common/guards/jwt.guard.ts:JwtGuard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/payment/payment.controller.ts:PaymentController",
+   "target": "class:backend/src/modules/core/payment/payment.service.ts:PaymentService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/payment/payment.service.ts:PaymentService",
+   "target": "function:backend/src/modules/core/payment/payment-events.ts:toPaymentEvent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/payment/payment.service.ts:PaymentService",
+   "target": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleBroker",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/payment/payment.service.ts:PaymentService",
+   "target": "class:backend/src/common/redis/cron-lock.service.ts:CronLockService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/payment/payment.service.ts:PaymentService",
+   "target": "class:backend/src/modules/core/notifications/notifications.service.ts:NotificationsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/payment/payment-gateway.provider.ts:StripePaymentGateway",
+   "target": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleBroker",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/payment/premium-unlock.provider.ts:PremiumUnlockProvider",
+   "target": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleBroker",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/payment/entities/subscription.entity.ts:Subscription",
+   "target": "class:backend/src/modules/core/auth/entities/user.entity.ts:User",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:backend/src/modules/core/payment/entities/payment-log.entity.ts:PaymentLog",
+   "target": "class:backend/src/modules/core/auth/entities/user.entity.ts:User",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

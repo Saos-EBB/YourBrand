@@ -1,0 +1,1248 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 6,
+   "files": [
+    {
+     "path": "backend/src/common/guards/jwt.guard.ts",
+     "language": "typescript",
+     "sizeLines": 45,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/tenant/requires-module.decorator.ts",
+     "language": "typescript",
+     "sizeLines": 9,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/board/board.constants.ts",
+     "language": "typescript",
+     "sizeLines": 21,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/board/board.controller.ts",
+     "language": "typescript",
+     "sizeLines": 71,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/board/board.module.ts",
+     "language": "typescript",
+     "sizeLines": 15,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/board/board.service.ts",
+     "language": "typescript",
+     "sizeLines": 218,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/board/dto/create-board-post.dto.ts",
+     "language": "typescript",
+     "sizeLines": 25,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/care/care.controller.ts",
+     "language": "typescript",
+     "sizeLines": 75,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/care/care.dto.ts",
+     "language": "typescript",
+     "sizeLines": 54,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/care/care.module.ts",
+     "language": "typescript",
+     "sizeLines": 17,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/care/care.service.ts",
+     "language": "typescript",
+     "sizeLines": 287,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/care/org.controller.ts",
+     "language": "typescript",
+     "sizeLines": 41,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/care/org.module.ts",
+     "language": "typescript",
+     "sizeLines": 13,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/care/org.service.ts",
+     "language": "typescript",
+     "sizeLines": 119,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/gdpr/gdpr.controller.ts",
+     "language": "typescript",
+     "sizeLines": 19,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/gdpr/gdpr.module.ts",
+     "language": "typescript",
+     "sizeLines": 17,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/gdpr/gdpr.service.ts",
+     "language": "typescript",
+     "sizeLines": 42,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/badge/badge.controller.ts",
+     "language": "typescript",
+     "sizeLines": 16,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/badge/badge.module.ts",
+     "language": "typescript",
+     "sizeLines": 18,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/badge/badge.service.ts",
+     "language": "typescript",
+     "sizeLines": 28,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/badge/entities/badge.entity.ts",
+     "language": "typescript",
+     "sizeLines": 32,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/beef/beef-game.service.ts",
+     "language": "typescript",
+     "sizeLines": 369,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/beef/beef-resolution.service.ts",
+     "language": "typescript",
+     "sizeLines": 167,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+     "language": "typescript",
+     "sizeLines": 39,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/beef/beef.controller.ts",
+     "language": "typescript",
+     "sizeLines": 159,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/beef/beef.gateway.ts",
+     "language": "typescript",
+     "sizeLines": 166,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/beef/beef.module.ts",
+     "language": "typescript",
+     "sizeLines": 67,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/beef/beef.scheduler.ts",
+     "language": "typescript",
+     "sizeLines": 83,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/hidden/beef/beef.service.ts",
+     "language": "typescript",
+     "sizeLines": 490,
+     "fileCategory": "code"
+    }
+   ],
+   "batchImportData": {
+    "backend/src/common/guards/jwt.guard.ts": [
+     "backend/src/common/guards/jwt-verify.helper.ts",
+     "backend/src/common/last-active/last-active.service.ts",
+     "backend/src/common/redis/redis.constants.ts"
+    ],
+    "backend/src/common/tenant/requires-module.decorator.ts": [
+     "backend/src/common/tenant/tenant.types.ts"
+    ],
+    "backend/src/modules/core/board/board.constants.ts": [],
+    "backend/src/modules/core/board/board.controller.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/tenant/requires-module.decorator.ts",
+     "backend/src/modules/core/board/board.constants.ts",
+     "backend/src/modules/core/board/board.service.ts",
+     "backend/src/modules/core/board/dto/create-board-post.dto.ts"
+    ],
+    "backend/src/modules/core/board/board.module.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/modules/core/board/board.controller.ts",
+     "backend/src/modules/core/board/board.service.ts",
+     "backend/src/modules/core/moderation/moderation.module.ts",
+     "backend/src/modules/shared/shared.module.ts"
+    ],
+    "backend/src/modules/core/board/board.service.ts": [
+     "backend/src/modules/core/board/board.constants.ts",
+     "backend/src/modules/core/board/dto/create-board-post.dto.ts",
+     "backend/src/modules/core/moderation/profanity.service.ts",
+     "backend/src/modules/shared/events/app-events.ts"
+    ],
+    "backend/src/modules/core/board/dto/create-board-post.dto.ts": [
+     "backend/src/modules/core/board/board.constants.ts"
+    ],
+    "backend/src/modules/core/care/care.controller.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/tenant/requires-module.decorator.ts",
+     "backend/src/modules/core/care/care.dto.ts",
+     "backend/src/modules/core/care/care.service.ts"
+    ],
+    "backend/src/modules/core/care/care.dto.ts": [],
+    "backend/src/modules/core/care/care.module.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/modules/core/care/care.controller.ts",
+     "backend/src/modules/core/care/care.service.ts",
+     "backend/src/modules/core/chat/chat.module.ts",
+     "backend/src/modules/core/notifications/notifications.module.ts"
+    ],
+    "backend/src/modules/core/care/care.service.ts": [
+     "backend/src/modules/core/care/care.dto.ts",
+     "backend/src/modules/core/chat/conversations.service.ts",
+     "backend/src/modules/core/notifications/notifications.service.ts"
+    ],
+    "backend/src/modules/core/care/org.controller.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/tenant/requires-module.decorator.ts",
+     "backend/src/modules/core/care/care.dto.ts",
+     "backend/src/modules/core/care/org.service.ts"
+    ],
+    "backend/src/modules/core/care/org.module.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/modules/core/care/care.module.ts",
+     "backend/src/modules/core/care/org.controller.ts",
+     "backend/src/modules/core/care/org.service.ts"
+    ],
+    "backend/src/modules/core/care/org.service.ts": [
+     "backend/src/modules/core/care/care.dto.ts",
+     "backend/src/modules/core/care/care.service.ts"
+    ],
+    "backend/src/modules/core/gdpr/gdpr.controller.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/modules/core/gdpr/gdpr.service.ts"
+    ],
+    "backend/src/modules/core/gdpr/gdpr.module.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/queue/queue.constants.ts",
+     "backend/src/modules/core/gdpr/gdpr.controller.ts",
+     "backend/src/modules/core/gdpr/gdpr.service.ts"
+    ],
+    "backend/src/modules/core/gdpr/gdpr.service.ts": [
+     "backend/src/common/queue/queue.constants.ts"
+    ],
+    "backend/src/modules/hidden/badge/badge.controller.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/tenant/requires-module.decorator.ts",
+     "backend/src/modules/hidden/badge/badge.service.ts"
+    ],
+    "backend/src/modules/hidden/badge/badge.module.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/hidden/badge/badge.controller.ts",
+     "backend/src/modules/hidden/badge/badge.service.ts",
+     "backend/src/modules/hidden/badge/entities/badge.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef.entity.ts"
+    ],
+    "backend/src/modules/hidden/badge/badge.service.ts": [
+     "backend/src/modules/hidden/badge/entities/badge.entity.ts"
+    ],
+    "backend/src/modules/hidden/badge/entities/badge.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef.entity.ts"
+    ],
+    "backend/src/modules/hidden/beef/beef-game.service.ts": [
+     "backend/src/common/redis/redis.constants.ts",
+     "backend/src/modules/core/system-settings/system-settings.service.ts",
+     "backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+     "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+     "backend/src/modules/hidden/beef/games/game.registry.ts",
+     "backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+     "backend/src/modules/shared/events/app-events.ts"
+    ],
+    "backend/src/modules/hidden/beef/beef-resolution.service.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/notifications/notifications.service.ts",
+     "backend/src/modules/core/system-settings/system-settings.service.ts",
+     "backend/src/modules/hidden/badge/entities/badge.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+     "backend/src/modules/hidden/coin/coin.service.ts",
+     "backend/src/modules/hidden/teeth/entities/tooth.entity.ts"
+    ],
+    "backend/src/modules/hidden/beef/beef-state-machine.service.ts": [
+     "backend/src/modules/hidden/beef/entities/beef.entity.ts"
+    ],
+    "backend/src/modules/hidden/beef/beef.controller.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/tenant/requires-module.decorator.ts",
+     "backend/src/modules/hidden/beef/beef-game.service.ts",
+     "backend/src/modules/hidden/beef/beef.service.ts",
+     "backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+     "backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+     "backend/src/modules/hidden/beef/dto/game-move.dto.ts",
+     "backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+     "backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+     "backend/src/modules/hidden/beef/entities/beef.entity.ts"
+    ],
+    "backend/src/modules/hidden/beef/beef.gateway.ts": [
+     "backend/src/common/config/cors-origins.helper.ts",
+     "backend/src/modules/hidden/beef/beef-game.service.ts",
+     "backend/src/modules/shared/events/app-events.ts"
+    ],
+    "backend/src/modules/hidden/beef/beef.module.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/notifications/notifications.module.ts",
+     "backend/src/modules/core/system-settings/system-settings.module.ts",
+     "backend/src/modules/hidden/badge/entities/badge.entity.ts",
+     "backend/src/modules/hidden/beef/beef-game.service.ts",
+     "backend/src/modules/hidden/beef/beef-resolution.service.ts",
+     "backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+     "backend/src/modules/hidden/beef/beef.controller.ts",
+     "backend/src/modules/hidden/beef/beef.gateway.ts",
+     "backend/src/modules/hidden/beef/beef.scheduler.ts",
+     "backend/src/modules/hidden/beef/beef.service.ts",
+     "backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+     "backend/src/modules/hidden/beef/games/game.registry.ts",
+     "backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+     "backend/src/modules/hidden/beef/games/reaction.handler.ts",
+     "backend/src/modules/hidden/beef/games/rps.handler.ts",
+     "backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+     "backend/src/modules/hidden/coin/coin.module.ts",
+     "backend/src/modules/hidden/teeth/entities/tooth.entity.ts"
+    ],
+    "backend/src/modules/hidden/beef/beef.scheduler.ts": [
+     "backend/src/common/redis/cron-lock.service.ts",
+     "backend/src/modules/hidden/beef/beef-game.service.ts",
+     "backend/src/modules/hidden/beef/beef.service.ts",
+     "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef.entity.ts"
+    ],
+    "backend/src/modules/hidden/beef/beef.service.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/notifications/notifications.service.ts",
+     "backend/src/modules/core/system-settings/system-settings.service.ts",
+     "backend/src/modules/hidden/beef/beef-resolution.service.ts",
+     "backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+     "backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+     "backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+     "backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+     "backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+     "backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+     "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+     "backend/src/modules/hidden/beef/games/game.registry.ts",
+     "backend/src/modules/hidden/coin/coin.service.ts",
+     "backend/src/modules/shared/events/app-events.ts"
+    ]
+   },
+   "neighborMap": {
+    "backend/src/common/guards/jwt.guard.ts": [
+     {
+      "path": "backend/src/common/guards/jwt-verify.helper.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "extractToken",
+       "userStatusCached"
+      ]
+     },
+     {
+      "path": "backend/src/common/last-active/last-active.service.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "LastActiveService"
+      ]
+     },
+     {
+      "path": "backend/src/common/redis/redis.constants.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "REDIS_CLIENT"
+      ]
+     },
+     {
+      "path": "backend/src/common/decorators/requires-premium.decorator.ts",
+      "batchIndex": 18,
+      "symbols": [
+       "RequiresPremium"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/admin/admin.controller.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/admin/admin.module.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/auth.controller.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "AuthController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/auth.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "AuthModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.controller.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/discover.controller.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "DiscoverController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/matching.module.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "MatchingModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/media/media.controller.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MediaController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/moderation.controller.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ModerationController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/moderation.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ModerationModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/notifications/notifications.controller.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "NotificationsController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/notifications/notifications.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "NotificationsModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/payment/payment.controller.ts",
+      "batchIndex": 18,
+      "symbols": [
+       "PaymentController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/payment/payment.module.ts",
+      "batchIndex": 18,
+      "symbols": [
+       "PaymentModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/profile.controller.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/profile.module.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-admin.controller.ts",
+      "batchIndex": 14,
+      "symbols": [
+       "ShopAdminController",
+       "pdfFile"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.module.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/system-settings/system-settings.controller.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "SystemSettingsController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/system-settings/system-settings.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "SystemSettingsModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinTestPurchaseController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/coin.controller.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/coin.module.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/teeth/teeth.controller.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "TeethController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/teeth/teeth.module.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "TeethModule"
+      ]
+     }
+    ],
+    "backend/src/common/tenant/requires-module.decorator.ts": [
+     {
+      "path": "backend/src/common/tenant/tenant.types.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "TENANT_MODULES",
+       "TENANT_TIERS",
+       "TIER_MODULES",
+       "LAYOUT_NAVS",
+       "LAYOUT_FONTS",
+       "LAYOUT_RADII",
+       "NAV_KEYS",
+       "TENANT_LOCALES",
+       "TENANT_CONFIG"
+      ]
+     },
+     {
+      "path": "backend/src/common/tenant/feature.guard.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "FeatureGuard"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.controller.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/discover.controller.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "DiscoverController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/payment/payment.controller.ts",
+      "batchIndex": 18,
+      "symbols": [
+       "PaymentController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-admin.controller.ts",
+      "batchIndex": 14,
+      "symbols": [
+       "ShopAdminController",
+       "pdfFile"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinTestPurchaseController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/coin.controller.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/teeth/teeth.controller.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "TeethController"
+      ]
+     }
+    ],
+    "backend/src/modules/core/board/board.module.ts": [
+     {
+      "path": "backend/src/modules/core/moderation/moderation.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ModerationModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/shared/shared.module.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "SharedModule"
+      ]
+     },
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/board/board.service.ts": [
+     {
+      "path": "backend/src/modules/core/moderation/profanity.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ProfanityService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/shared/events/app-events.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "AppEvents",
+       "TypedEventBus"
+      ]
+     }
+    ],
+    "backend/src/modules/core/care/care.module.ts": [
+     {
+      "path": "backend/src/modules/core/chat/chat.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/notifications/notifications.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "NotificationsModule"
+      ]
+     },
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/care/care.service.ts": [
+     {
+      "path": "backend/src/modules/core/chat/conversations.service.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ConversationsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/notifications/notifications.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "NotificationsService"
+      ]
+     }
+    ],
+    "backend/src/modules/core/care/org.module.ts": [
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/gdpr/gdpr.module.ts": [
+     {
+      "path": "backend/src/common/queue/queue.constants.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MEDIA_PROCESSING_QUEUE",
+       "AUTO_SUSPEND_QUEUE",
+       "MEDIA_TICKET_QUEUE",
+       "GDPR_EXPORT_QUEUE",
+       "DEFAULT_JOB_OPTIONS",
+       "SHOP_INVOICE_QUEUE"
+      ]
+     },
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/gdpr/gdpr.service.ts": [
+     {
+      "path": "backend/src/common/queue/queue.constants.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MEDIA_PROCESSING_QUEUE",
+       "AUTO_SUSPEND_QUEUE",
+       "MEDIA_TICKET_QUEUE",
+       "GDPR_EXPORT_QUEUE",
+       "DEFAULT_JOB_OPTIONS",
+       "SHOP_INVOICE_QUEUE"
+      ]
+     }
+    ],
+    "backend/src/modules/hidden/badge/badge.module.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Beef"
+      ]
+     },
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     }
+    ],
+    "backend/src/modules/hidden/badge/entities/badge.entity.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Beef"
+      ]
+     }
+    ],
+    "backend/src/modules/hidden/beef/beef-game.service.ts": [
+     {
+      "path": "backend/src/common/redis/redis.constants.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "REDIS_CLIENT"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/system-settings/system-settings.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "SystemSettingsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefGame"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Beef"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/games/game.registry.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "GameRegistry"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "TicTacToeHandler"
+      ]
+     },
+     {
+      "path": "backend/src/modules/shared/events/app-events.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "AppEvents",
+       "TypedEventBus"
+      ]
+     }
+    ],
+    "backend/src/modules/hidden/beef/beef-resolution.service.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/notifications/notifications.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "NotificationsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/system-settings/system-settings.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "SystemSettingsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefVote"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Beef"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/coin.service.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Tooth"
+      ]
+     }
+    ],
+    "backend/src/modules/hidden/beef/beef-state-machine.service.ts": [
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Beef"
+      ]
+     }
+    ],
+    "backend/src/modules/hidden/beef/beef.controller.ts": [
+     {
+      "path": "backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CommentBeefDto"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CreateBeefDto"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/dto/game-move.dto.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "GameMoveDto"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "RespondBeefDto"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "VoteBeefDto"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Beef"
+      ]
+     }
+    ],
+    "backend/src/modules/hidden/beef/beef.gateway.ts": [
+     {
+      "path": "backend/src/common/config/cors-origins.helper.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "getCorsOrigins"
+      ]
+     },
+     {
+      "path": "backend/src/modules/shared/events/app-events.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "AppEvents",
+       "TypedEventBus"
+      ]
+     }
+    ],
+    "backend/src/modules/hidden/beef/beef.module.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/notifications/notifications.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "NotificationsModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/system-settings/system-settings.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "SystemSettingsModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefComment"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefGame"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefVote"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Beef"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/games/game.registry.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "GameRegistry"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "MastermindHandler"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/games/reaction.handler.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "ReactionHandler"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/games/rps.handler.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "RpsHandler"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "TicTacToeHandler"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/coin.module.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Tooth"
+      ]
+     },
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     }
+    ],
+    "backend/src/modules/hidden/beef/beef.scheduler.ts": [
+     {
+      "path": "backend/src/common/redis/cron-lock.service.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "CronLockService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefGame"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Beef"
+      ]
+     }
+    ],
+    "backend/src/modules/hidden/beef/beef.service.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/notifications/notifications.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "NotificationsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/system-settings/system-settings.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "SystemSettingsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CommentBeefDto"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CreateBeefDto"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "RespondBeefDto"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "VoteBeefDto"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefComment"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefGame"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefVote"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Beef"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/games/game.registry.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "GameRegistry"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/coin.service.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/shared/events/app-events.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "AppEvents",
+       "TypedEventBus"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

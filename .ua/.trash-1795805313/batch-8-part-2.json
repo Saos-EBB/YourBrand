@@ -1,0 +1,971 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+   "type": "file",
+   "name": "coin-test-purchase.controller.ts",
+   "filePath": "backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+   "summary": "Loadtest-Controller für simulierte Coin-Käufe; nur gemountet bei LOADTEST_MODE und durch LoadtestKeyGuard plus JwtGuard geschützt.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "loadtest",
+    "coins"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts:CoinTestPurchaseController",
+   "type": "class",
+   "name": "CoinTestPurchaseController",
+   "filePath": "backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+   "lineRange": [
+    13,
+    20
+   ],
+   "summary": "Stellt POST hidden/coin/test-purchase für Lasttests bereit.",
+   "tags": [
+    "class",
+    "api-handler",
+    "controller",
+    "loadtest"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/coin/coin-unlock.provider.ts",
+   "type": "file",
+   "name": "coin-unlock.provider.ts",
+   "filePath": "backend/src/modules/hidden/coin/coin-unlock.provider.ts",
+   "summary": "Registriert beim ModuleBroker einen Unlock-Provider für Shop-Codes wie 'coins:500', der gekaufte Coins gutschreibt, ohne Shop und Coin-Modul direkt zu koppeln.",
+   "tags": [
+    "provider",
+    "broker",
+    "integration",
+    "coins"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/coin/coin-unlock.provider.ts:CoinUnlockProvider",
+   "type": "class",
+   "name": "CoinUnlockProvider",
+   "filePath": "backend/src/modules/hidden/coin/coin-unlock.provider.ts",
+   "lineRange": [
+    8,
+    18
+   ],
+   "summary": "Registriert beim Modulstart den 'coins'-Unlock beim ModuleBroker.",
+   "tags": [
+    "class",
+    "provider",
+    "broker",
+    "integration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/coin/coin.controller.ts",
+   "type": "file",
+   "name": "coin.controller.ts",
+   "filePath": "backend/src/modules/hidden/coin/coin.controller.ts",
+   "summary": "REST-Controller für Coin-Guthaben, Start eines Stripe-Checkouts und Bestätigung des Kaufs.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "coins",
+    "payments"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/coin/coin.controller.ts:CoinController",
+   "type": "class",
+   "name": "CoinController",
+   "filePath": "backend/src/modules/hidden/coin/coin.controller.ts",
+   "lineRange": [
+    9,
+    26
+   ],
+   "summary": "Endpunkte für Guthaben, Kauf und Kaufbestätigung.",
+   "tags": [
+    "class",
+    "api-handler",
+    "controller",
+    "coins"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "type": "file",
+   "name": "coin.module.ts",
+   "filePath": "backend/src/modules/hidden/coin/coin.module.ts",
+   "summary": "NestJS-Modul der Coin-Währung; bindet Entities, Service, Controller und Unlock-Provider ein und mountet den Testkauf-Controller nur im Loadtest-Modus.",
+   "tags": [
+    "module",
+    "dependency-injection",
+    "coins",
+    "config"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/coin/coin.module.ts:CoinModule",
+   "type": "class",
+   "name": "CoinModule",
+   "filePath": "backend/src/modules/hidden/coin/coin.module.ts",
+   "lineRange": [
+    28,
+    28
+   ],
+   "summary": "Modulklasse des Coin-Features.",
+   "tags": [
+    "class",
+    "dependency-injection",
+    "coins",
+    "config"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/coin/coin.service.ts",
+   "type": "file",
+   "name": "coin.service.ts",
+   "filePath": "backend/src/modules/hidden/coin/coin.service.ts",
+   "summary": "Kernservice der virtuellen Coin-Währung: transaktionssichere Gutschrift und Abbuchung mit Idempotenz, Guthabenabfrage sowie Coin-Kauf über Stripe-Checkout.",
+   "tags": [
+    "service",
+    "payments",
+    "stripe",
+    "transactions",
+    "coins"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/coin/coin.service.ts:CoinService",
+   "type": "class",
+   "name": "CoinService",
+   "filePath": "backend/src/modules/hidden/coin/coin.service.ts",
+   "lineRange": [
+    21,
+    190
+   ],
+   "summary": "Verwaltet Coin-Guthaben, Ledger-Buchungen und Stripe-Käufe.",
+   "tags": [
+    "class",
+    "service",
+    "payments",
+    "stripe"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts",
+   "type": "file",
+   "name": "coin-transaction.entity.ts",
+   "filePath": "backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts",
+   "summary": "TypeORM-Entity des Coin-Ledgers: jede Gutschrift/Abbuchung mit Typ, Betrag, optionalem Beef-Bezug und Idempotenzschlüssel.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "ledger",
+    "coins"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts:CoinTransaction",
+   "type": "class",
+   "name": "CoinTransaction",
+   "filePath": "backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts",
+   "lineRange": [
+    6,
+    35
+   ],
+   "summary": "Ledger-Eintrag einer Coin-Buchung.",
+   "tags": [
+    "class",
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts",
+   "type": "file",
+   "name": "user-coin-balance.entity.ts",
+   "filePath": "backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts",
+   "summary": "TypeORM-Entity für das aktuelle Coin-Guthaben eines Users.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "coins"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts:UserCoinBalance",
+   "type": "class",
+   "name": "UserCoinBalance",
+   "filePath": "backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts",
+   "lineRange": [
+    5,
+    15
+   ],
+   "summary": "Aktuelles Coin-Guthaben pro User.",
+   "tags": [
+    "class",
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts",
+   "type": "file",
+   "name": "tooth-chain.entity.ts",
+   "filePath": "backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts",
+   "summary": "TypeORM-Entity für eine Zahnkette, die aus 15 gesammelten Zähnen eines Users entsteht.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "gamification"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts:ToothChain",
+   "type": "class",
+   "name": "ToothChain",
+   "filePath": "backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts",
+   "lineRange": [
+    5,
+    18
+   ],
+   "summary": "Entity einer aus Zähnen geschmiedeten Kette.",
+   "tags": [
+    "class",
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+   "type": "file",
+   "name": "tooth.entity.ts",
+   "filePath": "backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+   "summary": "TypeORM-Entity für einen Zahn als Trophäe, den ein User durch einen gewonnenen Beef von einem anderen User erhält.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "gamification"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/teeth/entities/tooth.entity.ts:Tooth",
+   "type": "class",
+   "name": "Tooth",
+   "filePath": "backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+   "lineRange": [
+    6,
+    36
+   ],
+   "summary": "Entity eines erbeuteten Zahns.",
+   "tags": [
+    "class",
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/teeth/teeth.controller.ts",
+   "type": "file",
+   "name": "teeth.controller.ts",
+   "filePath": "backend/src/modules/hidden/teeth/teeth.controller.ts",
+   "summary": "REST-Controller zum Abrufen eigener Zähne und Ketten sowie zum Umwandeln von Zähnen in eine Kette.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "gamification"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/teeth/teeth.controller.ts:TeethController",
+   "type": "class",
+   "name": "TeethController",
+   "filePath": "backend/src/modules/hidden/teeth/teeth.controller.ts",
+   "lineRange": [
+    9,
+    26
+   ],
+   "summary": "Endpunkte für Zähne, Ketten und Umwandlung.",
+   "tags": [
+    "class",
+    "api-handler",
+    "controller",
+    "gamification"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/teeth/teeth.module.ts",
+   "type": "file",
+   "name": "teeth.module.ts",
+   "filePath": "backend/src/modules/hidden/teeth/teeth.module.ts",
+   "summary": "NestJS-Modul für das Zähne-Trophäensystem mit Entities, Service und Controller.",
+   "tags": [
+    "module",
+    "dependency-injection",
+    "gamification"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/teeth/teeth.module.ts:TeethModule",
+   "type": "class",
+   "name": "TeethModule",
+   "filePath": "backend/src/modules/hidden/teeth/teeth.module.ts",
+   "lineRange": [
+    19,
+    19
+   ],
+   "summary": "Modulklasse des Zähne-Features.",
+   "tags": [
+    "class",
+    "dependency-injection",
+    "gamification"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/teeth/teeth.service.ts",
+   "type": "file",
+   "name": "teeth.service.ts",
+   "filePath": "backend/src/modules/hidden/teeth/teeth.service.ts",
+   "summary": "Service für Zahn-Trophäen: vergibt Zähne nach Beefs, listet Zähne/Ketten und wandelt 15 Zähne transaktional mit Row-Locking in eine Kette um.",
+   "tags": [
+    "service",
+    "gamification",
+    "transactions"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/teeth/teeth.service.ts:TeethService",
+   "type": "class",
+   "name": "TeethService",
+   "filePath": "backend/src/modules/hidden/teeth/teeth.service.ts",
+   "lineRange": [
+    9,
+    66
+   ],
+   "summary": "Vergibt Zähne und wandelt sie in Ketten um.",
+   "tags": [
+    "class",
+    "service",
+    "gamification",
+    "transactions"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/shared/events/app-events.ts",
+   "type": "file",
+   "name": "app-events.ts",
+   "filePath": "backend/src/modules/shared/events/app-events.ts",
+   "summary": "Zentraler Event-Katalog mit typisierten Payloads (Beef-, Spiel-, Kontakt- und Shop-Alerts) und TypedEventBus als typsicherer Wrapper um EventEmitter2.",
+   "tags": [
+    "event-handler",
+    "type-definition",
+    "event-bus",
+    "shared"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Mapped Type EventPayloadMap koppelt Event-Namen an Payload-Typen, sodass emit<K>() falsche Payloads zur Compile-Zeit ablehnt."
+  },
+  {
+   "id": "class:backend/src/modules/shared/events/app-events.ts:TypedEventBus",
+   "type": "class",
+   "name": "TypedEventBus",
+   "filePath": "backend/src/modules/shared/events/app-events.ts",
+   "lineRange": [
+    115,
+    121
+   ],
+   "summary": "Typsicherer Wrapper um EventEmitter2 für das Emittieren von App-Events.",
+   "tags": [
+    "class",
+    "event-handler",
+    "type-definition",
+    "event-bus"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/shared/shared.module.ts",
+   "type": "file",
+   "name": "shared.module.ts",
+   "filePath": "backend/src/modules/shared/shared.module.ts",
+   "summary": "Globales NestJS-Modul, das TypedEventBus und ModuleBroker allen Feature-Modulen bereitstellt.",
+   "tags": [
+    "module",
+    "shared",
+    "dependency-injection",
+    "broker"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/shared/shared.module.ts:SharedModule",
+   "type": "class",
+   "name": "SharedModule",
+   "filePath": "backend/src/modules/shared/shared.module.ts",
+   "lineRange": [
+    10,
+    10
+   ],
+   "summary": "Globales Modul mit Event-Bus und ModuleBroker.",
+   "tags": [
+    "class",
+    "shared",
+    "dependency-injection",
+    "broker"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+   "target": "class:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts:CoinTestPurchaseController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+   "target": "class:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts:CoinTestPurchaseController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+   "target": "file:backend/src/common/loadtest/loadtest-key.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+   "target": "file:backend/src/modules/hidden/coin/coin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin-unlock.provider.ts",
+   "target": "class:backend/src/modules/hidden/coin/coin-unlock.provider.ts:CoinUnlockProvider",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin-unlock.provider.ts",
+   "target": "class:backend/src/modules/hidden/coin/coin-unlock.provider.ts:CoinUnlockProvider",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin-unlock.provider.ts",
+   "target": "file:backend/src/modules/hidden/coin/coin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin-unlock.provider.ts",
+   "target": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.controller.ts",
+   "target": "class:backend/src/modules/hidden/coin/coin.controller.ts:CoinController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.controller.ts",
+   "target": "class:backend/src/modules/hidden/coin/coin.controller.ts:CoinController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.controller.ts",
+   "target": "file:backend/src/modules/hidden/coin/coin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "target": "class:backend/src/modules/hidden/coin/coin.module.ts:CoinModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "target": "class:backend/src/modules/hidden/coin/coin.module.ts:CoinModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "target": "file:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "target": "file:backend/src/modules/hidden/coin/coin-unlock.provider.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "target": "file:backend/src/modules/hidden/coin/coin.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "target": "file:backend/src/modules/hidden/coin/coin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "target": "file:backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "target": "file:backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.service.ts",
+   "target": "class:backend/src/modules/hidden/coin/coin.service.ts:CoinService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.service.ts",
+   "target": "class:backend/src/modules/hidden/coin/coin.service.ts:CoinService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.service.ts",
+   "target": "file:backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/coin.service.ts",
+   "target": "file:backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts",
+   "target": "class:backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts:CoinTransaction",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts",
+   "target": "class:backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts:CoinTransaction",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts",
+   "target": "class:backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts:UserCoinBalance",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts",
+   "target": "class:backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts:UserCoinBalance",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts",
+   "target": "class:backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts:ToothChain",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts",
+   "target": "class:backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts:ToothChain",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+   "target": "class:backend/src/modules/hidden/teeth/entities/tooth.entity.ts:Tooth",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+   "target": "class:backend/src/modules/hidden/teeth/entities/tooth.entity.ts:Tooth",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.controller.ts",
+   "target": "class:backend/src/modules/hidden/teeth/teeth.controller.ts:TeethController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.controller.ts",
+   "target": "class:backend/src/modules/hidden/teeth/teeth.controller.ts:TeethController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.controller.ts",
+   "target": "file:backend/src/modules/hidden/teeth/teeth.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.module.ts",
+   "target": "class:backend/src/modules/hidden/teeth/teeth.module.ts:TeethModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.module.ts",
+   "target": "class:backend/src/modules/hidden/teeth/teeth.module.ts:TeethModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.module.ts",
+   "target": "file:backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.module.ts",
+   "target": "file:backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.module.ts",
+   "target": "file:backend/src/modules/hidden/teeth/teeth.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.module.ts",
+   "target": "file:backend/src/modules/hidden/teeth/teeth.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.service.ts",
+   "target": "class:backend/src/modules/hidden/teeth/teeth.service.ts:TeethService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.service.ts",
+   "target": "class:backend/src/modules/hidden/teeth/teeth.service.ts:TeethService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.service.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.service.ts",
+   "target": "file:backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/teeth/teeth.service.ts",
+   "target": "file:backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/shared/events/app-events.ts",
+   "target": "class:backend/src/modules/shared/events/app-events.ts:TypedEventBus",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/shared/events/app-events.ts",
+   "target": "class:backend/src/modules/shared/events/app-events.ts:TypedEventBus",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/shared/shared.module.ts",
+   "target": "class:backend/src/modules/shared/shared.module.ts:SharedModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/shared/shared.module.ts",
+   "target": "class:backend/src/modules/shared/shared.module.ts:SharedModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/shared/shared.module.ts",
+   "target": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/shared/shared.module.ts",
+   "target": "file:backend/src/modules/shared/events/app-events.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "class:backend/src/modules/hidden/coin/coin-test-purchase.controller.ts:CoinTestPurchaseController",
+   "target": "class:backend/src/modules/hidden/coin/coin.service.ts:CoinService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/coin/coin-unlock.provider.ts:CoinUnlockProvider",
+   "target": "class:backend/src/modules/hidden/coin/coin.service.ts:CoinService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/coin/coin.controller.ts:CoinController",
+   "target": "class:backend/src/modules/hidden/coin/coin.service.ts:CoinService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/coin/coin-unlock.provider.ts:CoinUnlockProvider",
+   "target": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleBroker",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/hidden/teeth/teeth.controller.ts:TeethController",
+   "target": "class:backend/src/modules/hidden/teeth/teeth.service.ts:TeethService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/shared/events/app-events.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef.service.ts",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

@@ -1,0 +1,1102 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 8,
+  "filesSkipped": [
+    "backend/claude-woweiter.txt",
+    "backend/kill-port.ps1"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 8,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 8
+    }
+  },
+  "results": [
+    {
+      "path": "backend/.env.example",
+      "language": "config",
+      "fileCategory": "config",
+      "totalLines": 91,
+      "nonEmptyLines": 75,
+      "definitions": [
+        {
+          "name": "DB_NAME",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 2,
+          "endLine": 2
+        },
+        {
+          "name": "DB_USER",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 3,
+          "endLine": 3
+        },
+        {
+          "name": "DB_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 4,
+          "endLine": 4
+        },
+        {
+          "name": "REDIS_HOST",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 7,
+          "endLine": 7
+        },
+        {
+          "name": "REDIS_PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 8,
+          "endLine": 8
+        },
+        {
+          "name": "MINIO_ROOT_USER",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "MINIO_ROOT_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 13,
+          "endLine": 13
+        },
+        {
+          "name": "S3_ENDPOINT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 14,
+          "endLine": 14
+        },
+        {
+          "name": "S3_REGION",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "S3_ACCESS_KEY_ID",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 16,
+          "endLine": 16
+        },
+        {
+          "name": "S3_SECRET_ACCESS_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 17,
+          "endLine": 17
+        },
+        {
+          "name": "S3_BUCKET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 18,
+          "endLine": 18
+        },
+        {
+          "name": "S3_PUBLIC_URL_BASE",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 23,
+          "endLine": 23
+        },
+        {
+          "name": "PGADMIN_EMAIL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 26,
+          "endLine": 26
+        },
+        {
+          "name": "PGADMIN_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 27,
+          "endLine": 27
+        },
+        {
+          "name": "JWT_SECRET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 30,
+          "endLine": 30
+        },
+        {
+          "name": "EMAIL_SALT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 31,
+          "endLine": 31
+        },
+        {
+          "name": "RESEND_API_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 34,
+          "endLine": 34
+        },
+        {
+          "name": "APP_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 37,
+          "endLine": 37
+        },
+        {
+          "name": "BACKEND_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 41,
+          "endLine": 41
+        },
+        {
+          "name": "CORS_ORIGIN",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 45,
+          "endLine": 45
+        },
+        {
+          "name": "APP_ENCRYPTION_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 48,
+          "endLine": 48
+        },
+        {
+          "name": "STRIPE_PUBLISHABLE_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 51,
+          "endLine": 51
+        },
+        {
+          "name": "STRIPE_SECRET_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 52,
+          "endLine": 52
+        },
+        {
+          "name": "STRIPE_WEBHOOK_SECRET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 53,
+          "endLine": 53
+        },
+        {
+          "name": "STRIPE_SUCCESS_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 54,
+          "endLine": 54
+        },
+        {
+          "name": "STRIPE_CANCEL_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 55,
+          "endLine": 55
+        },
+        {
+          "name": "LOADTEST_MODE",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 59,
+          "endLine": 59
+        },
+        {
+          "name": "LOADTEST_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 62,
+          "endLine": 62
+        },
+        {
+          "name": "LOADTEST_TOKEN_TTL_S",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 63,
+          "endLine": 63
+        },
+        {
+          "name": "SEED_RESET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 70,
+          "endLine": 70
+        },
+        {
+          "name": "COOKIE_SAMESITE",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 79,
+          "endLine": 79
+        },
+        {
+          "name": "NODE_ENV",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 82,
+          "endLine": 82
+        },
+        {
+          "name": "DEMO_MEDIA_PATH",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 86,
+          "endLine": 86
+        },
+        {
+          "name": "TENANT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 90,
+          "endLine": 90
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 35
+      }
+    },
+    {
+      "path": "backend/CONTEXT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 171,
+      "nonEmptyLines": 93,
+      "sections": [
+        {
+          "heading": "Domain Glossary",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "Beef",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Beef Game",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "Betting Phase",
+          "level": 2,
+          "line": 57
+        },
+        {
+          "heading": "Ready Handshake",
+          "level": 2,
+          "line": 69
+        },
+        {
+          "heading": "Reaction Test",
+          "level": 2,
+          "line": 75
+        },
+        {
+          "heading": "Exile",
+          "level": 2,
+          "line": 81
+        },
+        {
+          "heading": "Coin",
+          "level": 2,
+          "line": 87
+        },
+        {
+          "heading": "Tooth",
+          "level": 2,
+          "line": 93
+        },
+        {
+          "heading": "Badge",
+          "level": 2,
+          "line": 99
+        },
+        {
+          "heading": "Exile",
+          "level": 2,
+          "line": 105
+        },
+        {
+          "heading": "Hidden Zone",
+          "level": 2,
+          "line": 111
+        },
+        {
+          "heading": "Emote Mode",
+          "level": 2,
+          "line": 117
+        },
+        {
+          "heading": "Discover",
+          "level": 2,
+          "line": 123
+        },
+        {
+          "heading": "Swipe",
+          "level": 2,
+          "line": 129
+        },
+        {
+          "heading": "Match",
+          "level": 2,
+          "line": 139
+        },
+        {
+          "heading": "Interest Flag",
+          "level": 2,
+          "line": 145
+        },
+        {
+          "heading": "Match Score",
+          "level": 2,
+          "line": 151
+        },
+        {
+          "heading": "Matching Engine",
+          "level": 2,
+          "line": 163
+        },
+        {
+          "heading": "Swipe Limit",
+          "level": 2,
+          "line": 169
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 20
+      }
+    },
+    {
+      "path": "backend/README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 1245,
+      "nonEmptyLines": 995,
+      "sections": [
+        {
+          "heading": "XXX — Backend API",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Contents",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Tech Stack",
+          "level": 2,
+          "line": 53
+        },
+        {
+          "heading": "Module Overview",
+          "level": 2,
+          "line": 76
+        },
+        {
+          "heading": "Key Features",
+          "level": 2,
+          "line": 107
+        },
+        {
+          "heading": "Authentication & Security",
+          "level": 3,
+          "line": 109
+        },
+        {
+          "heading": "Ban System",
+          "level": 3,
+          "line": 119
+        },
+        {
+          "heading": "Real-time (WebSocket)",
+          "level": 3,
+          "line": 126
+        },
+        {
+          "heading": "Stripe Payments",
+          "level": 3,
+          "line": 131
+        },
+        {
+          "heading": "GDPR",
+          "level": 3,
+          "line": 138
+        },
+        {
+          "heading": "Profile & Search",
+          "level": 3,
+          "line": 144
+        },
+        {
+          "heading": "Moderation & Profanity",
+          "level": 3,
+          "line": 152
+        },
+        {
+          "heading": "System Settings",
+          "level": 3,
+          "line": 159
+        },
+        {
+          "heading": "Owner Role",
+          "level": 3,
+          "line": 167
+        },
+        {
+          "heading": "Multi-tenant",
+          "level": 3,
+          "line": 174
+        },
+        {
+          "heading": "Background Jobs (Worker)",
+          "level": 3,
+          "line": 185
+        },
+        {
+          "heading": "Object Storage",
+          "level": 3,
+          "line": 195
+        },
+        {
+          "heading": "Analytics",
+          "level": 3,
+          "line": 201
+        },
+        {
+          "heading": "Security",
+          "level": 2,
+          "line": 207
+        },
+        {
+          "heading": "API Reference",
+          "level": 2,
+          "line": 222
+        },
+        {
+          "heading": "Auth — `/auth`",
+          "level": 3,
+          "line": 230
+        },
+        {
+          "heading": "Media — `/media`",
+          "level": 3,
+          "line": 250
+        },
+        {
+          "heading": "Profile — `/profile`",
+          "level": 3,
+          "line": 259
+        },
+        {
+          "heading": "Discover / Matching — `/discover`",
+          "level": 3,
+          "line": 281
+        },
+        {
+          "heading": "Chat — `/chat`",
+          "level": 3,
+          "line": 293
+        },
+        {
+          "heading": "Notifications — `/notifications`",
+          "level": 3,
+          "line": 313
+        },
+        {
+          "heading": "Moderation — `/moderation`",
+          "level": 3,
+          "line": 327
+        },
+        {
+          "heading": "Payment — `/payment`",
+          "level": 3,
+          "line": 357
+        },
+        {
+          "heading": "Admin — `/admin`",
+          "level": 3,
+          "line": 385
+        },
+        {
+          "heading": "Cities — `/cities`",
+          "level": 3,
+          "line": 472
+        },
+        {
+          "heading": "System Settings — `/system-settings`",
+          "level": 3,
+          "line": 482
+        },
+        {
+          "heading": "Setup — `/setup`",
+          "level": 3,
+          "line": 491
+        },
+        {
+          "heading": "Support — `/support`",
+          "level": 3,
+          "line": 502
+        },
+        {
+          "heading": "GDPR — `/gdpr`",
+          "level": 3,
+          "line": 512
+        },
+        {
+          "heading": "Hidden Zone — `/hidden`",
+          "level": 3,
+          "line": 522
+        },
+        {
+          "heading": "Tenant — `/tenant`",
+          "level": 3,
+          "line": 599
+        },
+        {
+          "heading": "Health",
+          "level": 3,
+          "line": 612
+        },
+        {
+          "heading": "WebSocket Events",
+          "level": 2,
+          "line": 621
+        },
+        {
+          "heading": "Hidden Beef Gateway — `/hidden-beef`",
+          "level": 3,
+          "line": 640
+        },
+        {
+          "heading": "Frontend",
+          "level": 2,
+          "line": 660
+        },
+        {
+          "heading": "Environment",
+          "level": 2,
+          "line": 669
+        },
+        {
+          "heading": "Running Locally",
+          "level": 2,
+          "line": 715
+        },
+        {
+          "heading": "Tenant Console",
+          "level": 2,
+          "line": 750
+        },
+        {
+          "heading": "Load Testing",
+          "level": 2,
+          "line": 769
+        },
+        {
+          "heading": "Resilience audit (2026-10-27)",
+          "level": 3,
+          "line": 803
+        },
+        {
+          "heading": "Changelog",
+          "level": 2,
+          "line": 835
+        },
+        {
+          "heading": "2026-10-27 — Resilience Audit, Paginated Media Queue",
+          "level": 3,
+          "line": 837
+        },
+        {
+          "heading": "2026-10-24 – 10-26 — Load Test Audit: Scaling Fixes",
+          "level": 3,
+          "line": 841
+        },
+        {
+          "heading": "2026-10-10 – 10-19 — Shop Module, Module Broker",
+          "level": 3,
+          "line": 854
+        },
+        {
+          "heading": "2026-10-09 — Password Reset Link",
+          "level": 3,
+          "line": 863
+        },
+        {
+          "heading": "2026-10-09 — Analytics, Demo Age",
+          "level": 3,
+          "line": 866
+        },
+        {
+          "heading": "2026-10-07 — Tenant Console, Logo & Favicon",
+          "level": 3,
+          "line": 870
+        },
+        {
+          "heading": "2026-10-06 — Multitenant",
+          "level": 3,
+          "line": 875
+        },
+        {
+          "heading": "2026-10-05 — Docker Only",
+          "level": 3,
+          "line": 882
+        },
+        {
+          "heading": "2026-09-15 – 09-17 — Demo Hardening",
+          "level": 3,
+          "line": 885
+        },
+        {
+          "heading": "2026-09-12 — Cleanup",
+          "level": 3,
+          "line": 891
+        },
+        {
+          "heading": "2026-09-10 — Scaling: Redis, Object Storage, Queue, Worker",
+          "level": 3,
+          "line": 898
+        },
+        {
+          "heading": "2026-08-05 — Load Test: Seed Batching, Token Reuse, Mode 3",
+          "level": 3,
+          "line": 907
+        },
+        {
+          "heading": "2026-08-04 — Load Test Dashboard: Rebuild, History Tab, Prefetch Progress",
+          "level": 3,
+          "line": 913
+        },
+        {
+          "heading": "2026-08-03 — Load Test: Three-Mode Suite (Login Capacity, Endpoint Load, Dashboard)",
+          "level": 3,
+          "line": 920
+        },
+        {
+          "heading": "2026-07-23 — Auth: Phantom-Token Guard Fix + Demo Seed Role Change",
+          "level": 3,
+          "line": 925
+        },
+        {
+          "heading": "2026-07-22 — City Search: Seed Pipeline Fix + Dataset Expansion",
+          "level": 3,
+          "line": 930
+        },
+        {
+          "heading": "2026-06-14 — Interests Encoding Fix",
+          "level": 3,
+          "line": 936
+        },
+        {
+          "heading": "2026-06-13 — Docker: Demo Media Path",
+          "level": 3,
+          "line": 939
+        },
+        {
+          "heading": "2026-06-10 — Discover/Matching: Radius, Migration Docs, Location Backfill",
+          "level": 3,
+          "line": 942
+        },
+        {
+          "heading": "2026-06-09 — Matching Feature: Swipe Deck, Swipe Action, Matches List",
+          "level": 3,
+          "line": 952
+        },
+        {
+          "heading": "2026-06-08 — Beef Game System: Bugfixes & Security",
+          "level": 3,
+          "line": 960
+        },
+        {
+          "heading": "2026-06-08 — Beef Game System: Realtime & Flow",
+          "level": 3,
+          "line": 971
+        },
+        {
+          "heading": "2026-06-07 — Beef Game System: Initial Implementation",
+          "level": 3,
+          "line": 985
+        },
+        {
+          "heading": "2026-05-31 (latest)",
+          "level": 3,
+          "line": 998
+        },
+        {
+          "heading": "2026-05-31",
+          "level": 3,
+          "line": 1001
+        },
+        {
+          "heading": "2026-05-31",
+          "level": 3,
+          "line": 1005
+        },
+        {
+          "heading": "2026-05-31",
+          "level": 3,
+          "line": 1008
+        },
+        {
+          "heading": "2026-05-31",
+          "level": 3,
+          "line": 1011
+        },
+        {
+          "heading": "2026-05-31",
+          "level": 3,
+          "line": 1015
+        },
+        {
+          "heading": "2026-05-30",
+          "level": 3,
+          "line": 1018
+        },
+        {
+          "heading": "2026-05-29 (latest)",
+          "level": 3,
+          "line": 1022
+        },
+        {
+          "heading": "2026-05-28 (latest)",
+          "level": 3,
+          "line": 1030
+        },
+        {
+          "heading": "2026-05-28",
+          "level": 3,
+          "line": 1038
+        },
+        {
+          "heading": "2026-05-27 (latest)",
+          "level": 3,
+          "line": 1047
+        },
+        {
+          "heading": "2026-05-27",
+          "level": 3,
+          "line": 1055
+        },
+        {
+          "heading": "2026-05-26 (latest)",
+          "level": 3,
+          "line": 1063
+        },
+        {
+          "heading": "2026-05-26",
+          "level": 3,
+          "line": 1074
+        },
+        {
+          "heading": "2026-05-24 (latest)",
+          "level": 3,
+          "line": 1083
+        },
+        {
+          "heading": "2026-05-23 (latest)",
+          "level": 3,
+          "line": 1103
+        },
+        {
+          "heading": "2026-05-23",
+          "level": 3,
+          "line": 1110
+        },
+        {
+          "heading": "2026-05-22 (latest)",
+          "level": 3,
+          "line": 1114
+        },
+        {
+          "heading": "2026-05-22",
+          "level": 3,
+          "line": 1125
+        },
+        {
+          "heading": "2026-05-21 (latest)",
+          "level": 3,
+          "line": 1132
+        },
+        {
+          "heading": "2026-05-21",
+          "level": 3,
+          "line": 1135
+        },
+        {
+          "heading": "2026-05-21",
+          "level": 3,
+          "line": 1143
+        },
+        {
+          "heading": "2026-05-21",
+          "level": 3,
+          "line": 1153
+        },
+        {
+          "heading": "2026-05-20",
+          "level": 3,
+          "line": 1168
+        },
+        {
+          "heading": "2026-05-20",
+          "level": 3,
+          "line": 1184
+        },
+        {
+          "heading": "2026-05-19",
+          "level": 3,
+          "line": 1190
+        },
+        {
+          "heading": "2026-05-19",
+          "level": 3,
+          "line": 1197
+        },
+        {
+          "heading": "2026-05-18",
+          "level": 3,
+          "line": 1203
+        },
+        {
+          "heading": "2026-05-14",
+          "level": 3,
+          "line": 1212
+        },
+        {
+          "heading": "2026-05-08",
+          "level": 3,
+          "line": 1216
+        },
+        {
+          "heading": "2026-05-07",
+          "level": 3,
+          "line": 1219
+        },
+        {
+          "heading": "2026-05-07",
+          "level": 3,
+          "line": 1222
+        },
+        {
+          "heading": "2026-05-04",
+          "level": 3,
+          "line": 1225
+        },
+        {
+          "heading": "2026-04-29",
+          "level": 3,
+          "line": 1235
+        },
+        {
+          "heading": "2026-04-27 (`41c3a74`)",
+          "level": 3,
+          "line": 1238
+        },
+        {
+          "heading": "Earlier",
+          "level": 3,
+          "line": 1242
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 105
+      }
+    },
+    {
+      "path": "backend/docker-entrypoint.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 50,
+      "nonEmptyLines": 42,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/nest-cli.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 8,
+      "nonEmptyLines": 8,
+      "sections": [
+        {
+          "heading": "$schema",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "collection",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "sourceRoot",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "compilerOptions",
+          "level": 1,
+          "line": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "backend/package.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 117,
+      "nonEmptyLines": 117,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "description",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "author",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "private",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "license",
+          "level": 1,
+          "line": 7
+        },
+        {
+          "heading": "scripts",
+          "level": 1,
+          "line": 8
+        },
+        {
+          "heading": "dependencies",
+          "level": 1,
+          "line": 28
+        },
+        {
+          "heading": "devDependencies",
+          "level": 1,
+          "line": 66
+        },
+        {
+          "heading": "jest",
+          "level": 1,
+          "line": 18
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "backend/tsconfig.build.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 4,
+      "nonEmptyLines": 4,
+      "sections": [
+        {
+          "heading": "extends",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "exclude",
+          "level": 1,
+          "line": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "backend/tsconfig.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 25,
+      "nonEmptyLines": 25,
+      "sections": [
+        {
+          "heading": "compilerOptions",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    }
+  ]
+}

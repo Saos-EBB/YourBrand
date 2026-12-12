@@ -1,0 +1,69 @@
+{
+ "nodes": [
+  {
+   "id": "table:backend/src/database/seeds/cities.csv:cities",
+   "type": "table",
+   "name": "cities.csv",
+   "filePath": "backend/src/database/seeds/cities.csv",
+   "summary": "Städtedatensatz (~14.000 Zeilen) mit Name, Land, Region, Einwohnerzahl, Koordinaten und Hauptstadt-Flag als Seed-Quelle.",
+   "tags": [
+    "seed-daten",
+    "staedte",
+    "csv",
+    "geodaten"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:backend/src/database/seeds/demo-relations.yaml",
+   "type": "config",
+   "name": "demo-relations.yaml",
+   "filePath": "backend/src/database/seeds/demo-relations.yaml",
+   "summary": "Seed-Definition der Demo-Beziehungen: Beefs, Conversations, Messages, Contact Requests und Blocks.",
+   "tags": [
+    "seed-daten",
+    "demo",
+    "yaml",
+    "beziehungen"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "config:backend/src/database/seeds/demo-users.yaml",
+   "type": "config",
+   "name": "demo-users.yaml",
+   "filePath": "backend/src/database/seeds/demo-users.yaml",
+   "summary": "YAML mit den kuratierten Demo-Usern (E-Mail, Passwort, Foto), eingespielt durch das Demo-Seed.",
+   "tags": [
+    "seed-daten",
+    "demo",
+    "yaml",
+    "benutzer"
+   ],
+   "complexity": "complex"
+  }
+ ],
+ "edges": [
+  {
+   "source": "config:backend/src/database/seeds/demo-users.yaml",
+   "target": "file:backend/src/database/seeds/demo-seed.ts",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:backend/src/database/seeds/demo-relations.yaml",
+   "target": "file:backend/src/database/seeds/demo-relations-seed.ts",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "table:backend/src/database/seeds/cities.csv:cities",
+   "target": "file:backend/src/database/seeds/seed-cities.ts",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

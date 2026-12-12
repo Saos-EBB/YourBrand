@@ -1,0 +1,183 @@
+{
+ "nodes": [
+  {
+   "id": "config:backend/.env.example",
+   "type": "config",
+   "name": ".env.example",
+   "filePath": "backend/.env.example",
+   "summary": "Vorlage der Backend-Umgebungsvariablen (DB, Redis, MinIO, Secrets u. a.).",
+   "tags": [
+    "configuration",
+    "environment",
+    "backend",
+    "secrets"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "document:backend/CONTEXT.md",
+   "type": "document",
+   "name": "CONTEXT.md",
+   "filePath": "backend/CONTEXT.md",
+   "summary": "Domänen-Glossar des Backends (Beef, Beef Game, Betting Phase, Ready Handshake, Exile, Coin usw.).",
+   "tags": [
+    "documentation",
+    "glossary",
+    "domain"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "document:backend/README.md",
+   "type": "document",
+   "name": "README.md",
+   "filePath": "backend/README.md",
+   "summary": "Ausführliche Backend-Dokumentation: Tech-Stack, Module, Features, Sicherheit, API-Referenz und WebSocket-Events.",
+   "tags": [
+    "documentation",
+    "api-reference",
+    "backend",
+    "websocket"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "document:backend/claude-woweiter.txt",
+   "type": "document",
+   "name": "claude-woweiter.txt",
+   "filePath": "backend/claude-woweiter.txt",
+   "summary": "Arbeitsnotiz zum Docker-Setup (PostgreSQL, pgAdmin, NestJS, Schema v4) und weiteren Schritten.",
+   "tags": [
+    "documentation",
+    "notes",
+    "docker"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/docker-entrypoint.sh",
+   "type": "file",
+   "name": "docker-entrypoint.sh",
+   "filePath": "backend/docker-entrypoint.sh",
+   "summary": "Container-Entrypoint des Backends, der Vorbereitungsschritte ausführt und anschließend npm run start:dev startet.",
+   "tags": [
+    "entry-point",
+    "shell",
+    "docker",
+    "startup"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/kill-port.ps1",
+   "type": "file",
+   "name": "kill-port.ps1",
+   "filePath": "backend/kill-port.ps1",
+   "summary": "PowerShell-Hilfsskript, das den Prozess auf Port 3000 beendet.",
+   "tags": [
+    "script",
+    "powershell",
+    "utility",
+    "development"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:backend/nest-cli.json",
+   "type": "config",
+   "name": "nest-cli.json",
+   "filePath": "backend/nest-cli.json",
+   "summary": "NestJS-CLI-Konfiguration für Build und Projektstruktur.",
+   "tags": [
+    "configuration",
+    "nestjs",
+    "build-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:backend/package.json",
+   "type": "config",
+   "name": "package.json",
+   "filePath": "backend/package.json",
+   "summary": "Paketdefinition des Backends mit Abhängigkeiten, Skripten und Jest-Konfiguration.",
+   "tags": [
+    "configuration",
+    "dependencies",
+    "npm",
+    "backend"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "config:backend/tsconfig.build.json",
+   "type": "config",
+   "name": "tsconfig.build.json",
+   "filePath": "backend/tsconfig.build.json",
+   "summary": "TypeScript-Build-Konfiguration, die tsconfig.json erweitert und Tests vom Build ausschließt.",
+   "tags": [
+    "configuration",
+    "typescript",
+    "build-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:backend/tsconfig.json",
+   "type": "config",
+   "name": "tsconfig.json",
+   "filePath": "backend/tsconfig.json",
+   "summary": "TypeScript-Compiler-Konfiguration des NestJS-Backends.",
+   "tags": [
+    "configuration",
+    "typescript",
+    "backend"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "config:backend/tsconfig.build.json",
+   "target": "config:backend/tsconfig.json",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:backend/nest-cli.json",
+   "target": "config:backend/tsconfig.build.json",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:backend/.env.example",
+   "target": "service:backend/Dockerfile",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:backend/docker-entrypoint.sh",
+   "target": "service:backend/Dockerfile",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "document:backend/README.md",
+   "target": "config:backend/package.json",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:backend/CONTEXT.md",
+   "target": "document:backend/README.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [
+    "backend/.dockerignore"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "backend/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra",
+      "totalLines": 39,
+      "nonEmptyLines": 36,
+      "services": [
+        {
+          "name": "build",
+          "image": "node:20-alpine",
+          "ports": [],
+          "startLine": 8,
+          "endLine": 14
+        },
+        {
+          "name": "prod",
+          "image": "node:20-alpine",
+          "ports": [
+            3000
+          ],
+          "startLine": 15,
+          "endLine": 24
+        },
+        {
+          "name": "dev",
+          "image": "node:20-alpine",
+          "ports": [
+            3000
+          ],
+          "startLine": 25,
+          "endLine": 40
+        }
+      ],
+      "steps": [
+        {
+          "name": "FROM node:20-alpine AS build",
+          "startLine": 8,
+          "endLine": 8
+        },
+        {
+          "name": "WORKDIR /app",
+          "startLine": 9,
+          "endLine": 9
+        },
+        {
+          "name": "COPY package*.json ./",
+          "startLine": 10,
+          "endLine": 10
+        },
+        {
+          "name": "RUN npm ci",
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "COPY . .",
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "RUN npm run build",
+          "startLine": 13,
+          "endLine": 13
+        },
+        {
+          "name": "FROM node:20-alpine AS prod",
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "WORKDIR /app",
+          "startLine": 16,
+          "endLine": 16
+        },
+        {
+          "name": "ENV NODE_ENV=production",
+          "startLine": 17,
+          "endLine": 17
+        },
+        {
+          "name": "COPY package*.json ./",
+          "startLine": 18,
+          "endLine": 18
+        },
+        {
+          "name": "RUN npm ci --omit=dev && npm cache clean --force",
+          "startLine": 19,
+          "endLine": 19
+        },
+        {
+          "name": "COPY --from=build /app/dist ./dist",
+          "startLine": 20,
+          "endLine": 20
+        },
+        {
+          "name": "USER node",
+          "startLine": 21,
+          "endLine": 21
+        },
+        {
+          "name": "EXPOSE 3000",
+          "startLine": 22,
+          "endLine": 22
+        },
+        {
+          "name": "CMD [\"node\", \"dist/main\"]",
+          "startLine": 23,
+          "endLine": 23
+        },
+        {
+          "name": "FROM node:20-alpine AS dev",
+          "startLine": 25,
+          "endLine": 25
+        },
+        {
+          "name": "WORKDIR /app",
+          "startLine": 26,
+          "endLine": 26
+        },
+        {
+          "name": "COPY package*.json ./",
+          "startLine": 27,
+          "endLine": 27
+        },
+        {
+          "name": "RUN npm install",
+          "startLine": 28,
+          "endLine": 28
+        },
+        {
+          "name": "COPY . .",
+          "startLine": 29,
+          "endLine": 29
+        },
+        {
+          "name": "RUN chmod +x docker-entrypoint.sh",
+          "startLine": 30,
+          "endLine": 30
+        },
+        {
+          "name": "EXPOSE 3000",
+          "startLine": 31,
+          "endLine": 31
+        },
+        {
+          "name": "CMD [\"sh\", \"./docker-entrypoint.sh\"]",
+          "startLine": 39,
+          "endLine": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "serviceCount": 3,
+        "stepCount": 23
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "nodes": [
+  {
+   "id": "service:backend/db/Dockerfile",
+   "type": "service",
+   "name": "Dockerfile",
+   "filePath": "backend/db/Dockerfile",
+   "summary": "PostGIS-16-Image, das die SQL-Migrationen (Baseline, Seed, Indizes usw.) in docker-entrypoint-initdb.d kopiert.",
+   "tags": [
+    "containerization",
+    "database",
+    "postgis",
+    "migration"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": []
+}

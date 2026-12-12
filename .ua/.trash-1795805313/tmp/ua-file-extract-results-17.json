@@ -1,0 +1,3341 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 14,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 14,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 14,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/aggregator.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 118,
+      "nonEmptyLines": 104,
+      "functions": [
+        {
+          "name": "parseRow",
+          "startLine": 16,
+          "endLine": 24,
+          "params": [
+            "line"
+          ]
+        },
+        {
+          "name": "categorizeStatus",
+          "startLine": 36,
+          "endLine": 42,
+          "params": [
+            "status"
+          ]
+        },
+        {
+          "name": "categorize",
+          "startLine": 44,
+          "endLine": 50,
+          "params": [
+            "statusDist"
+          ]
+        },
+        {
+          "name": "statsForDurations",
+          "startLine": 52,
+          "endLine": 60,
+          "params": [
+            "durations"
+          ]
+        },
+        {
+          "name": "computeStats",
+          "startLine": 62,
+          "endLine": 92,
+          "params": [
+            "rows"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "RunAggregator",
+          "startLine": 97,
+          "endLine": 116,
+          "methods": [
+            "constructor",
+            "addRow",
+            "snapshot"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseRow",
+          "callee": "line.split",
+          "lineNumber": 18
+        },
+        {
+          "caller": "parseRow",
+          "callee": "Number",
+          "lineNumber": 21
+        },
+        {
+          "caller": "parseRow",
+          "callee": "Number.isFinite",
+          "lineNumber": 22
+        },
+        {
+          "caller": "categorizeStatus",
+          "callee": "Number",
+          "lineNumber": 38
+        },
+        {
+          "caller": "categorizeStatus",
+          "callee": "Number.isFinite",
+          "lineNumber": 39
+        },
+        {
+          "caller": "categorizeStatus",
+          "callee": "Number.isFinite",
+          "lineNumber": 40
+        },
+        {
+          "caller": "categorize",
+          "callee": "Object.entries",
+          "lineNumber": 46
+        },
+        {
+          "caller": "categorize",
+          "callee": "categorizeStatus",
+          "lineNumber": 47
+        },
+        {
+          "caller": "statsForDurations",
+          "callee": "[...durations].sort",
+          "lineNumber": 53
+        },
+        {
+          "caller": "statsForDurations",
+          "callee": "Math.floor",
+          "lineNumber": 56
+        },
+        {
+          "caller": "statsForDurations",
+          "callee": "durations.reduce",
+          "lineNumber": 58
+        },
+        {
+          "caller": "statsForDurations",
+          "callee": "Math.round",
+          "lineNumber": 59
+        },
+        {
+          "caller": "computeStats",
+          "callee": "byPath.get",
+          "lineNumber": 70
+        },
+        {
+          "caller": "computeStats",
+          "callee": "byPath.set",
+          "lineNumber": 71
+        },
+        {
+          "caller": "computeStats",
+          "callee": "bucket.push",
+          "lineNumber": 72
+        },
+        {
+          "caller": "computeStats",
+          "callee": "allDurations.push",
+          "lineNumber": 73
+        },
+        {
+          "caller": "computeStats",
+          "callee": "statusDistByPath.get",
+          "lineNumber": 75
+        },
+        {
+          "caller": "computeStats",
+          "callee": "statusDistByPath.set",
+          "lineNumber": 76
+        },
+        {
+          "caller": "computeStats",
+          "callee": "statsForDurations",
+          "lineNumber": 82
+        },
+        {
+          "caller": "computeStats",
+          "callee": "categorize",
+          "lineNumber": 82
+        },
+        {
+          "caller": "computeStats",
+          "callee": "statusDistByPath.get",
+          "lineNumber": 82
+        },
+        {
+          "caller": "computeStats",
+          "callee": "categorize",
+          "lineNumber": 88
+        },
+        {
+          "caller": "computeStats",
+          "callee": "statsForDurations",
+          "lineNumber": 90
+        },
+        {
+          "caller": "addRow",
+          "callee": "this.rows.push",
+          "lineNumber": 104
+        },
+        {
+          "caller": "addRow",
+          "callee": "this.recentTimestamps.push",
+          "lineNumber": 105
+        },
+        {
+          "caller": "addRow",
+          "callee": "Date.now",
+          "lineNumber": 105
+        },
+        {
+          "caller": "snapshot",
+          "callee": "Date.now",
+          "lineNumber": 109
+        },
+        {
+          "caller": "snapshot",
+          "callee": "this.recentTimestamps.shift",
+          "lineNumber": 111
+        },
+        {
+          "caller": "snapshot",
+          "callee": "computeStats",
+          "lineNumber": 114
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 182,
+      "nonEmptyLines": 164,
+      "functions": [
+        {
+          "name": "parseRow",
+          "startLine": 23,
+          "endLine": 37,
+          "params": [
+            "line"
+          ]
+        },
+        {
+          "name": "dedupeRowsByStep",
+          "startLine": 173,
+          "endLine": 177,
+          "params": [
+            "rows"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CapacityRunner",
+          "startLine": 39,
+          "endLine": 168,
+          "methods": [
+            "constructor",
+            "isActive",
+            "start",
+            "_onData",
+            "stop",
+            "getState"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseRow",
+          "callee": "ROW_RE.exec",
+          "lineNumber": 24
+        },
+        {
+          "caller": "parseRow",
+          "callee": "line.trim",
+          "lineNumber": 24
+        },
+        {
+          "caller": "parseRow",
+          "callee": "Number",
+          "lineNumber": 28
+        },
+        {
+          "caller": "parseRow",
+          "callee": "Number",
+          "lineNumber": 29
+        },
+        {
+          "caller": "parseRow",
+          "callee": "Number",
+          "lineNumber": 30
+        },
+        {
+          "caller": "parseRow",
+          "callee": "Number",
+          "lineNumber": 31
+        },
+        {
+          "caller": "parseRow",
+          "callee": "Number",
+          "lineNumber": 32
+        },
+        {
+          "caller": "parseRow",
+          "callee": "Number",
+          "lineNumber": 33
+        },
+        {
+          "caller": "parseRow",
+          "callee": "Number",
+          "lineNumber": 34
+        },
+        {
+          "caller": "parseRow",
+          "callee": "Number",
+          "lineNumber": 35
+        },
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 41
+        },
+        {
+          "caller": "start",
+          "callee": "this.isActive",
+          "lineNumber": 59
+        },
+        {
+          "caller": "start",
+          "callee": "Object.entries",
+          "lineNumber": 61
+        },
+        {
+          "caller": "start",
+          "callee": "Number.isInteger",
+          "lineNumber": 62
+        },
+        {
+          "caller": "start",
+          "callee": "fs.mkdirSync",
+          "lineNumber": 65
+        },
+        {
+          "caller": "start",
+          "callee": "Math.floor",
+          "lineNumber": 66
+        },
+        {
+          "caller": "start",
+          "callee": "Date.now",
+          "lineNumber": 66
+        },
+        {
+          "caller": "start",
+          "callee": "Date.now",
+          "lineNumber": 72
+        },
+        {
+          "caller": "start",
+          "callee": "fs.createWriteStream",
+          "lineNumber": 74
+        },
+        {
+          "caller": "start",
+          "callee": "path.join",
+          "lineNumber": 74
+        },
+        {
+          "caller": "start",
+          "callee": "fs.writeFileSync",
+          "lineNumber": 79
+        },
+        {
+          "caller": "start",
+          "callee": "path.join",
+          "lineNumber": 79
+        },
+        {
+          "caller": "start",
+          "callee": "JSON.stringify",
+          "lineNumber": 79
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 83
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 84
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 85
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 86
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 88
+        },
+        {
+          "caller": "start",
+          "callee": "spawn",
+          "lineNumber": 93
+        },
+        {
+          "caller": "start",
+          "callee": "child.stdout.on",
+          "lineNumber": 101
+        },
+        {
+          "caller": "start",
+          "callee": "this._onData",
+          "lineNumber": 101
+        },
+        {
+          "caller": "start",
+          "callee": "child.stderr.on",
+          "lineNumber": 102
+        },
+        {
+          "caller": "start",
+          "callee": "this._onData",
+          "lineNumber": 102
+        },
+        {
+          "caller": "start",
+          "callee": "child.on",
+          "lineNumber": 104
+        },
+        {
+          "caller": "start",
+          "callee": "Date.now",
+          "lineNumber": 107
+        },
+        {
+          "caller": "start",
+          "callee": "this.logStream.end",
+          "lineNumber": 109
+        },
+        {
+          "caller": "start",
+          "callee": "this.emit",
+          "lineNumber": 112
+        },
+        {
+          "caller": "start",
+          "callee": "this.emit",
+          "lineNumber": 115
+        },
+        {
+          "caller": "start",
+          "callee": "this.getState",
+          "lineNumber": 115
+        },
+        {
+          "caller": "_onData",
+          "callee": "chunk.toString",
+          "lineNumber": 120
+        },
+        {
+          "caller": "_onData",
+          "callee": "this.logStream.write",
+          "lineNumber": 121
+        },
+        {
+          "caller": "_onData",
+          "callee": "this.leftover.split",
+          "lineNumber": 123
+        },
+        {
+          "caller": "_onData",
+          "callee": "parts.pop",
+          "lineNumber": 124
+        },
+        {
+          "caller": "_onData",
+          "callee": "this.lines.push",
+          "lineNumber": 126
+        },
+        {
+          "caller": "_onData",
+          "callee": "parseRow",
+          "lineNumber": 127
+        },
+        {
+          "caller": "_onData",
+          "callee": "this.rowsByStep.set",
+          "lineNumber": 131
+        },
+        {
+          "caller": "_onData",
+          "callee": "this.emit",
+          "lineNumber": 132
+        },
+        {
+          "caller": "stop",
+          "callee": "this.isActive",
+          "lineNumber": 139
+        },
+        {
+          "caller": "stop",
+          "callee": "process.kill",
+          "lineNumber": 142
+        },
+        {
+          "caller": "stop",
+          "callee": "setTimeout",
+          "lineNumber": 146
+        },
+        {
+          "caller": "stop",
+          "callee": "process.kill",
+          "lineNumber": 148
+        },
+        {
+          "caller": "stop",
+          "callee": "process.kill",
+          "lineNumber": 149
+        },
+        {
+          "caller": "getState",
+          "callee": "[...this.rowsByStep.values()].sort",
+          "lineNumber": 163
+        },
+        {
+          "caller": "getState",
+          "callee": "this.rowsByStep.values",
+          "lineNumber": 163
+        },
+        {
+          "caller": "dedupeRowsByStep",
+          "callee": "byStep.set",
+          "lineNumber": 175
+        },
+        {
+          "caller": "dedupeRowsByStep",
+          "callee": "[...byStep.values()].sort",
+          "lineNumber": 176
+        },
+        {
+          "caller": "dedupeRowsByStep",
+          "callee": "byStep.values",
+          "lineNumber": 176
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/capacityRuns.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 53,
+      "functions": [
+        {
+          "name": "readParams",
+          "startLine": 19,
+          "endLine": 26,
+          "params": [
+            "ts"
+          ]
+        },
+        {
+          "name": "readRows",
+          "startLine": 28,
+          "endLine": 33,
+          "params": [
+            "ts"
+          ]
+        },
+        {
+          "name": "listRuns",
+          "startLine": 35,
+          "endLine": 49,
+          "params": []
+        },
+        {
+          "name": "getRun",
+          "startLine": 51,
+          "endLine": 59,
+          "params": [
+            "ts"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "readParams",
+          "callee": "fsp.readFile",
+          "lineNumber": 21
+        },
+        {
+          "caller": "readParams",
+          "callee": "path.join",
+          "lineNumber": 21
+        },
+        {
+          "caller": "readParams",
+          "callee": "JSON.parse",
+          "lineNumber": 22
+        },
+        {
+          "caller": "readRows",
+          "callee": "fsp.readFile(path.join(LOGS_DIR, `${ts}.log`), 'utf8').catch",
+          "lineNumber": 29
+        },
+        {
+          "caller": "readRows",
+          "callee": "fsp.readFile",
+          "lineNumber": 29
+        },
+        {
+          "caller": "readRows",
+          "callee": "path.join",
+          "lineNumber": 29
+        },
+        {
+          "caller": "readRows",
+          "callee": "text.split('\\n').filter",
+          "lineNumber": 31
+        },
+        {
+          "caller": "readRows",
+          "callee": "text.split",
+          "lineNumber": 31
+        },
+        {
+          "caller": "readRows",
+          "callee": "dedupeRowsByStep",
+          "lineNumber": 32
+        },
+        {
+          "caller": "readRows",
+          "callee": "lines.map(parseRow).filter",
+          "lineNumber": 32
+        },
+        {
+          "caller": "readRows",
+          "callee": "lines.map",
+          "lineNumber": 32
+        },
+        {
+          "caller": "listRuns",
+          "callee": "fsp.readdir(LOGS_DIR).catch",
+          "lineNumber": 36
+        },
+        {
+          "caller": "listRuns",
+          "callee": "fsp.readdir",
+          "lineNumber": 36
+        },
+        {
+          "caller": "listRuns",
+          "callee": "entries\n    .map((name) => RUN_ID_RE.exec(name))\n    .filter(Boolean)\n    .map((m) => m[1])\n    .sort",
+          "lineNumber": 37
+        },
+        {
+          "caller": "listRuns",
+          "callee": "entries\n    .map((name) => RUN_ID_RE.exec(name))\n    .filter(Boolean)\n    .map",
+          "lineNumber": 37
+        },
+        {
+          "caller": "listRuns",
+          "callee": "entries\n    .map((name) => RUN_ID_RE.exec(name))\n    .filter",
+          "lineNumber": 37
+        },
+        {
+          "caller": "listRuns",
+          "callee": "entries\n    .map",
+          "lineNumber": 37
+        },
+        {
+          "caller": "listRuns",
+          "callee": "RUN_ID_RE.exec",
+          "lineNumber": 38
+        },
+        {
+          "caller": "listRuns",
+          "callee": "Number",
+          "lineNumber": 41
+        },
+        {
+          "caller": "listRuns",
+          "callee": "Number",
+          "lineNumber": 41
+        },
+        {
+          "caller": "listRuns",
+          "callee": "Promise.all",
+          "lineNumber": 43
+        },
+        {
+          "caller": "listRuns",
+          "callee": "ids.map",
+          "lineNumber": 44
+        },
+        {
+          "caller": "listRuns",
+          "callee": "Promise.all",
+          "lineNumber": 45
+        },
+        {
+          "caller": "listRuns",
+          "callee": "readRows",
+          "lineNumber": 45
+        },
+        {
+          "caller": "listRuns",
+          "callee": "readParams",
+          "lineNumber": 45
+        },
+        {
+          "caller": "getRun",
+          "callee": "/^\\d+$/.test",
+          "lineNumber": 52
+        },
+        {
+          "caller": "getRun",
+          "callee": "fsp.readFile(path.join(LOGS_DIR, `${ts}.log`), 'utf8').catch",
+          "lineNumber": 53
+        },
+        {
+          "caller": "getRun",
+          "callee": "fsp.readFile",
+          "lineNumber": 53
+        },
+        {
+          "caller": "getRun",
+          "callee": "path.join",
+          "lineNumber": 53
+        },
+        {
+          "caller": "getRun",
+          "callee": "text.split('\\n').filter",
+          "lineNumber": 55
+        },
+        {
+          "caller": "getRun",
+          "callee": "text.split",
+          "lineNumber": 55
+        },
+        {
+          "caller": "getRun",
+          "callee": "dedupeRowsByStep",
+          "lineNumber": 56
+        },
+        {
+          "caller": "getRun",
+          "callee": "lines.map(parseRow).filter",
+          "lineNumber": 56
+        },
+        {
+          "caller": "getRun",
+          "callee": "lines.map",
+          "lineNumber": 56
+        },
+        {
+          "caller": "getRun",
+          "callee": "readParams",
+          "lineNumber": 57
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/dockerStats.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 55,
+      "nonEmptyLines": 51,
+      "functions": [
+        {
+          "name": "listContainers",
+          "startLine": 12,
+          "endLine": 21,
+          "params": [
+            "filters"
+          ]
+        },
+        {
+          "name": "pollDockerStats",
+          "startLine": 23,
+          "endLine": 53,
+          "params": [
+            "filters"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "listContainers",
+          "callee": "execFile",
+          "lineNumber": 14
+        },
+        {
+          "caller": "listContainers",
+          "callee": "filters.flatMap",
+          "lineNumber": 16
+        },
+        {
+          "caller": "listContainers",
+          "callee": "resolve",
+          "lineNumber": 18
+        },
+        {
+          "caller": "listContainers",
+          "callee": "stdout.trim().split('\\n').filter(Boolean).sort",
+          "lineNumber": 18
+        },
+        {
+          "caller": "listContainers",
+          "callee": "stdout.trim().split('\\n').filter",
+          "lineNumber": 18
+        },
+        {
+          "caller": "listContainers",
+          "callee": "stdout.trim().split",
+          "lineNumber": 18
+        },
+        {
+          "caller": "listContainers",
+          "callee": "stdout.trim",
+          "lineNumber": 18
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "listContainers",
+          "lineNumber": 24
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "execFile",
+          "lineNumber": 27
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "resolve",
+          "lineNumber": 33
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "stdout\n          .trim()\n          .split('\\n')\n          .filter(Boolean)\n          .map((line) => {\n            try {\n              return JSON.parse(line);\n            } catch {\n              return null;\n            }\n          })\n          .filter",
+          "lineNumber": 36
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "stdout\n          .trim()\n          .split('\\n')\n          .filter(Boolean)\n          .map",
+          "lineNumber": 36
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "stdout\n          .trim()\n          .split('\\n')\n          .filter",
+          "lineNumber": 36
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "stdout\n          .trim()\n          .split",
+          "lineNumber": 36
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "stdout\n          .trim",
+          "lineNumber": 36
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "JSON.parse",
+          "lineNumber": 42
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "resolve",
+          "lineNumber": 49
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "stats.map",
+          "lineNumber": 49
+        },
+        {
+          "caller": "pollDockerStats",
+          "callee": "s.Name.replace",
+          "lineNumber": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 81,
+      "nonEmptyLines": 72,
+      "functions": [
+        {
+          "name": "parseErrorLine",
+          "startLine": 21,
+          "endLine": 27,
+          "params": [
+            "line"
+          ]
+        },
+        {
+          "name": "capRecent",
+          "startLine": 30,
+          "endLine": 32,
+          "params": [
+            "errors"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ErrorTailer",
+          "startLine": 34,
+          "endLine": 79,
+          "methods": [
+            "constructor",
+            "pollOnce",
+            "close"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseErrorLine",
+          "callee": "line.split",
+          "lineNumber": 23
+        },
+        {
+          "caller": "parseErrorLine",
+          "callee": "rest.join",
+          "lineNumber": 26
+        },
+        {
+          "caller": "capRecent",
+          "callee": "errors.slice",
+          "lineNumber": 31
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "fsp.open",
+          "lineNumber": 44
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "path.join",
+          "lineNumber": 44
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "Buffer.alloc",
+          "lineNumber": 51
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "this.fd.read",
+          "lineNumber": 55
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "buf.toString",
+          "lineNumber": 61
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "this.leftover.split",
+          "lineNumber": 62
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "lines.pop",
+          "lineNumber": 63
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "parseErrorLine",
+          "lineNumber": 65
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "rows.push",
+          "lineNumber": 66
+        },
+        {
+          "caller": "close",
+          "callee": "this.fd.close().catch",
+          "lineNumber": 75
+        },
+        {
+          "caller": "close",
+          "callee": "this.fd.close",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/liveState.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 73,
+      "nonEmptyLines": 64,
+      "functions": [
+        {
+          "name": "startRun",
+          "startLine": 27,
+          "endLine": 38,
+          "params": [
+            "logDir",
+            "numUsers",
+            "durationSec"
+          ]
+        },
+        {
+          "name": "pollErrors",
+          "startLine": 40,
+          "endLine": 44,
+          "params": []
+        },
+        {
+          "name": "finishRun",
+          "startLine": 46,
+          "endLine": 59,
+          "params": []
+        },
+        {
+          "name": "pollTick",
+          "startLine": 61,
+          "endLine": 67,
+          "params": []
+        },
+        {
+          "name": "getState",
+          "startLine": 69,
+          "endLine": 71,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "startRun",
+          "callee": "Date.now",
+          "lineNumber": 32
+        },
+        {
+          "caller": "pollErrors",
+          "callee": "errorTailer.pollOnce",
+          "lineNumber": 42
+        },
+        {
+          "caller": "pollErrors",
+          "callee": "capRecent",
+          "lineNumber": 43
+        },
+        {
+          "caller": "finishRun",
+          "callee": "tailer.pollOnce",
+          "lineNumber": 50
+        },
+        {
+          "caller": "finishRun",
+          "callee": "aggregator.addRow",
+          "lineNumber": 51
+        },
+        {
+          "caller": "finishRun",
+          "callee": "tailer.close",
+          "lineNumber": 52
+        },
+        {
+          "caller": "finishRun",
+          "callee": "pollErrors",
+          "lineNumber": 54
+        },
+        {
+          "caller": "finishRun",
+          "callee": "errorTailer.close",
+          "lineNumber": 55
+        },
+        {
+          "caller": "finishRun",
+          "callee": "Date.now",
+          "lineNumber": 57
+        },
+        {
+          "caller": "finishRun",
+          "callee": "aggregator.snapshot",
+          "lineNumber": 58
+        },
+        {
+          "caller": "pollTick",
+          "callee": "tailer.pollOnce",
+          "lineNumber": 63
+        },
+        {
+          "caller": "pollTick",
+          "callee": "aggregator.addRow",
+          "lineNumber": 64
+        },
+        {
+          "caller": "pollTick",
+          "callee": "pollErrors",
+          "lineNumber": 65
+        },
+        {
+          "caller": "pollTick",
+          "callee": "aggregator.snapshot",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 74,
+      "nonEmptyLines": 65,
+      "functions": [
+        {
+          "name": "startRun",
+          "startLine": 29,
+          "endLine": 39,
+          "params": [
+            "logDir",
+            "params"
+          ]
+        },
+        {
+          "name": "pollErrors",
+          "startLine": 41,
+          "endLine": 45,
+          "params": []
+        },
+        {
+          "name": "finishRun",
+          "startLine": 47,
+          "endLine": 60,
+          "params": []
+        },
+        {
+          "name": "pollTick",
+          "startLine": 62,
+          "endLine": 68,
+          "params": []
+        },
+        {
+          "name": "getState",
+          "startLine": 70,
+          "endLine": 72,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "startRun",
+          "callee": "Date.now",
+          "lineNumber": 33
+        },
+        {
+          "caller": "pollErrors",
+          "callee": "errorTailer.pollOnce",
+          "lineNumber": 43
+        },
+        {
+          "caller": "pollErrors",
+          "callee": "capRecent",
+          "lineNumber": 44
+        },
+        {
+          "caller": "finishRun",
+          "callee": "tailer.pollOnce",
+          "lineNumber": 51
+        },
+        {
+          "caller": "finishRun",
+          "callee": "aggregator.addRow",
+          "lineNumber": 52
+        },
+        {
+          "caller": "finishRun",
+          "callee": "tailer.close",
+          "lineNumber": 53
+        },
+        {
+          "caller": "finishRun",
+          "callee": "pollErrors",
+          "lineNumber": 55
+        },
+        {
+          "caller": "finishRun",
+          "callee": "errorTailer.close",
+          "lineNumber": 56
+        },
+        {
+          "caller": "finishRun",
+          "callee": "Date.now",
+          "lineNumber": 58
+        },
+        {
+          "caller": "finishRun",
+          "callee": "aggregator.snapshot",
+          "lineNumber": 59
+        },
+        {
+          "caller": "pollTick",
+          "callee": "tailer.pollOnce",
+          "lineNumber": 64
+        },
+        {
+          "caller": "pollTick",
+          "callee": "aggregator.addRow",
+          "lineNumber": 65
+        },
+        {
+          "caller": "pollTick",
+          "callee": "pollErrors",
+          "lineNumber": 66
+        },
+        {
+          "caller": "pollTick",
+          "callee": "aggregator.snapshot",
+          "lineNumber": 67
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/rateRunner.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 140,
+      "nonEmptyLines": 123,
+      "classes": [
+        {
+          "name": "RateRunner",
+          "startLine": 22,
+          "endLine": 138,
+          "methods": [
+            "constructor",
+            "isActive",
+            "start",
+            "_onData",
+            "stop",
+            "getState"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 24
+        },
+        {
+          "caller": "start",
+          "callee": "this.isActive",
+          "lineNumber": 40
+        },
+        {
+          "caller": "start",
+          "callee": "Number.isInteger",
+          "lineNumber": 43
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 54
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 55
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 56
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 57
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 59
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 63
+        },
+        {
+          "caller": "start",
+          "callee": "spawn",
+          "lineNumber": 65
+        },
+        {
+          "caller": "start",
+          "callee": "child.stdout.on",
+          "lineNumber": 73
+        },
+        {
+          "caller": "start",
+          "callee": "this._onData",
+          "lineNumber": 73
+        },
+        {
+          "caller": "start",
+          "callee": "child.stderr.on",
+          "lineNumber": 74
+        },
+        {
+          "caller": "start",
+          "callee": "process.stderr.write",
+          "lineNumber": 74
+        },
+        {
+          "caller": "start",
+          "callee": "child.on",
+          "lineNumber": 76
+        },
+        {
+          "caller": "start",
+          "callee": "this.emit",
+          "lineNumber": 79
+        },
+        {
+          "caller": "start",
+          "callee": "this.emit",
+          "lineNumber": 82
+        },
+        {
+          "caller": "start",
+          "callee": "this.getState",
+          "lineNumber": 82
+        },
+        {
+          "caller": "_onData",
+          "callee": "process.stdout.write",
+          "lineNumber": 87
+        },
+        {
+          "caller": "_onData",
+          "callee": "chunk.toString",
+          "lineNumber": 88
+        },
+        {
+          "caller": "_onData",
+          "callee": "this.leftover.split",
+          "lineNumber": 89
+        },
+        {
+          "caller": "_onData",
+          "callee": "lines.pop",
+          "lineNumber": 90
+        },
+        {
+          "caller": "_onData",
+          "callee": "this.lines.push",
+          "lineNumber": 92
+        },
+        {
+          "caller": "_onData",
+          "callee": "line.match",
+          "lineNumber": 95
+        },
+        {
+          "caller": "_onData",
+          "callee": "path.resolve",
+          "lineNumber": 97
+        },
+        {
+          "caller": "_onData",
+          "callee": "this.emit",
+          "lineNumber": 98
+        },
+        {
+          "caller": "_onData",
+          "callee": "parseRow",
+          "lineNumber": 103
+        },
+        {
+          "caller": "_onData",
+          "callee": "this.rowsByStep.set",
+          "lineNumber": 104
+        },
+        {
+          "caller": "_onData",
+          "callee": "this.emit",
+          "lineNumber": 105
+        },
+        {
+          "caller": "stop",
+          "callee": "this.isActive",
+          "lineNumber": 112
+        },
+        {
+          "caller": "stop",
+          "callee": "process.kill",
+          "lineNumber": 115
+        },
+        {
+          "caller": "stop",
+          "callee": "setTimeout",
+          "lineNumber": 119
+        },
+        {
+          "caller": "stop",
+          "callee": "process.kill",
+          "lineNumber": 121
+        },
+        {
+          "caller": "stop",
+          "callee": "process.kill",
+          "lineNumber": 122
+        },
+        {
+          "caller": "getState",
+          "callee": "dedupeRowsByStep",
+          "lineNumber": 135
+        },
+        {
+          "caller": "getState",
+          "callee": "this.rowsByStep.values",
+          "lineNumber": 135
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 115,
+      "nonEmptyLines": 103,
+      "functions": [
+        {
+          "name": "parseParamsFromSummary",
+          "startLine": 29,
+          "endLine": 44,
+          "params": [
+            "summaryText"
+          ]
+        },
+        {
+          "name": "parseStepsFromSummary",
+          "startLine": 46,
+          "endLine": 50,
+          "params": [
+            "summaryText"
+          ]
+        },
+        {
+          "name": "readRunFiles",
+          "startLine": 52,
+          "endLine": 60,
+          "params": [
+            "ts"
+          ]
+        },
+        {
+          "name": "listRuns",
+          "startLine": 62,
+          "endLine": 90,
+          "params": []
+        },
+        {
+          "name": "getRun",
+          "startLine": 92,
+          "endLine": 113,
+          "params": [
+            "ts"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "/ENDPOINTS=(\\S*)/.exec",
+          "lineNumber": 31
+        },
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "/START_RATE=(\\d+)/.exec",
+          "lineNumber": 32
+        },
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "/RATE_STEP=(\\d+)/.exec",
+          "lineNumber": 33
+        },
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "/STEP_SEC=(\\d+)/.exec",
+          "lineNumber": 34
+        },
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "/MAX_RATE=(\\d+)/.exec",
+          "lineNumber": 35
+        },
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "Number",
+          "lineNumber": 39
+        },
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "Number",
+          "lineNumber": 40
+        },
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "Number",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "Number",
+          "lineNumber": 42
+        },
+        {
+          "caller": "parseStepsFromSummary",
+          "callee": "summaryText.split('\\n').map(parseStepRow).filter",
+          "lineNumber": 48
+        },
+        {
+          "caller": "parseStepsFromSummary",
+          "callee": "summaryText.split('\\n').map",
+          "lineNumber": 48
+        },
+        {
+          "caller": "parseStepsFromSummary",
+          "callee": "summaryText.split",
+          "lineNumber": 48
+        },
+        {
+          "caller": "parseStepsFromSummary",
+          "callee": "dedupeRowsByStep",
+          "lineNumber": 49
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "path.join",
+          "lineNumber": 53
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "Promise.all",
+          "lineNumber": 54
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile(path.join(dir, '_all_rows.csv'), 'utf8').catch",
+          "lineNumber": 55
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile",
+          "lineNumber": 55
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "path.join",
+          "lineNumber": 55
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile(path.join(dir, 'summary.txt'), 'utf8').catch",
+          "lineNumber": 56
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile",
+          "lineNumber": 56
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "path.join",
+          "lineNumber": 56
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile(path.join(dir, 'errors.log'), 'utf8').catch",
+          "lineNumber": 57
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile",
+          "lineNumber": 57
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "path.join",
+          "lineNumber": 57
+        },
+        {
+          "caller": "listRuns",
+          "callee": "fsp.readdir(LOGS_DIR, { withFileTypes: true }).catch",
+          "lineNumber": 63
+        },
+        {
+          "caller": "listRuns",
+          "callee": "fsp.readdir",
+          "lineNumber": 63
+        },
+        {
+          "caller": "listRuns",
+          "callee": "entries\n    .filter((e) => e.isDirectory() && RUN_ID_RE.test(e.name))\n    .map((e) => e.name)\n    .sort",
+          "lineNumber": 64
+        },
+        {
+          "caller": "listRuns",
+          "callee": "entries\n    .filter((e) => e.isDirectory() && RUN_ID_RE.test(e.name))\n    .map",
+          "lineNumber": 64
+        },
+        {
+          "caller": "listRuns",
+          "callee": "entries\n    .filter",
+          "lineNumber": 64
+        },
+        {
+          "caller": "listRuns",
+          "callee": "e.isDirectory",
+          "lineNumber": 65
+        },
+        {
+          "caller": "listRuns",
+          "callee": "RUN_ID_RE.test",
+          "lineNumber": 65
+        },
+        {
+          "caller": "listRuns",
+          "callee": "Number",
+          "lineNumber": 67
+        },
+        {
+          "caller": "listRuns",
+          "callee": "Number",
+          "lineNumber": 67
+        },
+        {
+          "caller": "listRuns",
+          "callee": "Promise.all",
+          "lineNumber": 69
+        },
+        {
+          "caller": "listRuns",
+          "callee": "ids.map",
+          "lineNumber": 70
+        },
+        {
+          "caller": "listRuns",
+          "callee": "readRunFiles",
+          "lineNumber": 71
+        },
+        {
+          "caller": "listRuns",
+          "callee": "computeStats",
+          "lineNumber": 73
+        },
+        {
+          "caller": "listRuns",
+          "callee": "allRowsRaw.split('\\n').slice(1).map(parseRow).filter",
+          "lineNumber": 73
+        },
+        {
+          "caller": "listRuns",
+          "callee": "allRowsRaw.split('\\n').slice(1).map",
+          "lineNumber": 73
+        },
+        {
+          "caller": "listRuns",
+          "callee": "allRowsRaw.split('\\n').slice",
+          "lineNumber": 73
+        },
+        {
+          "caller": "listRuns",
+          "callee": "allRowsRaw.split",
+          "lineNumber": 73
+        },
+        {
+          "caller": "listRuns",
+          "callee": "errorsRaw.split('\\n').map(parseErrorLine).filter",
+          "lineNumber": 75
+        },
+        {
+          "caller": "listRuns",
+          "callee": "errorsRaw.split('\\n').map",
+          "lineNumber": 75
+        },
+        {
+          "caller": "listRuns",
+          "callee": "errorsRaw.split",
+          "lineNumber": 75
+        },
+        {
+          "caller": "listRuns",
+          "callee": "parseParamsFromSummary",
+          "lineNumber": 80
+        },
+        {
+          "caller": "listRuns",
+          "callee": "parseStepsFromSummary",
+          "lineNumber": 81
+        },
+        {
+          "caller": "getRun",
+          "callee": "RUN_ID_RE.test",
+          "lineNumber": 93
+        },
+        {
+          "caller": "getRun",
+          "callee": "readRunFiles",
+          "lineNumber": 94
+        },
+        {
+          "caller": "getRun",
+          "callee": "computeStats",
+          "lineNumber": 99
+        },
+        {
+          "caller": "getRun",
+          "callee": "allRowsRaw.split('\\n').slice(1).map(parseRow).filter",
+          "lineNumber": 99
+        },
+        {
+          "caller": "getRun",
+          "callee": "allRowsRaw.split('\\n').slice(1).map",
+          "lineNumber": 99
+        },
+        {
+          "caller": "getRun",
+          "callee": "allRowsRaw.split('\\n').slice",
+          "lineNumber": 99
+        },
+        {
+          "caller": "getRun",
+          "callee": "allRowsRaw.split",
+          "lineNumber": 99
+        },
+        {
+          "caller": "getRun",
+          "callee": "capRecent",
+          "lineNumber": 102
+        },
+        {
+          "caller": "getRun",
+          "callee": "errorsRaw.split('\\n').map(parseErrorLine).filter",
+          "lineNumber": 102
+        },
+        {
+          "caller": "getRun",
+          "callee": "errorsRaw.split('\\n').map",
+          "lineNumber": 102
+        },
+        {
+          "caller": "getRun",
+          "callee": "errorsRaw.split",
+          "lineNumber": 102
+        },
+        {
+          "caller": "getRun",
+          "callee": "parseParamsFromSummary",
+          "lineNumber": 109
+        },
+        {
+          "caller": "getRun",
+          "callee": "parseStepsFromSummary",
+          "lineNumber": 110
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/resetRunner.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 82,
+      "nonEmptyLines": 73,
+      "classes": [
+        {
+          "name": "ResetRunner",
+          "startLine": 26,
+          "endLine": 80,
+          "methods": [
+            "constructor",
+            "isActive",
+            "start",
+            "_runStep"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 28
+        },
+        {
+          "caller": "start",
+          "callee": "this.isActive",
+          "lineNumber": 38
+        },
+        {
+          "caller": "start",
+          "callee": "this._runStep",
+          "lineNumber": 39
+        },
+        {
+          "caller": "start",
+          "callee": "this._runStep",
+          "lineNumber": 40
+        },
+        {
+          "caller": "start",
+          "callee": "this.emit",
+          "lineNumber": 43
+        },
+        {
+          "caller": "_runStep",
+          "callee": "this.emit",
+          "lineNumber": 50
+        },
+        {
+          "caller": "_runStep",
+          "callee": "spawn",
+          "lineNumber": 51
+        },
+        {
+          "caller": "onData",
+          "callee": "chunk.toString('utf8').split",
+          "lineNumber": 58
+        },
+        {
+          "caller": "onData",
+          "callee": "chunk.toString",
+          "lineNumber": 58
+        },
+        {
+          "caller": "onData",
+          "callee": "line.trim",
+          "lineNumber": 59
+        },
+        {
+          "caller": "onData",
+          "callee": "this.emit",
+          "lineNumber": 59
+        },
+        {
+          "caller": "_runStep",
+          "callee": "child.stdout.on",
+          "lineNumber": 62
+        },
+        {
+          "caller": "_runStep",
+          "callee": "child.stderr.on",
+          "lineNumber": 63
+        },
+        {
+          "caller": "_runStep",
+          "callee": "child.on",
+          "lineNumber": 65
+        },
+        {
+          "caller": "_runStep",
+          "callee": "onSuccess",
+          "lineNumber": 67
+        },
+        {
+          "caller": "_runStep",
+          "callee": "this.emit",
+          "lineNumber": 71
+        },
+        {
+          "caller": "_runStep",
+          "callee": "child.on",
+          "lineNumber": 74
+        },
+        {
+          "caller": "_runStep",
+          "callee": "this.emit",
+          "lineNumber": 77
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/runner.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 106,
+      "nonEmptyLines": 94,
+      "classes": [
+        {
+          "name": "Runner",
+          "startLine": 18,
+          "endLine": 104,
+          "methods": [
+            "constructor",
+            "isActive",
+            "start",
+            "stop"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 20
+        },
+        {
+          "caller": "start",
+          "callee": "this.isActive",
+          "lineNumber": 32
+        },
+        {
+          "caller": "start",
+          "callee": "Number.isInteger",
+          "lineNumber": 33
+        },
+        {
+          "caller": "start",
+          "callee": "Number.isInteger",
+          "lineNumber": 34
+        },
+        {
+          "caller": "start",
+          "callee": "spawn",
+          "lineNumber": 40
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 40
+        },
+        {
+          "caller": "start",
+          "callee": "String",
+          "lineNumber": 40
+        },
+        {
+          "caller": "start",
+          "callee": "child.stdout.on",
+          "lineNumber": 53
+        },
+        {
+          "caller": "start",
+          "callee": "process.stdout.write",
+          "lineNumber": 54
+        },
+        {
+          "caller": "start",
+          "callee": "chunk.toString",
+          "lineNumber": 56
+        },
+        {
+          "caller": "start",
+          "callee": "lineBuf.split",
+          "lineNumber": 57
+        },
+        {
+          "caller": "start",
+          "callee": "lines.pop",
+          "lineNumber": 58
+        },
+        {
+          "caller": "start",
+          "callee": "line.match",
+          "lineNumber": 60
+        },
+        {
+          "caller": "start",
+          "callee": "path.resolve",
+          "lineNumber": 62
+        },
+        {
+          "caller": "start",
+          "callee": "this.emit",
+          "lineNumber": 63
+        },
+        {
+          "caller": "start",
+          "callee": "line.match",
+          "lineNumber": 66
+        },
+        {
+          "caller": "start",
+          "callee": "this.emit",
+          "lineNumber": 68
+        },
+        {
+          "caller": "start",
+          "callee": "Number",
+          "lineNumber": 68
+        },
+        {
+          "caller": "start",
+          "callee": "Number",
+          "lineNumber": 68
+        },
+        {
+          "caller": "start",
+          "callee": "child.stderr.on",
+          "lineNumber": 72
+        },
+        {
+          "caller": "start",
+          "callee": "process.stderr.write",
+          "lineNumber": 72
+        },
+        {
+          "caller": "start",
+          "callee": "child.on",
+          "lineNumber": 74
+        },
+        {
+          "caller": "start",
+          "callee": "this.emit",
+          "lineNumber": 77
+        },
+        {
+          "caller": "stop",
+          "callee": "this.isActive",
+          "lineNumber": 87
+        },
+        {
+          "caller": "stop",
+          "callee": "process.kill",
+          "lineNumber": 90
+        },
+        {
+          "caller": "stop",
+          "callee": "setTimeout",
+          "lineNumber": 94
+        },
+        {
+          "caller": "stop",
+          "callee": "process.kill",
+          "lineNumber": 96
+        },
+        {
+          "caller": "stop",
+          "callee": "process.kill",
+          "lineNumber": 97
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/runs.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 120,
+      "nonEmptyLines": 108,
+      "functions": [
+        {
+          "name": "parseParamsFromSummary",
+          "startLine": 34,
+          "endLine": 40,
+          "params": [
+            "summaryText"
+          ]
+        },
+        {
+          "name": "parseShortfallFromSummary",
+          "startLine": 50,
+          "endLine": 55,
+          "params": [
+            "summaryText"
+          ]
+        },
+        {
+          "name": "readRunFiles",
+          "startLine": 57,
+          "endLine": 65,
+          "params": [
+            "ts"
+          ]
+        },
+        {
+          "name": "listRuns",
+          "startLine": 67,
+          "endLine": 95,
+          "params": []
+        },
+        {
+          "name": "getRun",
+          "startLine": 97,
+          "endLine": 118,
+          "params": [
+            "ts"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "/NUM_USERS=(\\d+)/.exec",
+          "lineNumber": 36
+        },
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "/DURATION_SEC=(\\d+)/.exec",
+          "lineNumber": 37
+        },
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "Number",
+          "lineNumber": 39
+        },
+        {
+          "caller": "parseParamsFromSummary",
+          "callee": "Number",
+          "lineNumber": 39
+        },
+        {
+          "caller": "parseShortfallFromSummary",
+          "callee": "/WARNUNG: Token-Pool kleiner als geplant — nur (\\d+) von (\\d+) vorgesehenen Accounts/.exec",
+          "lineNumber": 52
+        },
+        {
+          "caller": "parseShortfallFromSummary",
+          "callee": "Number",
+          "lineNumber": 54
+        },
+        {
+          "caller": "parseShortfallFromSummary",
+          "callee": "Number",
+          "lineNumber": 54
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "path.join",
+          "lineNumber": 58
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "Promise.all",
+          "lineNumber": 59
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile(path.join(dir, '_all_rows.csv'), 'utf8').catch",
+          "lineNumber": 60
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile",
+          "lineNumber": 60
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "path.join",
+          "lineNumber": 60
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile(path.join(dir, 'summary.txt'), 'utf8').catch",
+          "lineNumber": 61
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile",
+          "lineNumber": 61
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "path.join",
+          "lineNumber": 61
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile(path.join(dir, 'errors.log'), 'utf8').catch",
+          "lineNumber": 62
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "fsp.readFile",
+          "lineNumber": 62
+        },
+        {
+          "caller": "readRunFiles",
+          "callee": "path.join",
+          "lineNumber": 62
+        },
+        {
+          "caller": "listRuns",
+          "callee": "fsp.readdir(LOGS_DIR, { withFileTypes: true }).catch",
+          "lineNumber": 68
+        },
+        {
+          "caller": "listRuns",
+          "callee": "fsp.readdir",
+          "lineNumber": 68
+        },
+        {
+          "caller": "listRuns",
+          "callee": "entries\n    .filter((e) => e.isDirectory() && RUN_ID_RE.test(e.name))\n    .map((e) => e.name)\n    .sort",
+          "lineNumber": 69
+        },
+        {
+          "caller": "listRuns",
+          "callee": "entries\n    .filter((e) => e.isDirectory() && RUN_ID_RE.test(e.name))\n    .map",
+          "lineNumber": 69
+        },
+        {
+          "caller": "listRuns",
+          "callee": "entries\n    .filter",
+          "lineNumber": 69
+        },
+        {
+          "caller": "listRuns",
+          "callee": "e.isDirectory",
+          "lineNumber": 70
+        },
+        {
+          "caller": "listRuns",
+          "callee": "RUN_ID_RE.test",
+          "lineNumber": 70
+        },
+        {
+          "caller": "listRuns",
+          "callee": "Number",
+          "lineNumber": 72
+        },
+        {
+          "caller": "listRuns",
+          "callee": "Number",
+          "lineNumber": 72
+        },
+        {
+          "caller": "listRuns",
+          "callee": "Promise.all",
+          "lineNumber": 74
+        },
+        {
+          "caller": "listRuns",
+          "callee": "ids.map",
+          "lineNumber": 75
+        },
+        {
+          "caller": "listRuns",
+          "callee": "readRunFiles",
+          "lineNumber": 76
+        },
+        {
+          "caller": "listRuns",
+          "callee": "computeStats",
+          "lineNumber": 78
+        },
+        {
+          "caller": "listRuns",
+          "callee": "allRowsRaw.split('\\n').slice(1).map(parseRow).filter",
+          "lineNumber": 78
+        },
+        {
+          "caller": "listRuns",
+          "callee": "allRowsRaw.split('\\n').slice(1).map",
+          "lineNumber": 78
+        },
+        {
+          "caller": "listRuns",
+          "callee": "allRowsRaw.split('\\n').slice",
+          "lineNumber": 78
+        },
+        {
+          "caller": "listRuns",
+          "callee": "allRowsRaw.split",
+          "lineNumber": 78
+        },
+        {
+          "caller": "listRuns",
+          "callee": "errorsRaw.split('\\n').map(parseErrorLine).filter",
+          "lineNumber": 80
+        },
+        {
+          "caller": "listRuns",
+          "callee": "errorsRaw.split('\\n').map",
+          "lineNumber": 80
+        },
+        {
+          "caller": "listRuns",
+          "callee": "errorsRaw.split",
+          "lineNumber": 80
+        },
+        {
+          "caller": "listRuns",
+          "callee": "parseParamsFromSummary",
+          "lineNumber": 85
+        },
+        {
+          "caller": "listRuns",
+          "callee": "parseShortfallFromSummary",
+          "lineNumber": 86
+        },
+        {
+          "caller": "getRun",
+          "callee": "RUN_ID_RE.test",
+          "lineNumber": 98
+        },
+        {
+          "caller": "getRun",
+          "callee": "readRunFiles",
+          "lineNumber": 99
+        },
+        {
+          "caller": "getRun",
+          "callee": "computeStats",
+          "lineNumber": 104
+        },
+        {
+          "caller": "getRun",
+          "callee": "allRowsRaw.split('\\n').slice(1).map(parseRow).filter",
+          "lineNumber": 104
+        },
+        {
+          "caller": "getRun",
+          "callee": "allRowsRaw.split('\\n').slice(1).map",
+          "lineNumber": 104
+        },
+        {
+          "caller": "getRun",
+          "callee": "allRowsRaw.split('\\n').slice",
+          "lineNumber": 104
+        },
+        {
+          "caller": "getRun",
+          "callee": "allRowsRaw.split",
+          "lineNumber": 104
+        },
+        {
+          "caller": "getRun",
+          "callee": "capRecent",
+          "lineNumber": 107
+        },
+        {
+          "caller": "getRun",
+          "callee": "errorsRaw.split('\\n').map(parseErrorLine).filter",
+          "lineNumber": 107
+        },
+        {
+          "caller": "getRun",
+          "callee": "errorsRaw.split('\\n').map",
+          "lineNumber": 107
+        },
+        {
+          "caller": "getRun",
+          "callee": "errorsRaw.split",
+          "lineNumber": 107
+        },
+        {
+          "caller": "getRun",
+          "callee": "parseParamsFromSummary",
+          "lineNumber": 114
+        },
+        {
+          "caller": "getRun",
+          "callee": "parseShortfallFromSummary",
+          "lineNumber": 115
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/lib/tailer.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 81,
+      "nonEmptyLines": 72,
+      "classes": [
+        {
+          "name": "Tailer",
+          "startLine": 24,
+          "endLine": 79,
+          "methods": [
+            "constructor",
+            "pollOnce",
+            "_readNew",
+            "close"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "pollOnce",
+          "callee": "fsp.readdir(logDir).catch",
+          "lineNumber": 30
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "fsp.readdir",
+          "lineNumber": 30
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "FILE_RE.test",
+          "lineNumber": 33
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "this.files.has",
+          "lineNumber": 33
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "fsp.open",
+          "lineNumber": 35
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "path.join",
+          "lineNumber": 35
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "this.files.set",
+          "lineNumber": 36
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "this.files.values",
+          "lineNumber": 43
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "rows.push",
+          "lineNumber": 44
+        },
+        {
+          "caller": "pollOnce",
+          "callee": "this._readNew",
+          "lineNumber": 44
+        },
+        {
+          "caller": "_readNew",
+          "callee": "Buffer.alloc",
+          "lineNumber": 51
+        },
+        {
+          "caller": "_readNew",
+          "callee": "entry.fd.read",
+          "lineNumber": 55
+        },
+        {
+          "caller": "_readNew",
+          "callee": "buf.toString",
+          "lineNumber": 61
+        },
+        {
+          "caller": "_readNew",
+          "callee": "entry.leftover.split",
+          "lineNumber": 62
+        },
+        {
+          "caller": "_readNew",
+          "callee": "lines.pop",
+          "lineNumber": 63
+        },
+        {
+          "caller": "_readNew",
+          "callee": "parseRow",
+          "lineNumber": 65
+        },
+        {
+          "caller": "_readNew",
+          "callee": "rows.push",
+          "lineNumber": 66
+        },
+        {
+          "caller": "close",
+          "callee": "this.files.values",
+          "lineNumber": 74
+        },
+        {
+          "caller": "close",
+          "callee": "entry.fd.close().catch",
+          "lineNumber": 75
+        },
+        {
+          "caller": "close",
+          "callee": "entry.fd.close",
+          "lineNumber": 75
+        },
+        {
+          "caller": "close",
+          "callee": "this.files.clear",
+          "lineNumber": 77
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/dashboard/server.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 444,
+      "nonEmptyLines": 402,
+      "functions": [
+        {
+          "name": "broadcast",
+          "startLine": 52,
+          "endLine": 55,
+          "params": [
+            "event",
+            "data"
+          ]
+        },
+        {
+          "name": "handleEvents",
+          "startLine": 57,
+          "endLine": 66,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "readJsonBody",
+          "startLine": 131,
+          "endLine": 147,
+          "params": [
+            "req"
+          ]
+        },
+        {
+          "name": "sendJson",
+          "startLine": 149,
+          "endLine": 152,
+          "params": [
+            "res",
+            "status",
+            "body"
+          ]
+        },
+        {
+          "name": "handleStart",
+          "startLine": 154,
+          "endLine": 174,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleStop",
+          "startLine": 176,
+          "endLine": 179,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleState",
+          "startLine": 181,
+          "endLine": 183,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleRunsList",
+          "startLine": 185,
+          "endLine": 187,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleRunDetail",
+          "startLine": 189,
+          "endLine": 202,
+          "params": [
+            "req",
+            "res",
+            "ts"
+          ]
+        },
+        {
+          "name": "handleCapacityStart",
+          "startLine": 204,
+          "endLine": 231,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleCapacityStop",
+          "startLine": 233,
+          "endLine": 236,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleCapacityState",
+          "startLine": 238,
+          "endLine": 240,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleCapacityRunsList",
+          "startLine": 242,
+          "endLine": 244,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleCapacityRunDetail",
+          "startLine": 246,
+          "endLine": 259,
+          "params": [
+            "req",
+            "res",
+            "ts"
+          ]
+        },
+        {
+          "name": "handleRateStart",
+          "startLine": 261,
+          "endLine": 290,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleRateStop",
+          "startLine": 292,
+          "endLine": 295,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleRateState",
+          "startLine": 297,
+          "endLine": 299,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleRateRunsList",
+          "startLine": 301,
+          "endLine": 303,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleRateRunDetail",
+          "startLine": 305,
+          "endLine": 318,
+          "params": [
+            "req",
+            "res",
+            "ts"
+          ]
+        },
+        {
+          "name": "handleResetStart",
+          "startLine": 320,
+          "endLine": 331,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "handleResetState",
+          "startLine": 333,
+          "endLine": 335,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "serveStatic",
+          "startLine": 343,
+          "endLine": 364,
+          "params": [
+            "req",
+            "res"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "broadcast",
+          "callee": "JSON.stringify",
+          "lineNumber": 53
+        },
+        {
+          "caller": "broadcast",
+          "callee": "res.write",
+          "lineNumber": 54
+        },
+        {
+          "caller": "handleEvents",
+          "callee": "res.writeHead",
+          "lineNumber": 58
+        },
+        {
+          "caller": "handleEvents",
+          "callee": "res.write",
+          "lineNumber": 63
+        },
+        {
+          "caller": "handleEvents",
+          "callee": "sseClients.add",
+          "lineNumber": 64
+        },
+        {
+          "caller": "handleEvents",
+          "callee": "req.on",
+          "lineNumber": 65
+        },
+        {
+          "caller": "handleEvents",
+          "callee": "sseClients.delete",
+          "lineNumber": 65
+        },
+        {
+          "caller": "readJsonBody",
+          "callee": "req.on",
+          "lineNumber": 134
+        },
+        {
+          "caller": "readJsonBody",
+          "callee": "req.destroy",
+          "lineNumber": 136
+        },
+        {
+          "caller": "readJsonBody",
+          "callee": "req.on",
+          "lineNumber": 138
+        },
+        {
+          "caller": "readJsonBody",
+          "callee": "resolve",
+          "lineNumber": 140
+        },
+        {
+          "caller": "readJsonBody",
+          "callee": "JSON.parse",
+          "lineNumber": 140
+        },
+        {
+          "caller": "readJsonBody",
+          "callee": "reject",
+          "lineNumber": 142
+        },
+        {
+          "caller": "readJsonBody",
+          "callee": "req.on",
+          "lineNumber": 145
+        },
+        {
+          "caller": "sendJson",
+          "callee": "res.writeHead",
+          "lineNumber": 150
+        },
+        {
+          "caller": "sendJson",
+          "callee": "res.end",
+          "lineNumber": 151
+        },
+        {
+          "caller": "sendJson",
+          "callee": "JSON.stringify",
+          "lineNumber": 151
+        },
+        {
+          "caller": "handleStart",
+          "callee": "readJsonBody",
+          "lineNumber": 157
+        },
+        {
+          "caller": "handleStart",
+          "callee": "sendJson",
+          "lineNumber": 159
+        },
+        {
+          "caller": "handleStart",
+          "callee": "resetRunner.isActive",
+          "lineNumber": 162
+        },
+        {
+          "caller": "handleStart",
+          "callee": "sendJson",
+          "lineNumber": 163
+        },
+        {
+          "caller": "handleStart",
+          "callee": "Number",
+          "lineNumber": 166
+        },
+        {
+          "caller": "handleStart",
+          "callee": "Number",
+          "lineNumber": 167
+        },
+        {
+          "caller": "handleStart",
+          "callee": "runner.start",
+          "lineNumber": 169
+        },
+        {
+          "caller": "handleStart",
+          "callee": "sendJson",
+          "lineNumber": 170
+        },
+        {
+          "caller": "handleStart",
+          "callee": "sendJson",
+          "lineNumber": 172
+        },
+        {
+          "caller": "handleStop",
+          "callee": "runner.stop",
+          "lineNumber": 177
+        },
+        {
+          "caller": "handleStop",
+          "callee": "sendJson",
+          "lineNumber": 178
+        },
+        {
+          "caller": "handleState",
+          "callee": "sendJson",
+          "lineNumber": 182
+        },
+        {
+          "caller": "handleState",
+          "callee": "runner.isActive",
+          "lineNumber": 182
+        },
+        {
+          "caller": "handleState",
+          "callee": "liveState.getState",
+          "lineNumber": 182
+        },
+        {
+          "caller": "handleRunsList",
+          "callee": "sendJson",
+          "lineNumber": 186
+        },
+        {
+          "caller": "handleRunsList",
+          "callee": "runs.listRuns",
+          "lineNumber": 186
+        },
+        {
+          "caller": "handleRunDetail",
+          "callee": "runs.getRun",
+          "lineNumber": 192
+        },
+        {
+          "caller": "handleRunDetail",
+          "callee": "decodeURIComponent",
+          "lineNumber": 192
+        },
+        {
+          "caller": "handleRunDetail",
+          "callee": "sendJson",
+          "lineNumber": 194
+        },
+        {
+          "caller": "handleRunDetail",
+          "callee": "sendJson",
+          "lineNumber": 198
+        },
+        {
+          "caller": "handleRunDetail",
+          "callee": "sendJson",
+          "lineNumber": 201
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "readJsonBody",
+          "lineNumber": 207
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "sendJson",
+          "lineNumber": 209
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "resetRunner.isActive",
+          "lineNumber": 212
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "sendJson",
+          "lineNumber": 213
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "Number",
+          "lineNumber": 217
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "Number",
+          "lineNumber": 218
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "Number",
+          "lineNumber": 219
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "Number",
+          "lineNumber": 220
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "Number",
+          "lineNumber": 222
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "capacityRunner.start",
+          "lineNumber": 226
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "sendJson",
+          "lineNumber": 227
+        },
+        {
+          "caller": "handleCapacityStart",
+          "callee": "sendJson",
+          "lineNumber": 229
+        },
+        {
+          "caller": "handleCapacityStop",
+          "callee": "capacityRunner.stop",
+          "lineNumber": 234
+        },
+        {
+          "caller": "handleCapacityStop",
+          "callee": "sendJson",
+          "lineNumber": 235
+        },
+        {
+          "caller": "handleCapacityState",
+          "callee": "sendJson",
+          "lineNumber": 239
+        },
+        {
+          "caller": "handleCapacityState",
+          "callee": "capacityRunner.isActive",
+          "lineNumber": 239
+        },
+        {
+          "caller": "handleCapacityState",
+          "callee": "capacityRunner.getState",
+          "lineNumber": 239
+        },
+        {
+          "caller": "handleCapacityRunsList",
+          "callee": "sendJson",
+          "lineNumber": 243
+        },
+        {
+          "caller": "handleCapacityRunsList",
+          "callee": "capacityRuns.listRuns",
+          "lineNumber": 243
+        },
+        {
+          "caller": "handleCapacityRunDetail",
+          "callee": "capacityRuns.getRun",
+          "lineNumber": 249
+        },
+        {
+          "caller": "handleCapacityRunDetail",
+          "callee": "decodeURIComponent",
+          "lineNumber": 249
+        },
+        {
+          "caller": "handleCapacityRunDetail",
+          "callee": "sendJson",
+          "lineNumber": 251
+        },
+        {
+          "caller": "handleCapacityRunDetail",
+          "callee": "sendJson",
+          "lineNumber": 255
+        },
+        {
+          "caller": "handleCapacityRunDetail",
+          "callee": "sendJson",
+          "lineNumber": 258
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "readJsonBody",
+          "lineNumber": 264
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "sendJson",
+          "lineNumber": 266
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "resetRunner.isActive",
+          "lineNumber": 269
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "sendJson",
+          "lineNumber": 270
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "Array.isArray",
+          "lineNumber": 274
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "body.endpoints.join",
+          "lineNumber": 274
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "Number",
+          "lineNumber": 275
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "Number",
+          "lineNumber": 276
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "Number",
+          "lineNumber": 277
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "Number",
+          "lineNumber": 278
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "Number",
+          "lineNumber": 280
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "Number",
+          "lineNumber": 282
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "rateRunner.start",
+          "lineNumber": 285
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "sendJson",
+          "lineNumber": 286
+        },
+        {
+          "caller": "handleRateStart",
+          "callee": "sendJson",
+          "lineNumber": 288
+        },
+        {
+          "caller": "handleRateStop",
+          "callee": "rateRunner.stop",
+          "lineNumber": 293
+        },
+        {
+          "caller": "handleRateStop",
+          "callee": "sendJson",
+          "lineNumber": 294
+        },
+        {
+          "caller": "handleRateState",
+          "callee": "sendJson",
+          "lineNumber": 298
+        },
+        {
+          "caller": "handleRateState",
+          "callee": "rateRunner.isActive",
+          "lineNumber": 298
+        },
+        {
+          "caller": "handleRateState",
+          "callee": "rateRunner.getState",
+          "lineNumber": 298
+        },
+        {
+          "caller": "handleRateState",
+          "callee": "rateLiveState.getState",
+          "lineNumber": 298
+        },
+        {
+          "caller": "handleRateRunsList",
+          "callee": "sendJson",
+          "lineNumber": 302
+        },
+        {
+          "caller": "handleRateRunsList",
+          "callee": "rateRuns.listRuns",
+          "lineNumber": 302
+        },
+        {
+          "caller": "handleRateRunDetail",
+          "callee": "rateRuns.getRun",
+          "lineNumber": 308
+        },
+        {
+          "caller": "handleRateRunDetail",
+          "callee": "decodeURIComponent",
+          "lineNumber": 308
+        },
+        {
+          "caller": "handleRateRunDetail",
+          "callee": "sendJson",
+          "lineNumber": 310
+        },
+        {
+          "caller": "handleRateRunDetail",
+          "callee": "sendJson",
+          "lineNumber": 314
+        },
+        {
+          "caller": "handleRateRunDetail",
+          "callee": "sendJson",
+          "lineNumber": 317
+        },
+        {
+          "caller": "handleResetStart",
+          "callee": "runner.isActive",
+          "lineNumber": 321
+        },
+        {
+          "caller": "handleResetStart",
+          "callee": "capacityRunner.isActive",
+          "lineNumber": 321
+        },
+        {
+          "caller": "handleResetStart",
+          "callee": "rateRunner.isActive",
+          "lineNumber": 321
+        },
+        {
+          "caller": "handleResetStart",
+          "callee": "sendJson",
+          "lineNumber": 322
+        },
+        {
+          "caller": "handleResetStart",
+          "callee": "resetRunner.start",
+          "lineNumber": 326
+        },
+        {
+          "caller": "handleResetStart",
+          "callee": "sendJson",
+          "lineNumber": 327
+        },
+        {
+          "caller": "handleResetStart",
+          "callee": "sendJson",
+          "lineNumber": 329
+        },
+        {
+          "caller": "handleResetState",
+          "callee": "sendJson",
+          "lineNumber": 334
+        },
+        {
+          "caller": "handleResetState",
+          "callee": "resetRunner.isActive",
+          "lineNumber": 334
+        },
+        {
+          "caller": "serveStatic",
+          "callee": "path.join",
+          "lineNumber": 345
+        },
+        {
+          "caller": "serveStatic",
+          "callee": "filePath.startsWith",
+          "lineNumber": 348
+        },
+        {
+          "caller": "serveStatic",
+          "callee": "res.writeHead",
+          "lineNumber": 349
+        },
+        {
+          "caller": "serveStatic",
+          "callee": "res.end",
+          "lineNumber": 350
+        },
+        {
+          "caller": "serveStatic",
+          "callee": "fs.readFile",
+          "lineNumber": 354
+        },
+        {
+          "caller": "serveStatic",
+          "callee": "res.writeHead",
+          "lineNumber": 356
+        },
+        {
+          "caller": "serveStatic",
+          "callee": "res.end",
+          "lineNumber": 357
+        },
+        {
+          "caller": "serveStatic",
+          "callee": "path.extname",
+          "lineNumber": 360
+        },
+        {
+          "caller": "serveStatic",
+          "callee": "res.writeHead",
+          "lineNumber": 361
+        },
+        {
+          "caller": "serveStatic",
+          "callee": "res.end",
+          "lineNumber": 362
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 0,
+        "functionCount": 22,
+        "classCount": 0
+      }
+    }
+  ]
+}

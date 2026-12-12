@@ -1,0 +1,110 @@
+{
+ "nodes": [
+  {
+   "id": "file:scripts/shop_demo.sh",
+   "type": "file",
+   "name": "shop_demo.sh",
+   "filePath": "scripts/shop_demo.sh",
+   "summary": "Startet einen eigenen kleinen Shop-Demo-Stack (eigene Ports, Container, Volume) mit Migrationen und Seed, ohne Login.",
+   "tags": [
+    "shell",
+    "demo",
+    "shop",
+    "docker"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:scripts/shop_test.sh",
+   "type": "file",
+   "name": "shop_test.sh",
+   "filePath": "scripts/shop_test.sh",
+   "summary": "Führt den Shop-Integrationstest gegen eine frische Postgres-DB im Container der Shop-Demo aus.",
+   "tags": [
+    "shell",
+    "test",
+    "shop",
+    "integrationstest"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:scripts/tenant.sh",
+   "type": "file",
+   "name": "tenant.sh",
+   "filePath": "scripts/tenant.sh",
+   "summary": "Startet, stoppt und listet Mandanten-Stacks per Docker Compose inklusive Smoke-Test.",
+   "tags": [
+    "shell",
+    "multitenant",
+    "docker",
+    "cli"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:scripts/tenant.sh:cmd_up",
+   "type": "function",
+   "name": "cmd_up",
+   "filePath": "scripts/tenant.sh",
+   "summary": "Stellt Infra sicher, baut und startet die gewählten Mandanten.",
+   "tags": [
+    "shell",
+    "multitenant",
+    "hilfsfunktion"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    76,
+    97
+   ]
+  },
+  {
+   "id": "function:scripts/tenant.sh:smoke_one",
+   "type": "function",
+   "name": "smoke_one",
+   "filePath": "scripts/tenant.sh",
+   "summary": "Prüft per Smoke-Test, ob ein Mandanten-Stack antwortet.",
+   "tags": [
+    "shell",
+    "multitenant",
+    "hilfsfunktion"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    129,
+    173
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:scripts/tenant.sh",
+   "target": "function:scripts/tenant.sh:cmd_up",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:scripts/tenant.sh",
+   "target": "function:scripts/tenant.sh:smoke_one",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:scripts/shop_test.sh",
+   "target": "file:backend/src/modules/core/shop/shop.integration.spec.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:scripts/shop_test.sh",
+   "target": "file:scripts/shop_demo.sh",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

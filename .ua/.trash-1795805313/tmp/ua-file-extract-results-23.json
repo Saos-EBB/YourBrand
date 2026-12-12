@@ -1,0 +1,2091 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 15,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 15,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 15
+    }
+  },
+  "results": [
+    {
+      "path": "backend/migrations/001_baseline.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 3304,
+      "nonEmptyLines": 2188,
+      "definitions": [
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "type",
+            "status",
+            "user_id",
+            "context",
+            "created_at",
+            "updated_at",
+            "source"
+          ],
+          "startLine": 871,
+          "endLine": 880
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "version",
+            "type",
+            "content_normal",
+            "content_simple",
+            "content_url",
+            "valid_from",
+            "valid_until",
+            "is_current"
+          ],
+          "startLine": 887,
+          "endLine": 900
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "beef_id",
+            "type",
+            "expires_at",
+            "created_at"
+          ],
+          "startLine": 921,
+          "endLine": 929
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "beef_id",
+            "user_id",
+            "content",
+            "created_at"
+          ],
+          "startLine": 936,
+          "endLine": 943
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "beef_id",
+            "game_type",
+            "state",
+            "move_deadline_at",
+            "initiator_ready",
+            "target_ready",
+            "winner_id",
+            "created_at",
+            "updated_at"
+          ],
+          "startLine": 950,
+          "endLine": 961
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "beef_id",
+            "voter_id",
+            "side",
+            "coins_wagered",
+            "created_at"
+          ],
+          "startLine": 968,
+          "endLine": 977
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "initiator_id",
+            "target_id",
+            "tldr",
+            "chat_passage",
+            "status",
+            "admin_approved",
+            "winner_id",
+            "ends_at",
+            "created_at",
+            "duration_seconds",
+            "game_type",
+            "game_deadline_at",
+            "pot_coins",
+            "comment_window_until"
+          ],
+          "startLine": 984,
+          "endLine": 1003
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "blocker_id",
+            "blocked_id",
+            "reason",
+            "created_at"
+          ],
+          "startLine": 1010,
+          "endLine": 1018
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name",
+            "country",
+            "region",
+            "population",
+            "lat",
+            "lng",
+            "is_capital"
+          ],
+          "startLine": 1025,
+          "endLine": 1034
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "amount",
+            "type",
+            "beef_id",
+            "created_at",
+            "idempotency_key"
+          ],
+          "startLine": 1061,
+          "endLine": 1070
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "agb_version_id",
+            "accepted",
+            "accepted_at",
+            "ip_hash",
+            "tp_hash",
+            "withdrawn_at",
+            "withdraw_reason"
+          ],
+          "startLine": 1077,
+          "endLine": 1089
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "sender_id",
+            "receiver_id",
+            "status",
+            "message_preview",
+            "expired_at",
+            "created_at",
+            "responded_at"
+          ],
+          "startLine": 1103,
+          "endLine": 1115
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_a_id",
+            "user_b_id",
+            "contact_request_id",
+            "status",
+            "images_enabled",
+            "audio_enabled",
+            "video_enabled",
+            "created_at",
+            "last_message_at",
+            "purged_at",
+            "deleted_at_a",
+            "deleted_at_b"
+          ],
+          "startLine": 1122,
+          "endLine": 1138
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name_de",
+            "name_en",
+            "category"
+          ],
+          "startLine": 1152,
+          "endLine": 1158
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "caretaker_id",
+            "consent_log_id",
+            "can_read_chat",
+            "can_write_chat",
+            "can_set_protection",
+            "expires_at",
+            "revoked_at",
+            "created_at"
+          ],
+          "startLine": 1165,
+          "endLine": 1178
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_a_id",
+            "user_b_id",
+            "conversation_id",
+            "created_at"
+          ],
+          "startLine": 1185,
+          "endLine": 1191
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "uploaded_by",
+            "file_url",
+            "file_type",
+            "file_use_for",
+            "context",
+            "conversation_id",
+            "org_id",
+            "moderation_status",
+            "is_encrypted",
+            "file_size_kb",
+            "uploaded_at",
+            "deleted_at",
+            "purged_at",
+            "needs_review",
+            "reviewed_at",
+            "reviewed_by",
+            "review_rejected_reason"
+          ],
+          "startLine": 1198,
+          "endLine": 1219
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "conversation_id",
+            "sender_id",
+            "content",
+            "media_id",
+            "type",
+            "is_deleted",
+            "flagged",
+            "flagged_by",
+            "flagged_at",
+            "read_at",
+            "sent_at",
+            "deleted_at",
+            "purged_at"
+          ],
+          "startLine": 1226,
+          "endLine": 1246
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "email_messages",
+            "email_matches",
+            "email_system",
+            "push_messages",
+            "push_matches",
+            "push_system",
+            "updated_at"
+          ],
+          "startLine": 1253,
+          "endLine": 1263
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "type",
+            "content",
+            "is_read",
+            "created_at",
+            "title",
+            "related_id",
+            "content_vars"
+          ],
+          "startLine": 1270,
+          "endLine": 1281
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "org_id",
+            "user_id",
+            "is_verified",
+            "role",
+            "joined_at",
+            "left_at"
+          ],
+          "startLine": 1288,
+          "endLine": 1297
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "owner_user_id",
+            "name",
+            "logo_id",
+            "description",
+            "is_verified",
+            "created_at",
+            "deleted_at"
+          ],
+          "startLine": 1304,
+          "endLine": 1315
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "subscription_id",
+            "amount",
+            "tax_amount",
+            "currency",
+            "status",
+            "provider_tx_id",
+            "created_at"
+          ],
+          "startLine": 1322,
+          "endLine": 1335
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "word",
+            "context_type",
+            "flagged_at"
+          ],
+          "startLine": 1349,
+          "endLine": 1355
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "word",
+            "added_by",
+            "added_at"
+          ],
+          "startLine": 1362,
+          "endLine": 1366
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "consent_id",
+            "disability_type",
+            "disability_visible",
+            "collected_at",
+            "updated_at"
+          ],
+          "startLine": 1373,
+          "endLine": 1381
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "nickname",
+            "birthdate",
+            "bio",
+            "photo_id",
+            "city",
+            "location",
+            "search_radius_km",
+            "lang_simple",
+            "font_size",
+            "high_contrast",
+            "is_published",
+            "onboarding_completed",
+            "updated_at",
+            "gender",
+            "looking_for",
+            "last_active_at",
+            "status_visible",
+            "status_message",
+            "nickname_changed_at",
+            "gender_changed_at",
+            "profanity_filter",
+            "audio_id",
+            "show_bio",
+            "show_city",
+            "show_age",
+            "show_gender",
+            "show_interests",
+            "show_audio"
+          ],
+          "startLine": 1397,
+          "endLine": 1433
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "token_hash",
+            "device_info",
+            "is_revoked",
+            "expires_at",
+            "created_at"
+          ],
+          "startLine": 1440,
+          "endLine": 1450
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "reporter_id",
+            "reported_user_id",
+            "message_id",
+            "reason",
+            "description",
+            "status",
+            "intent_category",
+            "reviewed_by",
+            "created_at",
+            "reviewed_at",
+            "deleted_at",
+            "note"
+          ],
+          "startLine": 1457,
+          "endLine": 1474
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "report_id",
+            "issued_by",
+            "type",
+            "reason",
+            "expires_at",
+            "ban_lifted_at",
+            "lifted_by_job",
+            "created_at"
+          ],
+          "startLine": 1481,
+          "endLine": 1496
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "plan",
+            "status",
+            "payment_provider",
+            "provider_subscription_id",
+            "started_at",
+            "expires_at",
+            "cancelled_at"
+          ],
+          "startLine": 1503,
+          "endLine": 1516
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "swiper_id",
+            "swiped_id",
+            "action",
+            "swiped_at"
+          ],
+          "startLine": 1523,
+          "endLine": 1530
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "value",
+            "updated_at",
+            "updated_by"
+          ],
+          "startLine": 1537,
+          "endLine": 1542
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "owner_id",
+            "from_user_id",
+            "beef_id",
+            "converted_to_chain",
+            "created_at"
+          ],
+          "startLine": 1549,
+          "endLine": 1556
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "created_at"
+          ],
+          "startLine": 1563,
+          "endLine": 1567
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "timestamp",
+            "name"
+          ],
+          "startLine": 1574,
+          "endLine": 1578
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "user_id",
+            "balance"
+          ],
+          "startLine": 1605,
+          "endLine": 1609
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "interest_id",
+            "created_at",
+            "is_green"
+          ],
+          "startLine": 1616,
+          "endLine": 1622
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "email",
+            "email_search_hash",
+            "password_hash",
+            "google_id_hash",
+            "preferred_locale",
+            "role",
+            "account_type",
+            "is_verified",
+            "is_banned",
+            "ban_reason",
+            "ban_expires_at",
+            "vulnerable_flag",
+            "enhanced_protection",
+            "email_verified_at",
+            "created_at",
+            "last_login",
+            "deleted_at",
+            "pseudonymized_at",
+            "last_gdpr_export_at",
+            "public_id",
+            "chicken_count",
+            "exile_until",
+            "email_verification_token",
+            "email_verification_expires_at",
+            "password_reset_token",
+            "password_reset_expires_at"
+          ],
+          "startLine": 1629,
+          "endLine": 1663
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "old_value",
+            "new_value",
+            "changed_at"
+          ],
+          "startLine": 1727,
+          "endLine": 1733
+        },
+        {
+          "name": "public",
+          "kind": "view",
+          "fields": [],
+          "startLine": 1691,
+          "endLine": 1691
+        },
+        {
+          "name": "public",
+          "kind": "view",
+          "fields": [],
+          "startLine": 1709,
+          "endLine": 1709
+        },
+        {
+          "name": "beef_games_beef_id_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2249,
+          "endLine": 2249
+        },
+        {
+          "name": "idx_admin_tickets_status",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2256,
+          "endLine": 2256
+        },
+        {
+          "name": "idx_admin_tickets_type",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2263,
+          "endLine": 2263
+        },
+        {
+          "name": "idx_admin_tickets_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2270,
+          "endLine": 2270
+        },
+        {
+          "name": "idx_blocks_blocked",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2277,
+          "endLine": 2277
+        },
+        {
+          "name": "idx_blocks_blocker",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2284,
+          "endLine": 2284
+        },
+        {
+          "name": "idx_cities_country",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2291,
+          "endLine": 2291
+        },
+        {
+          "name": "idx_cities_name",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2298,
+          "endLine": 2298
+        },
+        {
+          "name": "idx_consent_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2305,
+          "endLine": 2305
+        },
+        {
+          "name": "idx_contact_receiver",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2312,
+          "endLine": 2312
+        },
+        {
+          "name": "idx_contact_status",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2319,
+          "endLine": 2319
+        },
+        {
+          "name": "idx_conv_deleted_a",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2326,
+          "endLine": 2326
+        },
+        {
+          "name": "idx_conv_deleted_b",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2333,
+          "endLine": 2333
+        },
+        {
+          "name": "idx_conv_last_msg",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2340,
+          "endLine": 2340
+        },
+        {
+          "name": "idx_conv_user_a",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2347,
+          "endLine": 2347
+        },
+        {
+          "name": "idx_conv_user_b",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2354,
+          "endLine": 2354
+        },
+        {
+          "name": "idx_matches_user_a",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2361,
+          "endLine": 2361
+        },
+        {
+          "name": "idx_matches_user_b",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2368,
+          "endLine": 2368
+        },
+        {
+          "name": "idx_media_deleted",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2375,
+          "endLine": 2375
+        },
+        {
+          "name": "idx_media_moderation",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2382,
+          "endLine": 2382
+        },
+        {
+          "name": "idx_media_uploader",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2389,
+          "endLine": 2389
+        },
+        {
+          "name": "idx_media_uploads_needs_review",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2396,
+          "endLine": 2396
+        },
+        {
+          "name": "idx_msg_conversation",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2403,
+          "endLine": 2403
+        },
+        {
+          "name": "idx_msg_deleted",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2410,
+          "endLine": 2410
+        },
+        {
+          "name": "idx_msg_flagged",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2417,
+          "endLine": 2417
+        },
+        {
+          "name": "idx_msg_sender",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2424,
+          "endLine": 2424
+        },
+        {
+          "name": "idx_msg_unread",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2431,
+          "endLine": 2431
+        },
+        {
+          "name": "idx_notif_user_unread",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2438,
+          "endLine": 2438
+        },
+        {
+          "name": "idx_profanity_flags_user_time",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2445,
+          "endLine": 2445
+        },
+        {
+          "name": "idx_profiles_city",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2452,
+          "endLine": 2452
+        },
+        {
+          "name": "idx_profiles_last_active_at",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2459,
+          "endLine": 2459
+        },
+        {
+          "name": "idx_profiles_location",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2466,
+          "endLine": 2466
+        },
+        {
+          "name": "idx_profiles_published",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2473,
+          "endLine": 2473
+        },
+        {
+          "name": "idx_refresh_expires",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2480,
+          "endLine": 2480
+        },
+        {
+          "name": "idx_refresh_revoked",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2487,
+          "endLine": 2487
+        },
+        {
+          "name": "idx_refresh_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2494,
+          "endLine": 2494
+        },
+        {
+          "name": "idx_reports_reported",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2501,
+          "endLine": 2501
+        },
+        {
+          "name": "idx_reports_status",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2508,
+          "endLine": 2508
+        },
+        {
+          "name": "idx_sensitive_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2515,
+          "endLine": 2515
+        },
+        {
+          "name": "idx_sensitive_visible",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2522,
+          "endLine": 2522
+        },
+        {
+          "name": "idx_strikes_expires",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2529,
+          "endLine": 2529
+        },
+        {
+          "name": "idx_strikes_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2536,
+          "endLine": 2536
+        },
+        {
+          "name": "idx_sub_expires",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2543,
+          "endLine": 2543
+        },
+        {
+          "name": "idx_sub_status",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2550,
+          "endLine": 2550
+        },
+        {
+          "name": "idx_sub_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2557,
+          "endLine": 2557
+        },
+        {
+          "name": "idx_swipes_swiped_action",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2564,
+          "endLine": 2564
+        },
+        {
+          "name": "idx_swipes_swiper_at",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2571,
+          "endLine": 2571
+        },
+        {
+          "name": "idx_user_interests_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2578,
+          "endLine": 2578
+        },
+        {
+          "name": "idx_users_deleted_at",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2585,
+          "endLine": 2585
+        },
+        {
+          "name": "idx_users_exile_until",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2592,
+          "endLine": 2592
+        },
+        {
+          "name": "idx_users_is_banned",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2599,
+          "endLine": 2599
+        },
+        {
+          "name": "idx_users_pseudonymized",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2606,
+          "endLine": 2606
+        },
+        {
+          "name": "idx_users_role",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2613,
+          "endLine": 2613
+        },
+        {
+          "name": "idx_users_vulnerable",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2620,
+          "endLine": 2620
+        },
+        {
+          "name": "idx_vuln_audit_changed",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2627,
+          "endLine": 2627
+        },
+        {
+          "name": "idx_vuln_audit_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2634,
+          "endLine": 2634
+        },
+        {
+          "name": "one_owner",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2641,
+          "endLine": 2641
+        },
+        {
+          "name": "uq_coin_transactions_idempotency_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 2648,
+          "endLine": 2648
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 100
+      }
+    },
+    {
+      "path": "backend/migrations/002_seed_system_user.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 20,
+      "nonEmptyLines": 20,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/003_track_b_missing_indexes.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 22,
+      "nonEmptyLines": 17,
+      "definitions": [
+        {
+          "name": "CONCURRENTLY",
+          "kind": "index",
+          "fields": [],
+          "startLine": 9,
+          "endLine": 9
+        },
+        {
+          "name": "CONCURRENTLY",
+          "kind": "index",
+          "fields": [],
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "CONCURRENTLY",
+          "kind": "index",
+          "fields": [],
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "CONCURRENTLY",
+          "kind": "index",
+          "fields": [],
+          "startLine": 18,
+          "endLine": 18
+        },
+        {
+          "name": "CONCURRENTLY",
+          "kind": "index",
+          "fields": [],
+          "startLine": 21,
+          "endLine": 21
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 5
+      }
+    },
+    {
+      "path": "backend/migrations/004_drop_redundant_ban_expiry_trigger.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 19,
+      "nonEmptyLines": 18,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/005_drop_duplicate_beef_status_check.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 12,
+      "nonEmptyLines": 11,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/006_board_and_care.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 67,
+      "nonEmptyLines": 62,
+      "definitions": [
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "author_id",
+            "kind",
+            "title",
+            "body",
+            "street",
+            "nie",
+            "visibility",
+            "expires_at",
+            "created_at",
+            "deleted_at"
+          ],
+          "startLine": 16,
+          "endLine": 34
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "post_id",
+            "user_id",
+            "contact_request_id",
+            "created_at"
+          ],
+          "startLine": 39,
+          "endLine": 45
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "user_id",
+            "accepted_at"
+          ],
+          "startLine": 49,
+          "endLine": 52
+        },
+        {
+          "name": "idx_board_posts_location",
+          "kind": "index",
+          "fields": [],
+          "startLine": 35,
+          "endLine": 35
+        },
+        {
+          "name": "idx_board_posts_active",
+          "kind": "index",
+          "fields": [],
+          "startLine": 36,
+          "endLine": 36
+        },
+        {
+          "name": "idx_board_posts_author",
+          "kind": "index",
+          "fields": [],
+          "startLine": 37,
+          "endLine": 37
+        },
+        {
+          "name": "idx_managed_accounts_caretaker",
+          "kind": "index",
+          "fields": [],
+          "startLine": 57,
+          "endLine": 57
+        },
+        {
+          "name": "idx_managed_accounts_org",
+          "kind": "index",
+          "fields": [],
+          "startLine": 58,
+          "endLine": 58
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 8
+      }
+    },
+    {
+      "path": "backend/migrations/007_shop.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 328,
+      "nonEmptyLines": 311,
+      "definitions": [
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "seller_id",
+            "sku",
+            "title",
+            "description",
+            "category"
+          ],
+          "startLine": 28,
+          "endLine": 38
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "product_id",
+            "user_id",
+            "rating",
+            "body",
+            "created_at",
+            "updated_at"
+          ],
+          "startLine": 68,
+          "endLine": 77
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "status",
+            "fuer",
+            "items_cents",
+            "shipping_cents",
+            "total_cents",
+            "refunded_cents",
+            "platform_fee_cents",
+            "currency",
+            "vor",
+            "contact_phone",
+            "delivery_address",
+            "desired_at",
+            "delivery_note",
+            "tracking_number",
+            "stripe_payment_intent_id",
+            "card_fingerprint",
+            "radar_risk",
+            "fuer",
+            "buyer_name",
+            "buyer_address",
+            "bis",
+            "decide_by",
+            "decided_at",
+            "decision_note",
+            "created_at",
+            "authorized_at",
+            "fulfilled_at",
+            "der",
+            "muss"
+          ],
+          "startLine": 109,
+          "endLine": 167
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "order_id",
+            "product_id",
+            "seller_id",
+            "sku",
+            "title",
+            "fulfillment",
+            "quantity",
+            "unit_price_cents",
+            "vat_rate",
+            "platform_fee_cents"
+          ],
+          "startLine": 177,
+          "endLine": 190
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "product_id",
+            "code_encrypted",
+            "code_hash",
+            "order_item_id",
+            "assigned_at",
+            "redeemed_by",
+            "redeemed_at",
+            "revoked_by",
+            "created_at"
+          ],
+          "startLine": 197,
+          "endLine": 211
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "order_id",
+            "actor_id",
+            "type",
+            "data",
+            "created_at"
+          ],
+          "startLine": 220,
+          "endLine": 227
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "order_id",
+            "opened_by",
+            "against_user_id",
+            "seller_id",
+            "kind",
+            "reason",
+            "status",
+            "priority",
+            "last_alert_at",
+            "assigned_to",
+            "admin_ticket_id",
+            "stripe_dispute_id",
+            "resolved_by",
+            "resolved_at",
+            "resolution",
+            "created_at"
+          ],
+          "startLine": 251,
+          "endLine": 275
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "case_id",
+            "author_id",
+            "body",
+            "internal",
+            "created_at"
+          ],
+          "startLine": 281,
+          "endLine": 288
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "user_id",
+            "reason",
+            "blocked_by",
+            "created_at",
+            "until"
+          ],
+          "startLine": 292,
+          "endLine": 298
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "year",
+            "last_no"
+          ],
+          "startLine": 303,
+          "endLine": 306
+        },
+        {
+          "name": "public",
+          "kind": "table",
+          "fields": [
+            "id",
+            "order_id",
+            "kind",
+            "corrects_invoice_id",
+            "invoice_number",
+            "amount_cents",
+            "issued_at",
+            "pdf",
+            "zu",
+            "sent_at"
+          ],
+          "startLine": 311,
+          "endLine": 327
+        },
+        {
+          "name": "idx_shop_products_price",
+          "kind": "index",
+          "fields": [],
+          "startLine": 60,
+          "endLine": 60
+        },
+        {
+          "name": "idx_shop_products_rating",
+          "kind": "index",
+          "fields": [],
+          "startLine": 61,
+          "endLine": 61
+        },
+        {
+          "name": "idx_shop_products_category",
+          "kind": "index",
+          "fields": [],
+          "startLine": 62,
+          "endLine": 62
+        },
+        {
+          "name": "idx_shop_products_fulfillment",
+          "kind": "index",
+          "fields": [],
+          "startLine": 63,
+          "endLine": 63
+        },
+        {
+          "name": "idx_shop_products_created",
+          "kind": "index",
+          "fields": [],
+          "startLine": 64,
+          "endLine": 64
+        },
+        {
+          "name": "idx_shop_products_title_trgm",
+          "kind": "index",
+          "fields": [],
+          "startLine": 65,
+          "endLine": 65
+        },
+        {
+          "name": "idx_shop_orders_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 168,
+          "endLine": 168
+        },
+        {
+          "name": "idx_shop_orders_status",
+          "kind": "index",
+          "fields": [],
+          "startLine": 169,
+          "endLine": 169
+        },
+        {
+          "name": "idx_shop_orders_held",
+          "kind": "index",
+          "fields": [],
+          "startLine": 171,
+          "endLine": 171
+        },
+        {
+          "name": "idx_shop_orders_card",
+          "kind": "index",
+          "fields": [],
+          "startLine": 173,
+          "endLine": 173
+        },
+        {
+          "name": "idx_shop_order_items_order",
+          "kind": "index",
+          "fields": [],
+          "startLine": 191,
+          "endLine": 191
+        },
+        {
+          "name": "idx_shop_order_items_product",
+          "kind": "index",
+          "fields": [],
+          "startLine": 192,
+          "endLine": 192
+        },
+        {
+          "name": "idx_shop_codes_free",
+          "kind": "index",
+          "fields": [],
+          "startLine": 213,
+          "endLine": 213
+        },
+        {
+          "name": "idx_shop_codes_item",
+          "kind": "index",
+          "fields": [],
+          "startLine": 214,
+          "endLine": 214
+        },
+        {
+          "name": "idx_shop_order_events_order",
+          "kind": "index",
+          "fields": [],
+          "startLine": 228,
+          "endLine": 228
+        },
+        {
+          "name": "idx_shop_cases_open",
+          "kind": "index",
+          "fields": [],
+          "startLine": 276,
+          "endLine": 276
+        },
+        {
+          "name": "idx_shop_cases_order",
+          "kind": "index",
+          "fields": [],
+          "startLine": 277,
+          "endLine": 277
+        },
+        {
+          "name": "idx_shop_cases_opened_by",
+          "kind": "index",
+          "fields": [],
+          "startLine": 278,
+          "endLine": 278
+        },
+        {
+          "name": "idx_shop_case_messages_case",
+          "kind": "index",
+          "fields": [],
+          "startLine": 289,
+          "endLine": 289
+        },
+        {
+          "name": "uq_shop_invoices_order",
+          "kind": "index",
+          "fields": [],
+          "startLine": 328,
+          "endLine": 328
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 31
+      }
+    },
+    {
+      "path": "backend/migrations/008_premium_codes.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 15,
+      "nonEmptyLines": 13,
+      "definitions": [
+        {
+          "name": "uq_sub_shop_code",
+          "kind": "index",
+          "fields": [],
+          "startLine": 13,
+          "endLine": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    },
+    {
+      "path": "backend/migrations/009_payment_provider_stripe.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 9,
+      "nonEmptyLines": 8,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/010_beef_games_unique_beef.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 4,
+      "nonEmptyLines": 4,
+      "definitions": [
+        {
+          "name": "uq_beef_games_beef",
+          "kind": "index",
+          "fields": [],
+          "startLine": 4,
+          "endLine": 4
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    },
+    {
+      "path": "backend/migrations/011_user_interests_drop_duplicate_unique.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 4,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/012_media_uploads_file_url_index.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "definitions": [
+        {
+          "name": "idx_media_uploads_file_url",
+          "kind": "index",
+          "fields": [],
+          "startLine": 3,
+          "endLine": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    },
+    {
+      "path": "backend/migrations/013_media_uploads_pending_queue_index.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 5,
+      "nonEmptyLines": 5,
+      "definitions": [
+        {
+          "name": "idx_media_uploads_pending_queue",
+          "kind": "index",
+          "fields": [],
+          "startLine": 3,
+          "endLine": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    },
+    {
+      "path": "backend/migrations/014_fk_missing_indexes.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 46,
+      "nonEmptyLines": 45,
+      "definitions": [
+        {
+          "name": "idx_badges_beef_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 8,
+          "endLine": 8
+        },
+        {
+          "name": "idx_badges_user_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 9,
+          "endLine": 9
+        },
+        {
+          "name": "idx_beef_comments_beef_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 10,
+          "endLine": 10
+        },
+        {
+          "name": "idx_beef_comments_user_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "idx_beef_games_winner_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "idx_beef_votes_voter_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 13,
+          "endLine": 13
+        },
+        {
+          "name": "idx_beefs_initiator_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 14,
+          "endLine": 14
+        },
+        {
+          "name": "idx_beefs_target_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "idx_beefs_winner_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 16,
+          "endLine": 16
+        },
+        {
+          "name": "idx_coin_transactions_beef_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 17,
+          "endLine": 17
+        },
+        {
+          "name": "idx_coin_transactions_user_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 18,
+          "endLine": 18
+        },
+        {
+          "name": "idx_consent_logs_agb_version_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 19,
+          "endLine": 19
+        },
+        {
+          "name": "idx_conversations_contact_request_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 20,
+          "endLine": 20
+        },
+        {
+          "name": "idx_managed_accounts_caretaker_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 21,
+          "endLine": 21
+        },
+        {
+          "name": "idx_managed_accounts_consent_log_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 22,
+          "endLine": 22
+        },
+        {
+          "name": "idx_matches_conversation_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 23,
+          "endLine": 23
+        },
+        {
+          "name": "idx_media_uploads_reviewed_by",
+          "kind": "index",
+          "fields": [],
+          "startLine": 24,
+          "endLine": 24
+        },
+        {
+          "name": "idx_messages_flagged_by",
+          "kind": "index",
+          "fields": [],
+          "startLine": 25,
+          "endLine": 25
+        },
+        {
+          "name": "idx_messages_media_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 26,
+          "endLine": 26
+        },
+        {
+          "name": "idx_org_members_user_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 27,
+          "endLine": 27
+        },
+        {
+          "name": "idx_organizations_logo_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 28,
+          "endLine": 28
+        },
+        {
+          "name": "idx_organizations_owner_user_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 29,
+          "endLine": 29
+        },
+        {
+          "name": "idx_payment_logs_subscription_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 30,
+          "endLine": 30
+        },
+        {
+          "name": "idx_payment_logs_user_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 31,
+          "endLine": 31
+        },
+        {
+          "name": "idx_profanity_words_added_by",
+          "kind": "index",
+          "fields": [],
+          "startLine": 32,
+          "endLine": 32
+        },
+        {
+          "name": "idx_profile_sensitive_consent_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 33,
+          "endLine": 33
+        },
+        {
+          "name": "idx_profiles_audio_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 34,
+          "endLine": 34
+        },
+        {
+          "name": "idx_profiles_photo_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 35,
+          "endLine": 35
+        },
+        {
+          "name": "idx_reports_message_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 36,
+          "endLine": 36
+        },
+        {
+          "name": "idx_reports_reporter_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 37,
+          "endLine": 37
+        },
+        {
+          "name": "idx_reports_reviewed_by",
+          "kind": "index",
+          "fields": [],
+          "startLine": 38,
+          "endLine": 38
+        },
+        {
+          "name": "idx_strikes_issued_by",
+          "kind": "index",
+          "fields": [],
+          "startLine": 39,
+          "endLine": 39
+        },
+        {
+          "name": "idx_strikes_report_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 40,
+          "endLine": 40
+        },
+        {
+          "name": "idx_system_settings_updated_by",
+          "kind": "index",
+          "fields": [],
+          "startLine": 41,
+          "endLine": 41
+        },
+        {
+          "name": "idx_teeth_beef_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 42,
+          "endLine": 42
+        },
+        {
+          "name": "idx_teeth_from_user_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 43,
+          "endLine": 43
+        },
+        {
+          "name": "idx_teeth_owner_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 44,
+          "endLine": 44
+        },
+        {
+          "name": "idx_tooth_chains_user_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 45,
+          "endLine": 45
+        },
+        {
+          "name": "idx_user_interests_interest_id",
+          "kind": "index",
+          "fields": [],
+          "startLine": 46,
+          "endLine": 46
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 39
+      }
+    },
+    {
+      "path": "backend/migrations/015_notifications_feed_index.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 5,
+      "nonEmptyLines": 5,
+      "definitions": [
+        {
+          "name": "idx_notif_user_feed",
+          "kind": "index",
+          "fields": [],
+          "startLine": 4,
+          "endLine": 4
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    }
+  ]
+}

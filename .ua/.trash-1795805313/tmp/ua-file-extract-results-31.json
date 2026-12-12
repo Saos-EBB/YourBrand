@@ -1,0 +1,296 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 8,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 8,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 8
+    }
+  },
+  "results": [
+    {
+      "path": "backend/scripts/loadtest/README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 73,
+      "nonEmptyLines": 61,
+      "sections": [
+        {
+          "heading": "Loadtest",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Dashboard",
+          "level": 2,
+          "line": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/actions.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 274,
+      "nonEmptyLines": 247,
+      "functions": [
+        {
+          "name": "admin_login",
+          "startLine": 37,
+          "endLine": 43,
+          "params": []
+        },
+        {
+          "name": "init_pool_user_ids",
+          "startLine": 50,
+          "endLine": 61,
+          "params": []
+        },
+        {
+          "name": "normalize_path",
+          "startLine": 65,
+          "endLine": 70,
+          "params": []
+        },
+        {
+          "name": "log_error_if_needed",
+          "startLine": 77,
+          "endLine": 85,
+          "params": []
+        },
+        {
+          "name": "do_request",
+          "startLine": 92,
+          "endLine": 118,
+          "params": []
+        },
+        {
+          "name": "do_upload",
+          "startLine": 121,
+          "endLine": 138,
+          "params": []
+        },
+        {
+          "name": "action_discover_deck",
+          "startLine": 146,
+          "endLine": 148,
+          "params": []
+        },
+        {
+          "name": "action_discover_matches",
+          "startLine": 150,
+          "endLine": 152,
+          "params": []
+        },
+        {
+          "name": "action_coin_balance",
+          "startLine": 154,
+          "endLine": 156,
+          "params": []
+        },
+        {
+          "name": "action_coin_test_purchase",
+          "startLine": 160,
+          "endLine": 162,
+          "params": []
+        },
+        {
+          "name": "action_media_upload",
+          "startLine": 164,
+          "endLine": 166,
+          "params": []
+        },
+        {
+          "name": "action_chat_conversations_list",
+          "startLine": 168,
+          "endLine": 170,
+          "params": []
+        },
+        {
+          "name": "action_chat_messages_list",
+          "startLine": 174,
+          "endLine": 180,
+          "params": []
+        },
+        {
+          "name": "action_chat_messages_post",
+          "startLine": 182,
+          "endLine": 191,
+          "params": []
+        },
+        {
+          "name": "action_contact_request_send",
+          "startLine": 197,
+          "endLine": 215,
+          "params": []
+        },
+        {
+          "name": "action_contact_request_incoming",
+          "startLine": 217,
+          "endLine": 219,
+          "params": []
+        },
+        {
+          "name": "action_contact_request_accept",
+          "startLine": 224,
+          "endLine": 230,
+          "params": []
+        },
+        {
+          "name": "action_admin_pending",
+          "startLine": 238,
+          "endLine": 259,
+          "params": []
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 18,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/endpoint-rate.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 289,
+      "nonEmptyLines": 254,
+      "functions": [
+        {
+          "name": "aggregate_step_csv",
+          "startLine": 135,
+          "endLine": 153,
+          "params": []
+        },
+        {
+          "name": "fire_one",
+          "startLine": 160,
+          "endLine": 166,
+          "params": []
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/generate-users-csv.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 27,
+      "nonEmptyLines": 25,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/loadtest.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 215,
+      "nonEmptyLines": 187,
+      "functions": [
+        {
+          "name": "random_delay",
+          "startLine": 68,
+          "endLine": 71,
+          "params": []
+        },
+        {
+          "name": "simulate_user",
+          "startLine": 77,
+          "endLine": 95,
+          "params": []
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/login-capacity.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 181,
+      "nonEmptyLines": 157,
+      "functions": [
+        {
+          "name": "attempt_login",
+          "startLine": 66,
+          "endLine": 87,
+          "params": []
+        },
+        {
+          "name": "aggregate_step",
+          "startLine": 90,
+          "endLine": 108,
+          "params": []
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/prefetch-tokens.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 134,
+      "nonEmptyLines": 118,
+      "functions": [
+        {
+          "name": "login_with_retry",
+          "startLine": 69,
+          "endLine": 89,
+          "params": []
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/scripts/loadtest/run-loadtest.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 128,
+      "nonEmptyLines": 117,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

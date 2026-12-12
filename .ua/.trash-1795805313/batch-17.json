@@ -1,0 +1,1675 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "type": "file",
+   "name": "aggregator.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "summary": "Gemeinsame Statistiklogik für Lasttests: parst CSV-Zeilen, kategorisiert Statuscodes und berechnet pro Pfad Anzahl, Durchschnitt und p95 – 1:1-Port des awk-Blocks aus loadtest.sh, damit Live-Ansicht, Historie und summary.txt übereinstimmen.",
+   "tags": [
+    "utility",
+    "loadtest",
+    "statistik",
+    "aggregation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "type": "file",
+   "name": "capacityRunner.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "summary": "Prozesssteuerung und Live-State für Modus 1 (login-capacity.sh): startet das Skript, parst die Stufentabelle aus stdout und persistiert die Rohausgabe nach capacity-logs/<ts>.log.",
+   "tags": [
+    "service",
+    "loadtest",
+    "prozesssteuerung",
+    "event-emitter",
+    "singleton"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Exportiert eine Singleton-Instanz per module.exports und hängt Hilfsfunktionen als zusätzliche Properties daran."
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/capacityRuns.js",
+   "type": "file",
+   "name": "capacityRuns.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/capacityRuns.js",
+   "summary": "Liest vergangene Kapazitätsläufe (capacity-logs/<ts>.log plus JSON-Sidecar mit Parametern) und parst sie mit derselben parseRow()-Logik wie der Live-Runner.",
+   "tags": [
+    "loadtest",
+    "historie",
+    "dateisystem",
+    "utility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/dockerStats.js",
+   "type": "file",
+   "name": "dockerStats.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/dockerStats.js",
+   "summary": "Fragt per `docker ps`/`docker stats --no-stream` mit JSON-Format CPU- und Speicherwerte der Lasttest-Container ab, gefiltert über Namens-Substrings.",
+   "tags": [
+    "utility",
+    "docker",
+    "monitoring",
+    "loadtest"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "type": "file",
+   "name": "errorTailer.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "summary": "Verfolgt inkrementell die errors.log eines Laufs (tab-separierte 5xx-/Transportfehler) über persistenten File-Descriptor und Byte-Offset und begrenzt die Liste der letzten Fehler.",
+   "tags": [
+    "loadtest",
+    "log-tailing",
+    "fehlerbehandlung",
+    "utility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "type": "file",
+   "name": "liveState.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "summary": "In-Memory-State des aktuell beobachteten Modus-2-Laufs: verwaltet Lebenszyklus von Tailer, RunAggregator und ErrorTailer um ein bekanntes Log-Verzeichnis.",
+   "tags": [
+    "state-management",
+    "loadtest",
+    "live-ansicht",
+    "service"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "type": "file",
+   "name": "rateLiveState.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "summary": "Modus-3-Gegenstück zu liveState.js: hält den Live-State eines endpoint-rate.sh-Laufs mit Tailer, Aggregator und ErrorTailer sowie den Endpunkt-/Rampenparametern.",
+   "tags": [
+    "state-management",
+    "loadtest",
+    "live-ansicht",
+    "service"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/rateRunner.js",
+   "type": "file",
+   "name": "rateRunner.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/rateRunner.js",
+   "summary": "Prozesssteuerung für Modus 3 (endpoint-rate.sh): startet das Skript als eigene Prozessgruppe, erkennt das Log-Verzeichnis und parst Stufenzeilen fortlaufend mit dem Parser aus capacityRunner.js.",
+   "tags": [
+    "service",
+    "loadtest",
+    "prozesssteuerung",
+    "event-emitter",
+    "singleton"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "type": "file",
+   "name": "rateRuns.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "summary": "Liest vergangene und laufende Modus-3-Läufe aus endpoint-rate-logs/<ts>/, berechnet Statistiken via computeStats() und rekonstruiert die Stufentabelle aus summary.txt.",
+   "tags": [
+    "loadtest",
+    "historie",
+    "dateisystem",
+    "utility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/resetRunner.js",
+   "type": "file",
+   "name": "resetRunner.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/resetRunner.js",
+   "summary": "Unterstützt den „Reset backend“-Button: baut das Lasttest-Backend samt Replikas und nginx-LB per `docker compose build` und `up -d --force-recreate` in zwei gemeldeten Schritten neu.",
+   "tags": [
+    "service",
+    "docker",
+    "deployment",
+    "loadtest",
+    "singleton"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/runner.js",
+   "type": "file",
+   "name": "runner.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/runner.js",
+   "summary": "Startet run-loadtest.sh (Modus 2) als Leader einer eigenen Prozessgruppe und stoppt bei Bedarf die gesamte Gruppe inklusive aller curl-Kindprozesse.",
+   "tags": [
+    "service",
+    "loadtest",
+    "prozesssteuerung",
+    "event-emitter",
+    "singleton"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Nutzt detached: true (setsid) und kill mit negativer PID, um ganze Prozessgruppen zu beenden."
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/runs.js",
+   "type": "file",
+   "name": "runs.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/runs.js",
+   "summary": "Liest vergangene Modus-2-Läufe aus loadtest-logs/<ts>/ und berechnet für Liste und Detailansicht dieselben Statistiken via computeStats(), damit beide Ansichten konsistent sind.",
+   "tags": [
+    "loadtest",
+    "historie",
+    "dateisystem",
+    "utility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/lib/tailer.js",
+   "type": "file",
+   "name": "tailer.js",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/tailer.js",
+   "summary": "Pollt ein Lauf-Log-Verzeichnis nach neuen CSV-Zeilen (user_*/admin_* bzw. step_*) und liest dank persistenter fd/Offset-Map nur neu angehängte Bytes.",
+   "tags": [
+    "loadtest",
+    "log-tailing",
+    "utility",
+    "performance"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/dashboard/server.js",
+   "type": "file",
+   "name": "server.js",
+   "filePath": "backend/scripts/loadtest/dashboard/server.js",
+   "summary": "Abhängigkeitsfreier Node-HTTP-Server des Lasttest-Dashboards: liefert statische Dateien, streamt Live-Daten aller drei Modi per SSE und bietet REST-Endpunkte zum Starten/Stoppen von Läufen, Historie und Backend-Reset.",
+   "tags": [
+    "entry-point",
+    "api-handler",
+    "server",
+    "sse",
+    "loadtest"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Reines `http`-Modul ohne Framework; Routing und Server-Sent Events sind von Hand implementiert."
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/aggregator.js:parseRow",
+   "type": "function",
+   "name": "parseRow",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "lineRange": [
+    16,
+    24
+   ],
+   "summary": "Parst eine CSV-Zeile timestamp,method,path,status,duration_ms in ein Objekt, Header/Leerzeilen ergeben null.",
+   "tags": [
+    "parser",
+    "csv",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/aggregator.js:computeStats",
+   "type": "function",
+   "name": "computeStats",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "lineRange": [
+    62,
+    92
+   ],
+   "summary": "Gruppiert Zeilen nach Pfad und berechnet Anzahl, Durchschnitt, p95 und Statuskategorien analog zum awk-Block von loadtest.sh.",
+   "tags": [
+    "statistik",
+    "aggregation",
+    "utility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/scripts/loadtest/dashboard/lib/aggregator.js:RunAggregator",
+   "type": "class",
+   "name": "RunAggregator",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "lineRange": [
+    97,
+    116
+   ],
+   "summary": "Sammelt fortlaufend Zeilen eines Laufs und liefert per snapshot() aktuelle Statistiken für die Live-Ansicht.",
+   "tags": [
+    "aggregation",
+    "state",
+    "loadtest"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:parseRow",
+   "type": "function",
+   "name": "parseRow",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "lineRange": [
+    23,
+    37
+   ],
+   "summary": "Parst eine Stufentabellen-Zeile aus der stdout von login-capacity.sh per Regex in ein Stufenobjekt.",
+   "tags": [
+    "parser",
+    "regex",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:dedupeRowsByStep",
+   "type": "function",
+   "name": "dedupeRowsByStep",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "lineRange": [
+    173,
+    177
+   ],
+   "summary": "Dedupliziert Stufenzeilen, sodass pro Stufe nur die letzte Zeile bleibt.",
+   "tags": [
+    "utility",
+    "deduplizierung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:CapacityRunner",
+   "type": "class",
+   "name": "CapacityRunner",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "lineRange": [
+    39,
+    168
+   ],
+   "summary": "EventEmitter, der login-capacity.sh startet/stoppt, stdout zeilenweise parst, Events sendet und Rohausgabe plus Parameter-Sidecar persistiert.",
+   "tags": [
+    "prozesssteuerung",
+    "event-emitter",
+    "loadtest"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/capacityRuns.js:listRuns",
+   "type": "function",
+   "name": "listRuns",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/capacityRuns.js",
+   "lineRange": [
+    35,
+    49
+   ],
+   "summary": "Listet alle vergangenen Kapazitätsläufe mit Parametern und geparsten Stufen.",
+   "tags": [
+    "historie",
+    "dateisystem"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/capacityRuns.js:getRun",
+   "type": "function",
+   "name": "getRun",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/capacityRuns.js",
+   "lineRange": [
+    51,
+    59
+   ],
+   "summary": "Lädt einen einzelnen Kapazitätslauf inklusive Rohlog, Parametern und deduplizierten Stufen.",
+   "tags": [
+    "historie",
+    "dateisystem"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/dockerStats.js:listContainers",
+   "type": "function",
+   "name": "listContainers",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/dockerStats.js",
+   "lineRange": [
+    12,
+    21
+   ],
+   "summary": "Ermittelt per `docker ps --filter name=` die Namen aller passenden Container.",
+   "tags": [
+    "docker",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/dockerStats.js:pollDockerStats",
+   "type": "function",
+   "name": "pollDockerStats",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/dockerStats.js",
+   "lineRange": [
+    23,
+    53
+   ],
+   "summary": "Führt `docker stats --no-stream` im JSON-Format für die gefundenen Container aus und liefert geparste Metriken.",
+   "tags": [
+    "docker",
+    "monitoring"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/errorTailer.js:parseErrorLine",
+   "type": "function",
+   "name": "parseErrorLine",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "lineRange": [
+    21,
+    27
+   ],
+   "summary": "Zerlegt eine tab-separierte errors.log-Zeile in timestamp, method, path, status und Body-Ausschnitt.",
+   "tags": [
+    "parser",
+    "fehlerbehandlung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/errorTailer.js:capRecent",
+   "type": "function",
+   "name": "capRecent",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "lineRange": [
+    30,
+    32
+   ],
+   "summary": "Begrenzt eine Fehlerliste auf die neuesten MAX_RECENT_ERRORS Einträge.",
+   "tags": [
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/scripts/loadtest/dashboard/lib/errorTailer.js:ErrorTailer",
+   "type": "class",
+   "name": "ErrorTailer",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "lineRange": [
+    34,
+    79
+   ],
+   "summary": "Liest neue Zeilen aus errors.log inkrementell per fd und Offset und wiederholt open(), bis die Datei existiert.",
+   "tags": [
+    "log-tailing",
+    "fehlerbehandlung"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:startRun",
+   "type": "function",
+   "name": "startRun",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "lineRange": [
+    27,
+    38
+   ],
+   "summary": "Initialisiert für ein neues Log-Verzeichnis Tailer, Aggregator und ErrorTailer und setzt den Status auf running.",
+   "tags": [
+    "state-management",
+    "lifecycle"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:finishRun",
+   "type": "function",
+   "name": "finishRun",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "lineRange": [
+    46,
+    59
+   ],
+   "summary": "Führt einen letzten Poll aus, schließt Tailer und liefert den finalen Snapshot des Laufs.",
+   "tags": [
+    "state-management",
+    "lifecycle"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:pollTick",
+   "type": "function",
+   "name": "pollTick",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "lineRange": [
+    61,
+    67
+   ],
+   "summary": "Ein Poll-Durchlauf: liest neue CSV-Zeilen und Fehler und liefert aktuellen Snapshot.",
+   "tags": [
+    "polling",
+    "state-management"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:getState",
+   "type": "function",
+   "name": "getState",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "lineRange": [
+    69,
+    71
+   ],
+   "summary": "Gibt den aktuellen Live-State zurück.",
+   "tags": [
+    "state-management",
+    "getter"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:startRun",
+   "type": "function",
+   "name": "startRun",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "lineRange": [
+    29,
+    39
+   ],
+   "summary": "Initialisiert Tailer, Aggregator und ErrorTailer für einen neuen Modus-3-Lauf samt Parametern.",
+   "tags": [
+    "state-management",
+    "lifecycle"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:finishRun",
+   "type": "function",
+   "name": "finishRun",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "lineRange": [
+    47,
+    60
+   ],
+   "summary": "Schließt den Modus-3-Lauf mit finalem Poll und Snapshot ab.",
+   "tags": [
+    "state-management",
+    "lifecycle"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:pollTick",
+   "type": "function",
+   "name": "pollTick",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "lineRange": [
+    62,
+    68
+   ],
+   "summary": "Poll-Durchlauf für Modus 3: neue Zeilen und Fehler einlesen, Snapshot liefern.",
+   "tags": [
+    "polling",
+    "state-management"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:getState",
+   "type": "function",
+   "name": "getState",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "lineRange": [
+    70,
+    72
+   ],
+   "summary": "Gibt den aktuellen Modus-3-Live-State zurück.",
+   "tags": [
+    "state-management",
+    "getter"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/scripts/loadtest/dashboard/lib/rateRunner.js:RateRunner",
+   "type": "class",
+   "name": "RateRunner",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/rateRunner.js",
+   "lineRange": [
+    22,
+    138
+   ],
+   "summary": "EventEmitter, der endpoint-rate.sh als Prozessgruppe startet/stoppt, das Log-Verzeichnis meldet und Stufenzeilen fortlaufend parst.",
+   "tags": [
+    "prozesssteuerung",
+    "event-emitter",
+    "loadtest"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:parseParamsFromSummary",
+   "type": "function",
+   "name": "parseParamsFromSummary",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "lineRange": [
+    29,
+    44
+   ],
+   "summary": "Extrahiert Laufparameter (Endpunkte, Rampe) aus summary.txt eines Modus-3-Laufs.",
+   "tags": [
+    "parser",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:listRuns",
+   "type": "function",
+   "name": "listRuns",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "lineRange": [
+    62,
+    90
+   ],
+   "summary": "Listet alle Modus-3-Läufe mit Parametern, Statistiken und Fehlerzahl.",
+   "tags": [
+    "historie",
+    "dateisystem",
+    "statistik"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:getRun",
+   "type": "function",
+   "name": "getRun",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "lineRange": [
+    92,
+    113
+   ],
+   "summary": "Lädt einen Modus-3-Lauf mit Statistiken, Stufentabelle und letzten Fehlern.",
+   "tags": [
+    "historie",
+    "dateisystem",
+    "statistik"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/scripts/loadtest/dashboard/lib/resetRunner.js:ResetRunner",
+   "type": "class",
+   "name": "ResetRunner",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/resetRunner.js",
+   "lineRange": [
+    26,
+    80
+   ],
+   "summary": "EventEmitter, der Build und Force-Recreate des Lasttest-Backends nacheinander ausführt und Schritte, Ausgaben und Fehler meldet.",
+   "tags": [
+    "docker",
+    "prozesssteuerung",
+    "event-emitter"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/scripts/loadtest/dashboard/lib/runner.js:Runner",
+   "type": "class",
+   "name": "Runner",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/runner.js",
+   "lineRange": [
+    18,
+    104
+   ],
+   "summary": "EventEmitter, der run-loadtest.sh detached startet, Prefetch-Fortschritt und Log-Verzeichnis meldet und die Prozessgruppe stoppt.",
+   "tags": [
+    "prozesssteuerung",
+    "event-emitter",
+    "loadtest"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/runs.js:listRuns",
+   "type": "function",
+   "name": "listRuns",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/runs.js",
+   "lineRange": [
+    67,
+    95
+   ],
+   "summary": "Listet alle Modus-2-Läufe mit Parametern, Statistiken, Fehlerzahl und Shortfall.",
+   "tags": [
+    "historie",
+    "dateisystem",
+    "statistik"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/lib/runs.js:getRun",
+   "type": "function",
+   "name": "getRun",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/runs.js",
+   "lineRange": [
+    97,
+    118
+   ],
+   "summary": "Lädt einen Modus-2-Lauf mit vollständigen Statistiken und letzten Fehlern.",
+   "tags": [
+    "historie",
+    "dateisystem",
+    "statistik"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/scripts/loadtest/dashboard/lib/tailer.js:Tailer",
+   "type": "class",
+   "name": "Tailer",
+   "filePath": "backend/scripts/loadtest/dashboard/lib/tailer.js",
+   "lineRange": [
+    24,
+    79
+   ],
+   "summary": "Pollt ein Log-Verzeichnis nach CSV-Dateien und liest nur neu angehängte Bytes, die als Zeilen geparst werden.",
+   "tags": [
+    "log-tailing",
+    "polling",
+    "performance"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/server.js:handleEvents",
+   "type": "function",
+   "name": "handleEvents",
+   "filePath": "backend/scripts/loadtest/dashboard/server.js",
+   "lineRange": [
+    57,
+    66
+   ],
+   "summary": "SSE-Endpunkt: registriert Clients und sendet initialen State aller Modi.",
+   "tags": [
+    "sse",
+    "api-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/server.js:readJsonBody",
+   "type": "function",
+   "name": "readJsonBody",
+   "filePath": "backend/scripts/loadtest/dashboard/server.js",
+   "lineRange": [
+    131,
+    147
+   ],
+   "summary": "Liest und parst den JSON-Request-Body mit Größenlimit.",
+   "tags": [
+    "utility",
+    "http"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/server.js:handleStart",
+   "type": "function",
+   "name": "handleStart",
+   "filePath": "backend/scripts/loadtest/dashboard/server.js",
+   "lineRange": [
+    154,
+    174
+   ],
+   "summary": "Startet einen Modus-2-Lauf nach Validierung, sofern kein Reset läuft.",
+   "tags": [
+    "api-handler",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/server.js:handleRunDetail",
+   "type": "function",
+   "name": "handleRunDetail",
+   "filePath": "backend/scripts/loadtest/dashboard/server.js",
+   "lineRange": [
+    189,
+    202
+   ],
+   "summary": "Liefert Details eines vergangenen Modus-2-Laufs.",
+   "tags": [
+    "api-handler",
+    "historie"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/server.js:handleCapacityStart",
+   "type": "function",
+   "name": "handleCapacityStart",
+   "filePath": "backend/scripts/loadtest/dashboard/server.js",
+   "lineRange": [
+    204,
+    231
+   ],
+   "summary": "Validiert Parameter und startet einen Kapazitätslauf (Modus 1).",
+   "tags": [
+    "api-handler",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/server.js:handleCapacityRunDetail",
+   "type": "function",
+   "name": "handleCapacityRunDetail",
+   "filePath": "backend/scripts/loadtest/dashboard/server.js",
+   "lineRange": [
+    246,
+    259
+   ],
+   "summary": "Liefert Details eines vergangenen Kapazitätslaufs.",
+   "tags": [
+    "api-handler",
+    "historie"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/server.js:handleRateStart",
+   "type": "function",
+   "name": "handleRateStart",
+   "filePath": "backend/scripts/loadtest/dashboard/server.js",
+   "lineRange": [
+    261,
+    290
+   ],
+   "summary": "Validiert Endpunkte/Rampenparameter und startet einen Modus-3-Lauf.",
+   "tags": [
+    "api-handler",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/server.js:handleRateRunDetail",
+   "type": "function",
+   "name": "handleRateRunDetail",
+   "filePath": "backend/scripts/loadtest/dashboard/server.js",
+   "lineRange": [
+    305,
+    318
+   ],
+   "summary": "Liefert Details eines vergangenen Modus-3-Laufs.",
+   "tags": [
+    "api-handler",
+    "historie"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/server.js:handleResetStart",
+   "type": "function",
+   "name": "handleResetStart",
+   "filePath": "backend/scripts/loadtest/dashboard/server.js",
+   "lineRange": [
+    320,
+    331
+   ],
+   "summary": "Startet den Backend-Reset, falls kein Lauf aktiv ist.",
+   "tags": [
+    "api-handler",
+    "docker"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/dashboard/server.js:serveStatic",
+   "type": "function",
+   "name": "serveStatic",
+   "filePath": "backend/scripts/loadtest/dashboard/server.js",
+   "lineRange": [
+    343,
+    364
+   ],
+   "summary": "Liefert statische Dashboard-Dateien mit Path-Traversal-Schutz und MIME-Typen aus.",
+   "tags": [
+    "static-files",
+    "http",
+    "security"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/capacityRuns.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/tailer.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/tailer.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateRunner.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/runs.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/runs.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/tailer.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/capacityRuns.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/dockerStats.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/rateRunner.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/resetRunner.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/runner.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "file:backend/scripts/loadtest/dashboard/lib/runs.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/aggregator.js:parseRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/aggregator.js:parseRow",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/aggregator.js:computeStats",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/aggregator.js:computeStats",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/aggregator.js:RunAggregator",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/aggregator.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/aggregator.js:RunAggregator",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:parseRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:parseRow",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:dedupeRowsByStep",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:dedupeRowsByStep",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:CapacityRunner",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/capacityRunner.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:CapacityRunner",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/capacityRuns.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRuns.js:listRuns",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/capacityRuns.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRuns.js:listRuns",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/capacityRuns.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRuns.js:getRun",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/capacityRuns.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRuns.js:getRun",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/dockerStats.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/dockerStats.js:listContainers",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/dockerStats.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/dockerStats.js:pollDockerStats",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/dockerStats.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/dockerStats.js:pollDockerStats",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/errorTailer.js:parseErrorLine",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/errorTailer.js:parseErrorLine",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/errorTailer.js:capRecent",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/errorTailer.js:capRecent",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/errorTailer.js:ErrorTailer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/errorTailer.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/errorTailer.js:ErrorTailer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:startRun",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:startRun",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:finishRun",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:finishRun",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:pollTick",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:pollTick",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:getState",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/liveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:getState",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:startRun",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:startRun",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:finishRun",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:finishRun",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:pollTick",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:pollTick",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:getState",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateLiveState.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:getState",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateRunner.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/rateRunner.js:RateRunner",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateRunner.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/rateRunner.js:RateRunner",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:parseParamsFromSummary",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:listRuns",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:listRuns",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:getRun",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/rateRuns.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:getRun",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/resetRunner.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/resetRunner.js:ResetRunner",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/resetRunner.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/resetRunner.js:ResetRunner",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/runner.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/runner.js:Runner",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/runner.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/runner.js:Runner",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/runs.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/runs.js:listRuns",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/runs.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/runs.js:listRuns",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/runs.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/runs.js:getRun",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/runs.js",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/runs.js:getRun",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/tailer.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/tailer.js:Tailer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/lib/tailer.js",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/tailer.js:Tailer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "function:backend/scripts/loadtest/dashboard/server.js:handleEvents",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "function:backend/scripts/loadtest/dashboard/server.js:readJsonBody",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "function:backend/scripts/loadtest/dashboard/server.js:handleStart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "function:backend/scripts/loadtest/dashboard/server.js:handleRunDetail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "function:backend/scripts/loadtest/dashboard/server.js:handleCapacityStart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "function:backend/scripts/loadtest/dashboard/server.js:handleCapacityRunDetail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "function:backend/scripts/loadtest/dashboard/server.js:handleRateStart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "function:backend/scripts/loadtest/dashboard/server.js:handleRateRunDetail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "function:backend/scripts/loadtest/dashboard/server.js:handleResetStart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/dashboard/server.js",
+   "target": "function:backend/scripts/loadtest/dashboard/server.js:serveStatic",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:startRun",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/tailer.js:Tailer",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:startRun",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/aggregator.js:RunAggregator",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/liveState.js:startRun",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/errorTailer.js:ErrorTailer",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:startRun",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/tailer.js:Tailer",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:startRun",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/aggregator.js:RunAggregator",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/rateLiveState.js:startRun",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/errorTailer.js:ErrorTailer",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/capacityRuns.js:getRun",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:parseRow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/capacityRuns.js:getRun",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:dedupeRowsByStep",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/scripts/loadtest/dashboard/lib/rateRunner.js:RateRunner",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:parseRow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/scripts/loadtest/dashboard/lib/rateRunner.js:RateRunner",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:dedupeRowsByStep",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:getRun",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/aggregator.js:computeStats",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:getRun",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/errorTailer.js:parseErrorLine",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:listRuns",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/aggregator.js:computeStats",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/runs.js:getRun",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/aggregator.js:computeStats",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/runs.js:getRun",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/errorTailer.js:capRecent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/lib/runs.js:listRuns",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/aggregator.js:computeStats",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/scripts/loadtest/dashboard/lib/tailer.js:Tailer",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/aggregator.js:parseRow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/server.js:handleRunDetail",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/runs.js:getRun",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/server.js:handleCapacityRunDetail",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/capacityRuns.js:getRun",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/server.js:handleRateRunDetail",
+   "target": "function:backend/scripts/loadtest/dashboard/lib/rateRuns.js:getRun",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/server.js:handleCapacityStart",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/capacityRunner.js:CapacityRunner",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/server.js:handleRateStart",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/rateRunner.js:RateRunner",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/server.js:handleStart",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/runner.js:Runner",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/scripts/loadtest/dashboard/server.js:handleResetStart",
+   "target": "class:backend/scripts/loadtest/dashboard/lib/resetRunner.js:ResetRunner",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

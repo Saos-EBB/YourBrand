@@ -1,0 +1,72 @@
+{
+ "nodes": [
+  {
+   "id": "config:frontend/.env.example",
+   "type": "config",
+   "name": ".env.example",
+   "filePath": "frontend/.env.example",
+   "summary": "Beispiel-Umgebungsvariablen des Frontends: API-/WebSocket-URL, interne Backend-URL und Offline-Fallback-Kontakt.",
+   "tags": [
+    "konfiguration",
+    "umgebungsvariablen",
+    "frontend"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "document:frontend/README.md",
+   "type": "document",
+   "name": "README.md",
+   "filePath": "frontend/README.md",
+   "summary": "Ausführliche Frontend-Dokumentation der Next.js-App: Anbindung ans Backend, Mandanten-Branding und Features.",
+   "tags": [
+    "dokumentation",
+    "frontend",
+    "nextjs"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "config:frontend/package.json",
+   "type": "config",
+   "name": "package.json",
+   "filePath": "frontend/package.json",
+   "summary": "npm-Manifest der Next.js-App mit Dev-, Build- und Lint-Skripten und Abhängigkeiten.",
+   "tags": [
+    "konfiguration",
+    "npm",
+    "nextjs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:frontend/tsconfig.json",
+   "type": "config",
+   "name": "tsconfig.json",
+   "filePath": "frontend/tsconfig.json",
+   "summary": "TypeScript-Compiler-Konfiguration der Next.js-App.",
+   "tags": [
+    "konfiguration",
+    "typescript",
+    "build-system"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "config:frontend/tsconfig.json",
+   "target": "config:frontend/package.json",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "config:frontend/.env.example",
+   "target": "config:frontend/package.json",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

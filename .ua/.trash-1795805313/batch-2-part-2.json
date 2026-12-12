@@ -1,0 +1,1336 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/app/(app)/chat/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/chat/page.tsx",
+   "summary": "Liste aller Konversationen des Nutzers mit Online-Indikator, Ungelesen-Status und Lade-Skeletons.",
+   "tags": [
+    "seite",
+    "chat",
+    "liste",
+    "messaging"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/chat/page.tsx:SkeletonItem",
+   "type": "function",
+   "name": "SkeletonItem",
+   "filePath": "frontend/app/(app)/chat/page.tsx",
+   "lineRange": [
+    13,
+    26
+   ],
+   "summary": "Lade-Platzhalter für einen Konversationseintrag.",
+   "tags": [
+    "komponente",
+    "skeleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/chat/page.tsx:ChatPage",
+   "type": "function",
+   "name": "ChatPage",
+   "filePath": "frontend/app/(app)/chat/page.tsx",
+   "lineRange": [
+    28,
+    216
+   ],
+   "summary": "Lädt und rendert die Konversationsliste.",
+   "tags": [
+    "komponente",
+    "chat",
+    "liste"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/dashboard/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/dashboard/page.tsx",
+   "summary": "Startseite nach dem Login mit Nutzer-, Admin- und Owner-Statistiken je nach Rolle, Benachrichtigungen, Mandanten-Highlights, Abfahrtstafel und Analytics-Bereich.",
+   "tags": [
+    "seite",
+    "dashboard",
+    "statistiken",
+    "rollenbasiert"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/dashboard/page.tsx:StatCard",
+   "type": "function",
+   "name": "StatCard",
+   "filePath": "frontend/app/(app)/dashboard/page.tsx",
+   "lineRange": [
+    80,
+    118
+   ],
+   "summary": "Kachel für eine einzelne Statistikkennzahl.",
+   "tags": [
+    "komponente",
+    "statistiken"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/dashboard/page.tsx:StatRowSkeleton",
+   "type": "function",
+   "name": "StatRowSkeleton",
+   "filePath": "frontend/app/(app)/dashboard/page.tsx",
+   "lineRange": [
+    131,
+    142
+   ],
+   "summary": "Lade-Platzhalter für eine Statistikzeile.",
+   "tags": [
+    "komponente",
+    "skeleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/dashboard/page.tsx:DashboardPage",
+   "type": "function",
+   "name": "DashboardPage",
+   "filePath": "frontend/app/(app)/dashboard/page.tsx",
+   "lineRange": [
+    146,
+    517
+   ],
+   "summary": "Dashboard-Komponente, lädt rollenabhängig Nutzer-, Admin- oder Owner-Statistiken.",
+   "tags": [
+    "komponente",
+    "dashboard",
+    "rollenbasiert"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/app/(app)/discover/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/discover/page.tsx",
+   "summary": "Entdecken-Seite mit filterbarer Profilsuche (Alter, Stadt, Interessen), Cursor-Paginierung und Verbindungsaktionen auf Profilkarten.",
+   "tags": [
+    "seite",
+    "suche",
+    "discover",
+    "paginierung"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/discover/page.tsx:buildQuery",
+   "type": "function",
+   "name": "buildQuery",
+   "filePath": "frontend/app/(app)/discover/page.tsx",
+   "lineRange": [
+    64,
+    81
+   ],
+   "summary": "Baut den Query-String der Profilsuche aus den Filtern.",
+   "tags": [
+    "utility",
+    "suche",
+    "query"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/discover/page.tsx:SearchProfileCard",
+   "type": "function",
+   "name": "SearchProfileCard",
+   "filePath": "frontend/app/(app)/discover/page.tsx",
+   "lineRange": [
+    99,
+    281
+   ],
+   "summary": "Profilkarte im Suchergebnis mit Verbindungsaktion.",
+   "tags": [
+    "komponente",
+    "suche",
+    "profil"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/discover/page.tsx:SkeletonCard",
+   "type": "function",
+   "name": "SkeletonCard",
+   "filePath": "frontend/app/(app)/discover/page.tsx",
+   "lineRange": [
+    283,
+    296
+   ],
+   "summary": "Lade-Platzhalter für eine Profilkarte.",
+   "tags": [
+    "komponente",
+    "skeleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/discover/page.tsx:SearchTab",
+   "type": "function",
+   "name": "SearchTab",
+   "filePath": "frontend/app/(app)/discover/page.tsx",
+   "lineRange": [
+    298,
+    505
+   ],
+   "summary": "Suchtab mit Filtern, Cursor-Paginierung und Ergebnisliste.",
+   "tags": [
+    "komponente",
+    "suche",
+    "paginierung"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/discover/page.tsx:DiscoverPage",
+   "type": "function",
+   "name": "DiscoverPage",
+   "filePath": "frontend/app/(app)/discover/page.tsx",
+   "lineRange": [
+    509,
+    518
+   ],
+   "summary": "Seitenkomponente, die den Such-Tab rendert.",
+   "tags": [
+    "komponente",
+    "seite"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/app/(app)/layout.tsx",
+   "type": "file",
+   "name": "layout.tsx",
+   "filePath": "frontend/app/(app)/layout.tsx",
+   "summary": "Layout der authentifizierten App-Routen: umschließt Seiten mit Auth-, Tenant-Provider, Navigation (Top, Bottom, Sidebar), Kiez-Leiste, Toasts und Hidden-Entry-Overlay.",
+   "tags": [
+    "layout",
+    "entry-point",
+    "navigation",
+    "provider"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/layout.tsx:AppLayout",
+   "type": "function",
+   "name": "AppLayout",
+   "filePath": "frontend/app/(app)/layout.tsx",
+   "lineRange": [
+    17,
+    52
+   ],
+   "summary": "Gemeinsames App-Layout mit Providern und Navigationselementen.",
+   "tags": [
+    "layout",
+    "komponente",
+    "navigation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/app/(app)/matches/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/matches/page.tsx",
+   "summary": "Matching-Seite mit Swipe-Deck (Like/Pass) und Tab der bestehenden Matches inklusive Sprung in den Chat.",
+   "tags": [
+    "seite",
+    "matching",
+    "swipe",
+    "komponente"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/matches/page.tsx:InterestTag",
+   "type": "function",
+   "name": "InterestTag",
+   "filePath": "frontend/app/(app)/matches/page.tsx",
+   "lineRange": [
+    68,
+    81
+   ],
+   "summary": "Kleiner Chip für ein Interesse.",
+   "tags": [
+    "komponente",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/matches/page.tsx:SwipeCard",
+   "type": "function",
+   "name": "SwipeCard",
+   "filePath": "frontend/app/(app)/matches/page.tsx",
+   "lineRange": [
+    83,
+    145
+   ],
+   "summary": "Karte eines Kandidaten im Swipe-Deck.",
+   "tags": [
+    "komponente",
+    "swipe"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/matches/page.tsx:SwipeTab",
+   "type": "function",
+   "name": "SwipeTab",
+   "filePath": "frontend/app/(app)/matches/page.tsx",
+   "lineRange": [
+    147,
+    357
+   ],
+   "summary": "Swipe-Deck: lädt Kandidaten, verarbeitet Like/Pass und setzt Swipes zurück.",
+   "tags": [
+    "komponente",
+    "swipe",
+    "matching"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/matches/page.tsx:MatchSkeletonCard",
+   "type": "function",
+   "name": "MatchSkeletonCard",
+   "filePath": "frontend/app/(app)/matches/page.tsx",
+   "lineRange": [
+    361,
+    373
+   ],
+   "summary": "Lade-Platzhalter für eine Match-Karte.",
+   "tags": [
+    "komponente",
+    "skeleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/matches/page.tsx:MatchCard",
+   "type": "function",
+   "name": "MatchCard",
+   "filePath": "frontend/app/(app)/matches/page.tsx",
+   "lineRange": [
+    375,
+    430
+   ],
+   "summary": "Karte eines Matches mit Sprung in die Konversation.",
+   "tags": [
+    "komponente",
+    "matching"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/matches/page.tsx:MatchesTab",
+   "type": "function",
+   "name": "MatchesTab",
+   "filePath": "frontend/app/(app)/matches/page.tsx",
+   "lineRange": [
+    432,
+    493
+   ],
+   "summary": "Lädt und listet bestehende Matches.",
+   "tags": [
+    "komponente",
+    "matching",
+    "liste"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/matches/page.tsx:MatchingPage",
+   "type": "function",
+   "name": "MatchingPage",
+   "filePath": "frontend/app/(app)/matches/page.tsx",
+   "lineRange": [
+    497,
+    567
+   ],
+   "summary": "Seitenkomponente mit Umschaltung zwischen Swipe- und Matches-Tab.",
+   "tags": [
+    "komponente",
+    "seite",
+    "matching"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/notifications/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/notifications/page.tsx",
+   "summary": "Benachrichtigungs-Seite: listet, markiert und löscht Benachrichtigungen und löst sie per Resolver in Ziel-Links auf.",
+   "tags": [
+    "seite",
+    "benachrichtigungen",
+    "liste"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/notifications/page.tsx:NotificationsPage",
+   "type": "function",
+   "name": "NotificationsPage",
+   "filePath": "frontend/app/(app)/notifications/page.tsx",
+   "lineRange": [
+    31,
+    331
+   ],
+   "summary": "Benachrichtigungsliste mit Laden, Als-gelesen-Markieren und Navigation zum Ziel.",
+   "tags": [
+    "komponente",
+    "benachrichtigungen"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/app/(app)/org/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/org/page.tsx",
+   "summary": "Organisations-Seite (Care-Kontext): zeigt Organisationen des Nutzers und erlaubt Mitglieder per Nickname hinzuzufügen oder zu entfernen.",
+   "tags": [
+    "seite",
+    "organisation",
+    "care",
+    "mitgliederverwaltung"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/org/page.tsx:OrgPage",
+   "type": "function",
+   "name": "OrgPage",
+   "filePath": "frontend/app/(app)/org/page.tsx",
+   "lineRange": [
+    11,
+    44
+   ],
+   "summary": "Lädt die Organisationen des Nutzers und rendert pro Organisation eine Ansicht.",
+   "tags": [
+    "komponente",
+    "organisation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/org/page.tsx:OrgView",
+   "type": "function",
+   "name": "OrgView",
+   "filePath": "frontend/app/(app)/org/page.tsx",
+   "lineRange": [
+    46,
+    195
+   ],
+   "summary": "Organisationsansicht mit Mitgliederliste, Hinzufügen und Entfernen.",
+   "tags": [
+    "komponente",
+    "organisation",
+    "mitgliederverwaltung"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/profile/[nickname]/page.tsx",
+   "summary": "Öffentliches Profil eines anderen Nutzers mit Medien, Audio, Online-Status, Verbindungsaktionen, Melden und Admin-Hinweisen je nach JWT-Rolle.",
+   "tags": [
+    "seite",
+    "profil",
+    "öffentlich",
+    "moderation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/profile/[nickname]/page.tsx:getJwtRole",
+   "type": "function",
+   "name": "getJwtRole",
+   "filePath": "frontend/app/(app)/profile/[nickname]/page.tsx",
+   "lineRange": [
+    57,
+    67
+   ],
+   "summary": "Liest die Nutzerrolle aus dem dekodierten JWT.",
+   "tags": [
+    "utility",
+    "jwt",
+    "auth"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/profile/[nickname]/page.tsx:PublicProfilePage",
+   "type": "function",
+   "name": "PublicProfilePage",
+   "filePath": "frontend/app/(app)/profile/[nickname]/page.tsx",
+   "lineRange": [
+    75,
+    568
+   ],
+   "summary": "Lädt ein fremdes Profil und bietet Verbinden, Blockieren und Melden an.",
+   "tags": [
+    "komponente",
+    "profil"
+   ],
+   "complexity": "complex"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/app/(app)/chat/page.tsx",
+   "target": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/page.tsx",
+   "target": "file:frontend/lib/store/conversationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/page.tsx",
+   "target": "function:frontend/app/(app)/chat/page.tsx:SkeletonItem",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/page.tsx",
+   "target": "function:frontend/app/(app)/chat/page.tsx:ChatPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/chat/page.tsx",
+   "target": "function:frontend/app/(app)/chat/page.tsx:ChatPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/page.tsx:ChatPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/page.tsx:ChatPage",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/page.tsx:ChatPage",
+   "target": "function:frontend/lib/store/conversationStore.ts:useConversationStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/chat/page.tsx:ChatPage",
+   "target": "function:frontend/components/ui/OnlineIndicator.tsx:getStatusColor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "file:frontend/components/analytics/AnalyticsSection.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "file:frontend/components/dashboard/DepartureBoard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "file:frontend/hooks/useUnreadMessageCount.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "function:frontend/app/(app)/dashboard/page.tsx:StatCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "function:frontend/app/(app)/dashboard/page.tsx:StatRowSkeleton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "function:frontend/app/(app)/dashboard/page.tsx:DashboardPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/dashboard/page.tsx",
+   "target": "function:frontend/app/(app)/dashboard/page.tsx:DashboardPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/dashboard/page.tsx:DashboardPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/dashboard/page.tsx:DashboardPage",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/dashboard/page.tsx:DashboardPage",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/dashboard/page.tsx:DashboardPage",
+   "target": "function:frontend/lib/store/notificationStore.ts:useNotificationStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/dashboard/page.tsx:DashboardPage",
+   "target": "function:frontend/hooks/useUnreadMessageCount.ts:useUnreadMessageCount",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/dashboard/page.tsx:DashboardPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/discover/page.tsx",
+   "target": "file:frontend/components/ui/CityAutocomplete.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/discover/page.tsx",
+   "target": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/discover/page.tsx",
+   "target": "file:frontend/hooks/useConnectionAction.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/discover/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/discover/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/discover/page.tsx",
+   "target": "function:frontend/app/(app)/discover/page.tsx:buildQuery",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/discover/page.tsx",
+   "target": "function:frontend/app/(app)/discover/page.tsx:SearchProfileCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/discover/page.tsx:SearchProfileCard",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/discover/page.tsx:SearchProfileCard",
+   "target": "function:frontend/hooks/useConnectionAction.ts:useConnectionAction",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/discover/page.tsx:SearchProfileCard",
+   "target": "function:frontend/components/ui/OnlineIndicator.tsx:getStatusColor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/discover/page.tsx",
+   "target": "function:frontend/app/(app)/discover/page.tsx:SkeletonCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/discover/page.tsx",
+   "target": "function:frontend/app/(app)/discover/page.tsx:SearchTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/discover/page.tsx:SearchTab",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/discover/page.tsx",
+   "target": "function:frontend/app/(app)/discover/page.tsx:DiscoverPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/discover/page.tsx",
+   "target": "function:frontend/app/(app)/discover/page.tsx:DiscoverPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/discover/page.tsx:DiscoverPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "file:frontend/components/AuthProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "file:frontend/components/HiddenEntryOverlay.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "file:frontend/components/nav/BottomNav.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "file:frontend/components/nav/TopNav.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "file:frontend/components/tenant/KiezBar.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "file:frontend/components/ui/ToastNotification.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "file:frontend/lib/store/accessibilityStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "file:frontend/lib/tenant/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "function:frontend/app/(app)/layout.tsx:AppLayout",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/layout.tsx",
+   "target": "function:frontend/app/(app)/layout.tsx:AppLayout",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/layout.tsx:AppLayout",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/layout.tsx:AppLayout",
+   "target": "function:frontend/lib/store/accessibilityStore.ts:useAccessibilityStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/layout.tsx:AppLayout",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/layout.tsx:AppLayout",
+   "target": "function:frontend/lib/tenant/types.ts:moduleForPath",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/matches/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/matches/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/matches/page.tsx",
+   "target": "function:frontend/app/(app)/matches/page.tsx:InterestTag",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/matches/page.tsx",
+   "target": "function:frontend/app/(app)/matches/page.tsx:SwipeCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/matches/page.tsx:SwipeCard",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/matches/page.tsx",
+   "target": "function:frontend/app/(app)/matches/page.tsx:SwipeTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/matches/page.tsx:SwipeTab",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/matches/page.tsx",
+   "target": "function:frontend/app/(app)/matches/page.tsx:MatchSkeletonCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/matches/page.tsx",
+   "target": "function:frontend/app/(app)/matches/page.tsx:MatchCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/matches/page.tsx:MatchCard",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/matches/page.tsx",
+   "target": "function:frontend/app/(app)/matches/page.tsx:MatchesTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/matches/page.tsx:MatchesTab",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/matches/page.tsx",
+   "target": "function:frontend/app/(app)/matches/page.tsx:MatchingPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/matches/page.tsx",
+   "target": "function:frontend/app/(app)/matches/page.tsx:MatchingPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/matches/page.tsx:MatchingPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/notifications/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/notifications/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/notifications/page.tsx",
+   "target": "file:frontend/lib/notification-resolver.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/notifications/page.tsx",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/notifications/page.tsx",
+   "target": "function:frontend/app/(app)/notifications/page.tsx:NotificationsPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/notifications/page.tsx",
+   "target": "function:frontend/app/(app)/notifications/page.tsx:NotificationsPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/notifications/page.tsx:NotificationsPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/notifications/page.tsx:NotificationsPage",
+   "target": "function:frontend/lib/store/notificationStore.ts:useNotificationStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/notifications/page.tsx:NotificationsPage",
+   "target": "function:frontend/lib/notification-resolver.ts:resolveNotificationContent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/org/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/org/page.tsx",
+   "target": "file:frontend/lib/care.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/org/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/org/page.tsx",
+   "target": "function:frontend/app/(app)/org/page.tsx:OrgPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/org/page.tsx",
+   "target": "function:frontend/app/(app)/org/page.tsx:OrgPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/org/page.tsx:OrgPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/org/page.tsx:OrgPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/org/page.tsx",
+   "target": "function:frontend/app/(app)/org/page.tsx:OrgView",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(app)/org/page.tsx:OrgView",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/org/page.tsx:OrgView",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/org/page.tsx:OrgView",
+   "target": "function:frontend/lib/care.ts:daysUntil",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/org/page.tsx:OrgView",
+   "target": "function:frontend/lib/care.ts:fill",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/org/page.tsx:OrgView",
+   "target": "function:frontend/lib/care.ts:formatDate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "file:frontend/components/ui/AudioPlayer.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "file:frontend/components/ui/ReportModal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "file:frontend/hooks/useConnectionAction.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "file:frontend/lib/profanity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "function:frontend/app/(app)/profile/[nickname]/page.tsx:getJwtRole",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "function:frontend/app/(app)/profile/[nickname]/page.tsx:PublicProfilePage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/profile/[nickname]/page.tsx",
+   "target": "function:frontend/app/(app)/profile/[nickname]/page.tsx:PublicProfilePage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/profile/[nickname]/page.tsx:PublicProfilePage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/profile/[nickname]/page.tsx:PublicProfilePage",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/profile/[nickname]/page.tsx:PublicProfilePage",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/profile/[nickname]/page.tsx:PublicProfilePage",
+   "target": "function:frontend/components/TenantProvider.tsx:useModuleEnabled",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/profile/[nickname]/page.tsx:PublicProfilePage",
+   "target": "function:frontend/hooks/useConnectionAction.ts:useConnectionAction",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/profile/[nickname]/page.tsx:PublicProfilePage",
+   "target": "function:frontend/lib/profanity.ts:blurText",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

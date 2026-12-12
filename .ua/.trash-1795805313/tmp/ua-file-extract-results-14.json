@@ -1,0 +1,3376 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 19,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 19,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 19,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/common/crypto/crypto.helper.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 34,
+      "functions": [
+        {
+          "name": "getKey",
+          "startLine": 3,
+          "endLine": 6,
+          "params": []
+        },
+        {
+          "name": "encryptField",
+          "startLine": 8,
+          "endLine": 14,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "decryptField",
+          "startLine": 16,
+          "endLine": 27,
+          "params": [
+            "buf"
+          ]
+        },
+        {
+          "name": "decryptEmail",
+          "startLine": 30,
+          "endLine": 32,
+          "params": [
+            "buf"
+          ]
+        },
+        {
+          "name": "hashEmail",
+          "startLine": 34,
+          "endLine": 39,
+          "params": [
+            "email"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "encryptField",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "decryptField",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "decryptEmail",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "hashEmail",
+          "line": 34,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getKey",
+          "callee": "Buffer.from",
+          "lineNumber": 5
+        },
+        {
+          "caller": "encryptField",
+          "callee": "getKey",
+          "lineNumber": 9
+        },
+        {
+          "caller": "encryptField",
+          "callee": "randomBytes",
+          "lineNumber": 10
+        },
+        {
+          "caller": "encryptField",
+          "callee": "createCipheriv",
+          "lineNumber": 11
+        },
+        {
+          "caller": "encryptField",
+          "callee": "Buffer.concat",
+          "lineNumber": 12
+        },
+        {
+          "caller": "encryptField",
+          "callee": "cipher.update",
+          "lineNumber": 12
+        },
+        {
+          "caller": "encryptField",
+          "callee": "cipher.final",
+          "lineNumber": 12
+        },
+        {
+          "caller": "encryptField",
+          "callee": "Buffer.concat",
+          "lineNumber": 13
+        },
+        {
+          "caller": "decryptField",
+          "callee": "getKey",
+          "lineNumber": 19
+        },
+        {
+          "caller": "decryptField",
+          "callee": "buf.subarray",
+          "lineNumber": 20
+        },
+        {
+          "caller": "decryptField",
+          "callee": "buf.subarray",
+          "lineNumber": 21
+        },
+        {
+          "caller": "decryptField",
+          "callee": "createDecipheriv",
+          "lineNumber": 22
+        },
+        {
+          "caller": "decryptField",
+          "callee": "decipher.update(encrypted).toString",
+          "lineNumber": 23
+        },
+        {
+          "caller": "decryptField",
+          "callee": "decipher.update",
+          "lineNumber": 23
+        },
+        {
+          "caller": "decryptField",
+          "callee": "decipher.final().toString",
+          "lineNumber": 23
+        },
+        {
+          "caller": "decryptField",
+          "callee": "decipher.final",
+          "lineNumber": 23
+        },
+        {
+          "caller": "decryptEmail",
+          "callee": "decryptField",
+          "lineNumber": 31
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "createHash('sha256')\n        .update(email.toLowerCase().trim() + process.env.EMAIL_SALT)\n        .digest",
+          "lineNumber": 36
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "createHash('sha256')\n        .update",
+          "lineNumber": 36
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "createHash",
+          "lineNumber": 36
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "email.toLowerCase().trim",
+          "lineNumber": 37
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "email.toLowerCase",
+          "lineNumber": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/dto/admin-order.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 62,
+      "nonEmptyLines": 49,
+      "classes": [
+        {
+          "name": "AdminListOrdersQuery",
+          "startLine": 11,
+          "endLine": 21,
+          "methods": [],
+          "properties": [
+            "q",
+            "status",
+            "page"
+          ]
+        },
+        {
+          "name": "ApproveOrderDto",
+          "startLine": 23,
+          "endLine": 26,
+          "methods": [],
+          "properties": [
+            "note"
+          ]
+        },
+        {
+          "name": "RejectOrderDto",
+          "startLine": 29,
+          "endLine": 32,
+          "methods": [],
+          "properties": [
+            "note"
+          ]
+        },
+        {
+          "name": "SetProgressDto",
+          "startLine": 34,
+          "endLine": 41,
+          "methods": [],
+          "properties": [
+            "progress",
+            "trackingNumber"
+          ]
+        },
+        {
+          "name": "RefundOrderDto",
+          "startLine": 43,
+          "endLine": 53,
+          "methods": [],
+          "properties": [
+            "amountCents",
+            "note",
+            "revokeCodes"
+          ]
+        },
+        {
+          "name": "BlockBuyerDto",
+          "startLine": 56,
+          "endLine": 62,
+          "methods": [],
+          "properties": [
+            "reason",
+            "days"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SHOP_ORDER_STATUSES",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "AdminListOrdersQuery",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "ApproveOrderDto",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "RejectOrderDto",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "SetProgressDto",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "RefundOrderDto",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "BlockBuyerDto",
+          "line": 56,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 7,
+        "functionCount": 0,
+        "classCount": 6
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/dto/admin-product.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 114,
+      "nonEmptyLines": 86,
+      "classes": [
+        {
+          "name": "UpdateProductDto",
+          "startLine": 19,
+          "endLine": 47,
+          "methods": [],
+          "properties": [
+            "title",
+            "description",
+            "category",
+            "price_cents",
+            "vat_rate",
+            "stock",
+            "unlock_target",
+            "image_url",
+            "active"
+          ]
+        },
+        {
+          "name": "CreateProductDto",
+          "startLine": 51,
+          "endLine": 84,
+          "methods": [],
+          "properties": [
+            "sku",
+            "fulfillment",
+            "title",
+            "description",
+            "category",
+            "price_cents",
+            "vat_rate",
+            "stock",
+            "unlock_target",
+            "image_url",
+            "active"
+          ]
+        },
+        {
+          "name": "AdminListProductsQuery",
+          "startLine": 86,
+          "endLine": 99,
+          "methods": [],
+          "properties": [
+            "q",
+            "fulfillment",
+            "status",
+            "page"
+          ]
+        },
+        {
+          "name": "ImportProductsDto",
+          "startLine": 101,
+          "endLine": 109,
+          "methods": [],
+          "properties": [
+            "csv",
+            "dryRun"
+          ]
+        },
+        {
+          "name": "AddCodesDto",
+          "startLine": 111,
+          "endLine": 114,
+          "methods": [],
+          "properties": [
+            "codes"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SKU_PATTERN",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "CATEGORY_PATTERN",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "UNLOCK_TARGET_PATTERN",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "SHOP_PRICE_CENTS_MAX",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "SHOP_CSV_MAX_CHARS",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "UpdateProductDto",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "CreateProductDto",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "AdminListProductsQuery",
+          "line": 86,
+          "isDefault": false
+        },
+        {
+          "name": "ImportProductsDto",
+          "line": 101,
+          "isDefault": false
+        },
+        {
+          "name": "AddCodesDto",
+          "line": 111,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 10,
+        "functionCount": 0,
+        "classCount": 5
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/dto/case.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 53,
+      "nonEmptyLines": 42,
+      "classes": [
+        {
+          "name": "OpenProblemDto",
+          "startLine": 11,
+          "endLine": 17,
+          "methods": [],
+          "properties": [
+            "reason",
+            "message"
+          ]
+        },
+        {
+          "name": "CaseMessageDto",
+          "startLine": 19,
+          "endLine": 22,
+          "methods": [],
+          "properties": [
+            "body"
+          ]
+        },
+        {
+          "name": "AdminCaseMessageDto",
+          "startLine": 24,
+          "endLine": 28,
+          "methods": [],
+          "properties": [
+            "internal"
+          ]
+        },
+        {
+          "name": "ResolveCaseDto",
+          "startLine": 30,
+          "endLine": 33,
+          "methods": [],
+          "properties": [
+            "resolution"
+          ]
+        },
+        {
+          "name": "ReportBuyerDto",
+          "startLine": 35,
+          "endLine": 41,
+          "methods": [],
+          "properties": [
+            "reason",
+            "note"
+          ]
+        },
+        {
+          "name": "AdminListCasesQuery",
+          "startLine": 43,
+          "endLine": 53,
+          "methods": [],
+          "properties": [
+            "status",
+            "kind",
+            "page"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PROBLEM_REASONS",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "REPORT_REASONS",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "CASE_STATUSES",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "CASE_KINDS",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "OpenProblemDto",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "CaseMessageDto",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "AdminCaseMessageDto",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "ResolveCaseDto",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "ReportBuyerDto",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "AdminListCasesQuery",
+          "line": 43,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 10,
+        "functionCount": 0,
+        "classCount": 6
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/dto/checkout.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 44,
+      "nonEmptyLines": 34,
+      "classes": [
+        {
+          "name": "CheckoutItemDto",
+          "startLine": 9,
+          "endLine": 15,
+          "methods": [],
+          "properties": [
+            "productId",
+            "quantity"
+          ]
+        },
+        {
+          "name": "CheckoutDto",
+          "startLine": 18,
+          "endLine": 44,
+          "methods": [],
+          "properties": [
+            "items",
+            "deliveryMode",
+            "contactName",
+            "contactPhone",
+            "deliveryAddress",
+            "desiredAt",
+            "deliveryNote",
+            "withdrawalWaiver"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CheckoutDto",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/dto/create-review.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "CreateReviewDto",
+          "startLine": 3,
+          "endLine": 9,
+          "methods": [],
+          "properties": [
+            "rating",
+            "body"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateReviewDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/dto/list-products.query.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 37,
+      "nonEmptyLines": 27,
+      "classes": [
+        {
+          "name": "ListProductsQuery",
+          "startLine": 7,
+          "endLine": 37,
+          "methods": [],
+          "properties": [
+            "q",
+            "category",
+            "fulfillment",
+            "minPrice",
+            "maxPrice",
+            "minRating",
+            "inStock",
+            "sort",
+            "page",
+            "limit"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ListProductsQuery",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/dto/my-orders.query.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "classes": [
+        {
+          "name": "MyOrdersQuery",
+          "startLine": 4,
+          "endLine": 7,
+          "methods": [],
+          "properties": [
+            "page"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MyOrdersQuery",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/dto/redeem.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "classes": [
+        {
+          "name": "RedeemCodeDto",
+          "startLine": 3,
+          "endLine": 6,
+          "methods": [],
+          "properties": [
+            "code"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RedeemCodeDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-admin.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 157,
+      "nonEmptyLines": 134,
+      "functions": [
+        {
+          "name": "pdfFile",
+          "startLine": 154,
+          "endLine": 157,
+          "params": [
+            "res",
+            "number",
+            "pdf"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ShopAdminController",
+          "startLine": 26,
+          "endLine": 151,
+          "methods": [
+            "constructor",
+            "attention",
+            "list",
+            "create",
+            "import",
+            "update",
+            "addCodes",
+            "listOrders",
+            "getOrder",
+            "approve",
+            "reject",
+            "progress",
+            "refund",
+            "resendInvoice",
+            "invoicePdf",
+            "block",
+            "unblock",
+            "reportBuyer",
+            "listCases",
+            "getCase",
+            "replyCase",
+            "resolveCase"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopAdminController",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "pdfFile",
+          "line": 154,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "attention",
+          "callee": "this.alerts.attention",
+          "lineNumber": 40
+        },
+        {
+          "caller": "list",
+          "callee": "Query",
+          "lineNumber": 45
+        },
+        {
+          "caller": "list",
+          "callee": "this.admin.listProducts",
+          "lineNumber": 46
+        },
+        {
+          "caller": "create",
+          "callee": "Body",
+          "lineNumber": 50
+        },
+        {
+          "caller": "create",
+          "callee": "this.admin.createProduct",
+          "lineNumber": 51
+        },
+        {
+          "caller": "import",
+          "callee": "Body",
+          "lineNumber": 57
+        },
+        {
+          "caller": "import",
+          "callee": "this.admin.importCsv",
+          "lineNumber": 58
+        },
+        {
+          "caller": "update",
+          "callee": "Param",
+          "lineNumber": 62
+        },
+        {
+          "caller": "update",
+          "callee": "Body",
+          "lineNumber": 62
+        },
+        {
+          "caller": "update",
+          "callee": "this.admin.updateProduct",
+          "lineNumber": 63
+        },
+        {
+          "caller": "addCodes",
+          "callee": "Param",
+          "lineNumber": 67
+        },
+        {
+          "caller": "addCodes",
+          "callee": "Body",
+          "lineNumber": 67
+        },
+        {
+          "caller": "addCodes",
+          "callee": "this.admin.addCodes",
+          "lineNumber": 68
+        },
+        {
+          "caller": "listOrders",
+          "callee": "Query",
+          "lineNumber": 73
+        },
+        {
+          "caller": "listOrders",
+          "callee": "this.orders.listOrders",
+          "lineNumber": 74
+        },
+        {
+          "caller": "getOrder",
+          "callee": "Param",
+          "lineNumber": 78
+        },
+        {
+          "caller": "getOrder",
+          "callee": "this.orders.getOrder",
+          "lineNumber": 79
+        },
+        {
+          "caller": "approve",
+          "callee": "Req",
+          "lineNumber": 83
+        },
+        {
+          "caller": "approve",
+          "callee": "Param",
+          "lineNumber": 83
+        },
+        {
+          "caller": "approve",
+          "callee": "Body",
+          "lineNumber": 83
+        },
+        {
+          "caller": "approve",
+          "callee": "this.orders.approve",
+          "lineNumber": 84
+        },
+        {
+          "caller": "reject",
+          "callee": "Req",
+          "lineNumber": 88
+        },
+        {
+          "caller": "reject",
+          "callee": "Param",
+          "lineNumber": 88
+        },
+        {
+          "caller": "reject",
+          "callee": "Body",
+          "lineNumber": 88
+        },
+        {
+          "caller": "reject",
+          "callee": "this.orders.reject",
+          "lineNumber": 89
+        },
+        {
+          "caller": "progress",
+          "callee": "Req",
+          "lineNumber": 93
+        },
+        {
+          "caller": "progress",
+          "callee": "Param",
+          "lineNumber": 93
+        },
+        {
+          "caller": "progress",
+          "callee": "Body",
+          "lineNumber": 93
+        },
+        {
+          "caller": "progress",
+          "callee": "this.fulfillment.setProgress",
+          "lineNumber": 94
+        },
+        {
+          "caller": "refund",
+          "callee": "Req",
+          "lineNumber": 98
+        },
+        {
+          "caller": "refund",
+          "callee": "Param",
+          "lineNumber": 98
+        },
+        {
+          "caller": "refund",
+          "callee": "Body",
+          "lineNumber": 98
+        },
+        {
+          "caller": "refund",
+          "callee": "this.refunds.refund",
+          "lineNumber": 99
+        },
+        {
+          "caller": "resendInvoice",
+          "callee": "Param",
+          "lineNumber": 105
+        },
+        {
+          "caller": "resendInvoice",
+          "callee": "this.invoices.resend",
+          "lineNumber": 106
+        },
+        {
+          "caller": "invoicePdf",
+          "callee": "Param",
+          "lineNumber": 111
+        },
+        {
+          "caller": "invoicePdf",
+          "callee": "Res",
+          "lineNumber": 111
+        },
+        {
+          "caller": "invoicePdf",
+          "callee": "this.invoices.pdf",
+          "lineNumber": 112
+        },
+        {
+          "caller": "invoicePdf",
+          "callee": "pdfFile",
+          "lineNumber": 113
+        },
+        {
+          "caller": "block",
+          "callee": "Req",
+          "lineNumber": 117
+        },
+        {
+          "caller": "block",
+          "callee": "Param",
+          "lineNumber": 117
+        },
+        {
+          "caller": "block",
+          "callee": "Body",
+          "lineNumber": 117
+        },
+        {
+          "caller": "block",
+          "callee": "this.refunds.block",
+          "lineNumber": 118
+        },
+        {
+          "caller": "unblock",
+          "callee": "Param",
+          "lineNumber": 122
+        },
+        {
+          "caller": "unblock",
+          "callee": "this.refunds.unblock",
+          "lineNumber": 123
+        },
+        {
+          "caller": "reportBuyer",
+          "callee": "Req",
+          "lineNumber": 127
+        },
+        {
+          "caller": "reportBuyer",
+          "callee": "Param",
+          "lineNumber": 127
+        },
+        {
+          "caller": "reportBuyer",
+          "callee": "Body",
+          "lineNumber": 127
+        },
+        {
+          "caller": "reportBuyer",
+          "callee": "this.cases.reportBuyer",
+          "lineNumber": 128
+        },
+        {
+          "caller": "listCases",
+          "callee": "Query",
+          "lineNumber": 133
+        },
+        {
+          "caller": "listCases",
+          "callee": "this.cases.listCases",
+          "lineNumber": 134
+        },
+        {
+          "caller": "getCase",
+          "callee": "Param",
+          "lineNumber": 138
+        },
+        {
+          "caller": "getCase",
+          "callee": "this.cases.getCase",
+          "lineNumber": 139
+        },
+        {
+          "caller": "replyCase",
+          "callee": "Req",
+          "lineNumber": 143
+        },
+        {
+          "caller": "replyCase",
+          "callee": "Param",
+          "lineNumber": 143
+        },
+        {
+          "caller": "replyCase",
+          "callee": "Body",
+          "lineNumber": 143
+        },
+        {
+          "caller": "replyCase",
+          "callee": "this.cases.adminReply",
+          "lineNumber": 144
+        },
+        {
+          "caller": "resolveCase",
+          "callee": "Req",
+          "lineNumber": 148
+        },
+        {
+          "caller": "resolveCase",
+          "callee": "Param",
+          "lineNumber": 148
+        },
+        {
+          "caller": "resolveCase",
+          "callee": "Body",
+          "lineNumber": 148
+        },
+        {
+          "caller": "resolveCase",
+          "callee": "this.cases.resolve",
+          "lineNumber": 149
+        },
+        {
+          "caller": "pdfFile",
+          "callee": "res.set",
+          "lineNumber": 155
+        }
+      ],
+      "metrics": {
+        "importCount": 15,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-admin.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 172,
+      "nonEmptyLines": 156,
+      "functions": [
+        {
+          "name": "hashShopCode",
+          "startLine": 25,
+          "endLine": 28,
+          "params": [
+            "code"
+          ]
+        },
+        {
+          "name": "defaultVat",
+          "startLine": 30,
+          "endLine": 32,
+          "params": [
+            "f"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ShopAdminService",
+          "startLine": 35,
+          "endLine": 172,
+          "methods": [
+            "constructor",
+            "listProducts",
+            "createProduct",
+            "updateProduct",
+            "importCsv",
+            "addCodes",
+            "getProduct"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "hashShopCode",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "ShopAdminService",
+          "line": 34,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "hashShopCode",
+          "callee": "createHmac('sha256', process.env.APP_ENCRYPTION_KEY).update(code.trim()).digest",
+          "lineNumber": 27
+        },
+        {
+          "caller": "hashShopCode",
+          "callee": "createHmac('sha256', process.env.APP_ENCRYPTION_KEY).update",
+          "lineNumber": 27
+        },
+        {
+          "caller": "hashShopCode",
+          "callee": "createHmac",
+          "lineNumber": 27
+        },
+        {
+          "caller": "hashShopCode",
+          "callee": "code.trim",
+          "lineNumber": 27
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 36
+        },
+        {
+          "caller": "listProducts",
+          "callee": "query.q?.trim",
+          "lineNumber": 41
+        },
+        {
+          "caller": "listProducts",
+          "callee": "params.push",
+          "lineNumber": 42
+        },
+        {
+          "caller": "listProducts",
+          "callee": "query.q.trim().replace",
+          "lineNumber": 42
+        },
+        {
+          "caller": "listProducts",
+          "callee": "query.q.trim",
+          "lineNumber": 42
+        },
+        {
+          "caller": "listProducts",
+          "callee": "conditions.push",
+          "lineNumber": 43
+        },
+        {
+          "caller": "listProducts",
+          "callee": "params.push",
+          "lineNumber": 45
+        },
+        {
+          "caller": "listProducts",
+          "callee": "conditions.push",
+          "lineNumber": 45
+        },
+        {
+          "caller": "listProducts",
+          "callee": "conditions.push",
+          "lineNumber": 46
+        },
+        {
+          "caller": "listProducts",
+          "callee": "conditions.push",
+          "lineNumber": 47
+        },
+        {
+          "caller": "listProducts",
+          "callee": "conditions.join",
+          "lineNumber": 48
+        },
+        {
+          "caller": "listProducts",
+          "callee": "Promise.all",
+          "lineNumber": 51
+        },
+        {
+          "caller": "listProducts",
+          "callee": "this.dataSource.query",
+          "lineNumber": 52
+        },
+        {
+          "caller": "listProducts",
+          "callee": "this.dataSource.query",
+          "lineNumber": 57
+        },
+        {
+          "caller": "listProducts",
+          "callee": "this.dataSource.query",
+          "lineNumber": 58
+        },
+        {
+          "caller": "listProducts",
+          "callee": "categories.map",
+          "lineNumber": 60
+        },
+        {
+          "caller": "createProduct",
+          "callee": "productRuleError",
+          "lineNumber": 64
+        },
+        {
+          "caller": "createProduct",
+          "callee": "this.dataSource.query",
+          "lineNumber": 67
+        },
+        {
+          "caller": "createProduct",
+          "callee": "dto.title.trim",
+          "lineNumber": 71
+        },
+        {
+          "caller": "createProduct",
+          "callee": "dto.description?.trim",
+          "lineNumber": 71
+        },
+        {
+          "caller": "createProduct",
+          "callee": "defaultVat",
+          "lineNumber": 72
+        },
+        {
+          "caller": "createProduct",
+          "callee": "this.getProduct",
+          "lineNumber": 75
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "this.dataSource.query",
+          "lineNumber": 83
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "EDITABLE.filter",
+          "lineNumber": 88
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "this.getProduct",
+          "lineNumber": 89
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "Object.fromEntries",
+          "lineNumber": 90
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "keys.map",
+          "lineNumber": 90
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "productRuleError",
+          "lineNumber": 91
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "keys.map",
+          "lineNumber": 94
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "(dto[k] as string).trim",
+          "lineNumber": 94
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "this.dataSource.query",
+          "lineNumber": 95
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "keys.map((k, i) => `${k} = $${i + 2}`).join",
+          "lineNumber": 96
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "keys.map",
+          "lineNumber": 96
+        },
+        {
+          "caller": "updateProduct",
+          "callee": "this.getProduct",
+          "lineNumber": 99
+        },
+        {
+          "caller": "importCsv",
+          "callee": "csvToProducts",
+          "lineNumber": 105
+        },
+        {
+          "caller": "importCsv",
+          "callee": "this.dataSource.query",
+          "lineNumber": 108
+        },
+        {
+          "caller": "importCsv",
+          "callee": "products.map",
+          "lineNumber": 109
+        },
+        {
+          "caller": "importCsv",
+          "callee": "rows.forEach",
+          "lineNumber": 111
+        },
+        {
+          "caller": "importCsv",
+          "callee": "existing.set",
+          "lineNumber": 111
+        },
+        {
+          "caller": "importCsv",
+          "callee": "products.forEach",
+          "lineNumber": 113
+        },
+        {
+          "caller": "importCsv",
+          "callee": "existing.get",
+          "lineNumber": 114
+        },
+        {
+          "caller": "importCsv",
+          "callee": "errors.push",
+          "lineNumber": 116
+        },
+        {
+          "caller": "importCsv",
+          "callee": "errors.sort",
+          "lineNumber": 119
+        },
+        {
+          "caller": "importCsv",
+          "callee": "products.filter",
+          "lineNumber": 120
+        },
+        {
+          "caller": "importCsv",
+          "callee": "existing.has",
+          "lineNumber": 120
+        },
+        {
+          "caller": "importCsv",
+          "callee": "EDITABLE.filter",
+          "lineNumber": 124
+        },
+        {
+          "caller": "importCsv",
+          "callee": "columns.includes",
+          "lineNumber": 124
+        },
+        {
+          "caller": "importCsv",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 125
+        },
+        {
+          "caller": "importCsv",
+          "callee": "tx.query",
+          "lineNumber": 127
+        },
+        {
+          "caller": "importCsv",
+          "callee": "updateKeys.map((k) => `${k} = EXCLUDED.${k}`).join",
+          "lineNumber": 131
+        },
+        {
+          "caller": "importCsv",
+          "callee": "updateKeys.map",
+          "lineNumber": 131
+        },
+        {
+          "caller": "importCsv",
+          "callee": "defaultVat",
+          "lineNumber": 133
+        },
+        {
+          "caller": "addCodes",
+          "callee": "this.dataSource.query",
+          "lineNumber": 143
+        },
+        {
+          "caller": "addCodes",
+          "callee": "codes.map((c) => c.trim()).filter",
+          "lineNumber": 147
+        },
+        {
+          "caller": "addCodes",
+          "callee": "codes.map",
+          "lineNumber": 147
+        },
+        {
+          "caller": "addCodes",
+          "callee": "c.trim",
+          "lineNumber": 147
+        },
+        {
+          "caller": "addCodes",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 149
+        },
+        {
+          "caller": "addCodes",
+          "callee": "tx.query",
+          "lineNumber": 151
+        },
+        {
+          "caller": "addCodes",
+          "callee": "encryptField",
+          "lineNumber": 154
+        },
+        {
+          "caller": "addCodes",
+          "callee": "hashShopCode",
+          "lineNumber": 154
+        },
+        {
+          "caller": "addCodes",
+          "callee": "tx.query",
+          "lineNumber": 158
+        },
+        {
+          "caller": "addCodes",
+          "callee": "this.dataSource.query",
+          "lineNumber": 160
+        },
+        {
+          "caller": "getProduct",
+          "callee": "this.dataSource.query",
+          "lineNumber": 168
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-alert.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 60,
+      "nonEmptyLines": 55,
+      "classes": [
+        {
+          "name": "ShopAlertService",
+          "startLine": 20,
+          "endLine": 60,
+          "methods": [
+            "constructor",
+            "send",
+            "attention"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopAlertService",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 24
+        },
+        {
+          "caller": "send",
+          "callee": "this.events.emit",
+          "lineNumber": 30
+        },
+        {
+          "caller": "send",
+          "callee": "ids.orderId.slice(0, 8).toUpperCase",
+          "lineNumber": 33
+        },
+        {
+          "caller": "send",
+          "callee": "ids.orderId.slice",
+          "lineNumber": 33
+        },
+        {
+          "caller": "send",
+          "callee": "this.dataSource.query",
+          "lineNumber": 35
+        },
+        {
+          "caller": "send",
+          "callee": "Promise.allSettled",
+          "lineNumber": 40
+        },
+        {
+          "caller": "send",
+          "callee": "admins.map",
+          "lineNumber": 40
+        },
+        {
+          "caller": "send",
+          "callee": "decryptField",
+          "lineNumber": 41
+        },
+        {
+          "caller": "send",
+          "callee": "this.mail.sendShopAlertEmail",
+          "lineNumber": 42
+        },
+        {
+          "caller": "send",
+          "callee": "Promise.resolve",
+          "lineNumber": 42
+        },
+        {
+          "caller": "send",
+          "callee": "results.filter",
+          "lineNumber": 44
+        },
+        {
+          "caller": "send",
+          "callee": "this.logger.warn",
+          "lineNumber": 45
+        },
+        {
+          "caller": "send",
+          "callee": "this.logger.error",
+          "lineNumber": 47
+        },
+        {
+          "caller": "attention",
+          "callee": "this.dataSource.query",
+          "lineNumber": 53
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 44,
+      "nonEmptyLines": 39,
+      "classes": [
+        {
+          "name": "ShopBuyerMailService",
+          "startLine": 11,
+          "endLine": 44,
+          "methods": [
+            "constructor",
+            "received",
+            "declined",
+            "send"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopBuyerMailService",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 15
+        },
+        {
+          "caller": "received",
+          "callee": "this.send",
+          "lineNumber": 20
+        },
+        {
+          "caller": "received",
+          "callee": "this.mail.sendShopOrderReceivedEmail",
+          "lineNumber": 20
+        },
+        {
+          "caller": "declined",
+          "callee": "this.send",
+          "lineNumber": 24
+        },
+        {
+          "caller": "declined",
+          "callee": "this.mail.sendShopOrderDeclinedEmail",
+          "lineNumber": 24
+        },
+        {
+          "caller": "send",
+          "callee": "this.dataSource.query",
+          "lineNumber": 29
+        },
+        {
+          "caller": "send",
+          "callee": "decryptField",
+          "lineNumber": 34
+        },
+        {
+          "caller": "send",
+          "callee": "this.logger.warn",
+          "lineNumber": 36
+        },
+        {
+          "caller": "send",
+          "callee": "fn",
+          "lineNumber": 39
+        },
+        {
+          "caller": "send",
+          "callee": "orderId.slice(0, 8).toUpperCase",
+          "lineNumber": 39
+        },
+        {
+          "caller": "send",
+          "callee": "orderId.slice",
+          "lineNumber": 39
+        },
+        {
+          "caller": "send",
+          "callee": "euro",
+          "lineNumber": 39
+        },
+        {
+          "caller": "send",
+          "callee": "this.logger.error",
+          "lineNumber": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-cases.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 229,
+      "nonEmptyLines": 210,
+      "classes": [
+        {
+          "name": "ShopCasesService",
+          "startLine": 18,
+          "endLine": 229,
+          "methods": [
+            "constructor",
+            "openProblem",
+            "buyerCases",
+            "buyerReply",
+            "listCases",
+            "getCase",
+            "adminReply",
+            "resolve",
+            "reportBuyer",
+            "openNotMet",
+            "openDispute",
+            "noteDisputeClosed",
+            "insertCase",
+            "insertMessage"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopCasesService",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 20
+        },
+        {
+          "caller": "openProblem",
+          "callee": "this.dataSource.query",
+          "lineNumber": 27
+        },
+        {
+          "caller": "openProblem",
+          "callee": "NO_CASE_STATUS.includes",
+          "lineNumber": 29
+        },
+        {
+          "caller": "openProblem",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 31
+        },
+        {
+          "caller": "openProblem",
+          "callee": "m.query",
+          "lineNumber": 33
+        },
+        {
+          "caller": "openProblem",
+          "callee": "this.insertCase",
+          "lineNumber": 38
+        },
+        {
+          "caller": "openProblem",
+          "callee": "this.insertMessage",
+          "lineNumber": 39
+        },
+        {
+          "caller": "openProblem",
+          "callee": "dto.message.trim",
+          "lineNumber": 39
+        },
+        {
+          "caller": "openProblem",
+          "callee": "this.alerts.send",
+          "lineNumber": 42
+        },
+        {
+          "caller": "buyerCases",
+          "callee": "this.dataSource.query",
+          "lineNumber": 48
+        },
+        {
+          "caller": "buyerCases",
+          "callee": "this.dataSource.query",
+          "lineNumber": 54
+        },
+        {
+          "caller": "buyerCases",
+          "callee": "cases.map",
+          "lineNumber": 57
+        },
+        {
+          "caller": "buyerCases",
+          "callee": "cases.map",
+          "lineNumber": 59
+        },
+        {
+          "caller": "buyerCases",
+          "callee": "messages.filter",
+          "lineNumber": 59
+        },
+        {
+          "caller": "buyerReply",
+          "callee": "this.dataSource.query",
+          "lineNumber": 63
+        },
+        {
+          "caller": "buyerReply",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 68
+        },
+        {
+          "caller": "buyerReply",
+          "callee": "this.insertMessage",
+          "lineNumber": 69
+        },
+        {
+          "caller": "buyerReply",
+          "callee": "body.trim",
+          "lineNumber": 69
+        },
+        {
+          "caller": "buyerReply",
+          "callee": "m.query",
+          "lineNumber": 71
+        },
+        {
+          "caller": "buyerReply",
+          "callee": "this.alerts.send",
+          "lineNumber": 77
+        },
+        {
+          "caller": "listCases",
+          "callee": "conditions.push",
+          "lineNumber": 87
+        },
+        {
+          "caller": "listCases",
+          "callee": "params.push",
+          "lineNumber": 88
+        },
+        {
+          "caller": "listCases",
+          "callee": "conditions.push",
+          "lineNumber": 88
+        },
+        {
+          "caller": "listCases",
+          "callee": "params.push",
+          "lineNumber": 89
+        },
+        {
+          "caller": "listCases",
+          "callee": "conditions.push",
+          "lineNumber": 89
+        },
+        {
+          "caller": "listCases",
+          "callee": "conditions.join",
+          "lineNumber": 90
+        },
+        {
+          "caller": "listCases",
+          "callee": "Promise.all",
+          "lineNumber": 95
+        },
+        {
+          "caller": "listCases",
+          "callee": "this.dataSource.query",
+          "lineNumber": 96
+        },
+        {
+          "caller": "listCases",
+          "callee": "this.dataSource.query",
+          "lineNumber": 107
+        },
+        {
+          "caller": "listCases",
+          "callee": "this.dataSource.query",
+          "lineNumber": 108
+        },
+        {
+          "caller": "listCases",
+          "callee": "Object.fromEntries",
+          "lineNumber": 112
+        },
+        {
+          "caller": "listCases",
+          "callee": "counts.map",
+          "lineNumber": 112
+        },
+        {
+          "caller": "getCase",
+          "callee": "this.dataSource.query",
+          "lineNumber": 117
+        },
+        {
+          "caller": "getCase",
+          "callee": "this.dataSource.query",
+          "lineNumber": 129
+        },
+        {
+          "caller": "adminReply",
+          "callee": "this.dataSource.query",
+          "lineNumber": 141
+        },
+        {
+          "caller": "adminReply",
+          "callee": "['report', 'not_met', 'dispute'].includes",
+          "lineNumber": 145
+        },
+        {
+          "caller": "adminReply",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 146
+        },
+        {
+          "caller": "adminReply",
+          "callee": "this.insertMessage",
+          "lineNumber": 147
+        },
+        {
+          "caller": "adminReply",
+          "callee": "body.trim",
+          "lineNumber": 147
+        },
+        {
+          "caller": "adminReply",
+          "callee": "m.query",
+          "lineNumber": 148
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.dataSource.query",
+          "lineNumber": 154
+        },
+        {
+          "caller": "resolve",
+          "callee": "resolution.trim",
+          "lineNumber": 157
+        },
+        {
+          "caller": "resolve",
+          "callee": "Array.isArray",
+          "lineNumber": 160
+        },
+        {
+          "caller": "reportBuyer",
+          "callee": "this.dataSource.query",
+          "lineNumber": 165
+        },
+        {
+          "caller": "reportBuyer",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 168
+        },
+        {
+          "caller": "reportBuyer",
+          "callee": "this.insertCase",
+          "lineNumber": 169
+        },
+        {
+          "caller": "reportBuyer",
+          "callee": "this.insertMessage",
+          "lineNumber": 170
+        },
+        {
+          "caller": "reportBuyer",
+          "callee": "dto.note.trim",
+          "lineNumber": 170
+        },
+        {
+          "caller": "openNotMet",
+          "callee": "m.query",
+          "lineNumber": 177
+        },
+        {
+          "caller": "openNotMet",
+          "callee": "this.insertCase",
+          "lineNumber": 178
+        },
+        {
+          "caller": "openNotMet",
+          "callee": "this.insertMessage",
+          "lineNumber": 179
+        },
+        {
+          "caller": "openDispute",
+          "callee": "this.dataSource.query",
+          "lineNumber": 185
+        },
+        {
+          "caller": "openDispute",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 187
+        },
+        {
+          "caller": "openDispute",
+          "callee": "m.query",
+          "lineNumber": 188
+        },
+        {
+          "caller": "openDispute",
+          "callee": "this.insertCase",
+          "lineNumber": 190
+        },
+        {
+          "caller": "openDispute",
+          "callee": "reason.slice",
+          "lineNumber": 190
+        },
+        {
+          "caller": "openDispute",
+          "callee": "m.query",
+          "lineNumber": 191
+        },
+        {
+          "caller": "openDispute",
+          "callee": "this.insertMessage",
+          "lineNumber": 192
+        },
+        {
+          "caller": "openDispute",
+          "callee": "(amountCents / 100).toFixed(2).replace",
+          "lineNumber": 193
+        },
+        {
+          "caller": "openDispute",
+          "callee": "(amountCents / 100).toFixed",
+          "lineNumber": 193
+        },
+        {
+          "caller": "noteDisputeClosed",
+          "callee": "this.dataSource.query",
+          "lineNumber": 200
+        },
+        {
+          "caller": "noteDisputeClosed",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 203
+        },
+        {
+          "caller": "noteDisputeClosed",
+          "callee": "this.insertMessage",
+          "lineNumber": 203
+        },
+        {
+          "caller": "insertCase",
+          "callee": "m.query",
+          "lineNumber": 210
+        },
+        {
+          "caller": "insertCase",
+          "callee": "m.query",
+          "lineNumber": 215
+        },
+        {
+          "caller": "insertCase",
+          "callee": "JSON.stringify",
+          "lineNumber": 217
+        },
+        {
+          "caller": "insertMessage",
+          "callee": "m.query",
+          "lineNumber": 224
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-checkout.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 161,
+      "nonEmptyLines": 147,
+      "functions": [
+        {
+          "name": "validateCart",
+          "startLine": 30,
+          "endLine": 76,
+          "params": [
+            "dto",
+            "products",
+            "now"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ShopCheckoutService",
+          "startLine": 79,
+          "endLine": 161,
+          "methods": [
+            "constructor",
+            "checkout"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "validateCart",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "ShopCheckoutService",
+          "line": 78,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "validateCart",
+          "callee": "products.map",
+          "lineNumber": 31
+        },
+        {
+          "caller": "validateCart",
+          "callee": "quantities.set",
+          "lineNumber": 33
+        },
+        {
+          "caller": "validateCart",
+          "callee": "quantities.get",
+          "lineNumber": 33
+        },
+        {
+          "caller": "validateCart",
+          "callee": "byId.get",
+          "lineNumber": 37
+        },
+        {
+          "caller": "validateCart",
+          "callee": "MODES_BY_FULFILLMENT[product.fulfillment].includes",
+          "lineNumber": 40
+        },
+        {
+          "caller": "validateCart",
+          "callee": "lines.push",
+          "lineNumber": 46
+        },
+        {
+          "caller": "validateCart",
+          "callee": "missing",
+          "lineNumber": 52
+        },
+        {
+          "caller": "validateCart",
+          "callee": "missing",
+          "lineNumber": 53
+        },
+        {
+          "caller": "validateCart",
+          "callee": "missing",
+          "lineNumber": 56
+        },
+        {
+          "caller": "validateCart",
+          "callee": "missing",
+          "lineNumber": 57
+        },
+        {
+          "caller": "validateCart",
+          "callee": "missing",
+          "lineNumber": 60
+        },
+        {
+          "caller": "validateCart",
+          "callee": "missing",
+          "lineNumber": 69
+        },
+        {
+          "caller": "validateCart",
+          "callee": "new Date(dto.desiredAt).getTime",
+          "lineNumber": 70
+        },
+        {
+          "caller": "validateCart",
+          "callee": "now.getTime",
+          "lineNumber": 71
+        },
+        {
+          "caller": "validateCart",
+          "callee": "now.getTime",
+          "lineNumber": 71
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 83
+        },
+        {
+          "caller": "checkout",
+          "callee": "this.dataSource.query",
+          "lineNumber": 92
+        },
+        {
+          "caller": "checkout",
+          "callee": "this.dataSource.query",
+          "lineNumber": 98
+        },
+        {
+          "caller": "checkout",
+          "callee": "dto.items.map",
+          "lineNumber": 105
+        },
+        {
+          "caller": "checkout",
+          "callee": "validateCart",
+          "lineNumber": 107
+        },
+        {
+          "caller": "checkout",
+          "callee": "lines.reduce",
+          "lineNumber": 109
+        },
+        {
+          "caller": "checkout",
+          "callee": "this.settings.getNumber",
+          "lineNumber": 110
+        },
+        {
+          "caller": "checkout",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 112
+        },
+        {
+          "caller": "checkout",
+          "callee": "tx.query",
+          "lineNumber": 113
+        },
+        {
+          "caller": "checkout",
+          "callee": "tx.query",
+          "lineNumber": 123
+        },
+        {
+          "caller": "checkout",
+          "callee": "tx.query",
+          "lineNumber": 129
+        },
+        {
+          "caller": "checkout",
+          "callee": "JSON.stringify",
+          "lineNumber": 131
+        },
+        {
+          "caller": "checkout",
+          "callee": "this.broker.payments().createReservedCheckout",
+          "lineNumber": 140
+        },
+        {
+          "caller": "checkout",
+          "callee": "this.broker.payments",
+          "lineNumber": 140
+        },
+        {
+          "caller": "checkout",
+          "callee": "lines.map",
+          "lineNumber": 142
+        },
+        {
+          "caller": "checkout",
+          "callee": "this.logger.error",
+          "lineNumber": 149
+        },
+        {
+          "caller": "checkout",
+          "callee": "this.dataSource.query",
+          "lineNumber": 150
+        },
+        {
+          "caller": "checkout",
+          "callee": "this.dataSource.query",
+          "lineNumber": 151
+        },
+        {
+          "caller": "checkout",
+          "callee": "JSON.stringify",
+          "lineNumber": 153
+        },
+        {
+          "caller": "checkout",
+          "callee": "this.dataSource.query",
+          "lineNumber": 158
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-csv.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 141,
+      "nonEmptyLines": 127,
+      "functions": [
+        {
+          "name": "productRuleError",
+          "startLine": 16,
+          "endLine": 20,
+          "params": [
+            "p"
+          ]
+        },
+        {
+          "name": "parseCsv",
+          "startLine": 24,
+          "endLine": 49,
+          "params": [
+            "text"
+          ]
+        },
+        {
+          "name": "parsePriceCents",
+          "startLine": 52,
+          "endLine": 60,
+          "params": [
+            "raw"
+          ]
+        },
+        {
+          "name": "parseBool",
+          "startLine": 62,
+          "endLine": 68,
+          "params": [
+            "raw"
+          ]
+        },
+        {
+          "name": "csvToProducts",
+          "startLine": 80,
+          "endLine": 141,
+          "params": [
+            "text"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CSV_MAX_ROWS",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "productRuleError",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "parseCsv",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "parsePriceCents",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "csvToProducts",
+          "line": 80,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseCsv",
+          "callee": "text.replace",
+          "lineNumber": 25
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "src.slice",
+          "lineNumber": 26
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "src.search",
+          "lineNumber": 26
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "firstLine.match",
+          "lineNumber": 27
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "firstLine.match",
+          "lineNumber": 27
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "row.push",
+          "lineNumber": 40
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "row.push",
+          "lineNumber": 43
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "rows.push",
+          "lineNumber": 43
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "row.push",
+          "lineNumber": 46
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "rows.push",
+          "lineNumber": 46
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "rows.filter",
+          "lineNumber": 48
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "r.some",
+          "lineNumber": 48
+        },
+        {
+          "caller": "parseCsv",
+          "callee": "f.trim",
+          "lineNumber": 48
+        },
+        {
+          "caller": "parsePriceCents",
+          "callee": "raw.replace",
+          "lineNumber": 53
+        },
+        {
+          "caller": "parsePriceCents",
+          "callee": "/,\\d{1,2}$/.test",
+          "lineNumber": 54
+        },
+        {
+          "caller": "parsePriceCents",
+          "callee": "s.replace(/\\./g, '').replace",
+          "lineNumber": 54
+        },
+        {
+          "caller": "parsePriceCents",
+          "callee": "s.replace",
+          "lineNumber": 54
+        },
+        {
+          "caller": "parsePriceCents",
+          "callee": "s.includes",
+          "lineNumber": 56
+        },
+        {
+          "caller": "parsePriceCents",
+          "callee": "s.includes",
+          "lineNumber": 56
+        },
+        {
+          "caller": "parsePriceCents",
+          "callee": "s.replace",
+          "lineNumber": 57
+        },
+        {
+          "caller": "parsePriceCents",
+          "callee": "/^\\d+(\\.\\d{1,2})?$/.test",
+          "lineNumber": 58
+        },
+        {
+          "caller": "parsePriceCents",
+          "callee": "Math.round",
+          "lineNumber": 59
+        },
+        {
+          "caller": "parsePriceCents",
+          "callee": "Number",
+          "lineNumber": 59
+        },
+        {
+          "caller": "parseBool",
+          "callee": "raw.trim().toLowerCase",
+          "lineNumber": 63
+        },
+        {
+          "caller": "parseBool",
+          "callee": "raw.trim",
+          "lineNumber": 63
+        },
+        {
+          "caller": "parseBool",
+          "callee": "['1', 'true', 'ja', 'yes', 'x'].includes",
+          "lineNumber": 65
+        },
+        {
+          "caller": "parseBool",
+          "callee": "['0', 'false', 'nein', 'no'].includes",
+          "lineNumber": 66
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "parseCsv",
+          "lineNumber": 81
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "rows[0].map",
+          "lineNumber": 84
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "h.trim().toLowerCase",
+          "lineNumber": 84
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "h.trim",
+          "lineNumber": 84
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "REQUIRED.filter",
+          "lineNumber": 85
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "header.includes",
+          "lineNumber": 85
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "missing.join",
+          "lineNumber": 86
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "header.filter",
+          "lineNumber": 87
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "KNOWN.has",
+          "lineNumber": 87
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "unknown.join",
+          "lineNumber": 88
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "rows.slice(1).forEach",
+          "lineNumber": 96
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "rows.slice",
+          "lineNumber": 96
+        },
+        {
+          "caller": "get",
+          "callee": "(cells[header.indexOf(col)] ?? '').trim",
+          "lineNumber": 98
+        },
+        {
+          "caller": "get",
+          "callee": "header.indexOf",
+          "lineNumber": 98
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "cells.slice(header.length).some",
+          "lineNumber": 99
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "cells.slice",
+          "lineNumber": 99
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "c.trim",
+          "lineNumber": 99
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "errors.push",
+          "lineNumber": 100
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "parsePriceCents",
+          "lineNumber": 104
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 104
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "errors.push",
+          "lineNumber": 105
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 105
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get('fulfillment').toLowerCase",
+          "lineNumber": 106
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 106
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 107
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 108
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 109
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "parseBool",
+          "lineNumber": 110
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "errors.push",
+          "lineNumber": 110
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 113
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 114
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 115
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get('category').toLowerCase",
+          "lineNumber": 116
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 116
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "Number",
+          "lineNumber": 120
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "vat.replace(',', '.').replace",
+          "lineNumber": 120
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "vat.replace",
+          "lineNumber": 120
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "Number",
+          "lineNumber": 121
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 122
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "get",
+          "lineNumber": 123
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "parseBool",
+          "lineNumber": 124
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "plainToInstance",
+          "lineNumber": 126
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "validateSync",
+          "lineNumber": 127
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "errors.push",
+          "lineNumber": 129
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "invalid.map((e) => `${e.property}: ${Object.values(e.constraints ?? {})[0] ?? 'ungültig'}`).join",
+          "lineNumber": 129
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "invalid.map",
+          "lineNumber": 129
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "Object.values",
+          "lineNumber": 129
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "productRuleError",
+          "lineNumber": 132
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "errors.push",
+          "lineNumber": 133
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "seen.get",
+          "lineNumber": 134
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "errors.push",
+          "lineNumber": 135
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "seen.set",
+          "lineNumber": 136
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "products.push",
+          "lineNumber": 137
+        },
+        {
+          "caller": "csvToProducts",
+          "callee": "lines.push",
+          "lineNumber": 138
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-follow-up.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 126,
+      "nonEmptyLines": 117,
+      "functions": [
+        {
+          "name": "rowsOf",
+          "startLine": 15,
+          "endLine": 15,
+          "params": [
+            "r"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ShopFollowUpService",
+          "startLine": 23,
+          "endLine": 126,
+          "methods": [
+            "constructor",
+            "run",
+            "holdStuck",
+            "remindDecisions",
+            "expireHeld",
+            "alertOverdueCases"
+          ],
+          "properties": [
+            "logger",
+            "running"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopFollowUpService",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "rowsOf",
+          "callee": "Array.isArray",
+          "lineNumber": 15
+        },
+        {
+          "caller": "rowsOf",
+          "callee": "Array.isArray",
+          "lineNumber": 15
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 28
+        },
+        {
+          "caller": "run",
+          "callee": "this.cronLock.runOnce",
+          "lineNumber": 38
+        },
+        {
+          "caller": "run",
+          "callee": "this.holdStuck",
+          "lineNumber": 43
+        },
+        {
+          "caller": "run",
+          "callee": "this.remindDecisions",
+          "lineNumber": 44
+        },
+        {
+          "caller": "run",
+          "callee": "this.expireHeld",
+          "lineNumber": 45
+        },
+        {
+          "caller": "run",
+          "callee": "this.alertOverdueCases",
+          "lineNumber": 46
+        },
+        {
+          "caller": "run",
+          "callee": "this.logger.error",
+          "lineNumber": 48
+        },
+        {
+          "caller": "holdStuck",
+          "callee": "this.dataSource.query",
+          "lineNumber": 58
+        },
+        {
+          "caller": "holdStuck",
+          "callee": "this.intake.hold",
+          "lineNumber": 61
+        },
+        {
+          "caller": "remindDecisions",
+          "callee": "rowsOf",
+          "lineNumber": 66
+        },
+        {
+          "caller": "remindDecisions",
+          "callee": "this.dataSource.query",
+          "lineNumber": 66
+        },
+        {
+          "caller": "remindDecisions",
+          "callee": "this.alerts.send",
+          "lineNumber": 73
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "this.dataSource.query",
+          "lineNumber": 77
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "this.broker.payments().cancel",
+          "lineNumber": 84
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "this.broker.payments",
+          "lineNumber": 84
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "this.logger.warn",
+          "lineNumber": 88
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "this.dataSource.query",
+          "lineNumber": 89
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "JSON.stringify",
+          "lineNumber": 94
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 100
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "rowsOf",
+          "lineNumber": 101
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "m.query",
+          "lineNumber": 101
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "m.query",
+          "lineNumber": 105
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "this.alerts.send",
+          "lineNumber": 109
+        },
+        {
+          "caller": "expireHeld",
+          "callee": "this.buyerMail.declined",
+          "lineNumber": 110
+        },
+        {
+          "caller": "alertOverdueCases",
+          "callee": "rowsOf",
+          "lineNumber": 117
+        },
+        {
+          "caller": "alertOverdueCases",
+          "callee": "this.dataSource.query",
+          "lineNumber": 117
+        },
+        {
+          "caller": "alertOverdueCases",
+          "callee": "this.alerts.send",
+          "lineNumber": 124
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-fulfillment.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 169,
+      "nonEmptyLines": 158,
+      "classes": [
+        {
+          "name": "ShopFulfillmentService",
+          "startLine": 15,
+          "endLine": 169,
+          "methods": [
+            "constructor",
+            "checkAvailability",
+            "checkKeys",
+            "onApproved",
+            "takeStock",
+            "assignKeys",
+            "createCodes",
+            "setProgress"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ShopFulfillmentService",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 17
+        },
+        {
+          "caller": "checkAvailability",
+          "callee": "this.checkKeys",
+          "lineNumber": 24
+        },
+        {
+          "caller": "checkAvailability",
+          "callee": "this.dataSource.query",
+          "lineNumber": 26
+        },
+        {
+          "caller": "checkAvailability",
+          "callee": "short.map((s) => `${s.title} (noch ${s.stock}, bestellt ${s.wanted})`).join",
+          "lineNumber": 34
+        },
+        {
+          "caller": "checkAvailability",
+          "callee": "short.map",
+          "lineNumber": 34
+        },
+        {
+          "caller": "checkKeys",
+          "callee": "this.dataSource.query",
+          "lineNumber": 39
+        },
+        {
+          "caller": "checkKeys",
+          "callee": "short.filter",
+          "lineNumber": 46
+        },
+        {
+          "caller": "checkKeys",
+          "callee": "missing.map((s) => `${s.title} (${s.missing} fehlen)`).join",
+          "lineNumber": 48
+        },
+        {
+          "caller": "checkKeys",
+          "callee": "missing.map",
+          "lineNumber": 48
+        },
+        {
+          "caller": "onApproved",
+          "callee": "m.query",
+          "lineNumber": 55
+        },
+        {
+          "caller": "onApproved",
+          "callee": "this.takeStock",
+          "lineNumber": 60
+        },
+        {
+          "caller": "onApproved",
+          "callee": "this.assignKeys",
+          "lineNumber": 64
+        },
+        {
+          "caller": "onApproved",
+          "callee": "this.createCodes",
+          "lineNumber": 64
+        },
+        {
+          "caller": "onApproved",
+          "callee": "m.query",
+          "lineNumber": 68
+        },
+        {
+          "caller": "onApproved",
+          "callee": "m.query",
+          "lineNumber": 69
+        },
+        {
+          "caller": "onApproved",
+          "callee": "JSON.stringify",
+          "lineNumber": 71
+        },
+        {
+          "caller": "onApproved",
+          "callee": "m.query",
+          "lineNumber": 75
+        },
+        {
+          "caller": "takeStock",
+          "callee": "m.query",
+          "lineNumber": 82
+        },
+        {
+          "caller": "takeStock",
+          "callee": "Array.isArray",
+          "lineNumber": 96
+        },
+        {
+          "caller": "takeStock",
+          "callee": "rows.filter",
+          "lineNumber": 97
+        },
+        {
+          "caller": "takeStock",
+          "callee": "m.query",
+          "lineNumber": 99
+        },
+        {
+          "caller": "takeStock",
+          "callee": "JSON.stringify",
+          "lineNumber": 101
+        },
+        {
+          "caller": "takeStock",
+          "callee": "shortages.map",
+          "lineNumber": 101
+        },
+        {
+          "caller": "assignKeys",
+          "callee": "m.query",
+          "lineNumber": 108
+        },
+        {
+          "caller": "assignKeys",
+          "callee": "Array.isArray",
+          "lineNumber": 116
+        },
+        {
+          "caller": "createCodes",
+          "callee": "generateUnlockCode",
+          "lineNumber": 124
+        },
+        {
+          "caller": "createCodes",
+          "callee": "m.query",
+          "lineNumber": 125
+        },
+        {
+          "caller": "createCodes",
+          "callee": "encryptField",
+          "lineNumber": 128
+        },
+        {
+          "caller": "createCodes",
+          "callee": "hashShopCode",
+          "lineNumber": 128
+        },
+        {
+          "caller": "setProgress",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 136
+        },
+        {
+          "caller": "setProgress",
+          "callee": "m.query",
+          "lineNumber": 137
+        },
+        {
+          "caller": "setProgress",
+          "callee": "progressError",
+          "lineNumber": 144
+        },
+        {
+          "caller": "setProgress",
+          "callee": "trackingNumber?.trim",
+          "lineNumber": 147
+        },
+        {
+          "caller": "setProgress",
+          "callee": "m.query",
+          "lineNumber": 149
+        },
+        {
+          "caller": "setProgress",
+          "callee": "m.query",
+          "lineNumber": 157
+        },
+        {
+          "caller": "setProgress",
+          "callee": "JSON.stringify",
+          "lineNumber": 159
+        },
+        {
+          "caller": "setProgress",
+          "callee": "this.cases.openNotMet",
+          "lineNumber": 162
+        },
+        {
+          "caller": "setProgress",
+          "callee": "this.alerts.send",
+          "lineNumber": 166
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/shop/shop-fulfillment.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 33,
+      "functions": [
+        {
+          "name": "progressError",
+          "startLine": 19,
+          "endLine": 31,
+          "params": [
+            "mode",
+            "current",
+            "next"
+          ]
+        },
+        {
+          "name": "generateUnlockCode",
+          "startLine": 35,
+          "endLine": 38,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SHOP_PROGRESS",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "PROGRESS_FLOW",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "progressError",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "generateUnlockCode",
+          "line": 35,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "progressError",
+          "callee": "flow.indexOf",
+          "lineNumber": 26
+        },
+        {
+          "caller": "progressError",
+          "callee": "flow.indexOf",
+          "lineNumber": 26
+        },
+        {
+          "caller": "progressError",
+          "callee": "flow.indexOf",
+          "lineNumber": 28
+        },
+        {
+          "caller": "progressError",
+          "callee": "flow.indexOf",
+          "lineNumber": 30
+        },
+        {
+          "caller": "generateUnlockCode",
+          "callee": "Array.from",
+          "lineNumber": 36
+        },
+        {
+          "caller": "generateUnlockCode",
+          "callee": "randomInt",
+          "lineNumber": 36
+        },
+        {
+          "caller": "generateUnlockCode",
+          "callee": "[0, 4, 8].map((i) => chars.slice(i, i + 4).join('')).join",
+          "lineNumber": 37
+        },
+        {
+          "caller": "generateUnlockCode",
+          "callee": "[0, 4, 8].map",
+          "lineNumber": 37
+        },
+        {
+          "caller": "generateUnlockCode",
+          "callee": "chars.slice(i, i + 4).join",
+          "lineNumber": 37
+        },
+        {
+          "caller": "generateUnlockCode",
+          "callee": "chars.slice",
+          "lineNumber": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

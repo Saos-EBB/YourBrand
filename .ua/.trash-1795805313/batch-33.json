@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  {
+   "id": "document:docs/console-uebergabe.md",
+   "type": "document",
+   "name": "console-uebergabe.md",
+   "filePath": "docs/console-uebergabe.md",
+   "summary": "Übergabedokument der Mandanten-Console: Start über ./demo, Status und Logs.",
+   "tags": [
+    "dokumentation",
+    "console",
+    "uebergabe"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "document:docs/demo-cli.txt",
+   "type": "document",
+   "name": "demo-cli.txt",
+   "filePath": "docs/demo-cli.txt",
+   "summary": "Hilfetext der ./demo-CLI mit Flags (-up, -down, -ls, -logs) und kombinierbaren Zielen.",
+   "tags": [
+    "dokumentation",
+    "cli",
+    "demo"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "document:docs/findings.md",
+   "type": "document",
+   "name": "findings.md",
+   "filePath": "docs/findings.md",
+   "summary": "Sammlung von Auffälligkeiten beim Bau der Mandanten-Console, neueste oben, teils ungefixt.",
+   "tags": [
+    "dokumentation",
+    "findings",
+    "console"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "document:docs/multitenant.md",
+   "type": "document",
+   "name": "multitenant.md",
+   "filePath": "docs/multitenant.md",
+   "summary": "Beschreibt den Multitenant-Umbau in 8 Schritten: eine Codebasis, mehrere Mandanten mit Branding, Tier und eigenen Daten.",
+   "tags": [
+    "dokumentation",
+    "multitenant",
+    "architektur"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "document:docs/console-uebergabe.md",
+   "target": "file:demo",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/demo-cli.txt",
+   "target": "file:demo",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/multitenant.md",
+   "target": "file:scripts/tenant.sh",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

@@ -1,0 +1,748 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 14,
+   "files": [
+    {
+     "path": "backend/src/common/crypto/crypto.helper.ts",
+     "language": "typescript",
+     "sizeLines": 39,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/dto/admin-order.dto.ts",
+     "language": "typescript",
+     "sizeLines": 62,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/dto/admin-product.dto.ts",
+     "language": "typescript",
+     "sizeLines": 114,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/dto/case.dto.ts",
+     "language": "typescript",
+     "sizeLines": 53,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/dto/checkout.dto.ts",
+     "language": "typescript",
+     "sizeLines": 44,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/dto/create-review.dto.ts",
+     "language": "typescript",
+     "sizeLines": 9,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/dto/list-products.query.ts",
+     "language": "typescript",
+     "sizeLines": 37,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/dto/my-orders.query.ts",
+     "language": "typescript",
+     "sizeLines": 7,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/dto/redeem.dto.ts",
+     "language": "typescript",
+     "sizeLines": 6,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/shop-admin.controller.ts",
+     "language": "typescript",
+     "sizeLines": 157,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/shop-admin.service.ts",
+     "language": "typescript",
+     "sizeLines": 172,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/shop-alert.service.ts",
+     "language": "typescript",
+     "sizeLines": 60,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+     "language": "typescript",
+     "sizeLines": 44,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/shop-cases.service.ts",
+     "language": "typescript",
+     "sizeLines": 229,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/shop-checkout.service.ts",
+     "language": "typescript",
+     "sizeLines": 161,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/shop-csv.ts",
+     "language": "typescript",
+     "sizeLines": 141,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/shop-follow-up.service.ts",
+     "language": "typescript",
+     "sizeLines": 126,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/shop-fulfillment.service.ts",
+     "language": "typescript",
+     "sizeLines": 169,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/shop/shop-fulfillment.ts",
+     "language": "typescript",
+     "sizeLines": 38,
+     "fileCategory": "code"
+    }
+   ],
+   "batchImportData": {
+    "backend/src/common/crypto/crypto.helper.ts": [],
+    "backend/src/modules/core/shop/dto/admin-order.dto.ts": [
+     "backend/src/modules/core/shop/shop-fulfillment.ts"
+    ],
+    "backend/src/modules/core/shop/dto/admin-product.dto.ts": [
+     "backend/src/modules/core/shop/shop.constants.ts"
+    ],
+    "backend/src/modules/core/shop/dto/case.dto.ts": [],
+    "backend/src/modules/core/shop/dto/checkout.dto.ts": [
+     "backend/src/modules/core/shop/shop.constants.ts"
+    ],
+    "backend/src/modules/core/shop/dto/create-review.dto.ts": [],
+    "backend/src/modules/core/shop/dto/list-products.query.ts": [
+     "backend/src/modules/core/shop/shop.constants.ts"
+    ],
+    "backend/src/modules/core/shop/dto/my-orders.query.ts": [],
+    "backend/src/modules/core/shop/dto/redeem.dto.ts": [],
+    "backend/src/modules/core/shop/shop-admin.controller.ts": [
+     "backend/src/common/decorators/roles.decorator.ts",
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/guards/roles.guard.ts",
+     "backend/src/common/route-class/route-class.decorator.ts",
+     "backend/src/common/tenant/requires-module.decorator.ts",
+     "backend/src/modules/core/shop/dto/admin-order.dto.ts",
+     "backend/src/modules/core/shop/dto/admin-product.dto.ts",
+     "backend/src/modules/core/shop/dto/case.dto.ts",
+     "backend/src/modules/core/shop/shop-admin.service.ts",
+     "backend/src/modules/core/shop/shop-alert.service.ts",
+     "backend/src/modules/core/shop/shop-cases.service.ts",
+     "backend/src/modules/core/shop/shop-fulfillment.service.ts",
+     "backend/src/modules/core/shop/shop-invoice.service.ts",
+     "backend/src/modules/core/shop/shop-orders-admin.service.ts",
+     "backend/src/modules/core/shop/shop-refund.service.ts"
+    ],
+    "backend/src/modules/core/shop/shop-admin.service.ts": [
+     "backend/src/common/crypto/crypto.helper.ts",
+     "backend/src/modules/core/shop/dto/admin-product.dto.ts",
+     "backend/src/modules/core/shop/shop-csv.ts",
+     "backend/src/modules/core/shop/shop.constants.ts"
+    ],
+    "backend/src/modules/core/shop/shop-alert.service.ts": [
+     "backend/src/common/crypto/crypto.helper.ts",
+     "backend/src/common/mail/mail.service.ts",
+     "backend/src/modules/shared/events/app-events.ts"
+    ],
+    "backend/src/modules/core/shop/shop-buyer-mail.service.ts": [
+     "backend/src/common/crypto/crypto.helper.ts",
+     "backend/src/common/mail/mail.service.ts",
+     "backend/src/modules/core/shop/shop-invoice.ts"
+    ],
+    "backend/src/modules/core/shop/shop-cases.service.ts": [
+     "backend/src/modules/core/shop/dto/case.dto.ts",
+     "backend/src/modules/core/shop/shop-alert.service.ts"
+    ],
+    "backend/src/modules/core/shop/shop-checkout.service.ts": [
+     "backend/src/modules/core/shop/dto/checkout.dto.ts",
+     "backend/src/modules/core/shop/shop.constants.ts",
+     "backend/src/modules/core/system-settings/system-settings.service.ts",
+     "backend/src/modules/shared/broker/module-broker.ts"
+    ],
+    "backend/src/modules/core/shop/shop-csv.ts": [
+     "backend/src/modules/core/shop/dto/admin-product.dto.ts",
+     "backend/src/modules/core/shop/shop.constants.ts"
+    ],
+    "backend/src/modules/core/shop/shop-follow-up.service.ts": [
+     "backend/src/common/redis/cron-lock.service.ts",
+     "backend/src/modules/core/shop/shop-alert.service.ts",
+     "backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+     "backend/src/modules/core/shop/shop-intake.service.ts",
+     "backend/src/modules/shared/broker/module-broker.ts"
+    ],
+    "backend/src/modules/core/shop/shop-fulfillment.service.ts": [
+     "backend/src/common/crypto/crypto.helper.ts",
+     "backend/src/modules/core/shop/shop-admin.service.ts",
+     "backend/src/modules/core/shop/shop-alert.service.ts",
+     "backend/src/modules/core/shop/shop-cases.service.ts",
+     "backend/src/modules/core/shop/shop-fulfillment.ts"
+    ],
+    "backend/src/modules/core/shop/shop-fulfillment.ts": []
+   },
+   "neighborMap": {
+    "backend/src/common/crypto/crypto.helper.ts": [
+     {
+      "path": "backend/src/database/seeds/demo-seed.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/seed-extra-users.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/modules/core/admin/admin.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/auth.service.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "AuthService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/gdpr/gdpr-export.processor.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "GdprExportProcessor"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/auto-suspend.processor.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "AutoSuspendProcessor"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/profile.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/setup/setup.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "SetupService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-invoice.processor.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopInvoiceProcessor",
+       "buyerOf"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-orders.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopOrdersService"
+      ]
+     },
+     {
+      "path": "scripts/shop-demo/seed-orders.ts",
+      "batchIndex": 15,
+      "symbols": []
+     }
+    ],
+    "backend/src/modules/core/shop/dto/admin-order.dto.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop-orders-admin.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopOrdersAdminService"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/dto/admin-product.dto.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop.constants.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "SHOP_FULFILLMENTS",
+       "SHOP_SORTS",
+       "SHOP_PAGE_SIZE_MAX",
+       "SHOP_BOUGHT_STATUSES",
+       "SHOP_DELIVERY_MODES",
+       "MODES_BY_FULFILLMENT",
+       "SHOP_SHIPPING_CENTS_DEFAULT",
+       "SHOP_VAT_RATES"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/dto/case.dto.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopController"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/dto/checkout.dto.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop.constants.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "SHOP_FULFILLMENTS",
+       "SHOP_SORTS",
+       "SHOP_PAGE_SIZE_MAX",
+       "SHOP_BOUGHT_STATUSES",
+       "SHOP_DELIVERY_MODES",
+       "MODES_BY_FULFILLMENT",
+       "SHOP_SHIPPING_CENTS_DEFAULT",
+       "SHOP_VAT_RATES"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopController"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/dto/create-review.dto.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "buildProductFilter",
+       "ShopService"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/dto/list-products.query.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop.constants.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "SHOP_FULFILLMENTS",
+       "SHOP_SORTS",
+       "SHOP_PAGE_SIZE_MAX",
+       "SHOP_BOUGHT_STATUSES",
+       "SHOP_DELIVERY_MODES",
+       "MODES_BY_FULFILLMENT",
+       "SHOP_SHIPPING_CENTS_DEFAULT",
+       "SHOP_VAT_RATES"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "buildProductFilter",
+       "ShopService"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/dto/my-orders.query.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopController"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/dto/redeem.dto.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopController"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/shop-admin.controller.ts": [
+     {
+      "path": "backend/src/common/decorators/roles.decorator.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "Roles"
+      ]
+     },
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     },
+     {
+      "path": "backend/src/common/guards/roles.guard.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "RolesGuard"
+      ]
+     },
+     {
+      "path": "backend/src/common/route-class/route-class.decorator.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ROUTE_CLASS",
+       "RouteClass"
+      ]
+     },
+     {
+      "path": "backend/src/common/tenant/requires-module.decorator.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "REQUIRES_MODULE_KEY",
+       "RequiresModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-invoice.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopInvoiceService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-orders-admin.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopOrdersAdminService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-refund.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopRefundService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.module.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/shop-admin.service.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop.constants.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "SHOP_FULFILLMENTS",
+       "SHOP_SORTS",
+       "SHOP_PAGE_SIZE_MAX",
+       "SHOP_BOUGHT_STATUSES",
+       "SHOP_DELIVERY_MODES",
+       "MODES_BY_FULFILLMENT",
+       "SHOP_SHIPPING_CENTS_DEFAULT",
+       "SHOP_VAT_RATES"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-redeem.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "normalizeUnlockCode",
+       "ShopRedeemService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.module.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopModule"
+      ]
+     },
+     {
+      "path": "scripts/shop-demo/seed-orders.ts",
+      "batchIndex": 15,
+      "symbols": []
+     }
+    ],
+    "backend/src/modules/core/shop/shop-alert.service.ts": [
+     {
+      "path": "backend/src/common/mail/mail.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MailService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/shared/events/app-events.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "AppEvents",
+       "TypedEventBus"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-intake.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopIntakeService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-payment-events.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopPaymentEventsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.module.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopModule"
+      ]
+     },
+     {
+      "path": "scripts/shop-demo/seed-orders.ts",
+      "batchIndex": 15,
+      "symbols": []
+     }
+    ],
+    "backend/src/modules/core/shop/shop-buyer-mail.service.ts": [
+     {
+      "path": "backend/src/common/mail/mail.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MailService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-invoice.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "distribute",
+       "vatBreakdown",
+       "creditNoteBreakdown",
+       "invoiceNumber",
+       "euro"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-intake.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopIntakeService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-orders-admin.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopOrdersAdminService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-payment-events.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopPaymentEventsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.module.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/shop-cases.service.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop-payment-events.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopPaymentEventsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.module.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopModule"
+      ]
+     },
+     {
+      "path": "scripts/shop-demo/seed-orders.ts",
+      "batchIndex": 15,
+      "symbols": []
+     }
+    ],
+    "backend/src/modules/core/shop/shop-checkout.service.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop.constants.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "SHOP_FULFILLMENTS",
+       "SHOP_SORTS",
+       "SHOP_PAGE_SIZE_MAX",
+       "SHOP_BOUGHT_STATUSES",
+       "SHOP_DELIVERY_MODES",
+       "MODES_BY_FULFILLMENT",
+       "SHOP_SHIPPING_CENTS_DEFAULT",
+       "SHOP_VAT_RATES"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/system-settings/system-settings.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "SystemSettingsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/shared/broker/module-broker.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ModuleUnavailableError",
+       "ModuleBroker"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.controller.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.module.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/shop-csv.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop.constants.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "SHOP_FULFILLMENTS",
+       "SHOP_SORTS",
+       "SHOP_PAGE_SIZE_MAX",
+       "SHOP_BOUGHT_STATUSES",
+       "SHOP_DELIVERY_MODES",
+       "MODES_BY_FULFILLMENT",
+       "SHOP_SHIPPING_CENTS_DEFAULT",
+       "SHOP_VAT_RATES"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/shop-follow-up.service.ts": [
+     {
+      "path": "backend/src/common/redis/cron-lock.service.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "CronLockService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-intake.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopIntakeService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/shared/broker/module-broker.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ModuleUnavailableError",
+       "ModuleBroker"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.module.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/shop/shop-fulfillment.service.ts": [
+     {
+      "path": "backend/src/modules/core/shop/shop-orders-admin.service.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopOrdersAdminService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.module.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopModule"
+      ]
+     },
+     {
+      "path": "scripts/shop-demo/seed-orders.ts",
+      "batchIndex": 15,
+      "symbols": []
+     }
+    ]
+   }
+  }
+ ]
+}

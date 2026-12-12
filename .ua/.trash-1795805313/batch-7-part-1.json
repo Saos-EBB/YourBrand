@@ -1,0 +1,1171 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/core/media/media.module.ts",
+   "type": "file",
+   "name": "media.module.ts",
+   "filePath": "backend/src/modules/core/media/media.module.ts",
+   "summary": "NestJS-Modul für Medien-Uploads: registriert MediaUpload- und Profile-Repositories, die Media-Processing-Queue sowie MediaController und MediaService.",
+   "tags": [
+    "nestjs-module",
+    "media",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/media/media.module.ts:MediaModule",
+   "type": "class",
+   "name": "MediaModule",
+   "filePath": "backend/src/modules/core/media/media.module.ts",
+   "lineRange": [
+    32,
+    32
+   ],
+   "summary": "Bündelt die Medien-Funktionalität als NestJS-Modul.",
+   "tags": [
+    "nestjs-module",
+    "media",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/media/media.processor.ts",
+   "type": "file",
+   "name": "media.processor.ts",
+   "filePath": "backend/src/modules/core/media/media.processor.ts",
+   "summary": "BullMQ-Worker, der hochgeladene Bilder verarbeitet, mit einem SVG-Wasserzeichen (Nutzername) versieht und den MediaUpload-Status aktualisiert.",
+   "tags": [
+    "queue-worker",
+    "media",
+    "image-processing",
+    "background-job"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/media/media.processor.ts:MediaProcessor",
+   "type": "class",
+   "name": "MediaProcessor",
+   "filePath": "backend/src/modules/core/media/media.processor.ts",
+   "lineRange": [
+    22,
+    91
+   ],
+   "summary": "BullMQ-Processor, der Bildjobs verarbeitet und Wasserzeichen per SVG-Overlay rendert.",
+   "tags": [
+    "queue-worker",
+    "media",
+    "image-processing",
+    "background-job"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/media/media.service.ts",
+   "type": "file",
+   "name": "media.service.ts",
+   "filePath": "backend/src/modules/core/media/media.service.ts",
+   "summary": "Service für Profilfoto-Uploads: prüft Magic Bytes und Dateigröße, legt Objekte im Object Storage ab und stellt Medien zur Verarbeitung in die Queue.",
+   "tags": [
+    "service",
+    "media",
+    "validation",
+    "file-upload"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/media/media.service.ts:MediaService",
+   "type": "class",
+   "name": "MediaService",
+   "filePath": "backend/src/modules/core/media/media.service.ts",
+   "lineRange": [
+    15,
+    118
+   ],
+   "summary": "Validiert Uploads per Magic Bytes, speichert sie und reiht Verarbeitungsjobs ein.",
+   "tags": [
+    "service",
+    "media",
+    "validation",
+    "file-upload"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "type": "file",
+   "name": "auto-suspend.processor.ts",
+   "filePath": "backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "summary": "BullMQ-Worker, der bei Erreichen eines konfigurierbaren Meldungs-Schwellwerts Nutzer automatisch sperrt, Strike anlegt, benachrichtigt und mailt — retry-sicher idempotent.",
+   "tags": [
+    "queue-worker",
+    "moderation",
+    "auto-ban",
+    "background-job",
+    "idempotent"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Jeder Schritt in process() ist idempotent abgesichert, da BullMQ bei Retries den Job komplett neu ausführt."
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/auto-suspend.processor.ts:AutoSuspendProcessor",
+   "type": "class",
+   "name": "AutoSuspendProcessor",
+   "filePath": "backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "lineRange": [
+    31,
+    114
+   ],
+   "summary": "Prüft distinkte offene Meldungen und sperrt Nutzer automatisch; jeder Schritt ist gegen doppelte Ausführung bei Retries abgesichert.",
+   "tags": [
+    "queue-worker",
+    "moderation",
+    "auto-ban",
+    "background-job"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/dto/create-report.dto.ts",
+   "type": "file",
+   "name": "create-report.dto.ts",
+   "filePath": "backend/src/modules/core/moderation/dto/create-report.dto.ts",
+   "summary": "DTO mit class-validator-Regeln für das Erstellen einer Nutzer-Meldung (gemeldeter Nutzer, Grund, Beschreibung).",
+   "tags": [
+    "dto",
+    "validation",
+    "moderation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/dto/create-report.dto.ts:CreateReportDto",
+   "type": "class",
+   "name": "CreateReportDto",
+   "filePath": "backend/src/modules/core/moderation/dto/create-report.dto.ts",
+   "lineRange": [
+    4,
+    19
+   ],
+   "summary": "Validiertes Eingabeobjekt für neue Meldungen.",
+   "tags": [
+    "dto",
+    "validation",
+    "moderation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/dto/create-review.dto.ts",
+   "type": "file",
+   "name": "create-review.dto.ts",
+   "filePath": "backend/src/modules/core/moderation/dto/create-review.dto.ts",
+   "summary": "DTO für die Moderator-Prüfung einer Meldung mit Entscheidung und optionaler Notiz.",
+   "tags": [
+    "dto",
+    "validation",
+    "moderation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/dto/create-review.dto.ts:CreateReviewDto",
+   "type": "class",
+   "name": "CreateReviewDto",
+   "filePath": "backend/src/modules/core/moderation/dto/create-review.dto.ts",
+   "lineRange": [
+    14,
+    21
+   ],
+   "summary": "Validiertes Eingabeobjekt für Meldungs-Reviews.",
+   "tags": [
+    "dto",
+    "validation",
+    "moderation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/dto/create-strike.dto.ts",
+   "type": "file",
+   "name": "create-strike.dto.ts",
+   "filePath": "backend/src/modules/core/moderation/dto/create-strike.dto.ts",
+   "summary": "DTO und StrikeType-Enum für das Verhängen von Strikes (Verwarnung, Temp- oder Permanent-Bann) gegen Nutzer.",
+   "tags": [
+    "dto",
+    "validation",
+    "moderation",
+    "enum"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/dto/create-strike.dto.ts:CreateStrikeDto",
+   "type": "class",
+   "name": "CreateStrikeDto",
+   "filePath": "backend/src/modules/core/moderation/dto/create-strike.dto.ts",
+   "lineRange": [
+    10,
+    29
+   ],
+   "summary": "Validiertes Eingabeobjekt für Strikes inkl. Strike-Typen.",
+   "tags": [
+    "dto",
+    "validation",
+    "moderation",
+    "enum"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/dto/reject-media.dto.ts",
+   "type": "file",
+   "name": "reject-media.dto.ts",
+   "filePath": "backend/src/modules/core/moderation/dto/reject-media.dto.ts",
+   "summary": "Minimales DTO für die Ablehnung eines Medien-Uploads mit Begründung.",
+   "tags": [
+    "dto",
+    "validation",
+    "moderation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/dto/reject-media.dto.ts:RejectMediaDto",
+   "type": "class",
+   "name": "RejectMediaDto",
+   "filePath": "backend/src/modules/core/moderation/dto/reject-media.dto.ts",
+   "lineRange": [
+    3,
+    7
+   ],
+   "summary": "Eingabeobjekt für die Ablehnung von Medien.",
+   "tags": [
+    "dto",
+    "validation",
+    "moderation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/entities/report.entity.ts",
+   "type": "file",
+   "name": "report.entity.ts",
+   "filePath": "backend/src/modules/core/moderation/entities/report.entity.ts",
+   "summary": "TypeORM-Entity für Nutzer-Meldungen mit Reporter, gemeldetem Nutzer, Grund, Status und Soft-Delete.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "moderation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/entities/report.entity.ts:Report",
+   "type": "class",
+   "name": "Report",
+   "filePath": "backend/src/modules/core/moderation/entities/report.entity.ts",
+   "lineRange": [
+    13,
+    60
+   ],
+   "summary": "TypeORM-Entity der Tabelle reports.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "moderation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "type": "file",
+   "name": "strike.entity.ts",
+   "filePath": "backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "summary": "TypeORM-Entity für Strikes gegen Nutzer mit Typ, Grund, Ablaufdatum und ausstellendem Moderator.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "moderation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/entities/strike.entity.ts:Strike",
+   "type": "class",
+   "name": "Strike",
+   "filePath": "backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "lineRange": [
+    5,
+    39
+   ],
+   "summary": "TypeORM-Entity der Tabelle strikes.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "moderation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/media-ticket.processor.ts",
+   "type": "file",
+   "name": "media-ticket.processor.ts",
+   "filePath": "backend/src/modules/core/moderation/media-ticket.processor.ts",
+   "summary": "BullMQ-Worker, der für zu prüfende Bilder ein Admin-Ticket anlegt und ein ticket.new-Event auslöst.",
+   "tags": [
+    "queue-worker",
+    "moderation",
+    "background-job",
+    "event-emitter"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/media-ticket.processor.ts:MediaTicketProcessor",
+   "type": "class",
+   "name": "MediaTicketProcessor",
+   "filePath": "backend/src/modules/core/moderation/media-ticket.processor.ts",
+   "lineRange": [
+    18,
+    36
+   ],
+   "summary": "Legt per Queue-Job Bild-Tickets in admin_tickets an.",
+   "tags": [
+    "queue-worker",
+    "moderation",
+    "background-job",
+    "event-emitter"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "type": "file",
+   "name": "moderation.controller.ts",
+   "filePath": "backend/src/modules/core/moderation/moderation.controller.ts",
+   "summary": "REST-Controller unter /moderation für Meldungen, Strikes, Reviews, Wortliste und die Admin-Medien-Freigabewarteschlange, abgesichert per JWT- und Rollen-Guards.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "moderation",
+    "rest-api"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/moderation.controller.ts:ModerationController",
+   "type": "class",
+   "name": "ModerationController",
+   "filePath": "backend/src/modules/core/moderation/moderation.controller.ts",
+   "lineRange": [
+    13,
+    93
+   ],
+   "summary": "REST-Endpunkte für Meldungen, Strikes und Medienfreigabe.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "moderation",
+    "rest-api"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "type": "file",
+   "name": "moderation.module.ts",
+   "filePath": "backend/src/modules/core/moderation/moderation.module.ts",
+   "summary": "NestJS-Modul der Moderation: verbindet Entities, Queues, Controller, ModerationService, ProfanityService und das NotificationsModule.",
+   "tags": [
+    "nestjs-module",
+    "moderation",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/moderation.module.ts:ModerationModule",
+   "type": "class",
+   "name": "ModerationModule",
+   "filePath": "backend/src/modules/core/moderation/moderation.module.ts",
+   "lineRange": [
+    30,
+    30
+   ],
+   "summary": "Bündelt die Moderations-Funktionalität als NestJS-Modul.",
+   "tags": [
+    "nestjs-module",
+    "moderation",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "type": "file",
+   "name": "moderation.service.ts",
+   "filePath": "backend/src/modules/core/moderation/moderation.service.ts",
+   "summary": "Kernlogik der Moderation: Meldungen anlegen und prüfen, Strikes vergeben inkl. Bann-Liste, Medien freigeben/ablehnen und Auto-Suspend-Jobs einreihen.",
+   "tags": [
+    "service",
+    "moderation",
+    "business-logic",
+    "queue-producer"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/moderation.service.ts:ModerationService",
+   "type": "class",
+   "name": "ModerationService",
+   "filePath": "backend/src/modules/core/moderation/moderation.service.ts",
+   "lineRange": [
+    20,
+    209
+   ],
+   "summary": "Zentrale Moderationslogik für Meldungen, Strikes und Medienprüfung.",
+   "tags": [
+    "service",
+    "moderation",
+    "business-logic",
+    "queue-producer"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/moderation/profanity.service.ts",
+   "type": "file",
+   "name": "profanity.service.ts",
+   "filePath": "backend/src/modules/core/moderation/profanity.service.ts",
+   "summary": "Schimpfwortfilter auf Basis von leo-profanity mit Leetspeak-Normalisierung, Zensur, eigenen DB-Wörtern und Nickname-Tickets für auffällige Nutzer.",
+   "tags": [
+    "service",
+    "moderation",
+    "content-filter",
+    "validation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/moderation/profanity.service.ts:ProfanityService",
+   "type": "class",
+   "name": "ProfanityService",
+   "filePath": "backend/src/modules/core/moderation/profanity.service.ts",
+   "lineRange": [
+    9,
+    124
+   ],
+   "summary": "Erkennt und zensiert Schimpfwörter inkl. Leetspeak und verwaltet eigene Wörter.",
+   "tags": [
+    "service",
+    "moderation",
+    "content-filter",
+    "validation"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/core/media/media.module.ts",
+   "target": "class:backend/src/modules/core/media/media.module.ts:MediaModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.module.ts",
+   "target": "class:backend/src/modules/core/media/media.module.ts:MediaModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.module.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.module.ts",
+   "target": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.module.ts",
+   "target": "file:backend/src/modules/core/media/media.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.module.ts",
+   "target": "file:backend/src/modules/core/media/media.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.processor.ts",
+   "target": "class:backend/src/modules/core/media/media.processor.ts:MediaProcessor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.processor.ts",
+   "target": "class:backend/src/modules/core/media/media.processor.ts:MediaProcessor",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.processor.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.processor.ts",
+   "target": "file:backend/src/common/storage/object-storage.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.processor.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.processor.ts",
+   "target": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.processor.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.service.ts",
+   "target": "class:backend/src/modules/core/media/media.service.ts:MediaService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.service.ts",
+   "target": "class:backend/src/modules/core/media/media.service.ts:MediaService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.service.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.service.ts",
+   "target": "file:backend/src/common/storage/object-storage.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.service.ts",
+   "target": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "target": "class:backend/src/modules/core/moderation/auto-suspend.processor.ts:AutoSuspendProcessor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "target": "class:backend/src/modules/core/moderation/auto-suspend.processor.ts:AutoSuspendProcessor",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "target": "file:backend/src/common/mail/mail.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "target": "file:backend/src/common/redis/ban-list.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "target": "file:backend/src/modules/core/moderation/dto/create-strike.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "target": "file:backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/dto/create-report.dto.ts",
+   "target": "class:backend/src/modules/core/moderation/dto/create-report.dto.ts:CreateReportDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/dto/create-report.dto.ts",
+   "target": "class:backend/src/modules/core/moderation/dto/create-report.dto.ts:CreateReportDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/dto/create-report.dto.ts",
+   "target": "file:backend/src/modules/core/moderation/entities/report.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/dto/create-review.dto.ts",
+   "target": "class:backend/src/modules/core/moderation/dto/create-review.dto.ts:CreateReviewDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/dto/create-review.dto.ts",
+   "target": "class:backend/src/modules/core/moderation/dto/create-review.dto.ts:CreateReviewDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/dto/create-strike.dto.ts",
+   "target": "class:backend/src/modules/core/moderation/dto/create-strike.dto.ts:CreateStrikeDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/dto/create-strike.dto.ts",
+   "target": "class:backend/src/modules/core/moderation/dto/create-strike.dto.ts:CreateStrikeDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/dto/reject-media.dto.ts",
+   "target": "class:backend/src/modules/core/moderation/dto/reject-media.dto.ts:RejectMediaDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/dto/reject-media.dto.ts",
+   "target": "class:backend/src/modules/core/moderation/dto/reject-media.dto.ts:RejectMediaDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/entities/report.entity.ts",
+   "target": "class:backend/src/modules/core/moderation/entities/report.entity.ts:Report",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/entities/report.entity.ts",
+   "target": "class:backend/src/modules/core/moderation/entities/report.entity.ts:Report",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/entities/report.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "target": "class:backend/src/modules/core/moderation/entities/strike.entity.ts:Strike",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "target": "class:backend/src/modules/core/moderation/entities/strike.entity.ts:Strike",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/media-ticket.processor.ts",
+   "target": "class:backend/src/modules/core/moderation/media-ticket.processor.ts:MediaTicketProcessor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/media-ticket.processor.ts",
+   "target": "class:backend/src/modules/core/moderation/media-ticket.processor.ts:MediaTicketProcessor",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/media-ticket.processor.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "target": "class:backend/src/modules/core/moderation/moderation.controller.ts:ModerationController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "target": "class:backend/src/modules/core/moderation/moderation.controller.ts:ModerationController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "target": "file:backend/src/common/decorators/roles.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "target": "file:backend/src/common/guards/roles.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "target": "file:backend/src/modules/core/moderation/dto/create-report.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "target": "file:backend/src/modules/core/moderation/dto/create-review.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "target": "file:backend/src/modules/core/moderation/dto/create-strike.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "target": "file:backend/src/modules/core/moderation/dto/reject-media.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "target": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "target": "file:backend/src/modules/core/moderation/profanity.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "class:backend/src/modules/core/moderation/moderation.module.ts:ModerationModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "class:backend/src/modules/core/moderation/moderation.module.ts:ModerationModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/common/guards/roles.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/modules/core/moderation/entities/report.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/modules/core/moderation/moderation.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/modules/core/moderation/profanity.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "class:backend/src/modules/core/moderation/moderation.service.ts:ModerationService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "class:backend/src/modules/core/moderation/moderation.service.ts:ModerationService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "file:backend/src/common/redis/ban-list.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "file:backend/src/modules/core/moderation/dto/create-report.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "file:backend/src/modules/core/moderation/dto/create-review.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "file:backend/src/modules/core/moderation/dto/create-strike.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "file:backend/src/modules/core/moderation/entities/report.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "file:backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/moderation.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/profanity.service.ts",
+   "target": "class:backend/src/modules/core/moderation/profanity.service.ts:ProfanityService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/profanity.service.ts",
+   "target": "class:backend/src/modules/core/moderation/profanity.service.ts:ProfanityService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/moderation/profanity.service.ts",
+   "target": "file:backend/src/modules/core/moderation/profanity.wordlist.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "class:backend/src/modules/core/moderation/auto-suspend.processor.ts:AutoSuspendProcessor",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.service.ts:SystemSettingsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/moderation/auto-suspend.processor.ts:AutoSuspendProcessor",
+   "target": "class:backend/src/modules/core/notifications/notifications.service.ts:NotificationsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/moderation/auto-suspend.processor.ts:AutoSuspendProcessor",
+   "target": "class:backend/src/common/mail/mail.service.ts:MailService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/moderation/auto-suspend.processor.ts:AutoSuspendProcessor",
+   "target": "class:backend/src/common/redis/ban-list.service.ts:BanListService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/moderation/moderation.controller.ts:ModerationController",
+   "target": "class:backend/src/modules/core/moderation/moderation.service.ts:ModerationService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/moderation/moderation.controller.ts:ModerationController",
+   "target": "class:backend/src/modules/core/moderation/profanity.service.ts:ProfanityService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/moderation/moderation.service.ts:ModerationService",
+   "target": "class:backend/src/modules/core/notifications/notifications.service.ts:NotificationsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/moderation/moderation.service.ts:ModerationService",
+   "target": "class:backend/src/common/redis/ban-list.service.ts:BanListService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/media/media.processor.ts:MediaProcessor",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.service.ts:SystemSettingsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

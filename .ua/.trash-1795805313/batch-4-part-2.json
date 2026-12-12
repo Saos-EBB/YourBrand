@@ -1,0 +1,836 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/components/nav/useNavLabel.ts",
+   "type": "file",
+   "name": "useNavLabel.ts",
+   "filePath": "frontend/components/nav/useNavLabel.ts",
+   "summary": "Hook, der Menübezeichnungen aus den Mandanten-Labels (theme.layout.labels) liefert und sonst auf die übersetzten Standardtexte zurückfällt.",
+   "tags": [
+    "hook",
+    "navigation",
+    "i18n",
+    "white-label"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "type": "function",
+   "name": "useNavLabel",
+   "filePath": "frontend/components/nav/useNavLabel.ts",
+   "lineRange": [
+    10,
+    32
+   ],
+   "summary": "Gibt eine Funktion zurück, die Menünamen mandantenspezifisch oder übersetzt liefert.",
+   "tags": [
+    "hook",
+    "navigation",
+    "i18n"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/shop/OrderCases.tsx",
+   "type": "file",
+   "name": "OrderCases.tsx",
+   "filePath": "frontend/components/shop/OrderCases.tsx",
+   "summary": "Problem melden und Fallverlauf auf der Bestellseite: erlaubt eine offene Meldung pro Bestellung und Antworten im Fall-Thread.",
+   "tags": [
+    "component",
+    "shop",
+    "support-cases",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/OrderCases.tsx:OrderCases",
+   "type": "function",
+   "name": "OrderCases",
+   "filePath": "frontend/components/shop/OrderCases.tsx",
+   "lineRange": [
+    22,
+    54
+   ],
+   "summary": "Lädt die Fälle einer Bestellung und zeigt Meldeformular oder Fall-Thread.",
+   "tags": [
+    "react-component",
+    "shop",
+    "support-cases"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/OrderCases.tsx:ProblemForm",
+   "type": "function",
+   "name": "ProblemForm",
+   "filePath": "frontend/components/shop/OrderCases.tsx",
+   "lineRange": [
+    56,
+    105
+   ],
+   "summary": "Formular zum Melden eines Problems mit Grund und Nachricht zu einer Bestellung.",
+   "tags": [
+    "react-component",
+    "shop",
+    "support-cases"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/OrderCases.tsx:CaseThread",
+   "type": "function",
+   "name": "CaseThread",
+   "filePath": "frontend/components/shop/OrderCases.tsx",
+   "lineRange": [
+    107,
+    166
+   ],
+   "summary": "Zeigt den Nachrichtenverlauf eines Falls und erlaubt Antworten.",
+   "tags": [
+    "react-component",
+    "shop",
+    "support-cases"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/shop/OrderInvoices.tsx",
+   "type": "file",
+   "name": "OrderInvoices.tsx",
+   "filePath": "frontend/components/shop/OrderInvoices.tsx",
+   "summary": "Listet Rechnung und Stornorechnungen einer Bestellung zum Herunterladen und zeigt einen Hinweis, solange der Worker sie noch nicht erzeugt hat.",
+   "tags": [
+    "component",
+    "shop",
+    "invoices",
+    "download"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/OrderInvoices.tsx:OrderInvoices",
+   "type": "function",
+   "name": "OrderInvoices",
+   "filePath": "frontend/components/shop/OrderInvoices.tsx",
+   "lineRange": [
+    11,
+    66
+   ],
+   "summary": "Lädt Rechnungen einer Bestellung und bietet sie zum Download an.",
+   "tags": [
+    "react-component",
+    "shop",
+    "invoices"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/tenant/KiezBar.tsx",
+   "type": "file",
+   "name": "KiezBar.tsx",
+   "filePath": "frontend/components/tenant/KiezBar.tsx",
+   "summary": "Schmale dunkle Leiste im Straßenschild-Stil über der Navigation mit eigenem Ort und Seitenname, nur für Mandanten mit Schwarzem Brett.",
+   "tags": [
+    "component",
+    "white-label",
+    "tenant",
+    "layout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/tenant/KiezBar.tsx:KiezBar",
+   "type": "function",
+   "name": "KiezBar",
+   "filePath": "frontend/components/tenant/KiezBar.tsx",
+   "lineRange": [
+    10,
+    28
+   ],
+   "summary": "Zeigt die Kiez-Leiste mit der Stadt aus dem eigenen Profil.",
+   "tags": [
+    "react-component",
+    "white-label",
+    "tenant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/ui/AudioPlayer.tsx",
+   "type": "file",
+   "name": "AudioPlayer.tsx",
+   "filePath": "frontend/components/ui/AudioPlayer.tsx",
+   "summary": "Eigener Audio-Player mit Play/Pause, Fortschrittsbalken und Zeitanzeige für Sprach- und Audionachrichten.",
+   "tags": [
+    "component",
+    "ui",
+    "media",
+    "audio"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/ui/AudioPlayer.tsx:AudioPlayer",
+   "type": "function",
+   "name": "AudioPlayer",
+   "filePath": "frontend/components/ui/AudioPlayer.tsx",
+   "lineRange": [
+    12,
+    110
+   ],
+   "summary": "Steuert ein HTML-Audio-Element mit Play/Pause, Seek und Zeitanzeige.",
+   "tags": [
+    "react-component",
+    "ui",
+    "media"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/ui/BanModal.tsx",
+   "type": "file",
+   "name": "BanModal.tsx",
+   "filePath": "frontend/components/ui/BanModal.tsx",
+   "summary": "Admin-Modal zum Sperren eines Nutzers mit Grund und Dauer über den Admin-Ban-Endpunkt.",
+   "tags": [
+    "component",
+    "modal",
+    "moderation",
+    "admin"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/ui/BanModal.tsx:BanModal",
+   "type": "function",
+   "name": "BanModal",
+   "filePath": "frontend/components/ui/BanModal.tsx",
+   "lineRange": [
+    30,
+    181
+   ],
+   "summary": "Formular-Modal zum Sperren eines Nutzers mit Grund und Dauer.",
+   "tags": [
+    "react-component",
+    "modal",
+    "moderation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/ui/BanScreen.tsx",
+   "type": "file",
+   "name": "BanScreen.tsx",
+   "filePath": "frontend/components/ui/BanScreen.tsx",
+   "summary": "Vollbildanzeige für gesperrte Nutzer mit Sperrgrund, Kontaktangabe aus der öffentlichen Konfiguration und Logout-Button.",
+   "tags": [
+    "component",
+    "moderation",
+    "auth",
+    "ui"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/ui/BanScreen.tsx:BanScreen",
+   "type": "function",
+   "name": "BanScreen",
+   "filePath": "frontend/components/ui/BanScreen.tsx",
+   "lineRange": [
+    8,
+    70
+   ],
+   "summary": "Sperrbildschirm mit Grund, Kontakt und Logout.",
+   "tags": [
+    "react-component",
+    "moderation",
+    "auth"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/ui/CityAutocomplete.tsx",
+   "type": "file",
+   "name": "CityAutocomplete.tsx",
+   "filePath": "frontend/components/ui/CityAutocomplete.tsx",
+   "summary": "Eingabefeld mit Stadt-Autovervollständigung über /cities/search, entprellter Suche und Tastatur-/Klick-Auswahl.",
+   "tags": [
+    "component",
+    "form",
+    "autocomplete",
+    "ui"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/ui/CityAutocomplete.tsx:CityAutocomplete",
+   "type": "function",
+   "name": "CityAutocomplete",
+   "filePath": "frontend/components/ui/CityAutocomplete.tsx",
+   "lineRange": [
+    25,
+    181
+   ],
+   "summary": "Stadt-Eingabe mit entprellter Suche, Vorschlagsliste und Außenklick-Schließen.",
+   "tags": [
+    "react-component",
+    "form",
+    "autocomplete"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/ui/ContactSupportModal.tsx",
+   "type": "file",
+   "name": "ContactSupportModal.tsx",
+   "filePath": "frontend/components/ui/ContactSupportModal.tsx",
+   "summary": "Modal-Formular, mit dem Nutzer eine Nachricht an den Support über /support/contact senden.",
+   "tags": [
+    "component",
+    "modal",
+    "support",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/ui/ContactSupportModal.tsx:ContactSupportModal",
+   "type": "function",
+   "name": "ContactSupportModal",
+   "filePath": "frontend/components/ui/ContactSupportModal.tsx",
+   "lineRange": [
+    12,
+    180
+   ],
+   "summary": "Formular-Modal zum Senden einer Support-Anfrage.",
+   "tags": [
+    "react-component",
+    "modal",
+    "support"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "type": "file",
+   "name": "OnlineIndicator.tsx",
+   "filePath": "frontend/components/ui/OnlineIndicator.tsx",
+   "summary": "Farbiger Statuspunkt für den Online-Status eines Nutzers inklusive Hilfsfunktion zur Statusfarbe.",
+   "tags": [
+    "component",
+    "presence",
+    "ui",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/ui/OnlineIndicator.tsx:getStatusColor",
+   "type": "function",
+   "name": "getStatusColor",
+   "filePath": "frontend/components/ui/OnlineIndicator.tsx",
+   "lineRange": [
+    5,
+    15
+   ],
+   "summary": "Bildet einen Online-Status auf eine Tailwind-Farbklasse ab.",
+   "tags": [
+    "utility",
+    "presence",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/ui/OnlineIndicator.tsx:OnlineIndicator",
+   "type": "function",
+   "name": "OnlineIndicator",
+   "filePath": "frontend/components/ui/OnlineIndicator.tsx",
+   "lineRange": [
+    17,
+    52
+   ],
+   "summary": "Rendert den farbigen Status-Punkt mit übersetztem Tooltip.",
+   "tags": [
+    "react-component",
+    "presence",
+    "ui"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/components/nav/useNavLabel.ts",
+   "target": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/nav/useNavLabel.ts",
+   "target": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/useNavLabel.ts",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/useNavLabel.ts",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/useNavLabel.ts",
+   "target": "file:frontend/lib/store/languageStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/useNavLabel.ts",
+   "target": "file:frontend/lib/tenant/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/OrderCases.tsx",
+   "target": "function:frontend/components/shop/OrderCases.tsx:OrderCases",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/OrderCases.tsx",
+   "target": "function:frontend/components/shop/OrderCases.tsx:OrderCases",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/OrderCases.tsx",
+   "target": "function:frontend/components/shop/OrderCases.tsx:ProblemForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/OrderCases.tsx",
+   "target": "function:frontend/components/shop/OrderCases.tsx:CaseThread",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/OrderCases.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/OrderCases.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/OrderCases.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/shop/OrderCases.tsx:CaseThread",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/OrderCases.tsx:CaseThread",
+   "target": "function:frontend/lib/shop.ts:formatDate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/OrderCases.tsx:CaseThread",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/OrderCases.tsx:OrderCases",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/OrderCases.tsx:OrderCases",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/OrderCases.tsx:ProblemForm",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/OrderCases.tsx:ProblemForm",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/OrderInvoices.tsx",
+   "target": "function:frontend/components/shop/OrderInvoices.tsx:OrderInvoices",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/OrderInvoices.tsx",
+   "target": "function:frontend/components/shop/OrderInvoices.tsx:OrderInvoices",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/OrderInvoices.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/OrderInvoices.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/OrderInvoices.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/shop/OrderInvoices.tsx:OrderInvoices",
+   "target": "function:frontend/lib/api.ts:downloadApiFile",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/OrderInvoices.tsx:OrderInvoices",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/OrderInvoices.tsx:OrderInvoices",
+   "target": "function:frontend/lib/shop.ts:formatDate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/OrderInvoices.tsx:OrderInvoices",
+   "target": "function:frontend/lib/shop.ts:formatPrice",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/OrderInvoices.tsx:OrderInvoices",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/tenant/KiezBar.tsx",
+   "target": "function:frontend/components/tenant/KiezBar.tsx:KiezBar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/tenant/KiezBar.tsx",
+   "target": "function:frontend/components/tenant/KiezBar.tsx:KiezBar",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/tenant/KiezBar.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/tenant/KiezBar.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/tenant/KiezBar.tsx:KiezBar",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/tenant/KiezBar.tsx:KiezBar",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/AudioPlayer.tsx",
+   "target": "function:frontend/components/ui/AudioPlayer.tsx:AudioPlayer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/AudioPlayer.tsx",
+   "target": "function:frontend/components/ui/AudioPlayer.tsx:AudioPlayer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/BanModal.tsx",
+   "target": "function:frontend/components/ui/BanModal.tsx:BanModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/BanModal.tsx",
+   "target": "function:frontend/components/ui/BanModal.tsx:BanModal",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/BanModal.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/ui/BanModal.tsx:BanModal",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/BanScreen.tsx",
+   "target": "function:frontend/components/ui/BanScreen.tsx:BanScreen",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/BanScreen.tsx",
+   "target": "function:frontend/components/ui/BanScreen.tsx:BanScreen",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/BanScreen.tsx",
+   "target": "file:frontend/config/public.config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/ui/BanScreen.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/ui/BanScreen.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/ui/BanScreen.tsx:BanScreen",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/CityAutocomplete.tsx",
+   "target": "function:frontend/components/ui/CityAutocomplete.tsx:CityAutocomplete",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/CityAutocomplete.tsx",
+   "target": "function:frontend/components/ui/CityAutocomplete.tsx:CityAutocomplete",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/CityAutocomplete.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/ui/CityAutocomplete.tsx:CityAutocomplete",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/ContactSupportModal.tsx",
+   "target": "function:frontend/components/ui/ContactSupportModal.tsx:ContactSupportModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/ContactSupportModal.tsx",
+   "target": "function:frontend/components/ui/ContactSupportModal.tsx:ContactSupportModal",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/ContactSupportModal.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/ui/ContactSupportModal.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/ui/ContactSupportModal.tsx:ContactSupportModal",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/ui/ContactSupportModal.tsx:ContactSupportModal",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "target": "function:frontend/components/ui/OnlineIndicator.tsx:getStatusColor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "target": "function:frontend/components/ui/OnlineIndicator.tsx:getStatusColor",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "target": "function:frontend/components/ui/OnlineIndicator.tsx:OnlineIndicator",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "target": "function:frontend/components/ui/OnlineIndicator.tsx:OnlineIndicator",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/ui/OnlineIndicator.tsx:OnlineIndicator",
+   "target": "function:frontend/components/ui/OnlineIndicator.tsx:getStatusColor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/ui/OnlineIndicator.tsx:OnlineIndicator",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

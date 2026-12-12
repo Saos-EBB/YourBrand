@@ -1,0 +1,958 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/core/auth/dto/register.dto.ts",
+   "type": "file",
+   "name": "register.dto.ts",
+   "filePath": "backend/src/modules/core/auth/dto/register.dto.ts",
+   "summary": "DTO mit Validierungsregeln für die Benutzerregistrierung.",
+   "tags": [
+    "dto",
+    "validation",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/dto/register.dto.ts:RegisterDto",
+   "type": "class",
+   "name": "RegisterDto",
+   "filePath": "backend/src/modules/core/auth/dto/register.dto.ts",
+   "lineRange": [
+    3,
+    15
+   ],
+   "summary": "Validierte Registrierungsdaten.",
+   "tags": [
+    "dto",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/dto/reset-password.dto.ts",
+   "type": "file",
+   "name": "reset-password.dto.ts",
+   "filePath": "backend/src/modules/core/auth/dto/reset-password.dto.ts",
+   "summary": "DTO für das Zurücksetzen des Passworts mit Reset-Token und neuem Passwort inklusive Passwortregeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/dto/reset-password.dto.ts:ResetPasswordDto",
+   "type": "class",
+   "name": "ResetPasswordDto",
+   "filePath": "backend/src/modules/core/auth/dto/reset-password.dto.ts",
+   "lineRange": [
+    3,
+    16
+   ],
+   "summary": "Validierte Daten für Passwort-Reset.",
+   "tags": [
+    "dto",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+   "type": "file",
+   "name": "refresh-token.entity.ts",
+   "filePath": "backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+   "summary": "TypeORM-Entity für gehashte Refresh-Tokens mit Ablaufzeit und Zuordnung zum Benutzer.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/entities/refresh-token.entity.ts:RefreshToken",
+   "type": "class",
+   "name": "RefreshToken",
+   "filePath": "backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+   "lineRange": [
+    5,
+    30
+   ],
+   "summary": "Entity-Klasse für Refresh-Tokens.",
+   "tags": [
+    "entity",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "file",
+   "name": "user.entity.ts",
+   "filePath": "backend/src/modules/core/auth/entities/user.entity.ts",
+   "summary": "Zentrale TypeORM-Entity für Benutzerkonten mit verschlüsselter/gehashter E-Mail, Passwort-Hash, Rollen, Verifizierungs-, Sperr- und Löschstatus.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "user"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/entities/user.entity.ts:User",
+   "type": "class",
+   "name": "User",
+   "filePath": "backend/src/modules/core/auth/entities/user.entity.ts",
+   "lineRange": [
+    14,
+    91
+   ],
+   "summary": "Entity-Klasse für Benutzerkonten.",
+   "tags": [
+    "entity",
+    "data-model",
+    "user"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/seeds/agb.seed.ts",
+   "type": "file",
+   "name": "agb.seed.ts",
+   "filePath": "backend/src/modules/core/auth/seeds/agb.seed.ts",
+   "summary": "Seed-Service, der beim Anwendungsstart eine initiale AGB-Version anlegt, falls noch keine existiert.",
+   "tags": [
+    "seed",
+    "bootstrap",
+    "gdpr",
+    "database"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/seeds/agb.seed.ts:AgbSeedService",
+   "type": "class",
+   "name": "AgbSeedService",
+   "filePath": "backend/src/modules/core/auth/seeds/agb.seed.ts",
+   "lineRange": [
+    8,
+    47
+   ],
+   "summary": "Legt bei onApplicationBootstrap die Start-AGB-Version an.",
+   "tags": [
+    "seed",
+    "bootstrap"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/chat/chat.controller.ts",
+   "type": "file",
+   "name": "chat.controller.ts",
+   "filePath": "backend/src/modules/core/chat/chat.controller.ts",
+   "summary": "REST-Controller des Chat-Moduls für Kontaktanfragen, Konversationen, Nachrichten sowie das Löschen von Nachrichten und Trennen von Kontakten; per Modul-Flag pro Mandant aktivierbar.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "chat",
+    "nestjs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/chat/chat.controller.ts:ChatController",
+   "type": "class",
+   "name": "ChatController",
+   "filePath": "backend/src/modules/core/chat/chat.controller.ts",
+   "lineRange": [
+    25,
+    101
+   ],
+   "summary": "Controller mit Endpunkten für Kontaktanfragen, Konversationen und Nachrichten.",
+   "tags": [
+    "controller",
+    "api-handler",
+    "chat"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/chat/chat.gateway.ts",
+   "type": "file",
+   "name": "chat.gateway.ts",
+   "filePath": "backend/src/modules/core/chat/chat.gateway.ts",
+   "summary": "Socket.IO-Gateway für Echtzeit-Chat: authentifiziert Verbindungen, leitet App-Events (Benachrichtigungen, Kontaktanfragen, Banns, Tickets, Shop-Alerts) an Benutzer-Räume weiter und verarbeitet Senden, Tippen und Lesebestätigungen.",
+   "tags": [
+    "websocket",
+    "event-handler",
+    "realtime",
+    "chat"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Kombiniert @SubscribeMessage-Handler mit @OnEvent-Listenern des EventEmitter als Brücke zwischen Domain-Events und Clients."
+  },
+  {
+   "id": "class:backend/src/modules/core/chat/chat.gateway.ts:ChatGateway",
+   "type": "class",
+   "name": "ChatGateway",
+   "filePath": "backend/src/modules/core/chat/chat.gateway.ts",
+   "lineRange": [
+    30,
+    258
+   ],
+   "summary": "WebSocket-Gateway für Echtzeit-Nachrichten und Event-Weiterleitung an Benutzer.",
+   "tags": [
+    "websocket",
+    "event-handler",
+    "realtime"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/chat/chat.module.ts",
+   "type": "file",
+   "name": "chat.module.ts",
+   "filePath": "backend/src/modules/core/chat/chat.module.ts",
+   "summary": "NestJS-Modul, das Chat-Controller, -Gateway und -Services mit Moderation, Benachrichtigungen und den nötigen Entities verdrahtet.",
+   "tags": [
+    "module",
+    "nestjs",
+    "chat",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/chat/chat.module.ts:ChatModule",
+   "type": "class",
+   "name": "ChatModule",
+   "filePath": "backend/src/modules/core/chat/chat.module.ts",
+   "lineRange": [
+    27,
+    27
+   ],
+   "summary": "Modulklasse für den Chat-Bereich.",
+   "tags": [
+    "module",
+    "nestjs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/chat/chat.service.ts",
+   "type": "file",
+   "name": "chat.service.ts",
+   "filePath": "backend/src/modules/core/chat/chat.service.ts",
+   "summary": "Geschäftslogik des Chats: Kontaktanfragen senden/annehmen/ablehnen, Konversationen und Nachrichten mit Cursor-Pagination laden, Nachrichten mit Profanity-Filter senden, Blockierungen prüfen und Zugriffe verifizieren.",
+   "tags": [
+    "service",
+    "chat",
+    "pagination",
+    "moderation"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Cursor-Pagination über base64-kodierte Zeitstempel/ID-Paare."
+  },
+  {
+   "id": "class:backend/src/modules/core/chat/chat.service.ts:ChatService",
+   "type": "class",
+   "name": "ChatService",
+   "filePath": "backend/src/modules/core/chat/chat.service.ts",
+   "lineRange": [
+    40,
+    463
+   ],
+   "summary": "Service mit der gesamten Chat-Geschäftslogik.",
+   "tags": [
+    "service",
+    "chat"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/chat/conversations.service.ts",
+   "type": "file",
+   "name": "conversations.service.ts",
+   "filePath": "backend/src/modules/core/chat/conversations.service.ts",
+   "summary": "Kleiner Service, der eine Konversation zwischen zwei Benutzern idempotent holt oder anlegt.",
+   "tags": [
+    "service",
+    "chat",
+    "idempotent"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/chat/conversations.service.ts:ConversationsService",
+   "type": "class",
+   "name": "ConversationsService",
+   "filePath": "backend/src/modules/core/chat/conversations.service.ts",
+   "lineRange": [
+    7,
+    49
+   ],
+   "summary": "Holt oder erstellt eine Konversation zwischen zwei Benutzern.",
+   "tags": [
+    "service",
+    "chat"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/chat/dto/send-contact-request.dto.ts",
+   "type": "file",
+   "name": "send-contact-request.dto.ts",
+   "filePath": "backend/src/modules/core/chat/dto/send-contact-request.dto.ts",
+   "summary": "DTO für das Senden einer Kontaktanfrage an einen anderen Benutzer.",
+   "tags": [
+    "dto",
+    "validation",
+    "chat"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/chat/dto/send-contact-request.dto.ts:SendContactRequestDto",
+   "type": "class",
+   "name": "SendContactRequestDto",
+   "filePath": "backend/src/modules/core/chat/dto/send-contact-request.dto.ts",
+   "lineRange": [
+    3,
+    11
+   ],
+   "summary": "Validierte Kontaktanfrage.",
+   "tags": [
+    "dto",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/chat/dto/send-message.dto.ts",
+   "type": "file",
+   "name": "send-message.dto.ts",
+   "filePath": "backend/src/modules/core/chat/dto/send-message.dto.ts",
+   "summary": "DTO zum Senden einer Chat-Nachricht mit Inhalt und Nachrichtentyp.",
+   "tags": [
+    "dto",
+    "validation",
+    "chat"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/chat/dto/send-message.dto.ts:SendMessageDto",
+   "type": "class",
+   "name": "SendMessageDto",
+   "filePath": "backend/src/modules/core/chat/dto/send-message.dto.ts",
+   "lineRange": [
+    4,
+    13
+   ],
+   "summary": "Validierte Chat-Nachricht.",
+   "tags": [
+    "dto",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/chat/entities/contact-request.entity.ts",
+   "type": "file",
+   "name": "contact-request.entity.ts",
+   "filePath": "backend/src/modules/core/chat/entities/contact-request.entity.ts",
+   "summary": "TypeORM-Entity für Kontaktanfragen zwischen Benutzern mit Status (offen, angenommen, abgelehnt).",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "chat"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/chat/entities/contact-request.entity.ts:ContactRequest",
+   "type": "class",
+   "name": "ContactRequest",
+   "filePath": "backend/src/modules/core/chat/entities/contact-request.entity.ts",
+   "lineRange": [
+    12,
+    38
+   ],
+   "summary": "Entity-Klasse für Kontaktanfragen.",
+   "tags": [
+    "entity",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "type": "file",
+   "name": "conversation.entity.ts",
+   "filePath": "backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "summary": "TypeORM-Entity für Zweier-Konversationen (user_a/user_b) mit Status und Verweis auf die auslösende Kontaktanfrage.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "chat"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/chat/entities/conversation.entity.ts:Conversation",
+   "type": "class",
+   "name": "Conversation",
+   "filePath": "backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "lineRange": [
+    12,
+    63
+   ],
+   "summary": "Entity-Klasse für Konversationen.",
+   "tags": [
+    "entity",
+    "data-model"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/core/auth/dto/register.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/register.dto.ts:RegisterDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/register.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/register.dto.ts:RegisterDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/reset-password.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/reset-password.dto.ts:ResetPasswordDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/reset-password.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/reset-password.dto.ts:ResetPasswordDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+   "target": "class:backend/src/modules/core/auth/entities/refresh-token.entity.ts:RefreshToken",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+   "target": "class:backend/src/modules/core/auth/entities/refresh-token.entity.ts:RefreshToken",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "target": "class:backend/src/modules/core/auth/entities/user.entity.ts:User",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "target": "class:backend/src/modules/core/auth/entities/user.entity.ts:User",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/seeds/agb.seed.ts",
+   "target": "class:backend/src/modules/core/auth/seeds/agb.seed.ts:AgbSeedService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/seeds/agb.seed.ts",
+   "target": "class:backend/src/modules/core/auth/seeds/agb.seed.ts:AgbSeedService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/seeds/agb.seed.ts",
+   "target": "file:backend/src/modules/core/profile/entities/agb-version.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.controller.ts",
+   "target": "class:backend/src/modules/core/chat/chat.controller.ts:ChatController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.controller.ts",
+   "target": "class:backend/src/modules/core/chat/chat.controller.ts:ChatController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.controller.ts",
+   "target": "file:backend/src/common/route-class/route-class.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.controller.ts",
+   "target": "file:backend/src/modules/core/chat/chat.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.controller.ts",
+   "target": "file:backend/src/modules/core/chat/dto/send-contact-request.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.controller.ts",
+   "target": "file:backend/src/modules/core/chat/dto/send-message.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.gateway.ts",
+   "target": "class:backend/src/modules/core/chat/chat.gateway.ts:ChatGateway",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.gateway.ts",
+   "target": "class:backend/src/modules/core/chat/chat.gateway.ts:ChatGateway",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.gateway.ts",
+   "target": "file:backend/src/common/config/cors-origins.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.gateway.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.gateway.ts",
+   "target": "file:backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.gateway.ts",
+   "target": "file:backend/src/modules/core/chat/entities/message.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.gateway.ts",
+   "target": "file:backend/src/modules/core/moderation/profanity.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.gateway.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.gateway.ts",
+   "target": "file:backend/src/modules/shared/events/app-events.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "class:backend/src/modules/core/chat/chat.module.ts:ChatModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "class:backend/src/modules/core/chat/chat.module.ts:ChatModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/chat/chat.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/chat/chat.gateway.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/chat/chat.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/chat/conversations.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/chat/entities/contact-request.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/chat/entities/message.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/block.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "class:backend/src/modules/core/chat/chat.service.ts:ChatService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "class:backend/src/modules/core/chat/chat.service.ts:ChatService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/core/chat/conversations.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/core/chat/dto/send-contact-request.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/core/chat/dto/send-message.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/core/chat/entities/contact-request.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/core/chat/entities/message.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/core/moderation/profanity.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/block.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/chat.service.ts",
+   "target": "file:backend/src/modules/shared/events/app-events.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/conversations.service.ts",
+   "target": "class:backend/src/modules/core/chat/conversations.service.ts:ConversationsService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/conversations.service.ts",
+   "target": "class:backend/src/modules/core/chat/conversations.service.ts:ConversationsService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/conversations.service.ts",
+   "target": "file:backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/dto/send-contact-request.dto.ts",
+   "target": "class:backend/src/modules/core/chat/dto/send-contact-request.dto.ts:SendContactRequestDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/dto/send-contact-request.dto.ts",
+   "target": "class:backend/src/modules/core/chat/dto/send-contact-request.dto.ts:SendContactRequestDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/dto/send-message.dto.ts",
+   "target": "class:backend/src/modules/core/chat/dto/send-message.dto.ts:SendMessageDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/dto/send-message.dto.ts",
+   "target": "class:backend/src/modules/core/chat/dto/send-message.dto.ts:SendMessageDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/dto/send-message.dto.ts",
+   "target": "file:backend/src/modules/core/chat/entities/message.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/entities/contact-request.entity.ts",
+   "target": "class:backend/src/modules/core/chat/entities/contact-request.entity.ts:ContactRequest",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/entities/contact-request.entity.ts",
+   "target": "class:backend/src/modules/core/chat/entities/contact-request.entity.ts:ContactRequest",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/entities/contact-request.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "target": "class:backend/src/modules/core/chat/entities/conversation.entity.ts:Conversation",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "target": "class:backend/src/modules/core/chat/entities/conversation.entity.ts:Conversation",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "target": "file:backend/src/modules/core/chat/entities/contact-request.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "class:backend/src/modules/core/chat/chat.controller.ts:ChatController",
+   "target": "class:backend/src/modules/core/chat/chat.service.ts:ChatService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/chat/chat.service.ts:ChatService",
+   "target": "class:backend/src/modules/core/chat/conversations.service.ts:ConversationsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

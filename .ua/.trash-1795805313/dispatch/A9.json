@@ -1,0 +1,977 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 9,
+   "files": [
+    {
+     "path": "backend/src/app.controller.ts",
+     "language": "typescript",
+     "sizeLines": 58,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/app.module.ts",
+     "language": "typescript",
+     "sizeLines": 167,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/app.service.ts",
+     "language": "typescript",
+     "sizeLines": 11,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/auth/shared-jwt.module.ts",
+     "language": "typescript",
+     "sizeLines": 27,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/config/cors-origins.helper.ts",
+     "language": "typescript",
+     "sizeLines": 7,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/filters/http-exception.filter.ts",
+     "language": "typescript",
+     "sizeLines": 64,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/guards/jwt-verify.helper.ts",
+     "language": "typescript",
+     "sizeLines": 39,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/guards/optional-jwt.guard.ts",
+     "language": "typescript",
+     "sizeLines": 43,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/last-active/last-active.module.ts",
+     "language": "typescript",
+     "sizeLines": 13,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/last-active/last-active.service.ts",
+     "language": "typescript",
+     "sizeLines": 75,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/load-shed/load-shed.middleware.ts",
+     "language": "typescript",
+     "sizeLines": 35,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/middleware/rls-context.middleware.ts",
+     "language": "typescript",
+     "sizeLines": 35,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/realtime/redis-io.adapter.ts",
+     "language": "typescript",
+     "sizeLines": 33,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/redis/cron-lock.service.ts",
+     "language": "typescript",
+     "sizeLines": 44,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/redis/fail-open-throttler-storage.ts",
+     "language": "typescript",
+     "sizeLines": 25,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/redis/redis-fail-open.ts",
+     "language": "typescript",
+     "sizeLines": 15,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/redis/redis.constants.ts",
+     "language": "typescript",
+     "sizeLines": 1,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/redis/redis.module.ts",
+     "language": "typescript",
+     "sizeLines": 40,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/storage/object-storage.helper.ts",
+     "language": "typescript",
+     "sizeLines": 100,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/tenant/feature.guard.ts",
+     "language": "typescript",
+     "sizeLines": 26,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/tenant/tenant-config.loader.ts",
+     "language": "typescript",
+     "sizeLines": 179,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/tenant/tenant-config.schema.ts",
+     "language": "typescript",
+     "sizeLines": 135,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/tenant/tenant-infra.helper.ts",
+     "language": "typescript",
+     "sizeLines": 35,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/tenant/tenant-secrets.ts",
+     "language": "typescript",
+     "sizeLines": 18,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/tenant/tenant.controller.ts",
+     "language": "typescript",
+     "sizeLines": 43,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/tenant/tenant.module.ts",
+     "language": "typescript",
+     "sizeLines": 15,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/tenant/tenant.types.ts",
+     "language": "typescript",
+     "sizeLines": 76,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/console/server.ts",
+     "language": "typescript",
+     "sizeLines": 393,
+     "fileCategory": "code"
+    }
+   ],
+   "batchImportData": {
+    "backend/src/app.controller.ts": [
+     "backend/src/app.service.ts",
+     "backend/src/common/redis/redis.constants.ts"
+    ],
+    "backend/src/app.module.ts": [
+     "backend/src/app.controller.ts",
+     "backend/src/app.service.ts",
+     "backend/src/common/auth/shared-jwt.module.ts",
+     "backend/src/common/common.module.ts",
+     "backend/src/common/last-active/last-active.module.ts",
+     "backend/src/common/loadtest/loadtest-key.ts",
+     "backend/src/common/mail/mail.module.ts",
+     "backend/src/common/middleware/rls-context.middleware.ts",
+     "backend/src/common/queue/queue.module.ts",
+     "backend/src/common/redis/fail-open-throttler-storage.ts",
+     "backend/src/common/redis/redis.constants.ts",
+     "backend/src/common/redis/redis.module.ts",
+     "backend/src/common/route-class/route-class.gate.ts",
+     "backend/src/common/tenant/feature.guard.ts",
+     "backend/src/common/tenant/tenant-config.loader.ts",
+     "backend/src/common/tenant/tenant.module.ts",
+     "backend/src/common/tenant/tenant.types.ts",
+     "backend/src/config/app.config.ts",
+     "backend/src/config/database.config.ts",
+     "backend/src/modules/core/admin/admin.module.ts",
+     "backend/src/modules/core/auth/auth.module.ts",
+     "backend/src/modules/core/board/board.module.ts",
+     "backend/src/modules/core/care/care.module.ts",
+     "backend/src/modules/core/care/org.module.ts",
+     "backend/src/modules/core/chat/chat.module.ts",
+     "backend/src/modules/core/cities/cities.module.ts",
+     "backend/src/modules/core/gdpr/gdpr.module.ts",
+     "backend/src/modules/core/matching/matching.module.ts",
+     "backend/src/modules/core/media/media.module.ts",
+     "backend/src/modules/core/moderation/moderation.module.ts",
+     "backend/src/modules/core/notifications/notifications.module.ts",
+     "backend/src/modules/core/payment/payment.module.ts",
+     "backend/src/modules/core/profile/profile.module.ts",
+     "backend/src/modules/core/setup/setup.module.ts",
+     "backend/src/modules/core/shop/shop.module.ts",
+     "backend/src/modules/core/support/support.module.ts",
+     "backend/src/modules/hidden/badge/badge.module.ts",
+     "backend/src/modules/hidden/beef/beef.module.ts",
+     "backend/src/modules/hidden/coin/coin.module.ts",
+     "backend/src/modules/hidden/teeth/teeth.module.ts",
+     "backend/src/modules/shared/shared.module.ts"
+    ],
+    "backend/src/app.service.ts": [],
+    "backend/src/common/auth/shared-jwt.module.ts": [],
+    "backend/src/common/config/cors-origins.helper.ts": [],
+    "backend/src/common/filters/http-exception.filter.ts": [],
+    "backend/src/common/guards/jwt-verify.helper.ts": [
+     "backend/src/common/redis/ban-list.service.ts",
+     "backend/src/common/redis/redis-fail-open.ts"
+    ],
+    "backend/src/common/guards/optional-jwt.guard.ts": [
+     "backend/src/common/guards/jwt-verify.helper.ts",
+     "backend/src/common/last-active/last-active.service.ts",
+     "backend/src/common/redis/redis.constants.ts"
+    ],
+    "backend/src/common/last-active/last-active.module.ts": [
+     "backend/src/common/last-active/last-active.service.ts"
+    ],
+    "backend/src/common/last-active/last-active.service.ts": [
+     "backend/src/common/redis/cron-lock.service.ts",
+     "backend/src/common/redis/redis.constants.ts"
+    ],
+    "backend/src/common/load-shed/load-shed.middleware.ts": [],
+    "backend/src/common/middleware/rls-context.middleware.ts": [],
+    "backend/src/common/realtime/redis-io.adapter.ts": [
+     "backend/src/common/tenant/tenant-infra.helper.ts"
+    ],
+    "backend/src/common/redis/cron-lock.service.ts": [
+     "backend/src/common/redis/redis.constants.ts"
+    ],
+    "backend/src/common/redis/fail-open-throttler-storage.ts": [
+     "backend/src/common/redis/redis-fail-open.ts"
+    ],
+    "backend/src/common/redis/redis-fail-open.ts": [],
+    "backend/src/common/redis/redis.constants.ts": [],
+    "backend/src/common/redis/redis.module.ts": [
+     "backend/src/common/redis/ban-list.service.ts",
+     "backend/src/common/redis/cron-lock.service.ts",
+     "backend/src/common/redis/redis.constants.ts",
+     "backend/src/common/tenant/tenant-infra.helper.ts"
+    ],
+    "backend/src/common/storage/object-storage.helper.ts": [
+     "backend/src/common/tenant/tenant-infra.helper.ts"
+    ],
+    "backend/src/common/tenant/feature.guard.ts": [
+     "backend/src/common/tenant/requires-module.decorator.ts",
+     "backend/src/common/tenant/tenant.types.ts"
+    ],
+    "backend/src/common/tenant/tenant-config.loader.ts": [
+     "backend/src/common/tenant/tenant-config.schema.ts",
+     "backend/src/common/tenant/tenant.types.ts"
+    ],
+    "backend/src/common/tenant/tenant-config.schema.ts": [
+     "backend/src/common/tenant/tenant.types.ts"
+    ],
+    "backend/src/common/tenant/tenant-infra.helper.ts": [
+     "backend/src/common/tenant/tenant-config.loader.ts"
+    ],
+    "backend/src/common/tenant/tenant-secrets.ts": [],
+    "backend/src/common/tenant/tenant.controller.ts": [
+     "backend/src/common/tenant/tenant-config.loader.ts",
+     "backend/src/common/tenant/tenant.types.ts"
+    ],
+    "backend/src/common/tenant/tenant.module.ts": [
+     "backend/src/common/tenant/tenant-config.loader.ts",
+     "backend/src/common/tenant/tenant.controller.ts",
+     "backend/src/common/tenant/tenant.types.ts"
+    ],
+    "backend/src/common/tenant/tenant.types.ts": [],
+    "backend/src/console/server.ts": [
+     "backend/src/common/tenant/tenant-config.loader.ts",
+     "backend/src/common/tenant/tenant-infra.helper.ts",
+     "backend/src/common/tenant/tenant.types.ts",
+     "backend/src/modules/core/admin/dashboard-analytics.query.ts",
+     "backend/src/modules/core/admin/dashboard-stats.query.ts"
+    ]
+   },
+   "neighborMap": {
+    "backend/src/app.module.ts": [
+     {
+      "path": "backend/src/common/common.module.ts",
+      "batchIndex": 18,
+      "symbols": [
+       "CommonModule"
+      ]
+     },
+     {
+      "path": "backend/src/common/loadtest/loadtest-key.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "LOADTEST_HEADER",
+       "loadtestEnabled",
+       "isLoadtestRequest",
+       "loadtestTokenTtlSeconds"
+      ]
+     },
+     {
+      "path": "backend/src/common/mail/mail.module.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MailModule"
+      ]
+     },
+     {
+      "path": "backend/src/common/queue/queue.module.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "QueueModule"
+      ]
+     },
+     {
+      "path": "backend/src/common/route-class/route-class.gate.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "RouteClassGate"
+      ]
+     },
+     {
+      "path": "backend/src/config/app.config.ts",
+      "batchIndex": 1,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/config/database.config.ts",
+      "batchIndex": 1,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/modules/core/admin/admin.module.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/auth.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "AuthModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/board/board.module.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "BoardModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/care/care.module.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "CareModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/care/org.module.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "OrgModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/cities/cities.module.ts",
+      "batchIndex": 11,
+      "symbols": [
+       "CitiesModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/gdpr/gdpr.module.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "GdprModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/matching.module.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "MatchingModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/media/media.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "MediaModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/moderation.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ModerationModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/notifications/notifications.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "NotificationsModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/payment/payment.module.ts",
+      "batchIndex": 18,
+      "symbols": [
+       "PaymentModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/profile.module.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/setup/setup.module.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "SetupModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop.module.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/support/support.module.ts",
+      "batchIndex": 11,
+      "symbols": [
+       "SupportModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/badge/badge.module.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "BadgeModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/beef.module.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "BeefModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/coin.module.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/teeth/teeth.module.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "TeethModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/shared/shared.module.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "SharedModule"
+      ]
+     },
+     {
+      "path": "backend/src/main.ts",
+      "batchIndex": 11,
+      "symbols": []
+     }
+    ],
+    "backend/src/common/config/cors-origins.helper.ts": [
+     {
+      "path": "backend/src/main.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.gateway.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatGateway"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/beef.gateway.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "HiddenBeefGateway"
+      ]
+     }
+    ],
+    "backend/src/common/filters/http-exception.filter.ts": [
+     {
+      "path": "backend/src/main.ts",
+      "batchIndex": 11,
+      "symbols": []
+     }
+    ],
+    "backend/src/common/guards/jwt-verify.helper.ts": [
+     {
+      "path": "backend/src/common/redis/ban-list.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "bannedKey",
+       "BanListService"
+      ]
+     },
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     }
+    ],
+    "backend/src/common/guards/optional-jwt.guard.ts": [
+     {
+      "path": "backend/src/modules/core/media/media.controller.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MediaController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/profile.controller.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/profile.module.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileModule"
+      ]
+     }
+    ],
+    "backend/src/common/last-active/last-active.service.ts": [
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     }
+    ],
+    "backend/src/common/load-shed/load-shed.middleware.ts": [
+     {
+      "path": "backend/src/main.ts",
+      "batchIndex": 11,
+      "symbols": []
+     }
+    ],
+    "backend/src/common/realtime/redis-io.adapter.ts": [
+     {
+      "path": "backend/src/main.ts",
+      "batchIndex": 11,
+      "symbols": []
+     }
+    ],
+    "backend/src/common/redis/cron-lock.service.ts": [
+     {
+      "path": "backend/src/modules/core/admin/tasks/pseudonymization.task.ts",
+      "batchIndex": 11,
+      "symbols": [
+       "PseudonymizationTask"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/payment/payment.service.ts",
+      "batchIndex": 18,
+      "symbols": [
+       "PaymentService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-follow-up.service.ts",
+      "batchIndex": 14,
+      "symbols": [
+       "ShopFollowUpService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/beef.scheduler.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "BeefScheduler"
+      ]
+     }
+    ],
+    "backend/src/common/redis/redis-fail-open.ts": [
+     {
+      "path": "backend/src/modules/core/matching/deck-cache.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "DECK_POOL",
+       "DECK_CACHE_S",
+       "deckKey",
+       "dropDeck"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/matching.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "MatchingService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/system-settings/system-settings.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "SystemSettingsService"
+      ]
+     }
+    ],
+    "backend/src/common/redis/redis.constants.ts": [
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     },
+     {
+      "path": "backend/src/common/redis/ban-list.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "bannedKey",
+       "BanListService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/matching.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "MatchingService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/swipe.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "SwipeService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/profile.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/setup/setup.controller.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "SetupController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/system-settings/system-settings.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "SystemSettingsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/beef-game.service.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "BeefGameService"
+      ]
+     }
+    ],
+    "backend/src/common/redis/redis.module.ts": [
+     {
+      "path": "backend/src/common/redis/ban-list.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "bannedKey",
+       "BanListService"
+      ]
+     },
+     {
+      "path": "backend/src/worker.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "WorkerModule"
+      ]
+     }
+    ],
+    "backend/src/common/storage/object-storage.helper.ts": [
+     {
+      "path": "backend/src/database/seeds/demo-full-reset.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/demo-seed.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/modules/core/media/media.controller.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MediaController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/media/media.processor.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "MediaProcessor"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/media/media.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "MAX_SIZE_BYTES",
+       "MediaService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/profile.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileService"
+      ]
+     }
+    ],
+    "backend/src/common/tenant/feature.guard.ts": [
+     {
+      "path": "backend/src/common/tenant/requires-module.decorator.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "REQUIRES_MODULE_KEY",
+       "RequiresModule"
+      ]
+     }
+    ],
+    "backend/src/common/tenant/tenant-config.loader.ts": [
+     {
+      "path": "backend/src/database/seeds/demo-seed-path.ts",
+      "batchIndex": 11,
+      "symbols": [
+       "demoSeedPath"
+      ]
+     },
+     {
+      "path": "backend/src/database/seeds/seed-backdate.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/seed-board-care.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/seed-shop.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/tenant-init.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/modules/core/admin/admin.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.gateway.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatGateway"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.service.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-invoice.processor.ts",
+      "batchIndex": 15,
+      "symbols": [
+       "ShopInvoiceProcessor",
+       "buyerOf"
+      ]
+     }
+    ],
+    "backend/src/common/tenant/tenant-infra.helper.ts": [
+     {
+      "path": "backend/src/common/queue/queue.module.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "QueueModule"
+      ]
+     },
+     {
+      "path": "backend/src/config/database.config.ts",
+      "batchIndex": 1,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/data-source.ts",
+      "batchIndex": 11,
+      "symbols": [
+       "AppDataSource"
+      ]
+     },
+     {
+      "path": "backend/src/database/seeds/delete-user.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/demo-full-reset.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/demo-relations-seed.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/demo-seed.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/run-sql.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/seed-backdate.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/seed-board-care.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/seed-coin-transactions.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/seed-extra-users.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/seed-media.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/seed-shop.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/seeds/seed-subscriptions-payments.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/database/tenant-init.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/main.ts",
+      "batchIndex": 11,
+      "symbols": []
+     },
+     {
+      "path": "backend/src/worker.ts",
+      "batchIndex": 7,
+      "symbols": []
+     }
+    ],
+    "backend/src/common/tenant/tenant-secrets.ts": [
+     {
+      "path": "backend/src/database/tenant-init.ts",
+      "batchIndex": 11,
+      "symbols": []
+     }
+    ],
+    "backend/src/common/tenant/tenant.types.ts": [
+     {
+      "path": "backend/src/common/tenant/requires-module.decorator.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "REQUIRES_MODULE_KEY",
+       "RequiresModule"
+      ]
+     }
+    ],
+    "backend/src/console/server.ts": [
+     {
+      "path": "backend/src/modules/core/admin/dashboard-analytics.query.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "ANALYTICS_RANGES",
+       "parseAnalyticsRange",
+       "collectDashboardAnalytics"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/admin/dashboard-stats.query.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "collectDashboardStats"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

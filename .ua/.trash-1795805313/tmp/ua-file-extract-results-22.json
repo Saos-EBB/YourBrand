@@ -1,0 +1,82 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra",
+      "totalLines": 17,
+      "nonEmptyLines": 12,
+      "services": [
+        {
+          "name": "node",
+          "image": "node:20-alpine",
+          "ports": [
+            3001
+          ],
+          "startLine": 2,
+          "endLine": 18
+        }
+      ],
+      "steps": [
+        {
+          "name": "FROM node:20-alpine",
+          "startLine": 2,
+          "endLine": 2
+        },
+        {
+          "name": "WORKDIR /app",
+          "startLine": 4,
+          "endLine": 4
+        },
+        {
+          "name": "COPY package*.json ./",
+          "startLine": 7,
+          "endLine": 7
+        },
+        {
+          "name": "RUN npm install",
+          "startLine": 8,
+          "endLine": 8
+        },
+        {
+          "name": "COPY . .",
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "EXPOSE 3001",
+          "startLine": 14,
+          "endLine": 14
+        },
+        {
+          "name": "CMD [\"npm\", \"run\", \"dev\"]",
+          "startLine": 17,
+          "endLine": 17
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "serviceCount": 1,
+        "stepCount": 7
+      }
+    }
+  ]
+}

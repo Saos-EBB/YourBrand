@@ -1,0 +1,268 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 3
+    }
+  },
+  "results": [
+    {
+      "path": "scripts/shop_demo.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 201,
+      "nonEmptyLines": 183,
+      "functions": [
+        {
+          "name": "die",
+          "startLine": 33,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "running",
+          "startLine": 34,
+          "endLine": 34,
+          "params": []
+        },
+        {
+          "name": "backend_env",
+          "startLine": 38,
+          "endLine": 42,
+          "params": []
+        },
+        {
+          "name": "in_backend",
+          "startLine": 43,
+          "endLine": 43,
+          "params": []
+        },
+        {
+          "name": "ts",
+          "startLine": 44,
+          "endLine": 44,
+          "params": []
+        },
+        {
+          "name": "ensure_prereqs",
+          "startLine": 46,
+          "endLine": 52,
+          "params": []
+        },
+        {
+          "name": "start_container",
+          "startLine": 56,
+          "endLine": 69,
+          "params": []
+        },
+        {
+          "name": "start_infra",
+          "startLine": 71,
+          "endLine": 85,
+          "params": []
+        },
+        {
+          "name": "psql_q",
+          "startLine": 87,
+          "endLine": 87,
+          "params": []
+        },
+        {
+          "name": "migrate",
+          "startLine": 91,
+          "endLine": 101,
+          "params": []
+        },
+        {
+          "name": "seed",
+          "startLine": 103,
+          "endLine": 109,
+          "params": []
+        },
+        {
+          "name": "start_backend",
+          "startLine": 111,
+          "endLine": 123,
+          "params": []
+        },
+        {
+          "name": "start_worker",
+          "startLine": 126,
+          "endLine": 134,
+          "params": []
+        },
+        {
+          "name": "start_frontend",
+          "startLine": 138,
+          "endLine": 147,
+          "params": []
+        },
+        {
+          "name": "write_auth",
+          "startLine": 150,
+          "endLine": 160,
+          "params": []
+        },
+        {
+          "name": "start_proxy",
+          "startLine": 162,
+          "endLine": 167,
+          "params": []
+        },
+        {
+          "name": "stop_pid",
+          "startLine": 169,
+          "endLine": 172,
+          "params": []
+        },
+        {
+          "name": "cmd_up",
+          "startLine": 174,
+          "endLine": 187,
+          "params": []
+        },
+        {
+          "name": "cmd_down",
+          "startLine": 189,
+          "endLine": 195,
+          "params": []
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 19,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/shop_test.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 26,
+      "nonEmptyLines": 23,
+      "functions": [
+        {
+          "name": "psql_",
+          "startLine": 17,
+          "endLine": 17,
+          "params": []
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/tenant.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 197,
+      "nonEmptyLines": 176,
+      "functions": [
+        {
+          "name": "die",
+          "startLine": 18,
+          "endLine": 18,
+          "params": []
+        },
+        {
+          "name": "tenant_slugs",
+          "startLine": 20,
+          "endLine": 26,
+          "params": []
+        },
+        {
+          "name": "resolve",
+          "startLine": 29,
+          "endLine": 38,
+          "params": []
+        },
+        {
+          "name": "env_value",
+          "startLine": 40,
+          "endLine": 40,
+          "params": []
+        },
+        {
+          "name": "next_port_base",
+          "startLine": 43,
+          "endLine": 51,
+          "params": []
+        },
+        {
+          "name": "ensure_env",
+          "startLine": 56,
+          "endLine": 69,
+          "params": []
+        },
+        {
+          "name": "compose",
+          "startLine": 71,
+          "endLine": 74,
+          "params": []
+        },
+        {
+          "name": "cmd_up",
+          "startLine": 76,
+          "endLine": 97,
+          "params": []
+        },
+        {
+          "name": "cmd_down",
+          "startLine": 99,
+          "endLine": 107,
+          "params": []
+        },
+        {
+          "name": "cmd_ls",
+          "startLine": 109,
+          "endLine": 121,
+          "params": []
+        },
+        {
+          "name": "json_str",
+          "startLine": 127,
+          "endLine": 127,
+          "params": []
+        },
+        {
+          "name": "smoke_one",
+          "startLine": 129,
+          "endLine": 173,
+          "params": []
+        },
+        {
+          "name": "cmd_smoke",
+          "startLine": 175,
+          "endLine": 181,
+          "params": []
+        },
+        {
+          "name": "cmd_logs",
+          "startLine": 183,
+          "endLine": 188,
+          "params": []
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 14,
+        "classCount": 0
+      }
+    }
+  ]
+}

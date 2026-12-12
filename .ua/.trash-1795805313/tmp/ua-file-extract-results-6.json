@@ -1,0 +1,4120 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 29,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 29,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 29,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 45,
+      "nonEmptyLines": 37,
+      "classes": [
+        {
+          "name": "JwtGuard",
+          "startLine": 12,
+          "endLine": 45,
+          "methods": [
+            "constructor",
+            "canActivate"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "JwtGuard",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 15
+        },
+        {
+          "caller": "constructor",
+          "callee": "Inject",
+          "lineNumber": 17
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp().getRequest",
+          "lineNumber": 23
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp",
+          "lineNumber": 23
+        },
+        {
+          "caller": "canActivate",
+          "callee": "extractToken",
+          "lineNumber": 24
+        },
+        {
+          "caller": "canActivate",
+          "callee": "this.jwtService.verify",
+          "lineNumber": 30
+        },
+        {
+          "caller": "canActivate",
+          "callee": "userStatusCached",
+          "lineNumber": 35
+        },
+        {
+          "caller": "canActivate",
+          "callee": "this.lastActive.touch(payload.sub).catch",
+          "lineNumber": 41
+        },
+        {
+          "caller": "canActivate",
+          "callee": "this.lastActive.touch",
+          "lineNumber": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/common/tenant/requires-module.decorator.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "RequiresModule",
+          "startLine": 9,
+          "endLine": 9,
+          "params": [
+            "module"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "REQUIRES_MODULE_KEY",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "RequiresModule",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RequiresModule",
+          "callee": "SetMetadata",
+          "lineNumber": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/board/board.constants.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 17,
+      "exports": [
+        {
+          "name": "BOARD_KINDS",
+          "line": 1,
+          "isDefault": false
+        },
+        {
+          "name": "BOARD_VISIBILITIES",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "VISIBILITY_METERS",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "BOARD_RANGES",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "BOARD_POST_DAYS",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/board/board.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 71,
+      "nonEmptyLines": 62,
+      "classes": [
+        {
+          "name": "TearDto",
+          "startLine": 13,
+          "endLine": 16,
+          "methods": [],
+          "properties": [
+            "message"
+          ]
+        },
+        {
+          "name": "BoardController",
+          "startLine": 20,
+          "endLine": 71,
+          "methods": [
+            "constructor",
+            "listPublic",
+            "list",
+            "consent",
+            "create",
+            "get",
+            "remove",
+            "tear"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BoardController",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "listPublic",
+          "callee": "Query",
+          "lineNumber": 27
+        },
+        {
+          "caller": "listPublic",
+          "callee": "this.board.listPublic",
+          "lineNumber": 28
+        },
+        {
+          "caller": "listPublic",
+          "callee": "parseInt",
+          "lineNumber": 28
+        },
+        {
+          "caller": "list",
+          "callee": "Req",
+          "lineNumber": 33
+        },
+        {
+          "caller": "list",
+          "callee": "Query",
+          "lineNumber": 33
+        },
+        {
+          "caller": "list",
+          "callee": "Query",
+          "lineNumber": 33
+        },
+        {
+          "caller": "list",
+          "callee": "(BOARD_RANGES as readonly string[]).includes",
+          "lineNumber": 34
+        },
+        {
+          "caller": "list",
+          "callee": "(BOARD_KINDS as readonly string[]).includes",
+          "lineNumber": 35
+        },
+        {
+          "caller": "list",
+          "callee": "this.board.list",
+          "lineNumber": 36
+        },
+        {
+          "caller": "consent",
+          "callee": "Req",
+          "lineNumber": 41
+        },
+        {
+          "caller": "consent",
+          "callee": "this.board.hasPublicConsent",
+          "lineNumber": 42
+        },
+        {
+          "caller": "create",
+          "callee": "Req",
+          "lineNumber": 48
+        },
+        {
+          "caller": "create",
+          "callee": "Body",
+          "lineNumber": 48
+        },
+        {
+          "caller": "create",
+          "callee": "this.board.create",
+          "lineNumber": 49
+        },
+        {
+          "caller": "get",
+          "callee": "Req",
+          "lineNumber": 54
+        },
+        {
+          "caller": "get",
+          "callee": "Param",
+          "lineNumber": 54
+        },
+        {
+          "caller": "get",
+          "callee": "this.board.get",
+          "lineNumber": 55
+        },
+        {
+          "caller": "remove",
+          "callee": "Req",
+          "lineNumber": 61
+        },
+        {
+          "caller": "remove",
+          "callee": "Param",
+          "lineNumber": 61
+        },
+        {
+          "caller": "remove",
+          "callee": "this.board.remove",
+          "lineNumber": 62
+        },
+        {
+          "caller": "tear",
+          "callee": "Req",
+          "lineNumber": 68
+        },
+        {
+          "caller": "tear",
+          "callee": "Param",
+          "lineNumber": 68
+        },
+        {
+          "caller": "tear",
+          "callee": "Body",
+          "lineNumber": 68
+        },
+        {
+          "caller": "tear",
+          "callee": "this.board.tear",
+          "lineNumber": 69
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/src/modules/core/board/board.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 14,
+      "classes": [
+        {
+          "name": "BoardModule",
+          "startLine": 15,
+          "endLine": 15,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BoardModule",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/board/board.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 218,
+      "nonEmptyLines": 202,
+      "classes": [
+        {
+          "name": "BoardService",
+          "startLine": 37,
+          "endLine": 218,
+          "methods": [
+            "constructor",
+            "list",
+            "listPublic",
+            "get",
+            "hasPublicConsent",
+            "create",
+            "remove",
+            "tear",
+            "toPost"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BoardService",
+          "line": 36,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 39
+        },
+        {
+          "caller": "list",
+          "callee": "this.dataSource.query",
+          "lineNumber": 48
+        },
+        {
+          "caller": "list",
+          "callee": "rows.map",
+          "lineNumber": 81
+        },
+        {
+          "caller": "list",
+          "callee": "this.toPost",
+          "lineNumber": 81
+        },
+        {
+          "caller": "listPublic",
+          "callee": "this.dataSource.query",
+          "lineNumber": 86
+        },
+        {
+          "caller": "listPublic",
+          "callee": "Math.min",
+          "lineNumber": 96
+        },
+        {
+          "caller": "listPublic",
+          "callee": "Math.max",
+          "lineNumber": 96
+        },
+        {
+          "caller": "listPublic",
+          "callee": "rows.map",
+          "lineNumber": 98
+        },
+        {
+          "caller": "get",
+          "callee": "this.list",
+          "lineNumber": 107
+        },
+        {
+          "caller": "get",
+          "callee": "all.find",
+          "lineNumber": 108
+        },
+        {
+          "caller": "hasPublicConsent",
+          "callee": "this.dataSource.query",
+          "lineNumber": 114
+        },
+        {
+          "caller": "create",
+          "callee": "this.dataSource.query",
+          "lineNumber": 119
+        },
+        {
+          "caller": "create",
+          "callee": "this.hasPublicConsent",
+          "lineNumber": 131
+        },
+        {
+          "caller": "create",
+          "callee": "this.dataSource.query",
+          "lineNumber": 133
+        },
+        {
+          "caller": "create",
+          "callee": "dto.title.trim",
+          "lineNumber": 142
+        },
+        {
+          "caller": "create",
+          "callee": "dto.body.trim",
+          "lineNumber": 143
+        },
+        {
+          "caller": "create",
+          "callee": "this.profanity.check",
+          "lineNumber": 144
+        },
+        {
+          "caller": "create",
+          "callee": "this.profanity.check",
+          "lineNumber": 144
+        },
+        {
+          "caller": "create",
+          "callee": "this.dataSource.query",
+          "lineNumber": 148
+        },
+        {
+          "caller": "create",
+          "callee": "dto.street?.trim",
+          "lineNumber": 152
+        },
+        {
+          "caller": "create",
+          "callee": "this.get",
+          "lineNumber": 154
+        },
+        {
+          "caller": "remove",
+          "callee": "this.dataSource.query",
+          "lineNumber": 159
+        },
+        {
+          "caller": "remove",
+          "callee": "this.dataSource.query",
+          "lineNumber": 166
+        },
+        {
+          "caller": "tear",
+          "callee": "this.get",
+          "lineNumber": 171
+        },
+        {
+          "caller": "tear",
+          "callee": "(message?.trim() || `Zettel: ${post.title}`).slice",
+          "lineNumber": 175
+        },
+        {
+          "caller": "tear",
+          "callee": "message?.trim",
+          "lineNumber": 175
+        },
+        {
+          "caller": "tear",
+          "callee": "this.profanity.check",
+          "lineNumber": 176
+        },
+        {
+          "caller": "tear",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 180
+        },
+        {
+          "caller": "tear",
+          "callee": "m.query",
+          "lineNumber": 182
+        },
+        {
+          "caller": "tear",
+          "callee": "m.query",
+          "lineNumber": 186
+        },
+        {
+          "caller": "tear",
+          "callee": "m.query",
+          "lineNumber": 190
+        },
+        {
+          "caller": "tear",
+          "callee": "this.events.emit",
+          "lineNumber": 195
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/board/dto/create-board-post.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 19,
+      "classes": [
+        {
+          "name": "CreateBoardPostDto",
+          "startLine": 5,
+          "endLine": 25,
+          "methods": [],
+          "properties": [
+            "kind",
+            "title",
+            "body",
+            "street",
+            "visibility",
+            "publicConsent"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateBoardPostDto",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/care/care.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 75,
+      "nonEmptyLines": 63,
+      "classes": [
+        {
+          "name": "CareController",
+          "startLine": 12,
+          "endLine": 75,
+          "methods": [
+            "constructor",
+            "helpers",
+            "accept",
+            "rights",
+            "revoke",
+            "clients",
+            "invite",
+            "approvals",
+            "decide",
+            "protection",
+            "conversations",
+            "messages"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CareController",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "helpers",
+          "callee": "Req",
+          "lineNumber": 17
+        },
+        {
+          "caller": "helpers",
+          "callee": "this.care.myHelpers",
+          "lineNumber": 18
+        },
+        {
+          "caller": "accept",
+          "callee": "Req",
+          "lineNumber": 22
+        },
+        {
+          "caller": "accept",
+          "callee": "Param",
+          "lineNumber": 22
+        },
+        {
+          "caller": "accept",
+          "callee": "this.care.acceptHelper",
+          "lineNumber": 23
+        },
+        {
+          "caller": "rights",
+          "callee": "Req",
+          "lineNumber": 27
+        },
+        {
+          "caller": "rights",
+          "callee": "Param",
+          "lineNumber": 27
+        },
+        {
+          "caller": "rights",
+          "callee": "Body",
+          "lineNumber": 27
+        },
+        {
+          "caller": "rights",
+          "callee": "this.care.updateRights",
+          "lineNumber": 28
+        },
+        {
+          "caller": "revoke",
+          "callee": "Req",
+          "lineNumber": 32
+        },
+        {
+          "caller": "revoke",
+          "callee": "Param",
+          "lineNumber": 32
+        },
+        {
+          "caller": "revoke",
+          "callee": "this.care.revokeHelper",
+          "lineNumber": 33
+        },
+        {
+          "caller": "clients",
+          "callee": "Req",
+          "lineNumber": 38
+        },
+        {
+          "caller": "clients",
+          "callee": "this.care.myClients",
+          "lineNumber": 39
+        },
+        {
+          "caller": "invite",
+          "callee": "Req",
+          "lineNumber": 43
+        },
+        {
+          "caller": "invite",
+          "callee": "Body",
+          "lineNumber": 43
+        },
+        {
+          "caller": "invite",
+          "callee": "this.care.invite",
+          "lineNumber": 44
+        },
+        {
+          "caller": "approvals",
+          "callee": "Req",
+          "lineNumber": 48
+        },
+        {
+          "caller": "approvals",
+          "callee": "this.care.approvals",
+          "lineNumber": 49
+        },
+        {
+          "caller": "decide",
+          "callee": "Req",
+          "lineNumber": 53
+        },
+        {
+          "caller": "decide",
+          "callee": "Param",
+          "lineNumber": 53
+        },
+        {
+          "caller": "decide",
+          "callee": "Body",
+          "lineNumber": 53
+        },
+        {
+          "caller": "decide",
+          "callee": "this.care.decide",
+          "lineNumber": 54
+        },
+        {
+          "caller": "protection",
+          "callee": "Req",
+          "lineNumber": 58
+        },
+        {
+          "caller": "protection",
+          "callee": "Param",
+          "lineNumber": 58
+        },
+        {
+          "caller": "protection",
+          "callee": "Body",
+          "lineNumber": 58
+        },
+        {
+          "caller": "protection",
+          "callee": "this.care.setProtection",
+          "lineNumber": 59
+        },
+        {
+          "caller": "conversations",
+          "callee": "Req",
+          "lineNumber": 63
+        },
+        {
+          "caller": "conversations",
+          "callee": "Param",
+          "lineNumber": 63
+        },
+        {
+          "caller": "conversations",
+          "callee": "this.care.clientConversations",
+          "lineNumber": 64
+        },
+        {
+          "caller": "messages",
+          "callee": "Req",
+          "lineNumber": 69
+        },
+        {
+          "caller": "messages",
+          "callee": "Param",
+          "lineNumber": 70
+        },
+        {
+          "caller": "messages",
+          "callee": "Param",
+          "lineNumber": 71
+        },
+        {
+          "caller": "messages",
+          "callee": "this.care.clientMessages",
+          "lineNumber": 73
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/care/care.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 41,
+      "classes": [
+        {
+          "name": "InviteClientDto",
+          "startLine": 3,
+          "endLine": 20,
+          "methods": [],
+          "properties": [
+            "nickname",
+            "can_read_chat",
+            "can_set_protection",
+            "expires_at",
+            "org_id"
+          ]
+        },
+        {
+          "name": "UpdateRightsDto",
+          "startLine": 22,
+          "endLine": 28,
+          "methods": [],
+          "properties": [
+            "can_read_chat",
+            "can_set_protection"
+          ]
+        },
+        {
+          "name": "DecideDto",
+          "startLine": 30,
+          "endLine": 33,
+          "methods": [],
+          "properties": [
+            "approve"
+          ]
+        },
+        {
+          "name": "ProtectionDto",
+          "startLine": 35,
+          "endLine": 38,
+          "methods": [],
+          "properties": [
+            "enhanced_protection"
+          ]
+        },
+        {
+          "name": "CreateOrgDto",
+          "startLine": 40,
+          "endLine": 46,
+          "methods": [],
+          "properties": [
+            "name",
+            "description"
+          ]
+        },
+        {
+          "name": "AddMemberDto",
+          "startLine": 48,
+          "endLine": 54,
+          "methods": [],
+          "properties": [
+            "nickname",
+            "role"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "InviteClientDto",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "UpdateRightsDto",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "DecideDto",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "ProtectionDto",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "CreateOrgDto",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "AddMemberDto",
+          "line": 48,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 0,
+        "classCount": 6
+      }
+    },
+    {
+      "path": "backend/src/modules/core/care/care.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 16,
+      "classes": [
+        {
+          "name": "CareModule",
+          "startLine": 17,
+          "endLine": 17,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CareModule",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/care/care.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 287,
+      "nonEmptyLines": 260,
+      "classes": [
+        {
+          "name": "CareService",
+          "startLine": 22,
+          "endLine": 287,
+          "methods": [
+            "constructor",
+            "myHelpers",
+            "acceptHelper",
+            "updateRights",
+            "revokeHelper",
+            "invite",
+            "myClients",
+            "approvals",
+            "decide",
+            "setProtection",
+            "clientConversations",
+            "clientMessages",
+            "onApprovalNeeded",
+            "ownCare",
+            "requireRight",
+            "requireOrgMember",
+            "nickname",
+            "notify"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ACTIVE_CARE_SQL",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "CareService",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 24
+        },
+        {
+          "caller": "myHelpers",
+          "callee": "this.dataSource.query",
+          "lineNumber": 33
+        },
+        {
+          "caller": "acceptHelper",
+          "callee": "this.ownCare",
+          "lineNumber": 47
+        },
+        {
+          "caller": "acceptHelper",
+          "callee": "this.dataSource.query",
+          "lineNumber": 49
+        },
+        {
+          "caller": "acceptHelper",
+          "callee": "this.nickname",
+          "lineNumber": 50
+        },
+        {
+          "caller": "acceptHelper",
+          "callee": "this.notify",
+          "lineNumber": 51
+        },
+        {
+          "caller": "updateRights",
+          "callee": "this.ownCare",
+          "lineNumber": 56
+        },
+        {
+          "caller": "updateRights",
+          "callee": "this.dataSource.query",
+          "lineNumber": 57
+        },
+        {
+          "caller": "revokeHelper",
+          "callee": "this.ownCare",
+          "lineNumber": 68
+        },
+        {
+          "caller": "revokeHelper",
+          "callee": "this.dataSource.query",
+          "lineNumber": 69
+        },
+        {
+          "caller": "revokeHelper",
+          "callee": "this.nickname",
+          "lineNumber": 70
+        },
+        {
+          "caller": "revokeHelper",
+          "callee": "this.notify",
+          "lineNumber": 71
+        },
+        {
+          "caller": "invite",
+          "callee": "this.dataSource.query",
+          "lineNumber": 78
+        },
+        {
+          "caller": "invite",
+          "callee": "this.requireOrgMember",
+          "lineNumber": 85
+        },
+        {
+          "caller": "invite",
+          "callee": "this.dataSource.query",
+          "lineNumber": 92
+        },
+        {
+          "caller": "invite",
+          "callee": "this.dataSource.query",
+          "lineNumber": 100
+        },
+        {
+          "caller": "invite",
+          "callee": "this.dataSource.query",
+          "lineNumber": 108
+        },
+        {
+          "caller": "invite",
+          "callee": "this.nickname",
+          "lineNumber": 114
+        },
+        {
+          "caller": "invite",
+          "callee": "this.notify",
+          "lineNumber": 115
+        },
+        {
+          "caller": "myClients",
+          "callee": "this.dataSource.query",
+          "lineNumber": 120
+        },
+        {
+          "caller": "approvals",
+          "callee": "this.dataSource.query",
+          "lineNumber": 141
+        },
+        {
+          "caller": "decide",
+          "callee": "this.dataSource.query",
+          "lineNumber": 159
+        },
+        {
+          "caller": "decide",
+          "callee": "this.dataSource.query",
+          "lineNumber": 170
+        },
+        {
+          "caller": "decide",
+          "callee": "this.dataSource.query",
+          "lineNumber": 177
+        },
+        {
+          "caller": "decide",
+          "callee": "this.conversations.getOrCreate",
+          "lineNumber": 181
+        },
+        {
+          "caller": "decide",
+          "callee": "this.nickname",
+          "lineNumber": 182
+        },
+        {
+          "caller": "decide",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 183
+        },
+        {
+          "caller": "decide",
+          "callee": "this.notifications.createNotification(\n            req.sender_id, 'match', 'notifications.request_accepted', 'Kontaktanfrage angenommen', conversation.id, { nickname },\n        ).catch",
+          "lineNumber": 186
+        },
+        {
+          "caller": "decide",
+          "callee": "this.notifications.createNotification",
+          "lineNumber": 186
+        },
+        {
+          "caller": "decide",
+          "callee": "this.notify",
+          "lineNumber": 189
+        },
+        {
+          "caller": "decide",
+          "callee": "this.nickname",
+          "lineNumber": 190
+        },
+        {
+          "caller": "setProtection",
+          "callee": "this.requireRight",
+          "lineNumber": 196
+        },
+        {
+          "caller": "setProtection",
+          "callee": "this.dataSource.query",
+          "lineNumber": 197
+        },
+        {
+          "caller": "clientConversations",
+          "callee": "this.requireRight",
+          "lineNumber": 202
+        },
+        {
+          "caller": "clientConversations",
+          "callee": "this.dataSource.query",
+          "lineNumber": 203
+        },
+        {
+          "caller": "clientMessages",
+          "callee": "this.requireRight",
+          "lineNumber": 217
+        },
+        {
+          "caller": "clientMessages",
+          "callee": "this.dataSource.query",
+          "lineNumber": 218
+        },
+        {
+          "caller": "clientMessages",
+          "callee": "this.dataSource.query",
+          "lineNumber": 223
+        },
+        {
+          "caller": "onApprovalNeeded",
+          "callee": "this.dataSource.query",
+          "lineNumber": 237
+        },
+        {
+          "caller": "onApprovalNeeded",
+          "callee": "this.nickname",
+          "lineNumber": 242
+        },
+        {
+          "caller": "onApprovalNeeded",
+          "callee": "this.notify",
+          "lineNumber": 244
+        },
+        {
+          "caller": "ownCare",
+          "callee": "this.dataSource.query",
+          "lineNumber": 251
+        },
+        {
+          "caller": "requireRight",
+          "callee": "this.dataSource.query",
+          "lineNumber": 260
+        },
+        {
+          "caller": "requireOrgMember",
+          "callee": "this.dataSource.query",
+          "lineNumber": 270
+        },
+        {
+          "caller": "nickname",
+          "callee": "this.dataSource.query",
+          "lineNumber": 280
+        },
+        {
+          "caller": "notify",
+          "callee": "this.notifications.createNotification(userId, 'system', content, title, undefined, vars).catch",
+          "lineNumber": 285
+        },
+        {
+          "caller": "notify",
+          "callee": "this.notifications.createNotification",
+          "lineNumber": 285
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/care/org.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 35,
+      "classes": [
+        {
+          "name": "OrgController",
+          "startLine": 10,
+          "endLine": 41,
+          "methods": [
+            "constructor",
+            "mine",
+            "create",
+            "overview",
+            "addMember",
+            "removeMember"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OrgController",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mine",
+          "callee": "Req",
+          "lineNumber": 14
+        },
+        {
+          "caller": "mine",
+          "callee": "this.orgs.mine",
+          "lineNumber": 15
+        },
+        {
+          "caller": "create",
+          "callee": "Req",
+          "lineNumber": 19
+        },
+        {
+          "caller": "create",
+          "callee": "Body",
+          "lineNumber": 19
+        },
+        {
+          "caller": "create",
+          "callee": "this.orgs.create",
+          "lineNumber": 20
+        },
+        {
+          "caller": "overview",
+          "callee": "Req",
+          "lineNumber": 24
+        },
+        {
+          "caller": "overview",
+          "callee": "Param",
+          "lineNumber": 24
+        },
+        {
+          "caller": "overview",
+          "callee": "this.orgs.overview",
+          "lineNumber": 25
+        },
+        {
+          "caller": "addMember",
+          "callee": "Req",
+          "lineNumber": 29
+        },
+        {
+          "caller": "addMember",
+          "callee": "Param",
+          "lineNumber": 29
+        },
+        {
+          "caller": "addMember",
+          "callee": "Body",
+          "lineNumber": 29
+        },
+        {
+          "caller": "addMember",
+          "callee": "this.orgs.addMember",
+          "lineNumber": 30
+        },
+        {
+          "caller": "removeMember",
+          "callee": "Req",
+          "lineNumber": 35
+        },
+        {
+          "caller": "removeMember",
+          "callee": "Param",
+          "lineNumber": 36
+        },
+        {
+          "caller": "removeMember",
+          "callee": "Param",
+          "lineNumber": 37
+        },
+        {
+          "caller": "removeMember",
+          "callee": "this.orgs.removeMember",
+          "lineNumber": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/care/org.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 12,
+      "classes": [
+        {
+          "name": "OrgModule",
+          "startLine": 13,
+          "endLine": 13,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OrgModule",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/care/org.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 119,
+      "nonEmptyLines": 113,
+      "classes": [
+        {
+          "name": "OrgService",
+          "startLine": 11,
+          "endLine": 119,
+          "methods": [
+            "constructor",
+            "mine",
+            "create",
+            "overview",
+            "addMember",
+            "removeMember"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OrgService",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 13
+        },
+        {
+          "caller": "mine",
+          "callee": "this.dataSource.query",
+          "lineNumber": 18
+        },
+        {
+          "caller": "create",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 34
+        },
+        {
+          "caller": "create",
+          "callee": "m.query",
+          "lineNumber": 35
+        },
+        {
+          "caller": "create",
+          "callee": "dto.name.trim",
+          "lineNumber": 37
+        },
+        {
+          "caller": "create",
+          "callee": "dto.description?.trim",
+          "lineNumber": 37
+        },
+        {
+          "caller": "create",
+          "callee": "m.query",
+          "lineNumber": 39
+        },
+        {
+          "caller": "overview",
+          "callee": "this.care.requireOrgMember",
+          "lineNumber": 48
+        },
+        {
+          "caller": "overview",
+          "callee": "this.dataSource.query",
+          "lineNumber": 49
+        },
+        {
+          "caller": "overview",
+          "callee": "Promise.all",
+          "lineNumber": 53
+        },
+        {
+          "caller": "overview",
+          "callee": "this.dataSource.query",
+          "lineNumber": 54
+        },
+        {
+          "caller": "overview",
+          "callee": "this.dataSource.query",
+          "lineNumber": 63
+        },
+        {
+          "caller": "addMember",
+          "callee": "this.care.requireOrgMember",
+          "lineNumber": 84
+        },
+        {
+          "caller": "addMember",
+          "callee": "this.dataSource.query",
+          "lineNumber": 85
+        },
+        {
+          "caller": "addMember",
+          "callee": "this.dataSource.query",
+          "lineNumber": 91
+        },
+        {
+          "caller": "addMember",
+          "callee": "this.dataSource.query",
+          "lineNumber": 97
+        },
+        {
+          "caller": "addMember",
+          "callee": "this.dataSource.query",
+          "lineNumber": 102
+        },
+        {
+          "caller": "removeMember",
+          "callee": "this.care.requireOrgMember",
+          "lineNumber": 111
+        },
+        {
+          "caller": "removeMember",
+          "callee": "this.dataSource.query",
+          "lineNumber": 113
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/gdpr/gdpr.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 17,
+      "classes": [
+        {
+          "name": "GdprController",
+          "startLine": 7,
+          "endLine": 19,
+          "methods": [
+            "constructor",
+            "exportData"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GdprController",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "exportData",
+          "callee": "Request",
+          "lineNumber": 15
+        },
+        {
+          "caller": "exportData",
+          "callee": "this.gdprService.requestExport",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/gdpr/gdpr.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 16,
+      "classes": [
+        {
+          "name": "GdprModule",
+          "startLine": 17,
+          "endLine": 17,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GdprModule",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/gdpr/gdpr.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 42,
+      "nonEmptyLines": 38,
+      "classes": [
+        {
+          "name": "GdprService",
+          "startLine": 11,
+          "endLine": 42,
+          "methods": [
+            "constructor",
+            "requestExport"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GdprService",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 13
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectQueue",
+          "lineNumber": 15
+        },
+        {
+          "caller": "requestExport",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 26
+        },
+        {
+          "caller": "requestExport",
+          "callee": "Date.now",
+          "lineNumber": 31
+        },
+        {
+          "caller": "requestExport",
+          "callee": "new Date(rateRow.last_gdpr_export_at).getTime",
+          "lineNumber": 31
+        },
+        {
+          "caller": "requestExport",
+          "callee": "new Date(rateRow.last_gdpr_export_at).getTime",
+          "lineNumber": 33
+        },
+        {
+          "caller": "requestExport",
+          "callee": "nextDate.toLocaleDateString",
+          "lineNumber": 35
+        },
+        {
+          "caller": "requestExport",
+          "callee": "this.gdprExportQueue.add",
+          "lineNumber": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/badge/badge.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 14,
+      "classes": [
+        {
+          "name": "BadgeController",
+          "startLine": 9,
+          "endLine": 16,
+          "methods": [
+            "constructor",
+            "getMine"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BadgeController",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getMine",
+          "callee": "Request",
+          "lineNumber": 13
+        },
+        {
+          "caller": "getMine",
+          "callee": "this.badgeService.getActiveBadges",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/badge/badge.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 17,
+      "classes": [
+        {
+          "name": "BadgeModule",
+          "startLine": 18,
+          "endLine": 18,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BadgeModule",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/badge/badge.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 25,
+      "classes": [
+        {
+          "name": "BadgeService",
+          "startLine": 7,
+          "endLine": 28,
+          "methods": [
+            "constructor",
+            "getActiveBadges",
+            "createBadge"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BadgeService",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 9
+        },
+        {
+          "caller": "getActiveBadges",
+          "callee": "this.badgeRepo\n            .createQueryBuilder('b')\n            .where('b.user_id = :userId', { userId })\n            .andWhere('b.expires_at > NOW()')\n            .orderBy('b.created_at', 'DESC')\n            .getMany",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getActiveBadges",
+          "callee": "this.badgeRepo\n            .createQueryBuilder('b')\n            .where('b.user_id = :userId', { userId })\n            .andWhere('b.expires_at > NOW()')\n            .orderBy",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getActiveBadges",
+          "callee": "this.badgeRepo\n            .createQueryBuilder('b')\n            .where('b.user_id = :userId', { userId })\n            .andWhere",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getActiveBadges",
+          "callee": "this.badgeRepo\n            .createQueryBuilder('b')\n            .where",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getActiveBadges",
+          "callee": "this.badgeRepo\n            .createQueryBuilder",
+          "lineNumber": 14
+        },
+        {
+          "caller": "createBadge",
+          "callee": "Date.now",
+          "lineNumber": 23
+        },
+        {
+          "caller": "createBadge",
+          "callee": "this.badgeRepo.save",
+          "lineNumber": 24
+        },
+        {
+          "caller": "createBadge",
+          "callee": "this.badgeRepo.create",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/badge/entities/badge.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 24,
+      "classes": [
+        {
+          "name": "Badge",
+          "startLine": 6,
+          "endLine": 32,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "user",
+            "beef_id",
+            "beef",
+            "type",
+            "expires_at",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Badge",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/beef-game.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 369,
+      "nonEmptyLines": 310,
+      "classes": [
+        {
+          "name": "BeefGameService",
+          "startLine": 27,
+          "endLine": 369,
+          "methods": [
+            "constructor",
+            "pressReady",
+            "markReactionReady",
+            "applyMove",
+            "applyReactionClick",
+            "getGame",
+            "handleMoveTimeout",
+            "claimExpiredMoveDeadline",
+            "advanceToNextRound",
+            "clearTttTimer",
+            "scheduleTttTimer",
+            "applyRandomTttMove",
+            "handleReadyTimeout"
+          ],
+          "properties": [
+            "tttTurnTimers"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BeefGameService",
+          "line": 26,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 35
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 37
+        },
+        {
+          "caller": "constructor",
+          "callee": "Inject",
+          "lineNumber": 43
+        },
+        {
+          "caller": "pressReady",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 47
+        },
+        {
+          "caller": "pressReady",
+          "callee": "this.gameRepo.findOne",
+          "lineNumber": 56
+        },
+        {
+          "caller": "pressReady",
+          "callee": "this.systemSettings.getNumber",
+          "lineNumber": 63
+        },
+        {
+          "caller": "pressReady",
+          "callee": "Date.now",
+          "lineNumber": 64
+        },
+        {
+          "caller": "pressReady",
+          "callee": "this.gameRepo.save",
+          "lineNumber": 65
+        },
+        {
+          "caller": "pressReady",
+          "callee": "this.stateMachine.transition",
+          "lineNumber": 67
+        },
+        {
+          "caller": "pressReady",
+          "callee": "this.beefRepo.save",
+          "lineNumber": 68
+        },
+        {
+          "caller": "pressReady",
+          "callee": "this.eventBus.emit",
+          "lineNumber": 73
+        },
+        {
+          "caller": "pressReady",
+          "callee": "this.gameRepo.save",
+          "lineNumber": 81
+        },
+        {
+          "caller": "pressReady",
+          "callee": "this.eventBus.emit",
+          "lineNumber": 82
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 93
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "this.redis.sadd",
+          "lineNumber": 103
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "this.redis.expire",
+          "lineNumber": 104
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "this.redis.scard",
+          "lineNumber": 106
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "this.redis.del",
+          "lineNumber": 108
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "Math.floor",
+          "lineNumber": 109
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "Math.random",
+          "lineNumber": 109
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "setTimeout",
+          "lineNumber": 110
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "(async () => {\n                const sentAt = Date.now();\n                // Persist go_sent_at BEFORE broadcasting so the handler can\n                // calculate reaction time on the first click that arrives.\n                const game = await this.gameRepo.findOne({ where: { beef_id: beefId } });\n                if (game) {\n                    game.state = { ...game.state, go_sent_at: sentAt };\n                    await this.gameRepo.save(game);\n                }\n                this.eventBus.emit(AppEvents.beefGameGo, { beefId, sentAt });\n            })",
+          "lineNumber": 110
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "Date.now",
+          "lineNumber": 111
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "this.gameRepo.findOne",
+          "lineNumber": 114
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "this.gameRepo.save",
+          "lineNumber": 117
+        },
+        {
+          "caller": "markReactionReady",
+          "callee": "this.eventBus.emit",
+          "lineNumber": 119
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 125
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.gameRepo.findOne",
+          "lineNumber": 134
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.clearTttTimer",
+          "lineNumber": 141
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.registry.get",
+          "lineNumber": 143
+        },
+        {
+          "caller": "applyMove",
+          "callee": "handler.getPlayerToMove",
+          "lineNumber": 145
+        },
+        {
+          "caller": "applyMove",
+          "callee": "Date.now",
+          "lineNumber": 152
+        },
+        {
+          "caller": "applyMove",
+          "callee": "handler.applyMove",
+          "lineNumber": 155
+        },
+        {
+          "caller": "applyMove",
+          "callee": "handler.shapeBoardUpdate",
+          "lineNumber": 158
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.eventBus.emit",
+          "lineNumber": 159
+        },
+        {
+          "caller": "applyMove",
+          "callee": "handler.getWinner",
+          "lineNumber": 172
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.gameRepo.save",
+          "lineNumber": 175
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.eventBus.emit",
+          "lineNumber": 176
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.gameRepo.save",
+          "lineNumber": 180
+        },
+        {
+          "caller": "applyMove",
+          "callee": "setTimeout",
+          "lineNumber": 181
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.advanceToNextRound",
+          "lineNumber": 181
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.systemSettings.getNumber",
+          "lineNumber": 187
+        },
+        {
+          "caller": "applyMove",
+          "callee": "Date.now",
+          "lineNumber": 188
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.gameRepo.save",
+          "lineNumber": 189
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.scheduleTttTimer",
+          "lineNumber": 191
+        },
+        {
+          "caller": "applyReactionClick",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 200
+        },
+        {
+          "caller": "applyReactionClick",
+          "callee": "this.applyMove",
+          "lineNumber": 208
+        },
+        {
+          "caller": "getGame",
+          "callee": "this.gameRepo.findOne",
+          "lineNumber": 212
+        },
+        {
+          "caller": "getGame",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 214
+        },
+        {
+          "caller": "getGame",
+          "callee": "this.registry.get",
+          "lineNumber": 222
+        },
+        {
+          "caller": "getGame",
+          "callee": "handler.shapeBoardUpdate",
+          "lineNumber": 224
+        },
+        {
+          "caller": "handleMoveTimeout",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 239
+        },
+        {
+          "caller": "handleMoveTimeout",
+          "callee": "this.gameRepo.findOne",
+          "lineNumber": 242
+        },
+        {
+          "caller": "handleMoveTimeout",
+          "callee": "this.applyRandomTttMove",
+          "lineNumber": 248
+        },
+        {
+          "caller": "handleMoveTimeout",
+          "callee": "this.registry.get",
+          "lineNumber": 253
+        },
+        {
+          "caller": "handleMoveTimeout",
+          "callee": "handler.getPlayerToMove",
+          "lineNumber": 254
+        },
+        {
+          "caller": "handleMoveTimeout",
+          "callee": "this.claimExpiredMoveDeadline",
+          "lineNumber": 257
+        },
+        {
+          "caller": "handleMoveTimeout",
+          "callee": "this.gameRepo.save",
+          "lineNumber": 260
+        },
+        {
+          "caller": "handleMoveTimeout",
+          "callee": "this.eventBus.emit",
+          "lineNumber": 261
+        },
+        {
+          "caller": "claimExpiredMoveDeadline",
+          "callee": "this.gameRepo.query",
+          "lineNumber": 266
+        },
+        {
+          "caller": "advanceToNextRound",
+          "callee": "this.gameRepo.findOne",
+          "lineNumber": 275
+        },
+        {
+          "caller": "advanceToNextRound",
+          "callee": "this.registry.get",
+          "lineNumber": 278
+        },
+        {
+          "caller": "advanceToNextRound",
+          "callee": "handler.startNextRound",
+          "lineNumber": 279
+        },
+        {
+          "caller": "advanceToNextRound",
+          "callee": "this.systemSettings.getNumber",
+          "lineNumber": 281
+        },
+        {
+          "caller": "advanceToNextRound",
+          "callee": "Date.now",
+          "lineNumber": 282
+        },
+        {
+          "caller": "advanceToNextRound",
+          "callee": "this.gameRepo.save",
+          "lineNumber": 283
+        },
+        {
+          "caller": "advanceToNextRound",
+          "callee": "handler.shapeBoardUpdate",
+          "lineNumber": 285
+        },
+        {
+          "caller": "advanceToNextRound",
+          "callee": "this.eventBus.emit",
+          "lineNumber": 286
+        },
+        {
+          "caller": "advanceToNextRound",
+          "callee": "this.scheduleTttTimer",
+          "lineNumber": 292
+        },
+        {
+          "caller": "clearTttTimer",
+          "callee": "this.tttTurnTimers.get",
+          "lineNumber": 298
+        },
+        {
+          "caller": "clearTttTimer",
+          "callee": "clearTimeout",
+          "lineNumber": 299
+        },
+        {
+          "caller": "clearTttTimer",
+          "callee": "this.tttTurnTimers.delete",
+          "lineNumber": 299
+        },
+        {
+          "caller": "scheduleTttTimer",
+          "callee": "this.clearTttTimer",
+          "lineNumber": 303
+        },
+        {
+          "caller": "scheduleTttTimer",
+          "callee": "setTimeout",
+          "lineNumber": 304
+        },
+        {
+          "caller": "scheduleTttTimer",
+          "callee": "this.applyRandomTttMove",
+          "lineNumber": 305
+        },
+        {
+          "caller": "scheduleTttTimer",
+          "callee": "this.tttTurnTimers.set",
+          "lineNumber": 307
+        },
+        {
+          "caller": "applyRandomTttMove",
+          "callee": "this.clearTttTimer",
+          "lineNumber": 311
+        },
+        {
+          "caller": "applyRandomTttMove",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 313
+        },
+        {
+          "caller": "applyRandomTttMove",
+          "callee": "this.gameRepo.findOne",
+          "lineNumber": 316
+        },
+        {
+          "caller": "applyRandomTttMove",
+          "callee": "(state.board as (string | null)[])\n            .map((cell, i) => (cell === null ? i : -1))\n            .filter",
+          "lineNumber": 329
+        },
+        {
+          "caller": "applyRandomTttMove",
+          "callee": "(state.board as (string | null)[])\n            .map",
+          "lineNumber": 329
+        },
+        {
+          "caller": "applyRandomTttMove",
+          "callee": "Math.floor",
+          "lineNumber": 334
+        },
+        {
+          "caller": "applyRandomTttMove",
+          "callee": "Math.random",
+          "lineNumber": 334
+        },
+        {
+          "caller": "applyRandomTttMove",
+          "callee": "this.claimExpiredMoveDeadline",
+          "lineNumber": 339
+        },
+        {
+          "caller": "applyRandomTttMove",
+          "callee": "this.applyMove",
+          "lineNumber": 341
+        },
+        {
+          "caller": "handleReadyTimeout",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 345
+        },
+        {
+          "caller": "handleReadyTimeout",
+          "callee": "this.beefRepo.query",
+          "lineNumber": 350
+        },
+        {
+          "caller": "handleReadyTimeout",
+          "callee": "this.gameRepo.findOne",
+          "lineNumber": 357
+        },
+        {
+          "caller": "handleReadyTimeout",
+          "callee": "this.gameRepo.save",
+          "lineNumber": 366
+        },
+        {
+          "caller": "handleReadyTimeout",
+          "callee": "this.eventBus.emit",
+          "lineNumber": 367
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/beef-resolution.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 167,
+      "nonEmptyLines": 146,
+      "classes": [
+        {
+          "name": "BeefResolutionService",
+          "startLine": 30,
+          "endLine": 167,
+          "methods": [
+            "constructor",
+            "resolve",
+            "computeWinner"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BeefResolutionService",
+          "line": 29,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 32
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 34
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 36
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.voteRepo.find",
+          "lineNumber": 46
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.systemSettings.getNumber",
+          "lineNumber": 48
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.systemSettings.getNumber",
+          "lineNumber": 49
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.systemSettings.getNumber",
+          "lineNumber": 51
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.systemSettings.getNumber",
+          "lineNumber": 52
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.computeWinner",
+          "lineNumber": 54
+        },
+        {
+          "caller": "resolve",
+          "callee": "Date.now",
+          "lineNumber": 56
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 58
+        },
+        {
+          "caller": "resolve",
+          "callee": "manager.query",
+          "lineNumber": 61
+        },
+        {
+          "caller": "resolve",
+          "callee": "Date.now",
+          "lineNumber": 68
+        },
+        {
+          "caller": "resolve",
+          "callee": "manager.save",
+          "lineNumber": 69
+        },
+        {
+          "caller": "resolve",
+          "callee": "manager.update",
+          "lineNumber": 71
+        },
+        {
+          "caller": "resolve",
+          "callee": "manager.update",
+          "lineNumber": 72
+        },
+        {
+          "caller": "resolve",
+          "callee": "Date.now",
+          "lineNumber": 75
+        },
+        {
+          "caller": "resolve",
+          "callee": "manager.save",
+          "lineNumber": 76
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.badgeRepo.create",
+          "lineNumber": 76
+        },
+        {
+          "caller": "resolve",
+          "callee": "manager.save",
+          "lineNumber": 77
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.badgeRepo.create",
+          "lineNumber": 77
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.notificationsService.notifyBeefLost",
+          "lineNumber": 78
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.notificationsService.notifyBeefLost",
+          "lineNumber": 79
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.coinService.addCoins",
+          "lineNumber": 84
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.coinService.addCoins",
+          "lineNumber": 87
+        },
+        {
+          "caller": "resolve",
+          "callee": "Date.now",
+          "lineNumber": 90
+        },
+        {
+          "caller": "resolve",
+          "callee": "manager.save",
+          "lineNumber": 91
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.badgeRepo.create",
+          "lineNumber": 91
+        },
+        {
+          "caller": "resolve",
+          "callee": "manager.save",
+          "lineNumber": 92
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.badgeRepo.create",
+          "lineNumber": 92
+        },
+        {
+          "caller": "resolve",
+          "callee": "manager.save",
+          "lineNumber": 93
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.toothRepo.create",
+          "lineNumber": 93
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.notificationsService.notifyBeefWon",
+          "lineNumber": 95
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.notificationsService.notifyBeefLost",
+          "lineNumber": 96
+        },
+        {
+          "caller": "resolve",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 100
+        },
+        {
+          "caller": "computeWinner",
+          "callee": "Math.floor",
+          "lineNumber": 116
+        },
+        {
+          "caller": "computeWinner",
+          "callee": "Math.floor",
+          "lineNumber": 117
+        },
+        {
+          "caller": "computeWinner",
+          "callee": "Math.floor",
+          "lineNumber": 118
+        },
+        {
+          "caller": "computeWinner",
+          "callee": "Math.floor",
+          "lineNumber": 119
+        },
+        {
+          "caller": "computeWinner",
+          "callee": "votes.filter",
+          "lineNumber": 132
+        },
+        {
+          "caller": "computeWinner",
+          "callee": "payoutMap.set",
+          "lineNumber": 140
+        },
+        {
+          "caller": "computeWinner",
+          "callee": "payoutMap.get",
+          "lineNumber": 145
+        },
+        {
+          "caller": "computeWinner",
+          "callee": "payoutMap.set",
+          "lineNumber": 147
+        },
+        {
+          "caller": "computeWinner",
+          "callee": "payoutMap.entries",
+          "lineNumber": 154
+        },
+        {
+          "caller": "computeWinner",
+          "callee": "bettorPayouts.push",
+          "lineNumber": 155
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/beef-state-machine.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 35,
+      "classes": [
+        {
+          "name": "BadTransitionError",
+          "startLine": 13,
+          "endLine": 17,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BeefStateMachineService",
+          "startLine": 32,
+          "endLine": 39,
+          "methods": [
+            "transition"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BadTransitionError",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "BeefStateMachineService",
+          "line": 31,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/beef.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 159,
+      "nonEmptyLines": 137,
+      "classes": [
+        {
+          "name": "BeefController",
+          "startLine": 28,
+          "endLine": 159,
+          "methods": [
+            "constructor",
+            "create",
+            "respond",
+            "reject",
+            "getPending",
+            "getIncoming",
+            "getMyActive",
+            "getExileStatus",
+            "leaveExile",
+            "listPublic",
+            "getHighscore",
+            "devQuickFight",
+            "getById",
+            "pressReady",
+            "applyMove",
+            "getGame",
+            "listActive",
+            "vote",
+            "addComment",
+            "getComments",
+            "getVotes",
+            "approve"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BeefController",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "create",
+          "callee": "Request",
+          "lineNumber": 35
+        },
+        {
+          "caller": "create",
+          "callee": "Body",
+          "lineNumber": 35
+        },
+        {
+          "caller": "create",
+          "callee": "this.beefService.create",
+          "lineNumber": 36
+        },
+        {
+          "caller": "respond",
+          "callee": "Request",
+          "lineNumber": 41
+        },
+        {
+          "caller": "respond",
+          "callee": "Param",
+          "lineNumber": 42
+        },
+        {
+          "caller": "respond",
+          "callee": "Body",
+          "lineNumber": 43
+        },
+        {
+          "caller": "respond",
+          "callee": "this.beefService.respond",
+          "lineNumber": 45
+        },
+        {
+          "caller": "reject",
+          "callee": "Param",
+          "lineNumber": 49
+        },
+        {
+          "caller": "reject",
+          "callee": "this.beefService.reject",
+          "lineNumber": 50
+        },
+        {
+          "caller": "getPending",
+          "callee": "this.beefService.getPending",
+          "lineNumber": 55
+        },
+        {
+          "caller": "getIncoming",
+          "callee": "Request",
+          "lineNumber": 59
+        },
+        {
+          "caller": "getIncoming",
+          "callee": "this.beefService.getIncoming",
+          "lineNumber": 60
+        },
+        {
+          "caller": "getMyActive",
+          "callee": "Request",
+          "lineNumber": 64
+        },
+        {
+          "caller": "getMyActive",
+          "callee": "this.beefService.getMyActive",
+          "lineNumber": 65
+        },
+        {
+          "caller": "getExileStatus",
+          "callee": "Request",
+          "lineNumber": 69
+        },
+        {
+          "caller": "getExileStatus",
+          "callee": "this.beefService.getExileStatus",
+          "lineNumber": 70
+        },
+        {
+          "caller": "leaveExile",
+          "callee": "Request",
+          "lineNumber": 74
+        },
+        {
+          "caller": "leaveExile",
+          "callee": "this.beefService.leaveExile",
+          "lineNumber": 75
+        },
+        {
+          "caller": "listPublic",
+          "callee": "Request",
+          "lineNumber": 79
+        },
+        {
+          "caller": "listPublic",
+          "callee": "this.beefService.listPublic",
+          "lineNumber": 80
+        },
+        {
+          "caller": "getHighscore",
+          "callee": "this.beefService.getHighscore",
+          "lineNumber": 85
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "Request",
+          "lineNumber": 89
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "Body",
+          "lineNumber": 89
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.beefService.devQuickFight",
+          "lineNumber": 91
+        },
+        {
+          "caller": "getById",
+          "callee": "Param",
+          "lineNumber": 99
+        },
+        {
+          "caller": "getById",
+          "callee": "Request",
+          "lineNumber": 99
+        },
+        {
+          "caller": "getById",
+          "callee": "this.beefService.getById",
+          "lineNumber": 100
+        },
+        {
+          "caller": "pressReady",
+          "callee": "Param",
+          "lineNumber": 104
+        },
+        {
+          "caller": "pressReady",
+          "callee": "Request",
+          "lineNumber": 104
+        },
+        {
+          "caller": "pressReady",
+          "callee": "this.beefGameService.pressReady",
+          "lineNumber": 105
+        },
+        {
+          "caller": "applyMove",
+          "callee": "Param",
+          "lineNumber": 110
+        },
+        {
+          "caller": "applyMove",
+          "callee": "Request",
+          "lineNumber": 111
+        },
+        {
+          "caller": "applyMove",
+          "callee": "Body",
+          "lineNumber": 112
+        },
+        {
+          "caller": "applyMove",
+          "callee": "this.beefGameService.applyMove",
+          "lineNumber": 114
+        },
+        {
+          "caller": "getGame",
+          "callee": "Param",
+          "lineNumber": 118
+        },
+        {
+          "caller": "getGame",
+          "callee": "this.beefGameService.getGame",
+          "lineNumber": 119
+        },
+        {
+          "caller": "listActive",
+          "callee": "this.beefService.listActive",
+          "lineNumber": 124
+        },
+        {
+          "caller": "vote",
+          "callee": "Request",
+          "lineNumber": 129
+        },
+        {
+          "caller": "vote",
+          "callee": "Param",
+          "lineNumber": 130
+        },
+        {
+          "caller": "vote",
+          "callee": "Body",
+          "lineNumber": 131
+        },
+        {
+          "caller": "vote",
+          "callee": "this.beefService.vote",
+          "lineNumber": 133
+        },
+        {
+          "caller": "addComment",
+          "callee": "Request",
+          "lineNumber": 138
+        },
+        {
+          "caller": "addComment",
+          "callee": "Param",
+          "lineNumber": 139
+        },
+        {
+          "caller": "addComment",
+          "callee": "Body",
+          "lineNumber": 140
+        },
+        {
+          "caller": "addComment",
+          "callee": "this.beefService.addComment",
+          "lineNumber": 142
+        },
+        {
+          "caller": "getComments",
+          "callee": "Param",
+          "lineNumber": 146
+        },
+        {
+          "caller": "getComments",
+          "callee": "this.beefService.getComments",
+          "lineNumber": 147
+        },
+        {
+          "caller": "getVotes",
+          "callee": "Param",
+          "lineNumber": 151
+        },
+        {
+          "caller": "getVotes",
+          "callee": "this.beefService.getVotes",
+          "lineNumber": 152
+        },
+        {
+          "caller": "approve",
+          "callee": "Param",
+          "lineNumber": 156
+        },
+        {
+          "caller": "approve",
+          "callee": "this.beefService.approve",
+          "lineNumber": 157
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/beef.gateway.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 166,
+      "nonEmptyLines": 145,
+      "classes": [
+        {
+          "name": "HiddenBeefGateway",
+          "startLine": 24,
+          "endLine": 166,
+          "methods": [
+            "constructor",
+            "extractUserId",
+            "handleConnection",
+            "handleJoin",
+            "handleLeave",
+            "handleReactionReady",
+            "handleReactionClick",
+            "onVote",
+            "onComment",
+            "onClosed",
+            "onGameStateUpdate",
+            "onGameGo",
+            "onGameBoardUpdate",
+            "onGameFinished"
+          ],
+          "properties": [
+            "server"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "HiddenBeefGateway",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 31
+        },
+        {
+          "caller": "extractUserId",
+          "callee": "this.jwtService.verify",
+          "lineNumber": 38
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "this.extractUserId",
+          "lineNumber": 46
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "client.disconnect",
+          "lineNumber": 47
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "this.dataSource.query",
+          "lineNumber": 49
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "client.disconnect",
+          "lineNumber": 53
+        },
+        {
+          "caller": "handleJoin",
+          "callee": "ConnectedSocket",
+          "lineNumber": 59
+        },
+        {
+          "caller": "handleJoin",
+          "callee": "MessageBody",
+          "lineNumber": 59
+        },
+        {
+          "caller": "handleJoin",
+          "callee": "client.join",
+          "lineNumber": 60
+        },
+        {
+          "caller": "handleLeave",
+          "callee": "ConnectedSocket",
+          "lineNumber": 64
+        },
+        {
+          "caller": "handleLeave",
+          "callee": "MessageBody",
+          "lineNumber": 64
+        },
+        {
+          "caller": "handleLeave",
+          "callee": "client.leave",
+          "lineNumber": 65
+        },
+        {
+          "caller": "handleReactionReady",
+          "callee": "ConnectedSocket",
+          "lineNumber": 71
+        },
+        {
+          "caller": "handleReactionReady",
+          "callee": "MessageBody",
+          "lineNumber": 72
+        },
+        {
+          "caller": "handleReactionReady",
+          "callee": "this.beefGameService.markReactionReady",
+          "lineNumber": 76
+        },
+        {
+          "caller": "handleReactionClick",
+          "callee": "ConnectedSocket",
+          "lineNumber": 82
+        },
+        {
+          "caller": "handleReactionClick",
+          "callee": "MessageBody",
+          "lineNumber": 83
+        },
+        {
+          "caller": "handleReactionClick",
+          "callee": "this.beefGameService.applyReactionClick",
+          "lineNumber": 87
+        },
+        {
+          "caller": "handleReactionClick",
+          "callee": "Date.now",
+          "lineNumber": 87
+        },
+        {
+          "caller": "onVote",
+          "callee": "this.server.to(`beef:${payload.beefId}`).emit",
+          "lineNumber": 92
+        },
+        {
+          "caller": "onVote",
+          "callee": "this.server.to",
+          "lineNumber": 92
+        },
+        {
+          "caller": "onComment",
+          "callee": "this.server.to(`beef:${payload.beefId}`).emit",
+          "lineNumber": 101
+        },
+        {
+          "caller": "onComment",
+          "callee": "this.server.to",
+          "lineNumber": 101
+        },
+        {
+          "caller": "onClosed",
+          "callee": "this.server.to(`beef:${payload.beefId}`).emit",
+          "lineNumber": 106
+        },
+        {
+          "caller": "onClosed",
+          "callee": "this.server.to",
+          "lineNumber": 106
+        },
+        {
+          "caller": "onGameStateUpdate",
+          "callee": "this.server.to(`beef:${payload.beefId}`).emit",
+          "lineNumber": 111
+        },
+        {
+          "caller": "onGameStateUpdate",
+          "callee": "this.server.to",
+          "lineNumber": 111
+        },
+        {
+          "caller": "onGameGo",
+          "callee": "this.server.to(`beef:${payload.beefId}`).emit",
+          "lineNumber": 121
+        },
+        {
+          "caller": "onGameGo",
+          "callee": "this.server.to",
+          "lineNumber": 121
+        },
+        {
+          "caller": "onGameBoardUpdate",
+          "callee": "this.server.to(`beef:${payload.beefId}`).emit",
+          "lineNumber": 127
+        },
+        {
+          "caller": "onGameBoardUpdate",
+          "callee": "this.server.to",
+          "lineNumber": 127
+        },
+        {
+          "caller": "onGameBoardUpdate",
+          "callee": "this.server.in(`beef:${payload.beefId}`).fetchSockets",
+          "lineNumber": 137
+        },
+        {
+          "caller": "onGameBoardUpdate",
+          "callee": "this.server.in",
+          "lineNumber": 137
+        },
+        {
+          "caller": "onGameBoardUpdate",
+          "callee": "s.emit",
+          "lineNumber": 158
+        },
+        {
+          "caller": "onGameFinished",
+          "callee": "this.server.to(`beef:${payload.beefId}`).emit",
+          "lineNumber": 164
+        },
+        {
+          "caller": "onGameFinished",
+          "callee": "this.server.to",
+          "lineNumber": 164
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/beef.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 67,
+      "nonEmptyLines": 66,
+      "classes": [
+        {
+          "name": "BeefModule",
+          "startLine": 67,
+          "endLine": 67,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BeefModule",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 23,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/beef.scheduler.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 83,
+      "nonEmptyLines": 78,
+      "classes": [
+        {
+          "name": "BeefScheduler",
+          "startLine": 12,
+          "endLine": 83,
+          "methods": [
+            "constructor",
+            "closeExpiredBeefs",
+            "handleExpiredReadyWindows",
+            "handleExpiredMoveDeadlines",
+            "autoChickenExpired"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BeefScheduler",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 14
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 16
+        },
+        {
+          "caller": "closeExpiredBeefs",
+          "callee": "this.cronLock.runOnce",
+          "lineNumber": 25
+        },
+        {
+          "caller": "closeExpiredBeefs",
+          "callee": "this.beefRepo.find",
+          "lineNumber": 26
+        },
+        {
+          "caller": "closeExpiredBeefs",
+          "callee": "LessThan",
+          "lineNumber": 29
+        },
+        {
+          "caller": "closeExpiredBeefs",
+          "callee": "this.beefService.startGamePhase",
+          "lineNumber": 33
+        },
+        {
+          "caller": "handleExpiredReadyWindows",
+          "callee": "this.cronLock.runOnce",
+          "lineNumber": 40
+        },
+        {
+          "caller": "handleExpiredReadyWindows",
+          "callee": "this.beefRepo.find",
+          "lineNumber": 41
+        },
+        {
+          "caller": "handleExpiredReadyWindows",
+          "callee": "LessThan",
+          "lineNumber": 44
+        },
+        {
+          "caller": "handleExpiredReadyWindows",
+          "callee": "this.beefGameService.handleReadyTimeout",
+          "lineNumber": 48
+        },
+        {
+          "caller": "handleExpiredMoveDeadlines",
+          "callee": "this.cronLock.runOnce",
+          "lineNumber": 55
+        },
+        {
+          "caller": "handleExpiredMoveDeadlines",
+          "callee": "this.gameRepo.find",
+          "lineNumber": 56
+        },
+        {
+          "caller": "handleExpiredMoveDeadlines",
+          "callee": "LessThan",
+          "lineNumber": 58
+        },
+        {
+          "caller": "handleExpiredMoveDeadlines",
+          "callee": "IsNull",
+          "lineNumber": 59
+        },
+        {
+          "caller": "handleExpiredMoveDeadlines",
+          "callee": "this.beefGameService.handleMoveTimeout",
+          "lineNumber": 63
+        },
+        {
+          "caller": "autoChickenExpired",
+          "callee": "this.cronLock.runOnce",
+          "lineNumber": 70
+        },
+        {
+          "caller": "autoChickenExpired",
+          "callee": "Date.now",
+          "lineNumber": 71
+        },
+        {
+          "caller": "autoChickenExpired",
+          "callee": "this.beefRepo.find",
+          "lineNumber": 72
+        },
+        {
+          "caller": "autoChickenExpired",
+          "callee": "LessThan",
+          "lineNumber": 75
+        },
+        {
+          "caller": "autoChickenExpired",
+          "callee": "this.beefService.chickenBeef",
+          "lineNumber": 79
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/hidden/beef/beef.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 490,
+      "nonEmptyLines": 452,
+      "classes": [
+        {
+          "name": "BeefService",
+          "startLine": 30,
+          "endLine": 490,
+          "methods": [
+            "constructor",
+            "create",
+            "onGameFinished",
+            "getPending",
+            "respond",
+            "approve",
+            "listActive",
+            "listPublic",
+            "getById",
+            "getHighscore",
+            "startGamePhase",
+            "chickenBeef",
+            "vote",
+            "addComment",
+            "getComments",
+            "getVotes",
+            "getIncoming",
+            "getMyActive",
+            "reject",
+            "leaveExile",
+            "getExileStatus",
+            "devQuickFight"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BeefService",
+          "line": 29,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 32
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 34
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 36
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 38
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 40
+        },
+        {
+          "caller": "create",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 55
+        },
+        {
+          "caller": "create",
+          "callee": "IsNull",
+          "lineNumber": 56
+        },
+        {
+          "caller": "create",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 61
+        },
+        {
+          "caller": "create",
+          "callee": "this.userRepo.update",
+          "lineNumber": 63
+        },
+        {
+          "caller": "create",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .where(\n                `((b.initiator_id = :a AND b.target_id = :b) OR\n                  (b.initiator_id = :b AND b.target_id = :a))\n                 AND b.status IN ('pending_approval','waiting','active','game_pending','in_game')`,\n                { a: initiatorId, b: dto.target_id }\n            )\n            .getOne",
+          "lineNumber": 72
+        },
+        {
+          "caller": "create",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .where",
+          "lineNumber": 72
+        },
+        {
+          "caller": "create",
+          "callee": "this.beefRepo\n            .createQueryBuilder",
+          "lineNumber": 72
+        },
+        {
+          "caller": "create",
+          "callee": "this.gameRegistry.has",
+          "lineNumber": 86
+        },
+        {
+          "caller": "create",
+          "callee": "this.systemSettings.getNumber",
+          "lineNumber": 89
+        },
+        {
+          "caller": "create",
+          "callee": "this.beefRepo.create",
+          "lineNumber": 90
+        },
+        {
+          "caller": "create",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 101
+        },
+        {
+          "caller": "create",
+          "callee": "manager.save",
+          "lineNumber": 102
+        },
+        {
+          "caller": "create",
+          "callee": "this.coinService.spendCoins",
+          "lineNumber": 103
+        },
+        {
+          "caller": "onGameFinished",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 110
+        },
+        {
+          "caller": "onGameFinished",
+          "callee": "this.stateMachine.transition",
+          "lineNumber": 112
+        },
+        {
+          "caller": "onGameFinished",
+          "callee": "this.resolutionService.resolve",
+          "lineNumber": 113
+        },
+        {
+          "caller": "getPending",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .leftJoin('profiles', 'ip', 'ip.user_id = b.initiator_id')\n            .leftJoin('profiles', 'tp', 'tp.user_id = b.target_id')\n            .where('b.status = :status', { status: BeefStatus.PENDING_APPROVAL })\n            .orderBy('b.created_at', 'ASC')\n            .select([\n                'b.id AS id',\n                'b.initiator_id AS initiator_id',\n                'b.target_id AS target_id',\n                'b.tldr AS tldr',\n                'b.chat_passage AS chat_passage',\n                'b.status AS status',\n                'b.created_at AS created_at',\n                'ip.nickname AS initiator_nickname',\n                'tp.nickname AS target_nickname',\n            ])\n            .getRawMany",
+          "lineNumber": 117
+        },
+        {
+          "caller": "getPending",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .leftJoin('profiles', 'ip', 'ip.user_id = b.initiator_id')\n            .leftJoin('profiles', 'tp', 'tp.user_id = b.target_id')\n            .where('b.status = :status', { status: BeefStatus.PENDING_APPROVAL })\n            .orderBy('b.created_at', 'ASC')\n            .select",
+          "lineNumber": 117
+        },
+        {
+          "caller": "getPending",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .leftJoin('profiles', 'ip', 'ip.user_id = b.initiator_id')\n            .leftJoin('profiles', 'tp', 'tp.user_id = b.target_id')\n            .where('b.status = :status', { status: BeefStatus.PENDING_APPROVAL })\n            .orderBy",
+          "lineNumber": 117
+        },
+        {
+          "caller": "getPending",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .leftJoin('profiles', 'ip', 'ip.user_id = b.initiator_id')\n            .leftJoin('profiles', 'tp', 'tp.user_id = b.target_id')\n            .where",
+          "lineNumber": 117
+        },
+        {
+          "caller": "getPending",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .leftJoin('profiles', 'ip', 'ip.user_id = b.initiator_id')\n            .leftJoin",
+          "lineNumber": 117
+        },
+        {
+          "caller": "getPending",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .leftJoin",
+          "lineNumber": 117
+        },
+        {
+          "caller": "getPending",
+          "callee": "this.beefRepo\n            .createQueryBuilder",
+          "lineNumber": 117
+        },
+        {
+          "caller": "respond",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 138
+        },
+        {
+          "caller": "respond",
+          "callee": "this.chickenBeef",
+          "lineNumber": 144
+        },
+        {
+          "caller": "respond",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 145
+        },
+        {
+          "caller": "respond",
+          "callee": "this.systemSettings.getNumber",
+          "lineNumber": 147
+        },
+        {
+          "caller": "respond",
+          "callee": "this.stateMachine.transition",
+          "lineNumber": 148
+        },
+        {
+          "caller": "respond",
+          "callee": "Date.now",
+          "lineNumber": 149
+        },
+        {
+          "caller": "respond",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 150
+        },
+        {
+          "caller": "respond",
+          "callee": "manager.query",
+          "lineNumber": 153
+        },
+        {
+          "caller": "respond",
+          "callee": "this.coinService.spendCoins",
+          "lineNumber": 158
+        },
+        {
+          "caller": "respond",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 160
+        },
+        {
+          "caller": "respond",
+          "callee": "this.notificationsService.notifyBeefAccepted",
+          "lineNumber": 164
+        },
+        {
+          "caller": "respond",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 165
+        },
+        {
+          "caller": "approve",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 169
+        },
+        {
+          "caller": "approve",
+          "callee": "this.stateMachine.transition",
+          "lineNumber": 174
+        },
+        {
+          "caller": "approve",
+          "callee": "this.beefRepo.save",
+          "lineNumber": 175
+        },
+        {
+          "caller": "approve",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 176
+        },
+        {
+          "caller": "approve",
+          "callee": "this.notificationsService.notifyBeefRequest",
+          "lineNumber": 180
+        },
+        {
+          "caller": "listActive",
+          "callee": "this.beefRepo.find",
+          "lineNumber": 185
+        },
+        {
+          "caller": "listPublic",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .where('b.status IN (:...statuses)', {\n                statuses: [BeefStatus.ACTIVE, BeefStatus.GAME_PENDING, BeefStatus.IN_GAME],\n            })\n            .andWhere('b.initiator_id != :userId AND b.target_id != :userId', { userId })\n            .orderBy('b.ends_at', 'ASC')\n            .getMany",
+          "lineNumber": 193
+        },
+        {
+          "caller": "listPublic",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .where('b.status IN (:...statuses)', {\n                statuses: [BeefStatus.ACTIVE, BeefStatus.GAME_PENDING, BeefStatus.IN_GAME],\n            })\n            .andWhere('b.initiator_id != :userId AND b.target_id != :userId', { userId })\n            .orderBy",
+          "lineNumber": 193
+        },
+        {
+          "caller": "listPublic",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .where('b.status IN (:...statuses)', {\n                statuses: [BeefStatus.ACTIVE, BeefStatus.GAME_PENDING, BeefStatus.IN_GAME],\n            })\n            .andWhere",
+          "lineNumber": 193
+        },
+        {
+          "caller": "listPublic",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .where",
+          "lineNumber": 193
+        },
+        {
+          "caller": "listPublic",
+          "callee": "this.beefRepo\n            .createQueryBuilder",
+          "lineNumber": 193
+        },
+        {
+          "caller": "getById",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .leftJoin('profiles', 'ip', 'ip.user_id = b.initiator_id')\n            .leftJoin('profiles', 'tp', 'tp.user_id = b.target_id')\n            .where('b.id = :beefId', { beefId })\n            .select([\n                'b.id AS id',\n                'b.initiator_id AS initiator_id',\n                'b.target_id AS target_id',\n                'b.tldr AS tldr',\n                'b.chat_passage AS chat_passage',\n                'b.status AS status',\n                'b.winner_id AS winner_id',\n                'b.ends_at AS ends_at',\n                'b.duration_seconds AS duration_seconds',\n                'b.game_type AS game_type',\n                'b.game_deadline_at AS game_deadline_at',\n                'b.pot_coins AS pot_coins',\n                'b.comment_window_until AS comment_window_until',\n                'b.created_at AS created_at',\n                'ip.nickname AS initiator_nickname',\n                'tp.nickname AS target_nickname',\n            ])\n            .getRawOne",
+          "lineNumber": 204
+        },
+        {
+          "caller": "getById",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .leftJoin('profiles', 'ip', 'ip.user_id = b.initiator_id')\n            .leftJoin('profiles', 'tp', 'tp.user_id = b.target_id')\n            .where('b.id = :beefId', { beefId })\n            .select",
+          "lineNumber": 204
+        },
+        {
+          "caller": "getById",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .leftJoin('profiles', 'ip', 'ip.user_id = b.initiator_id')\n            .leftJoin('profiles', 'tp', 'tp.user_id = b.target_id')\n            .where",
+          "lineNumber": 204
+        },
+        {
+          "caller": "getById",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .leftJoin('profiles', 'ip', 'ip.user_id = b.initiator_id')\n            .leftJoin",
+          "lineNumber": 204
+        },
+        {
+          "caller": "getById",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .leftJoin",
+          "lineNumber": 204
+        },
+        {
+          "caller": "getById",
+          "callee": "this.beefRepo\n            .createQueryBuilder",
+          "lineNumber": 204
+        },
+        {
+          "caller": "getById",
+          "callee": "this.voteRepo.find",
+          "lineNumber": 231
+        },
+        {
+          "caller": "getById",
+          "callee": "votes\n            .filter(v => v.side === 'initiator')\n            .reduce",
+          "lineNumber": 232
+        },
+        {
+          "caller": "getById",
+          "callee": "votes\n            .filter",
+          "lineNumber": 232
+        },
+        {
+          "caller": "getById",
+          "callee": "votes\n            .filter(v => v.side === 'target')\n            .reduce",
+          "lineNumber": 235
+        },
+        {
+          "caller": "getById",
+          "callee": "votes\n            .filter",
+          "lineNumber": 235
+        },
+        {
+          "caller": "getById",
+          "callee": "votes.find",
+          "lineNumber": 238
+        },
+        {
+          "caller": "getHighscore",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .innerJoin('profiles', 'p', 'p.user_id = b.winner_id')\n            .where('b.status = :status', { status: BeefStatus.CLOSED })\n            .andWhere('b.winner_id IS NOT NULL')\n            .select([\n                'b.winner_id AS user_id',\n                'p.nickname AS nickname',\n                'COUNT(b.id) AS wins',\n            ])\n            .groupBy('b.winner_id, p.nickname')\n            .orderBy('wins', 'DESC')\n            .limit(20)\n            .getRawMany",
+          "lineNumber": 250
+        },
+        {
+          "caller": "getHighscore",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .innerJoin('profiles', 'p', 'p.user_id = b.winner_id')\n            .where('b.status = :status', { status: BeefStatus.CLOSED })\n            .andWhere('b.winner_id IS NOT NULL')\n            .select([\n                'b.winner_id AS user_id',\n                'p.nickname AS nickname',\n                'COUNT(b.id) AS wins',\n            ])\n            .groupBy('b.winner_id, p.nickname')\n            .orderBy('wins', 'DESC')\n            .limit",
+          "lineNumber": 250
+        },
+        {
+          "caller": "getHighscore",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .innerJoin('profiles', 'p', 'p.user_id = b.winner_id')\n            .where('b.status = :status', { status: BeefStatus.CLOSED })\n            .andWhere('b.winner_id IS NOT NULL')\n            .select([\n                'b.winner_id AS user_id',\n                'p.nickname AS nickname',\n                'COUNT(b.id) AS wins',\n            ])\n            .groupBy('b.winner_id, p.nickname')\n            .orderBy",
+          "lineNumber": 250
+        },
+        {
+          "caller": "getHighscore",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .innerJoin('profiles', 'p', 'p.user_id = b.winner_id')\n            .where('b.status = :status', { status: BeefStatus.CLOSED })\n            .andWhere('b.winner_id IS NOT NULL')\n            .select([\n                'b.winner_id AS user_id',\n                'p.nickname AS nickname',\n                'COUNT(b.id) AS wins',\n            ])\n            .groupBy",
+          "lineNumber": 250
+        },
+        {
+          "caller": "getHighscore",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .innerJoin('profiles', 'p', 'p.user_id = b.winner_id')\n            .where('b.status = :status', { status: BeefStatus.CLOSED })\n            .andWhere('b.winner_id IS NOT NULL')\n            .select",
+          "lineNumber": 250
+        },
+        {
+          "caller": "getHighscore",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .innerJoin('profiles', 'p', 'p.user_id = b.winner_id')\n            .where('b.status = :status', { status: BeefStatus.CLOSED })\n            .andWhere",
+          "lineNumber": 250
+        },
+        {
+          "caller": "getHighscore",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .innerJoin('profiles', 'p', 'p.user_id = b.winner_id')\n            .where",
+          "lineNumber": 250
+        },
+        {
+          "caller": "getHighscore",
+          "callee": "this.beefRepo\n            .createQueryBuilder('b')\n            .innerJoin",
+          "lineNumber": 250
+        },
+        {
+          "caller": "getHighscore",
+          "callee": "this.beefRepo\n            .createQueryBuilder",
+          "lineNumber": 250
+        },
+        {
+          "caller": "startGamePhase",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 268
+        },
+        {
+          "caller": "startGamePhase",
+          "callee": "this.stateMachine.transition",
+          "lineNumber": 271
+        },
+        {
+          "caller": "startGamePhase",
+          "callee": "Date.now",
+          "lineNumber": 272
+        },
+        {
+          "caller": "startGamePhase",
+          "callee": "this.beefRepo.query",
+          "lineNumber": 275
+        },
+        {
+          "caller": "startGamePhase",
+          "callee": "this.gameRegistry.get",
+          "lineNumber": 281
+        },
+        {
+          "caller": "startGamePhase",
+          "callee": "handler.createInitialState",
+          "lineNumber": 282
+        },
+        {
+          "caller": "startGamePhase",
+          "callee": "this.gameRepo.save",
+          "lineNumber": 283
+        },
+        {
+          "caller": "startGamePhase",
+          "callee": "this.gameRepo.create",
+          "lineNumber": 283
+        },
+        {
+          "caller": "startGamePhase",
+          "callee": "this.typedEventBus.emit",
+          "lineNumber": 290
+        },
+        {
+          "caller": "chickenBeef",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 300
+        },
+        {
+          "caller": "chickenBeef",
+          "callee": "this.stateMachine.transition",
+          "lineNumber": 303
+        },
+        {
+          "caller": "chickenBeef",
+          "callee": "Date.now",
+          "lineNumber": 304
+        },
+        {
+          "caller": "chickenBeef",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 305
+        },
+        {
+          "caller": "chickenBeef",
+          "callee": "manager.query",
+          "lineNumber": 308
+        },
+        {
+          "caller": "chickenBeef",
+          "callee": "manager.increment",
+          "lineNumber": 313
+        },
+        {
+          "caller": "chickenBeef",
+          "callee": "manager.update",
+          "lineNumber": 315
+        },
+        {
+          "caller": "chickenBeef",
+          "callee": "manager.update",
+          "lineNumber": 316
+        },
+        {
+          "caller": "vote",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 321
+        },
+        {
+          "caller": "vote",
+          "callee": "this.voteRepo.findOne",
+          "lineNumber": 324
+        },
+        {
+          "caller": "vote",
+          "callee": "this.voteRepo.create",
+          "lineNumber": 328
+        },
+        {
+          "caller": "vote",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 335
+        },
+        {
+          "caller": "vote",
+          "callee": "this.coinService.spendCoins",
+          "lineNumber": 336
+        },
+        {
+          "caller": "vote",
+          "callee": "manager.save",
+          "lineNumber": 337
+        },
+        {
+          "caller": "vote",
+          "callee": "this.voteRepo.find",
+          "lineNumber": 339
+        },
+        {
+          "caller": "vote",
+          "callee": "allVotes.filter(v => v.side === 'initiator').reduce",
+          "lineNumber": 340
+        },
+        {
+          "caller": "vote",
+          "callee": "allVotes.filter",
+          "lineNumber": 340
+        },
+        {
+          "caller": "vote",
+          "callee": "allVotes.filter(v => v.side === 'target').reduce",
+          "lineNumber": 341
+        },
+        {
+          "caller": "vote",
+          "callee": "allVotes.filter",
+          "lineNumber": 341
+        },
+        {
+          "caller": "vote",
+          "callee": "this.typedEventBus.emit",
+          "lineNumber": 342
+        },
+        {
+          "caller": "addComment",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 349
+        },
+        {
+          "caller": "addComment",
+          "callee": "commentableStatuses.includes",
+          "lineNumber": 354
+        },
+        {
+          "caller": "addComment",
+          "callee": "this.commentRepo.create",
+          "lineNumber": 356
+        },
+        {
+          "caller": "addComment",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 362
+        },
+        {
+          "caller": "addComment",
+          "callee": "manager.save",
+          "lineNumber": 363
+        },
+        {
+          "caller": "addComment",
+          "callee": "manager.count",
+          "lineNumber": 364
+        },
+        {
+          "caller": "addComment",
+          "callee": "this.coinService.addCoins",
+          "lineNumber": 366
+        },
+        {
+          "caller": "addComment",
+          "callee": "this.typedEventBus.emit",
+          "lineNumber": 370
+        },
+        {
+          "caller": "getComments",
+          "callee": "this.commentRepo\n            .createQueryBuilder('c')\n            .leftJoin('profiles', 'p', 'p.user_id = c.user_id')\n            .where('c.beef_id = :beefId', { beefId })\n            .orderBy('c.created_at', 'ASC')\n            .select([\n                'c.id AS id',\n                'c.user_id AS user_id',\n                'c.content AS content',\n                'c.created_at AS created_at',\n                'p.nickname AS nickname',\n            ])\n            .getRawMany",
+          "lineNumber": 382
+        },
+        {
+          "caller": "getComments",
+          "callee": "this.commentRepo\n            .createQueryBuilder('c')\n            .leftJoin('profiles', 'p', 'p.user_id = c.user_id')\n            .where('c.beef_id = :beefId', { beefId })\n            .orderBy('c.created_at', 'ASC')\n            .select",
+          "lineNumber": 382
+        },
+        {
+          "caller": "getComments",
+          "callee": "this.commentRepo\n            .createQueryBuilder('c')\n            .leftJoin('profiles', 'p', 'p.user_id = c.user_id')\n            .where('c.beef_id = :beefId', { beefId })\n            .orderBy",
+          "lineNumber": 382
+        },
+        {
+          "caller": "getComments",
+          "callee": "this.commentRepo\n            .createQueryBuilder('c')\n            .leftJoin('profiles', 'p', 'p.user_id = c.user_id')\n            .where",
+          "lineNumber": 382
+        },
+        {
+          "caller": "getComments",
+          "callee": "this.commentRepo\n            .createQueryBuilder('c')\n            .leftJoin",
+          "lineNumber": 382
+        },
+        {
+          "caller": "getComments",
+          "callee": "this.commentRepo\n            .createQueryBuilder",
+          "lineNumber": 382
+        },
+        {
+          "caller": "getVotes",
+          "callee": "this.voteRepo.find",
+          "lineNumber": 398
+        },
+        {
+          "caller": "getIncoming",
+          "callee": "this.beefRepo.find",
+          "lineNumber": 402
+        },
+        {
+          "caller": "getMyActive",
+          "callee": "this.beefRepo.find",
+          "lineNumber": 409
+        },
+        {
+          "caller": "reject",
+          "callee": "this.beefRepo.findOne",
+          "lineNumber": 423
+        },
+        {
+          "caller": "reject",
+          "callee": "this.beefRepo.delete",
+          "lineNumber": 427
+        },
+        {
+          "caller": "leaveExile",
+          "callee": "this.userRepo.update",
+          "lineNumber": 431
+        },
+        {
+          "caller": "getExileStatus",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 438
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.beefRepo\n            .createQueryBuilder()\n            .update(Beef)\n            .set({ status: BeefStatus.CLOSED })\n            .where(\n                `((initiator_id = :a AND target_id = :b) OR (initiator_id = :b AND target_id = :a))\n                 AND status IN ('pending_approval','waiting','active','game_pending','in_game')`,\n                { a: initiatorId, b: targetUserId },\n            )\n            .execute",
+          "lineNumber": 447
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.beefRepo\n            .createQueryBuilder()\n            .update(Beef)\n            .set({ status: BeefStatus.CLOSED })\n            .where",
+          "lineNumber": 447
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.beefRepo\n            .createQueryBuilder()\n            .update(Beef)\n            .set",
+          "lineNumber": 447
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.beefRepo\n            .createQueryBuilder()\n            .update",
+          "lineNumber": 447
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.beefRepo\n            .createQueryBuilder",
+          "lineNumber": 447
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.beefRepo.create",
+          "lineNumber": 458
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "Date.now",
+          "lineNumber": 467
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "Date.now",
+          "lineNumber": 468
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.beefRepo.save",
+          "lineNumber": 470
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.gameRegistry.get",
+          "lineNumber": 472
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "handler.createInitialState",
+          "lineNumber": 473
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.gameRepo.save",
+          "lineNumber": 474
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.gameRepo.create",
+          "lineNumber": 474
+        },
+        {
+          "caller": "devQuickFight",
+          "callee": "this.typedEventBus.emit",
+          "lineNumber": 480
+        }
+      ],
+      "metrics": {
+        "importCount": 16,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,1399 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/components/admin/CoinCashTab.tsx",
+   "type": "file",
+   "name": "CoinCashTab.tsx",
+   "filePath": "frontend/components/admin/CoinCashTab.tsx",
+   "summary": "Owner-Admin-Tab mit cursorbasierten Tabellen der Coin- und Cash-Transaktionen inklusive Suche und Nachladen.",
+   "tags": [
+    "component",
+    "admin",
+    "finanzen",
+    "pagination"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/admin/CoinCashTab.tsx:LoadMore",
+   "type": "function",
+   "name": "LoadMore",
+   "filePath": "frontend/components/admin/CoinCashTab.tsx",
+   "lineRange": [
+    50,
+    59
+   ],
+   "summary": "Button zum Nachladen weiterer Seiten in den Transaktionstabellen.",
+   "tags": [
+    "component",
+    "pagination",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/admin/CoinCashTab.tsx:CoinSection",
+   "type": "function",
+   "name": "CoinSection",
+   "filePath": "frontend/components/admin/CoinCashTab.tsx",
+   "lineRange": [
+    63,
+    161
+   ],
+   "summary": "Lädt und zeigt Coin-Transaktionen cursorbasiert mit Suche.",
+   "tags": [
+    "component",
+    "finanzen",
+    "data-fetching"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/admin/CoinCashTab.tsx:CashSection",
+   "type": "function",
+   "name": "CashSection",
+   "filePath": "frontend/components/admin/CoinCashTab.tsx",
+   "lineRange": [
+    165,
+    251
+   ],
+   "summary": "Lädt und zeigt Cash-Transaktionen cursorbasiert mit Suche.",
+   "tags": [
+    "component",
+    "finanzen",
+    "data-fetching"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/admin/CoinCashTab.tsx:CoinCashTab",
+   "type": "function",
+   "name": "CoinCashTab",
+   "filePath": "frontend/components/admin/CoinCashTab.tsx",
+   "lineRange": [
+    255,
+    285
+   ],
+   "summary": "Exportierter Tab, der Coin- und Cash-Abschnitt umschaltbar kombiniert.",
+   "tags": [
+    "component",
+    "admin",
+    "entry-point"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/admin/MediaTab.tsx",
+   "type": "file",
+   "name": "MediaTab.tsx",
+   "filePath": "frontend/components/admin/MediaTab.tsx",
+   "summary": "Admin-Moderations-Tab für ausstehende Medien-Uploads mit Swipe-Ansicht, Filter nach Bild/Audio sowie Freigabe und Ablehnung mit Begründung.",
+   "tags": [
+    "component",
+    "admin",
+    "moderation",
+    "media"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/admin/MediaTab.tsx:SwipeView",
+   "type": "function",
+   "name": "SwipeView",
+   "filePath": "frontend/components/admin/MediaTab.tsx",
+   "lineRange": [
+    20,
+    256
+   ],
+   "summary": "Swipe-Karten-Ansicht zur schnellen Freigabe oder Ablehnung einzelner Medien.",
+   "tags": [
+    "component",
+    "moderation",
+    "gesture"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/admin/MediaTab.tsx:MediaTab",
+   "type": "function",
+   "name": "MediaTab",
+   "filePath": "frontend/components/admin/MediaTab.tsx",
+   "lineRange": [
+    264,
+    475
+   ],
+   "summary": "Hauptkomponente der Medienmoderation mit Filter, Liste, Swipe-Modus und Ablehnungs-Modal.",
+   "tags": [
+    "component",
+    "admin",
+    "moderation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/admin/ProfanityTab.tsx",
+   "type": "file",
+   "name": "ProfanityTab.tsx",
+   "filePath": "frontend/components/admin/ProfanityTab.tsx",
+   "summary": "Admin-Tab zur Pflege der Schimpfwortliste: Wörter laden, hinzufügen und nach Bestätigung löschen.",
+   "tags": [
+    "component",
+    "admin",
+    "moderation",
+    "content-filter"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/admin/ProfanityTab.tsx:ProfanityTab",
+   "type": "function",
+   "name": "ProfanityTab",
+   "filePath": "frontend/components/admin/ProfanityTab.tsx",
+   "lineRange": [
+    17,
+    159
+   ],
+   "summary": "Verwaltet die Schimpfwortliste über die Admin-API.",
+   "tags": [
+    "component",
+    "admin",
+    "moderation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/admin/ReportsTab.tsx",
+   "type": "file",
+   "name": "ReportsTab.tsx",
+   "filePath": "frontend/components/admin/ReportsTab.tsx",
+   "summary": "Admin-Tab zur Bearbeitung von Nutzer-Meldungen mit Statusfiltern, Suche, Paginierung und Statusänderungen (offen/geprüft/geschlossen).",
+   "tags": [
+    "component",
+    "admin",
+    "moderation",
+    "reports"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/admin/ReportsTab.tsx:ReportsTab",
+   "type": "function",
+   "name": "ReportsTab",
+   "filePath": "frontend/components/admin/ReportsTab.tsx",
+   "lineRange": [
+    21,
+    328
+   ],
+   "summary": "Listet Meldungen mit Filter und Paginierung und aktualisiert deren Status.",
+   "tags": [
+    "component",
+    "admin",
+    "moderation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/admin/SettingsTab.tsx",
+   "type": "file",
+   "name": "SettingsTab.tsx",
+   "filePath": "frontend/components/admin/SettingsTab.tsx",
+   "summary": "Admin-Tab für Systemeinstellungen, insbesondere den Schwellenwert für automatische Sperrungen.",
+   "tags": [
+    "component",
+    "admin",
+    "settings",
+    "configuration"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/admin/SettingsTab.tsx:SettingsTab",
+   "type": "function",
+   "name": "SettingsTab",
+   "filePath": "frontend/components/admin/SettingsTab.tsx",
+   "lineRange": [
+    14,
+    98
+   ],
+   "summary": "Lädt Systemeinstellungen und speichert den Auto-Suspend-Schwellenwert.",
+   "tags": [
+    "component",
+    "admin",
+    "settings"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/admin/StrikesTab.tsx",
+   "type": "file",
+   "name": "StrikesTab.tsx",
+   "filePath": "frontend/components/admin/StrikesTab.tsx",
+   "summary": "Admin-Tab zur Verwaltung von Verwarnungen (Strikes): paginierte Liste, Nutzersuche und Vergabe neuer Strikes per Modal.",
+   "tags": [
+    "component",
+    "admin",
+    "moderation",
+    "strikes"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/admin/StrikesTab.tsx:StrikesTab",
+   "type": "function",
+   "name": "StrikesTab",
+   "filePath": "frontend/components/admin/StrikesTab.tsx",
+   "lineRange": [
+    19,
+    281
+   ],
+   "summary": "Zeigt Strikes paginiert und vergibt neue Strikes an gesuchte Nutzer.",
+   "tags": [
+    "component",
+    "admin",
+    "moderation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/admin/TicketsTab.tsx",
+   "type": "file",
+   "name": "TicketsTab.tsx",
+   "filePath": "frontend/components/admin/TicketsTab.tsx",
+   "summary": "Admin-Übersicht offener Aufgaben, die offene Meldungen, Support-Tickets und ausstehende Medien bündelt und mit dem Notification-Store abgleicht.",
+   "tags": [
+    "component",
+    "admin",
+    "support",
+    "dashboard"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/admin/TicketsTab.tsx:TicketsTab",
+   "type": "function",
+   "name": "TicketsTab",
+   "filePath": "frontend/components/admin/TicketsTab.tsx",
+   "lineRange": [
+    17,
+    328
+   ],
+   "summary": "Aggregiert offene Meldungen, Support-Tickets und ausstehende Medien zu einer Aufgabenliste.",
+   "tags": [
+    "component",
+    "admin",
+    "support"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/admin/UsersTab.tsx",
+   "type": "file",
+   "name": "UsersTab.tsx",
+   "filePath": "frontend/components/admin/UsersTab.tsx",
+   "summary": "Admin-Tab zur Nutzerverwaltung mit Suche, Paginierung, Rollenwechsel, E-Mail-Änderung, Passwort-Reset und Entsperren.",
+   "tags": [
+    "component",
+    "admin",
+    "user-management",
+    "pagination"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/admin/UsersTab.tsx:UsersTab",
+   "type": "function",
+   "name": "UsersTab",
+   "filePath": "frontend/components/admin/UsersTab.tsx",
+   "lineRange": [
+    21,
+    319
+   ],
+   "summary": "Nutzerliste mit Verwaltungsaktionen wie Rollen-, E-Mail- und Sperr-Änderungen.",
+   "tags": [
+    "component",
+    "admin",
+    "user-management"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/admin/VerwaltungTab.tsx",
+   "type": "file",
+   "name": "VerwaltungTab.tsx",
+   "filePath": "frontend/components/admin/VerwaltungTab.tsx",
+   "summary": "Zentraler Verwaltungs-Tab mit Dashboard-Statistiken, Nutzeranlage, Admin-Rollenverwaltung, Preis- und Systemeinstellungen.",
+   "tags": [
+    "component",
+    "admin",
+    "dashboard",
+    "settings",
+    "user-management"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/admin/VerwaltungTab.tsx:VerwaltungTab",
+   "type": "function",
+   "name": "VerwaltungTab",
+   "filePath": "frontend/components/admin/VerwaltungTab.tsx",
+   "lineRange": [
+    21,
+    597
+   ],
+   "summary": "Verwaltungsoberfläche für Statistiken, Admins, Nutzeranlage, Preise und Einstellungen.",
+   "tags": [
+    "component",
+    "admin",
+    "dashboard"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/admin/shared/Divider.tsx",
+   "type": "file",
+   "name": "Divider.tsx",
+   "filePath": "frontend/components/admin/shared/Divider.tsx",
+   "summary": "Minimale horizontale Trennlinie für Admin-Tabs.",
+   "tags": [
+    "component",
+    "ui",
+    "shared"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/admin/shared/Divider.tsx:Divider",
+   "type": "function",
+   "name": "Divider",
+   "filePath": "frontend/components/admin/shared/Divider.tsx",
+   "lineRange": [
+    1,
+    3
+   ],
+   "summary": "Rendert eine horizontale Trennlinie.",
+   "tags": [
+    "component",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/admin/shared/ModalOverlay.tsx",
+   "type": "file",
+   "name": "ModalOverlay.tsx",
+   "filePath": "frontend/components/admin/shared/ModalOverlay.tsx",
+   "summary": "Wiederverwendbares Modal-Overlay mit Titel und Schließen-Button für Dialoge im Admin-Bereich.",
+   "tags": [
+    "component",
+    "ui",
+    "modal",
+    "shared"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/admin/shared/ModalOverlay.tsx:ModalOverlay",
+   "type": "function",
+   "name": "ModalOverlay",
+   "filePath": "frontend/components/admin/shared/ModalOverlay.tsx",
+   "lineRange": [
+    4,
+    39
+   ],
+   "summary": "Rendert ein Overlay-Modal mit Titel, Inhalt und Schließen-Aktion.",
+   "tags": [
+    "component",
+    "modal",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/admin/shared/Pagination.tsx",
+   "type": "file",
+   "name": "Pagination.tsx",
+   "filePath": "frontend/components/admin/shared/Pagination.tsx",
+   "summary": "Übersetzte Vor/Zurück-Paginierungsleiste für paginierte Admin-Listen.",
+   "tags": [
+    "component",
+    "ui",
+    "pagination",
+    "shared"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/admin/shared/Pagination.tsx:Pagination",
+   "type": "function",
+   "name": "Pagination",
+   "filePath": "frontend/components/admin/shared/Pagination.tsx",
+   "lineRange": [
+    4,
+    41
+   ],
+   "summary": "Rendert Vor/Zurück-Navigation mit Seitenanzeige.",
+   "tags": [
+    "component",
+    "pagination",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/admin/shared/Spinner.tsx",
+   "type": "file",
+   "name": "Spinner.tsx",
+   "filePath": "frontend/components/admin/shared/Spinner.tsx",
+   "summary": "Einfacher Lade-Spinner für Admin-Komponenten.",
+   "tags": [
+    "component",
+    "ui",
+    "loading",
+    "shared"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/admin/shared/Spinner.tsx:Spinner",
+   "type": "function",
+   "name": "Spinner",
+   "filePath": "frontend/components/admin/shared/Spinner.tsx",
+   "lineRange": [
+    5,
+    7
+   ],
+   "summary": "Rendert einen animierten Lade-Indikator.",
+   "tags": [
+    "component",
+    "loading",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/admin/shared/types.ts",
+   "type": "file",
+   "name": "types.ts",
+   "filePath": "frontend/components/admin/shared/types.ts",
+   "summary": "Gemeinsame TypeScript-Typen des Admin-Bereichs (Nutzer, Meldungen, Strikes, Tickets, Einstellungen, Transaktionen, Paginated<T>).",
+   "tags": [
+    "type-definition",
+    "admin",
+    "data-model",
+    "shared"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Reine Typ-Datei; Paginated<T> ist ein generisches Interface für paginierte API-Antworten."
+  },
+  {
+   "id": "file:frontend/components/admin/shared/utils.ts",
+   "type": "file",
+   "name": "utils.ts",
+   "filePath": "frontend/components/admin/shared/utils.ts",
+   "summary": "Admin-Hilfsmittel: deutsches Datumsformat und gemeinsame Tailwind-Klassen für Inputs und Buttons.",
+   "tags": [
+    "utility",
+    "formatting",
+    "styling",
+    "shared"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/admin/shared/utils.ts:fmtDate",
+   "type": "function",
+   "name": "fmtDate",
+   "filePath": "frontend/components/admin/shared/utils.ts",
+   "lineRange": [
+    1,
+    4
+   ],
+   "summary": "Formatiert ISO-Datum im deutschen Format oder liefert einen Gedankenstrich.",
+   "tags": [
+    "utility",
+    "formatting",
+    "date"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/ui/AuthedMedia.tsx",
+   "type": "file",
+   "name": "AuthedMedia.tsx",
+   "filePath": "frontend/components/ui/AuthedMedia.tsx",
+   "summary": "Bild- und Audio-Komponenten, die nicht freigegebene Medien mit Login als Blob-URL laden, da img/audio-Tags keinen Token senden.",
+   "tags": [
+    "component",
+    "media",
+    "auth",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/ui/AuthedMedia.tsx:AuthedImg",
+   "type": "function",
+   "name": "AuthedImg",
+   "filePath": "frontend/components/ui/AuthedMedia.tsx",
+   "lineRange": [
+    10,
+    14
+   ],
+   "summary": "img-Komponente, die ihre Quelle über useAuthedMediaSrc authentifiziert lädt.",
+   "tags": [
+    "component",
+    "media",
+    "auth"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/hooks/useSearch.ts",
+   "type": "file",
+   "name": "useSearch.ts",
+   "filePath": "frontend/hooks/useSearch.ts",
+   "summary": "Generischer React-Hook für clientseitige Suche mit Debounce über eine Datenliste.",
+   "tags": [
+    "hook",
+    "search",
+    "debounce",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/hooks/useSearch.ts:useSearch",
+   "type": "function",
+   "name": "useSearch",
+   "filePath": "frontend/hooks/useSearch.ts",
+   "lineRange": [
+    3,
+    24
+   ],
+   "summary": "Liefert Suchbegriff, Change-Handler und gefilterte Daten mit Debounce.",
+   "tags": [
+    "hook",
+    "search",
+    "debounce"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/lib/hooks/useAuthedMediaSrc.ts",
+   "type": "file",
+   "name": "useAuthedMediaSrc.ts",
+   "filePath": "frontend/lib/hooks/useAuthedMediaSrc.ts",
+   "summary": "React-Hook, der Medien-URLs authentifiziert abruft, als Object-URL bereitstellt und beim Aufräumen wieder freigibt.",
+   "tags": [
+    "hook",
+    "media",
+    "auth",
+    "blob-url"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/hooks/useAuthedMediaSrc.ts:useAuthedMediaSrc",
+   "type": "function",
+   "name": "useAuthedMediaSrc",
+   "filePath": "frontend/lib/hooks/useAuthedMediaSrc.ts",
+   "lineRange": [
+    8,
+    29
+   ],
+   "summary": "Lädt eine Medien-URL per fetchMediaObjectUrl und verwaltet die Blob-URL-Lebensdauer.",
+   "tags": [
+    "hook",
+    "media",
+    "auth"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/components/admin/CoinCashTab.tsx",
+   "target": "file:frontend/components/admin/shared/Divider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/CoinCashTab.tsx",
+   "target": "file:frontend/components/admin/shared/Spinner.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/CoinCashTab.tsx",
+   "target": "file:frontend/components/admin/shared/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/CoinCashTab.tsx",
+   "target": "file:frontend/components/admin/shared/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/CoinCashTab.tsx",
+   "target": "file:frontend/hooks/useSearch.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/CoinCashTab.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/CoinCashTab.tsx",
+   "target": "function:frontend/components/admin/CoinCashTab.tsx:LoadMore",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/CoinCashTab.tsx",
+   "target": "function:frontend/components/admin/CoinCashTab.tsx:CoinSection",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/CoinCashTab.tsx",
+   "target": "function:frontend/components/admin/CoinCashTab.tsx:CashSection",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/CoinCashTab.tsx",
+   "target": "function:frontend/components/admin/CoinCashTab.tsx:CoinCashTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/CoinCashTab.tsx",
+   "target": "function:frontend/components/admin/CoinCashTab.tsx:CoinCashTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/MediaTab.tsx",
+   "target": "file:frontend/components/admin/shared/ModalOverlay.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/MediaTab.tsx",
+   "target": "file:frontend/components/admin/shared/Spinner.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/MediaTab.tsx",
+   "target": "file:frontend/components/admin/shared/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/MediaTab.tsx",
+   "target": "file:frontend/components/admin/shared/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/MediaTab.tsx",
+   "target": "file:frontend/components/ui/AuthedMedia.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/MediaTab.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/MediaTab.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/MediaTab.tsx",
+   "target": "function:frontend/components/admin/MediaTab.tsx:SwipeView",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/MediaTab.tsx",
+   "target": "function:frontend/components/admin/MediaTab.tsx:MediaTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/MediaTab.tsx",
+   "target": "function:frontend/components/admin/MediaTab.tsx:MediaTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/ProfanityTab.tsx",
+   "target": "file:frontend/components/admin/shared/Divider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ProfanityTab.tsx",
+   "target": "file:frontend/components/admin/shared/ModalOverlay.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ProfanityTab.tsx",
+   "target": "file:frontend/components/admin/shared/Spinner.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ProfanityTab.tsx",
+   "target": "file:frontend/components/admin/shared/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ProfanityTab.tsx",
+   "target": "file:frontend/components/admin/shared/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ProfanityTab.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ProfanityTab.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ProfanityTab.tsx",
+   "target": "function:frontend/components/admin/ProfanityTab.tsx:ProfanityTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/ProfanityTab.tsx",
+   "target": "function:frontend/components/admin/ProfanityTab.tsx:ProfanityTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/ReportsTab.tsx",
+   "target": "file:frontend/components/admin/shared/Divider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ReportsTab.tsx",
+   "target": "file:frontend/components/admin/shared/Pagination.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ReportsTab.tsx",
+   "target": "file:frontend/components/admin/shared/Spinner.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ReportsTab.tsx",
+   "target": "file:frontend/components/admin/shared/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ReportsTab.tsx",
+   "target": "file:frontend/components/admin/shared/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ReportsTab.tsx",
+   "target": "file:frontend/hooks/useSearch.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ReportsTab.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ReportsTab.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/ReportsTab.tsx",
+   "target": "function:frontend/components/admin/ReportsTab.tsx:ReportsTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/ReportsTab.tsx",
+   "target": "function:frontend/components/admin/ReportsTab.tsx:ReportsTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/SettingsTab.tsx",
+   "target": "file:frontend/components/admin/shared/Spinner.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/SettingsTab.tsx",
+   "target": "file:frontend/components/admin/shared/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/SettingsTab.tsx",
+   "target": "file:frontend/components/admin/shared/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/SettingsTab.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/SettingsTab.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/SettingsTab.tsx",
+   "target": "function:frontend/components/admin/SettingsTab.tsx:SettingsTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/SettingsTab.tsx",
+   "target": "function:frontend/components/admin/SettingsTab.tsx:SettingsTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/StrikesTab.tsx",
+   "target": "file:frontend/components/admin/shared/Divider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/StrikesTab.tsx",
+   "target": "file:frontend/components/admin/shared/ModalOverlay.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/StrikesTab.tsx",
+   "target": "file:frontend/components/admin/shared/Pagination.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/StrikesTab.tsx",
+   "target": "file:frontend/components/admin/shared/Spinner.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/StrikesTab.tsx",
+   "target": "file:frontend/components/admin/shared/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/StrikesTab.tsx",
+   "target": "file:frontend/components/admin/shared/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/StrikesTab.tsx",
+   "target": "file:frontend/hooks/useSearch.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/StrikesTab.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/StrikesTab.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/StrikesTab.tsx",
+   "target": "function:frontend/components/admin/StrikesTab.tsx:StrikesTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/StrikesTab.tsx",
+   "target": "function:frontend/components/admin/StrikesTab.tsx:StrikesTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/TicketsTab.tsx",
+   "target": "file:frontend/components/admin/shared/Divider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/TicketsTab.tsx",
+   "target": "file:frontend/components/admin/shared/Spinner.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/TicketsTab.tsx",
+   "target": "file:frontend/components/admin/shared/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/TicketsTab.tsx",
+   "target": "file:frontend/components/admin/shared/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/TicketsTab.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/TicketsTab.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/TicketsTab.tsx",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/TicketsTab.tsx",
+   "target": "function:frontend/components/admin/TicketsTab.tsx:TicketsTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/TicketsTab.tsx",
+   "target": "function:frontend/components/admin/TicketsTab.tsx:TicketsTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/UsersTab.tsx",
+   "target": "file:frontend/components/admin/shared/Divider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/UsersTab.tsx",
+   "target": "file:frontend/components/admin/shared/ModalOverlay.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/UsersTab.tsx",
+   "target": "file:frontend/components/admin/shared/Pagination.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/UsersTab.tsx",
+   "target": "file:frontend/components/admin/shared/Spinner.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/UsersTab.tsx",
+   "target": "file:frontend/components/admin/shared/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/UsersTab.tsx",
+   "target": "file:frontend/components/admin/shared/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/UsersTab.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/UsersTab.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/UsersTab.tsx",
+   "target": "function:frontend/components/admin/UsersTab.tsx:UsersTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/UsersTab.tsx",
+   "target": "function:frontend/components/admin/UsersTab.tsx:UsersTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/VerwaltungTab.tsx",
+   "target": "file:frontend/components/admin/shared/Divider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/VerwaltungTab.tsx",
+   "target": "file:frontend/components/admin/shared/ModalOverlay.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/VerwaltungTab.tsx",
+   "target": "file:frontend/components/admin/shared/Pagination.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/VerwaltungTab.tsx",
+   "target": "file:frontend/components/admin/shared/Spinner.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/VerwaltungTab.tsx",
+   "target": "file:frontend/components/admin/shared/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/VerwaltungTab.tsx",
+   "target": "file:frontend/components/admin/shared/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/VerwaltungTab.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/VerwaltungTab.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/VerwaltungTab.tsx",
+   "target": "function:frontend/components/admin/VerwaltungTab.tsx:VerwaltungTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/VerwaltungTab.tsx",
+   "target": "function:frontend/components/admin/VerwaltungTab.tsx:VerwaltungTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/shared/Divider.tsx",
+   "target": "function:frontend/components/admin/shared/Divider.tsx:Divider",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/shared/Divider.tsx",
+   "target": "function:frontend/components/admin/shared/Divider.tsx:Divider",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/shared/ModalOverlay.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/shared/ModalOverlay.tsx",
+   "target": "function:frontend/components/admin/shared/ModalOverlay.tsx:ModalOverlay",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/shared/ModalOverlay.tsx",
+   "target": "function:frontend/components/admin/shared/ModalOverlay.tsx:ModalOverlay",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/shared/Pagination.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/shared/Pagination.tsx",
+   "target": "function:frontend/components/admin/shared/Pagination.tsx:Pagination",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/shared/Pagination.tsx",
+   "target": "function:frontend/components/admin/shared/Pagination.tsx:Pagination",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/shared/Spinner.tsx",
+   "target": "function:frontend/components/admin/shared/Spinner.tsx:Spinner",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/shared/Spinner.tsx",
+   "target": "function:frontend/components/admin/shared/Spinner.tsx:Spinner",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/shared/utils.ts",
+   "target": "function:frontend/components/admin/shared/utils.ts:fmtDate",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/shared/utils.ts",
+   "target": "function:frontend/components/admin/shared/utils.ts:fmtDate",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/AuthedMedia.tsx",
+   "target": "file:frontend/lib/hooks/useAuthedMediaSrc.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/ui/AuthedMedia.tsx",
+   "target": "function:frontend/components/ui/AuthedMedia.tsx:AuthedImg",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/AuthedMedia.tsx",
+   "target": "function:frontend/components/ui/AuthedMedia.tsx:AuthedImg",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useSearch.ts",
+   "target": "function:frontend/hooks/useSearch.ts:useSearch",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/hooks/useSearch.ts",
+   "target": "function:frontend/hooks/useSearch.ts:useSearch",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/hooks/useAuthedMediaSrc.ts",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/lib/hooks/useAuthedMediaSrc.ts",
+   "target": "function:frontend/lib/hooks/useAuthedMediaSrc.ts:useAuthedMediaSrc",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/hooks/useAuthedMediaSrc.ts",
+   "target": "function:frontend/lib/hooks/useAuthedMediaSrc.ts:useAuthedMediaSrc",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/lib/hooks/useAuthedMediaSrc.ts:useAuthedMediaSrc",
+   "target": "function:frontend/lib/api.ts:fetchMediaObjectUrl",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/ui/AuthedMedia.tsx:AuthedImg",
+   "target": "function:frontend/lib/hooks/useAuthedMediaSrc.ts:useAuthedMediaSrc",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/admin/TicketsTab.tsx:TicketsTab",
+   "target": "function:frontend/lib/store/notificationStore.ts:useNotificationStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/admin/StrikesTab.tsx:StrikesTab",
+   "target": "function:frontend/hooks/useSearch.ts:useSearch",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/admin/ReportsTab.tsx:ReportsTab",
+   "target": "function:frontend/hooks/useSearch.ts:useSearch",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

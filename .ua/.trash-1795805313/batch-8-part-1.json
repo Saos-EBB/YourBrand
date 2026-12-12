@@ -1,0 +1,811 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+   "type": "file",
+   "name": "comment-beef.dto.ts",
+   "filePath": "backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+   "summary": "DTO zur Validierung eines neuen Kommentars zu einem Beef (Textinhalt mit Längenbegrenzung).",
+   "tags": [
+    "dto",
+    "validation",
+    "beef"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/dto/comment-beef.dto.ts:CommentBeefDto",
+   "type": "class",
+   "name": "CommentBeefDto",
+   "filePath": "backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+   "lineRange": [
+    3,
+    8
+   ],
+   "summary": "Validiert den Kommentartext zu einem Beef.",
+   "tags": [
+    "class",
+    "dto",
+    "validation",
+    "beef"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+   "type": "file",
+   "name": "create-beef.dto.ts",
+   "filePath": "backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+   "summary": "DTO zum Anlegen eines Beefs: validiert Ziel-User, Titel, Beschreibung, Einsatz und optionalen Spieltyp aus dem GameType-Enum.",
+   "tags": [
+    "dto",
+    "validation",
+    "beef"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/dto/create-beef.dto.ts:CreateBeefDto",
+   "type": "class",
+   "name": "CreateBeefDto",
+   "filePath": "backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+   "lineRange": [
+    6,
+    29
+   ],
+   "summary": "Validiert die Eingaben zum Erstellen eines Beefs inklusive Spieltyp.",
+   "tags": [
+    "class",
+    "dto",
+    "validation",
+    "beef"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/dto/game-move.dto.ts",
+   "type": "file",
+   "name": "game-move.dto.ts",
+   "filePath": "backend/src/modules/hidden/beef/dto/game-move.dto.ts",
+   "summary": "Minimales DTO, das einen Spielzug als freies Objekt für die Beef-Minispiele entgegennimmt.",
+   "tags": [
+    "dto",
+    "validation",
+    "game"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/dto/game-move.dto.ts:GameMoveDto",
+   "type": "class",
+   "name": "GameMoveDto",
+   "filePath": "backend/src/modules/hidden/beef/dto/game-move.dto.ts",
+   "lineRange": [
+    3,
+    6
+   ],
+   "summary": "Nimmt einen generischen Spielzug entgegen.",
+   "tags": [
+    "class",
+    "dto",
+    "validation",
+    "game"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+   "type": "file",
+   "name": "respond-beef.dto.ts",
+   "filePath": "backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+   "summary": "DTO für die Antwort des herausgeforderten Users auf einen Beef (annehmen oder kneifen).",
+   "tags": [
+    "dto",
+    "validation",
+    "beef"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/dto/respond-beef.dto.ts:RespondBeefDto",
+   "type": "class",
+   "name": "RespondBeefDto",
+   "filePath": "backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+   "lineRange": [
+    3,
+    7
+   ],
+   "summary": "Validiert die Antwort auf eine Beef-Herausforderung.",
+   "tags": [
+    "class",
+    "dto",
+    "validation",
+    "beef"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+   "type": "file",
+   "name": "vote-beef.dto.ts",
+   "filePath": "backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+   "summary": "DTO für eine Zuschauer-Abstimmung: gewählte Seite (initiator/target) und gesetzte Coins.",
+   "tags": [
+    "dto",
+    "validation",
+    "voting"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/dto/vote-beef.dto.ts:VoteBeefDto",
+   "type": "class",
+   "name": "VoteBeefDto",
+   "filePath": "backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+   "lineRange": [
+    3,
+    11
+   ],
+   "summary": "Validiert Seite und Coin-Einsatz einer Zuschauerstimme.",
+   "tags": [
+    "class",
+    "dto",
+    "validation",
+    "voting"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+   "type": "file",
+   "name": "beef-comment.entity.ts",
+   "filePath": "backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+   "summary": "TypeORM-Entity für Kommentare zu einem Beef mit Verknüpfung zu Beef und verfassendem User.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "beef"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/entities/beef-comment.entity.ts:BeefComment",
+   "type": "class",
+   "name": "BeefComment",
+   "filePath": "backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+   "lineRange": [
+    6,
+    29
+   ],
+   "summary": "Entity eines Kommentars zu einem Beef.",
+   "tags": [
+    "class",
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+   "type": "file",
+   "name": "beef-game.entity.ts",
+   "filePath": "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+   "summary": "TypeORM-Entity für die Minispiel-Session eines Beefs: Spieltyp, JSONB-Spielzustand, Ready-Flags und Gewinner.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "game"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/entities/beef-game.entity.ts:BeefGame",
+   "type": "class",
+   "name": "BeefGame",
+   "filePath": "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+   "lineRange": [
+    6,
+    44
+   ],
+   "summary": "Entity der Minispiel-Session eines Beefs mit JSONB-Zustand.",
+   "tags": [
+    "class",
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+   "type": "file",
+   "name": "beef-vote.entity.ts",
+   "filePath": "backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+   "summary": "TypeORM-Entity für Zuschauer-Stimmen mit Coin-Einsatz pro Seite eines Beefs.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "voting"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/entities/beef-vote.entity.ts:BeefVote",
+   "type": "class",
+   "name": "BeefVote",
+   "filePath": "backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+   "lineRange": [
+    6,
+    32
+   ],
+   "summary": "Entity einer Zuschauerstimme mit Coin-Einsatz.",
+   "tags": [
+    "class",
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "file",
+   "name": "beef.entity.ts",
+   "filePath": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "summary": "Zentrale TypeORM-Entity eines Beefs (Streit zwischen zwei Usern) inklusive der Enums BeefStatus für den Lebenszyklus und GameType für die Minispiele.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "beef",
+    "state-machine"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/entities/beef.entity.ts:Beef",
+   "type": "class",
+   "name": "Beef",
+   "filePath": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "lineRange": [
+    22,
+    79
+   ],
+   "summary": "Entity eines Beefs mit Status, Teilnehmern, Einsatz und Spieltyp.",
+   "tags": [
+    "class",
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+   "type": "file",
+   "name": "game-handler.interface.ts",
+   "filePath": "backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+   "summary": "Definiert das GameHandler-Interface und MoveResult, den gemeinsamen Vertrag aller Beef-Minispiele (Startzustand, Zug, Gewinner, Board-Snapshot).",
+   "tags": [
+    "type-definition",
+    "interface",
+    "game",
+    "strategy-pattern"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Strategy-Pattern: jedes Minispiel implementiert dasselbe Interface und wird über die GameRegistry aufgelöst."
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/games/game.registry.ts",
+   "type": "file",
+   "name": "game.registry.ts",
+   "filePath": "backend/src/modules/hidden/beef/games/game.registry.ts",
+   "summary": "Registry, die GameHandler-Implementierungen nach Spieltyp registriert und nachschlägt.",
+   "tags": [
+    "registry",
+    "game",
+    "service",
+    "strategy-pattern"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/games/game.registry.ts:GameRegistry",
+   "type": "class",
+   "name": "GameRegistry",
+   "filePath": "backend/src/modules/hidden/beef/games/game.registry.ts",
+   "lineRange": [
+    5,
+    25
+   ],
+   "summary": "Verwaltet die Zuordnung Spieltyp zu GameHandler (register, get, has, allTypes).",
+   "tags": [
+    "class",
+    "registry",
+    "game",
+    "service"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+   "type": "file",
+   "name": "mastermind.handler.ts",
+   "filePath": "backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+   "summary": "Mastermind-Implementierung des GameHandler: generiert geheime Codes, bewertet Rateversuche und verwaltet Runden zwischen zwei Spielern.",
+   "tags": [
+    "game",
+    "game-logic",
+    "handler",
+    "strategy-pattern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/games/mastermind.handler.ts:MastermindHandler",
+   "type": "class",
+   "name": "MastermindHandler",
+   "filePath": "backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+   "lineRange": [
+    45,
+    134
+   ],
+   "summary": "GameHandler für Mastermind mit Code-Raten und Rundenwechsel.",
+   "tags": [
+    "class",
+    "game",
+    "game-logic",
+    "handler"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/modules/hidden/beef/games/mastermind.handler.ts:score",
+   "type": "function",
+   "name": "score",
+   "filePath": "backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+   "lineRange": [
+    28,
+    42
+   ],
+   "summary": "Bewertet einen Mastermind-Rateversuch gegen den Geheimcode (exakte und farbliche Treffer).",
+   "tags": [
+    "utility",
+    "game-logic",
+    "scoring"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/games/reaction.handler.ts",
+   "type": "file",
+   "name": "reaction.handler.ts",
+   "filePath": "backend/src/modules/hidden/beef/games/reaction.handler.ts",
+   "summary": "Reaktionstest-Minispiel: misst die Reaktionszeit beider Spieler und bestimmt den Schnelleren als Gewinner (Echtzeit-Spiel).",
+   "tags": [
+    "game",
+    "game-logic",
+    "handler",
+    "realtime"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/games/reaction.handler.ts:ReactionHandler",
+   "type": "class",
+   "name": "ReactionHandler",
+   "filePath": "backend/src/modules/hidden/beef/games/reaction.handler.ts",
+   "lineRange": [
+    12,
+    59
+   ],
+   "summary": "GameHandler für den Reaktionstest in Echtzeit.",
+   "tags": [
+    "class",
+    "game",
+    "game-logic",
+    "handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/games/rps.handler.ts",
+   "type": "file",
+   "name": "rps.handler.ts",
+   "filePath": "backend/src/modules/hidden/beef/games/rps.handler.ts",
+   "summary": "Schere-Stein-Papier-Implementierung des GameHandler mit verdeckten Zügen und Gewinnermittlung.",
+   "tags": [
+    "game",
+    "game-logic",
+    "handler",
+    "strategy-pattern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/games/rps.handler.ts:RpsHandler",
+   "type": "class",
+   "name": "RpsHandler",
+   "filePath": "backend/src/modules/hidden/beef/games/rps.handler.ts",
+   "lineRange": [
+    22,
+    62
+   ],
+   "summary": "GameHandler für Schere-Stein-Papier.",
+   "tags": [
+    "class",
+    "game",
+    "game-logic",
+    "handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+   "type": "file",
+   "name": "tictactoe.handler.ts",
+   "filePath": "backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+   "summary": "Tic-Tac-Toe-Implementierung des GameHandler mit Zugvalidierung, Gewinnerprüfung und mehreren Runden.",
+   "tags": [
+    "game",
+    "game-logic",
+    "handler",
+    "strategy-pattern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/hidden/beef/games/tictactoe.handler.ts:TicTacToeHandler",
+   "type": "class",
+   "name": "TicTacToeHandler",
+   "filePath": "backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+   "lineRange": [
+    32,
+    127
+   ],
+   "summary": "GameHandler für Tic-Tac-Toe mit mehreren Runden.",
+   "tags": [
+    "class",
+    "game",
+    "game-logic",
+    "handler"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+   "target": "class:backend/src/modules/hidden/beef/dto/comment-beef.dto.ts:CommentBeefDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/dto/comment-beef.dto.ts",
+   "target": "class:backend/src/modules/hidden/beef/dto/comment-beef.dto.ts:CommentBeefDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+   "target": "class:backend/src/modules/hidden/beef/dto/create-beef.dto.ts:CreateBeefDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+   "target": "class:backend/src/modules/hidden/beef/dto/create-beef.dto.ts:CreateBeefDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/dto/create-beef.dto.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/dto/game-move.dto.ts",
+   "target": "class:backend/src/modules/hidden/beef/dto/game-move.dto.ts:GameMoveDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/dto/game-move.dto.ts",
+   "target": "class:backend/src/modules/hidden/beef/dto/game-move.dto.ts:GameMoveDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+   "target": "class:backend/src/modules/hidden/beef/dto/respond-beef.dto.ts:RespondBeefDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/dto/respond-beef.dto.ts",
+   "target": "class:backend/src/modules/hidden/beef/dto/respond-beef.dto.ts:RespondBeefDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+   "target": "class:backend/src/modules/hidden/beef/dto/vote-beef.dto.ts:VoteBeefDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/dto/vote-beef.dto.ts",
+   "target": "class:backend/src/modules/hidden/beef/dto/vote-beef.dto.ts:VoteBeefDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+   "target": "class:backend/src/modules/hidden/beef/entities/beef-comment.entity.ts:BeefComment",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+   "target": "class:backend/src/modules/hidden/beef/entities/beef-comment.entity.ts:BeefComment",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+   "target": "class:backend/src/modules/hidden/beef/entities/beef-game.entity.ts:BeefGame",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+   "target": "class:backend/src/modules/hidden/beef/entities/beef-game.entity.ts:BeefGame",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+   "target": "class:backend/src/modules/hidden/beef/entities/beef-vote.entity.ts:BeefVote",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+   "target": "class:backend/src/modules/hidden/beef/entities/beef-vote.entity.ts:BeefVote",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+   "target": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "target": "class:backend/src/modules/hidden/beef/entities/beef.entity.ts:Beef",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "target": "class:backend/src/modules/hidden/beef/entities/beef.entity.ts:Beef",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/entities/beef.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/game.registry.ts",
+   "target": "class:backend/src/modules/hidden/beef/games/game.registry.ts:GameRegistry",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/game.registry.ts",
+   "target": "class:backend/src/modules/hidden/beef/games/game.registry.ts:GameRegistry",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/game.registry.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+   "target": "class:backend/src/modules/hidden/beef/games/mastermind.handler.ts:MastermindHandler",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+   "target": "class:backend/src/modules/hidden/beef/games/mastermind.handler.ts:MastermindHandler",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+   "target": "function:backend/src/modules/hidden/beef/games/mastermind.handler.ts:score",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/games/mastermind.handler.ts:MastermindHandler",
+   "target": "function:backend/src/modules/hidden/beef/games/mastermind.handler.ts:score",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/mastermind.handler.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/reaction.handler.ts",
+   "target": "class:backend/src/modules/hidden/beef/games/reaction.handler.ts:ReactionHandler",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/reaction.handler.ts",
+   "target": "class:backend/src/modules/hidden/beef/games/reaction.handler.ts:ReactionHandler",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/reaction.handler.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/rps.handler.ts",
+   "target": "class:backend/src/modules/hidden/beef/games/rps.handler.ts:RpsHandler",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/rps.handler.ts",
+   "target": "class:backend/src/modules/hidden/beef/games/rps.handler.ts:RpsHandler",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/rps.handler.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+   "target": "class:backend/src/modules/hidden/beef/games/tictactoe.handler.ts:TicTacToeHandler",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+   "target": "class:backend/src/modules/hidden/beef/games/tictactoe.handler.ts:TicTacToeHandler",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/hidden/beef/games/tictactoe.handler.ts",
+   "target": "file:backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/games/mastermind.handler.ts:MastermindHandler",
+   "target": "file:backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+   "type": "implements",
+   "direction": "forward",
+   "weight": 0.9
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/games/reaction.handler.ts:ReactionHandler",
+   "target": "file:backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+   "type": "implements",
+   "direction": "forward",
+   "weight": 0.9
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/games/rps.handler.ts:RpsHandler",
+   "target": "file:backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+   "type": "implements",
+   "direction": "forward",
+   "weight": 0.9
+  },
+  {
+   "source": "class:backend/src/modules/hidden/beef/games/tictactoe.handler.ts:TicTacToeHandler",
+   "target": "file:backend/src/modules/hidden/beef/games/game-handler.interface.ts",
+   "type": "implements",
+   "direction": "forward",
+   "weight": 0.9
+  }
+ ]
+}

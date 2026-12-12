@@ -1,0 +1,125 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "backend/db/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra",
+      "totalLines": 35,
+      "nonEmptyLines": 34,
+      "services": [
+        {
+          "name": "postgis",
+          "image": "postgis/postgis:16-3.4",
+          "ports": [],
+          "startLine": 19,
+          "endLine": 36
+        }
+      ],
+      "steps": [
+        {
+          "name": "FROM postgis/postgis:16-3.4",
+          "startLine": 19,
+          "endLine": 19
+        },
+        {
+          "name": "COPY migrations/001_baseline.sql                          /docker",
+          "startLine": 21,
+          "endLine": 21
+        },
+        {
+          "name": "COPY migrations/002_seed_system_user.sql                  /docker",
+          "startLine": 22,
+          "endLine": 22
+        },
+        {
+          "name": "COPY migrations/003_track_b_missing_indexes.sql           /docker",
+          "startLine": 23,
+          "endLine": 23
+        },
+        {
+          "name": "COPY migrations/004_drop_redundant_ban_expiry_trigger.sql /docker",
+          "startLine": 24,
+          "endLine": 24
+        },
+        {
+          "name": "COPY migrations/005_drop_duplicate_beef_status_check.sql  /docker",
+          "startLine": 25,
+          "endLine": 25
+        },
+        {
+          "name": "COPY migrations/006_board_and_care.sql                     /docke",
+          "startLine": 26,
+          "endLine": 26
+        },
+        {
+          "name": "COPY migrations/007_shop.sql                               /docke",
+          "startLine": 27,
+          "endLine": 27
+        },
+        {
+          "name": "COPY migrations/008_premium_codes.sql                      /docke",
+          "startLine": 28,
+          "endLine": 28
+        },
+        {
+          "name": "COPY migrations/009_payment_provider_stripe.sql            /docke",
+          "startLine": 29,
+          "endLine": 29
+        },
+        {
+          "name": "COPY migrations/010_beef_games_unique_beef.sql             /docke",
+          "startLine": 30,
+          "endLine": 30
+        },
+        {
+          "name": "COPY migrations/011_user_interests_drop_duplicate_unique.sql  /do",
+          "startLine": 31,
+          "endLine": 31
+        },
+        {
+          "name": "COPY migrations/012_media_uploads_file_url_index.sql      /docker",
+          "startLine": 32,
+          "endLine": 32
+        },
+        {
+          "name": "COPY migrations/013_media_uploads_pending_queue_index.sql   /dock",
+          "startLine": 33,
+          "endLine": 33
+        },
+        {
+          "name": "COPY migrations/014_fk_missing_indexes.sql                  /dock",
+          "startLine": 34,
+          "endLine": 34
+        },
+        {
+          "name": "COPY migrations/015_notifications_feed_index.sql            /dock",
+          "startLine": 35,
+          "endLine": 35
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "serviceCount": 1,
+        "stepCount": 16
+      }
+    }
+  ]
+}

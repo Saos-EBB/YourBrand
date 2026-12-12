@@ -1,0 +1,1154 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/database/seeds/seed-shared.ts",
+   "type": "file",
+   "name": "seed-shared.ts",
+   "filePath": "backend/src/database/seeds/seed-shared.ts",
+   "summary": "Gemeinsame Hilfsfunktionen für die SEED_*-Zusatz-Seeds: deterministischer Zufallsgenerator, Auswahlhelfer, Chunking und Bulk-INSERT-Builder.",
+   "tags": [
+    "utility",
+    "seed",
+    "zufallsgenerator",
+    "bulk-insert",
+    "deterministisch"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-shared.ts:seedFromString",
+   "type": "function",
+   "name": "seedFromString",
+   "filePath": "backend/src/database/seeds/seed-shared.ts",
+   "lineRange": [
+    16,
+    23
+   ],
+   "summary": "Leitet per FNV-1a einen numerischen Seed aus einem String ab.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-shared.ts:createRng",
+   "type": "function",
+   "name": "createRng",
+   "filePath": "backend/src/database/seeds/seed-shared.ts",
+   "lineRange": [
+    25,
+    34
+   ],
+   "summary": "Erzeugt einen deterministischen Pseudozufallsgenerator.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-shared.ts:randomInt",
+   "type": "function",
+   "name": "randomInt",
+   "filePath": "backend/src/database/seeds/seed-shared.ts",
+   "lineRange": [
+    36,
+    38
+   ],
+   "summary": "Liefert eine Zufallsganzzahl im Bereich.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-shared.ts:randomChoice",
+   "type": "function",
+   "name": "randomChoice",
+   "filePath": "backend/src/database/seeds/seed-shared.ts",
+   "lineRange": [
+    40,
+    42
+   ],
+   "summary": "Wählt zufällig ein Element aus einer Liste.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-shared.ts:weightedChoice",
+   "type": "function",
+   "name": "weightedChoice",
+   "filePath": "backend/src/database/seeds/seed-shared.ts",
+   "lineRange": [
+    44,
+    52
+   ],
+   "summary": "Wählt ein Element gemäß Gewichtung.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-shared.ts:chunk",
+   "type": "function",
+   "name": "chunk",
+   "filePath": "backend/src/database/seeds/seed-shared.ts",
+   "lineRange": [
+    59,
+    63
+   ],
+   "summary": "Teilt ein Array in Blöcke fester Größe.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-shared.ts:buildBulkInsert",
+   "type": "function",
+   "name": "buildBulkInsert",
+   "filePath": "backend/src/database/seeds/seed-shared.ts",
+   "lineRange": [
+    70,
+    82
+   ],
+   "summary": "Baut ein parametrisiertes Multi-Row-INSERT-Statement.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/database/seeds/seed-shop.ts",
+   "type": "file",
+   "name": "seed-shop.ts",
+   "filePath": "backend/src/database/seeds/seed-shop.ts",
+   "summary": "Erzeugt deterministisch und idempotent 1000 Shop-Artikel über Kategorien und Preise sowie Bewertungen der Demo-User, falls das Shop-Modul aktiv ist.",
+   "tags": [
+    "seed",
+    "modul-shop",
+    "demo",
+    "deterministisch"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-shop.ts:seedProducts",
+   "type": "function",
+   "name": "seedProducts",
+   "filePath": "backend/src/database/seeds/seed-shop.ts",
+   "lineRange": [
+    62,
+    102
+   ],
+   "summary": "Legt Shop-Artikel per SKU idempotent an.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-shop.ts:seedReviews",
+   "type": "function",
+   "name": "seedReviews",
+   "filePath": "backend/src/database/seeds/seed-shop.ts",
+   "lineRange": [
+    104,
+    133
+   ],
+   "summary": "Erzeugt Artikelbewertungen durch Demo-User.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-shop.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/seed-shop.ts",
+   "lineRange": [
+    135,
+    147
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/database/seeds/seed-subscriptions-payments.ts",
+   "type": "file",
+   "name": "seed-subscriptions-payments.ts",
+   "filePath": "backend/src/database/seeds/seed-subscriptions-payments.ts",
+   "summary": "Vergibt etwa 35 % der User zufällige Subscriptions und erzeugt passende Payment-Log-Einträge unter Beachtung der DB-Constraints.",
+   "tags": [
+    "seed",
+    "subscriptions",
+    "zahlungen",
+    "fake-daten"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/seeds/seed-subscriptions-payments.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/seeds/seed-subscriptions-payments.ts",
+   "lineRange": [
+    55,
+    167
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "seed",
+    "funktion",
+    "datenbank"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/database/tenant-init.ts",
+   "type": "file",
+   "name": "tenant-init.ts",
+   "filePath": "backend/src/database/tenant-init.ts",
+   "summary": "Idempotentes Einmal-Init eines Mandanten: prüft tenant.json und Secrets, legt die Mandanten-Datenbank an, spielt Migrationen ein und erstellt den MinIO-Bucket.",
+   "tags": [
+    "entry-point",
+    "mandantenfaehig",
+    "migration",
+    "provisionierung",
+    "object-storage"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/tenant-init.ts:ensureDatabase",
+   "type": "function",
+   "name": "ensureDatabase",
+   "filePath": "backend/src/database/tenant-init.ts",
+   "lineRange": [
+    38,
+    58
+   ],
+   "summary": "Legt die Mandanten-Datenbank an, falls sie fehlt.",
+   "tags": [
+    "funktion",
+    "bootstrap",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/tenant-init.ts:statementsOf",
+   "type": "function",
+   "name": "statementsOf",
+   "filePath": "backend/src/database/tenant-init.ts",
+   "lineRange": [
+    64,
+    73
+   ],
+   "summary": "Hilfsfunktion des Skripts.",
+   "tags": [
+    "funktion",
+    "bootstrap",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/tenant-init.ts:applyMigrations",
+   "type": "function",
+   "name": "applyMigrations",
+   "filePath": "backend/src/database/tenant-init.ts",
+   "lineRange": [
+    75,
+    119
+   ],
+   "summary": "Spielt Baseline- und Folgemigrationen ein und protokolliert sie.",
+   "tags": [
+    "funktion",
+    "bootstrap",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/database/tenant-init.ts:ensureBucket",
+   "type": "function",
+   "name": "ensureBucket",
+   "filePath": "backend/src/database/tenant-init.ts",
+   "lineRange": [
+    121,
+    140
+   ],
+   "summary": "Legt den Mandanten-Bucket auf MinIO an, falls er fehlt.",
+   "tags": [
+    "funktion",
+    "bootstrap",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/database/tenant-init.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "backend/src/database/tenant-init.ts",
+   "lineRange": [
+    142,
+    153
+   ],
+   "summary": "Haupteinstieg des Skripts, der die Seed-/Wartungslogik orchestriert und die DB-Verbindung verwaltet.",
+   "tags": [
+    "funktion",
+    "bootstrap",
+    "datenbank"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/main.ts",
+   "type": "file",
+   "name": "main.ts",
+   "filePath": "backend/src/main.ts",
+   "summary": "Bootstrap-Einstiegspunkt des NestJS-Backends: konfiguriert Middleware (Load-Shedding, Helmet, CORS, Cookies), Redis-WebSocket-Adapter, globale Filter/Pipes, API-Präfix und startet den HTTP-Server.",
+   "tags": [
+    "entry-point",
+    "bootstrap",
+    "nestjs",
+    "middleware"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/main.ts:bootstrap",
+   "type": "function",
+   "name": "bootstrap",
+   "filePath": "backend/src/main.ts",
+   "lineRange": [
+    15,
+    95
+   ],
+   "summary": "Erstellt die NestJS-App, registriert Middleware, Adapter, Filter und Pipes und startet den Server.",
+   "tags": [
+    "funktion",
+    "bootstrap",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/tasks/pseudonymization.task.ts",
+   "type": "file",
+   "name": "pseudonymization.task.ts",
+   "filePath": "backend/src/modules/core/admin/tasks/pseudonymization.task.ts",
+   "summary": "Nächtlicher Cron-Job (02:00), der per verteiltem Lock alle zur Pseudonymisierung vorgemerkten User über die DB-Funktion pseudonymize_user verarbeitet (DSGVO).",
+   "tags": [
+    "cron-job",
+    "dsgvo",
+    "pseudonymisierung",
+    "service"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/tasks/pseudonymization.task.ts:PseudonymizationTask",
+   "type": "class",
+   "name": "PseudonymizationTask",
+   "filePath": "backend/src/modules/core/admin/tasks/pseudonymization.task.ts",
+   "lineRange": [
+    7,
+    35
+   ],
+   "summary": "Injectable-Task mit Cron-Methode run, die pseudonymize_user für vorgemerkte User aufruft.",
+   "tags": [
+    "nestjs",
+    "klasse",
+    "cron-job"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/cities/cities.module.ts",
+   "type": "file",
+   "name": "cities.module.ts",
+   "filePath": "backend/src/modules/core/cities/cities.module.ts",
+   "summary": "NestJS-Modul, das City-Entity, CityService und CityController für die Städtesuche bündelt.",
+   "tags": [
+    "nestjs-modul",
+    "staedte",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/cities/cities.module.ts:CitiesModule",
+   "type": "class",
+   "name": "CitiesModule",
+   "filePath": "backend/src/modules/core/cities/cities.module.ts",
+   "lineRange": [
+    12,
+    12
+   ],
+   "summary": "NestJS-Moduldefinition für die Städtesuche.",
+   "tags": [
+    "nestjs",
+    "klasse",
+    "nestjs-modul"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/cities/city.controller.ts",
+   "type": "file",
+   "name": "city.controller.ts",
+   "filePath": "backend/src/modules/core/cities/city.controller.ts",
+   "summary": "REST-Controller, der die Städtesuche nach Namen und optionalem Land bereitstellt.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "staedte",
+    "suche"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/cities/city.controller.ts:CityController",
+   "type": "class",
+   "name": "CityController",
+   "filePath": "backend/src/modules/core/cities/city.controller.ts",
+   "lineRange": [
+    5,
+    18
+   ],
+   "summary": "Controller mit Such-Endpunkt für Städte.",
+   "tags": [
+    "nestjs",
+    "klasse",
+    "api-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/cities/city.service.ts",
+   "type": "file",
+   "name": "city.service.ts",
+   "filePath": "backend/src/modules/core/cities/city.service.ts",
+   "summary": "Service für die Städtesuche per ILIKE, nach Einwohnerzahl sortiert und auf 10 Treffer begrenzt.",
+   "tags": [
+    "service",
+    "staedte",
+    "suche",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/cities/city.service.ts:CityService",
+   "type": "class",
+   "name": "CityService",
+   "filePath": "backend/src/modules/core/cities/city.service.ts",
+   "lineRange": [
+    7,
+    27
+   ],
+   "summary": "Service mit search-Methode über das City-Repository.",
+   "tags": [
+    "nestjs",
+    "klasse",
+    "service"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/entities/city.entity.ts",
+   "type": "file",
+   "name": "city.entity.ts",
+   "filePath": "backend/src/modules/core/profile/entities/city.entity.ts",
+   "summary": "TypeORM-Entity der cities-Tabelle mit Name, Land, Region, Koordinaten und Einwohnerzahl.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "geodaten"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/entities/city.entity.ts:City",
+   "type": "class",
+   "name": "City",
+   "filePath": "backend/src/modules/core/profile/entities/city.entity.ts",
+   "lineRange": [
+    4,
+    28
+   ],
+   "summary": "Entity-Klasse der cities-Tabelle.",
+   "tags": [
+    "nestjs",
+    "klasse",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/support/dto/contact-support.dto.ts",
+   "type": "file",
+   "name": "contact-support.dto.ts",
+   "filePath": "backend/src/modules/core/support/dto/contact-support.dto.ts",
+   "summary": "Validierungs-DTO für Support-Anfragen mit E-Mail, Nachricht sowie optionalem Nickname und Public-ID.",
+   "tags": [
+    "dto",
+    "validation",
+    "support"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/support/dto/contact-support.dto.ts:ContactSupportDto",
+   "type": "class",
+   "name": "ContactSupportDto",
+   "filePath": "backend/src/modules/core/support/dto/contact-support.dto.ts",
+   "lineRange": [
+    3,
+    22
+   ],
+   "summary": "DTO mit class-validator-Regeln für Support-Anfragen.",
+   "tags": [
+    "nestjs",
+    "klasse",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/support/support.controller.ts",
+   "type": "file",
+   "name": "support.controller.ts",
+   "filePath": "backend/src/modules/core/support/support.controller.ts",
+   "summary": "Öffentlicher REST-Endpunkt für Support-Kontaktanfragen ohne Auth, auf 3 Anfragen pro IP und Stunde gedrosselt.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "support",
+    "rate-limiting"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/support/support.controller.ts:SupportController",
+   "type": "class",
+   "name": "SupportController",
+   "filePath": "backend/src/modules/core/support/support.controller.ts",
+   "lineRange": [
+    7,
+    18
+   ],
+   "summary": "Controller mit gedrosseltem contact-Endpunkt.",
+   "tags": [
+    "nestjs",
+    "klasse",
+    "api-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/support/support.module.ts",
+   "type": "file",
+   "name": "support.module.ts",
+   "filePath": "backend/src/modules/core/support/support.module.ts",
+   "summary": "NestJS-Modul, das SupportController und SupportService registriert.",
+   "tags": [
+    "nestjs-modul",
+    "support",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/support/support.module.ts:SupportModule",
+   "type": "class",
+   "name": "SupportModule",
+   "filePath": "backend/src/modules/core/support/support.module.ts",
+   "lineRange": [
+    9,
+    9
+   ],
+   "summary": "NestJS-Moduldefinition für Support.",
+   "tags": [
+    "nestjs",
+    "klasse",
+    "nestjs-modul"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/support/support.service.ts",
+   "type": "file",
+   "name": "support.service.ts",
+   "filePath": "backend/src/modules/core/support/support.service.ts",
+   "summary": "Speichert Support-Anfragen als admin_tickets-Eintrag und emittiert das Event ticket.new.",
+   "tags": [
+    "service",
+    "support",
+    "tickets",
+    "event-emitter"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/support/support.service.ts:SupportService",
+   "type": "class",
+   "name": "SupportService",
+   "filePath": "backend/src/modules/core/support/support.service.ts",
+   "lineRange": [
+    8,
+    29
+   ],
+   "summary": "Service, der Support-Tickets anlegt und ticket.new emittiert.",
+   "tags": [
+    "nestjs",
+    "klasse",
+    "service"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:seedFromString",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:seedFromString",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:createRng",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:createRng",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:randomInt",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:randomInt",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:randomChoice",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:randomChoice",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:weightedChoice",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:weightedChoice",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:chunk",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:chunk",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:buildBulkInsert",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shared.ts",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:buildBulkInsert",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shop.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shop.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shop.ts",
+   "target": "function:backend/src/database/seeds/seed-shop.ts:seedProducts",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shop.ts",
+   "target": "function:backend/src/database/seeds/seed-shop.ts:seedReviews",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-shop.ts",
+   "target": "function:backend/src/database/seeds/seed-shop.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-subscriptions-payments.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-subscriptions-payments.ts",
+   "target": "file:backend/src/database/seeds/seed-shared.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/seeds/seed-subscriptions-payments.ts",
+   "target": "function:backend/src/database/seeds/seed-subscriptions-payments.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/tenant-init.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/tenant-init.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/tenant-init.ts",
+   "target": "file:backend/src/common/tenant/tenant-secrets.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/database/tenant-init.ts",
+   "target": "function:backend/src/database/tenant-init.ts:ensureDatabase",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/tenant-init.ts",
+   "target": "function:backend/src/database/tenant-init.ts:statementsOf",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/tenant-init.ts",
+   "target": "function:backend/src/database/tenant-init.ts:applyMigrations",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/tenant-init.ts",
+   "target": "function:backend/src/database/tenant-init.ts:ensureBucket",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/database/tenant-init.ts",
+   "target": "function:backend/src/database/tenant-init.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/main.ts",
+   "target": "file:backend/src/app.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/main.ts",
+   "target": "file:backend/src/common/config/cors-origins.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/main.ts",
+   "target": "file:backend/src/common/filters/http-exception.filter.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/main.ts",
+   "target": "file:backend/src/common/load-shed/load-shed.middleware.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/main.ts",
+   "target": "file:backend/src/common/realtime/redis-io.adapter.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/main.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/main.ts",
+   "target": "function:backend/src/main.ts:bootstrap",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/tasks/pseudonymization.task.ts",
+   "target": "file:backend/src/common/redis/cron-lock.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/tasks/pseudonymization.task.ts",
+   "target": "class:backend/src/modules/core/admin/tasks/pseudonymization.task.ts:PseudonymizationTask",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/tasks/pseudonymization.task.ts",
+   "target": "class:backend/src/modules/core/admin/tasks/pseudonymization.task.ts:PseudonymizationTask",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/cities/cities.module.ts",
+   "target": "file:backend/src/modules/core/cities/city.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/cities/cities.module.ts",
+   "target": "file:backend/src/modules/core/cities/city.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/cities/cities.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/city.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/cities/cities.module.ts",
+   "target": "class:backend/src/modules/core/cities/cities.module.ts:CitiesModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/cities/cities.module.ts",
+   "target": "class:backend/src/modules/core/cities/cities.module.ts:CitiesModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/cities/city.controller.ts",
+   "target": "file:backend/src/modules/core/cities/city.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/cities/city.controller.ts",
+   "target": "class:backend/src/modules/core/cities/city.controller.ts:CityController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/cities/city.controller.ts",
+   "target": "class:backend/src/modules/core/cities/city.controller.ts:CityController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/cities/city.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/city.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/cities/city.service.ts",
+   "target": "class:backend/src/modules/core/cities/city.service.ts:CityService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/cities/city.service.ts",
+   "target": "class:backend/src/modules/core/cities/city.service.ts:CityService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/city.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/city.entity.ts:City",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/city.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/city.entity.ts:City",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/support/dto/contact-support.dto.ts",
+   "target": "class:backend/src/modules/core/support/dto/contact-support.dto.ts:ContactSupportDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/support/dto/contact-support.dto.ts",
+   "target": "class:backend/src/modules/core/support/dto/contact-support.dto.ts:ContactSupportDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/support/support.controller.ts",
+   "target": "file:backend/src/modules/core/support/dto/contact-support.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/support/support.controller.ts",
+   "target": "file:backend/src/modules/core/support/support.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/support/support.controller.ts",
+   "target": "class:backend/src/modules/core/support/support.controller.ts:SupportController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/support/support.controller.ts",
+   "target": "class:backend/src/modules/core/support/support.controller.ts:SupportController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/support/support.module.ts",
+   "target": "file:backend/src/modules/core/support/support.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/support/support.module.ts",
+   "target": "file:backend/src/modules/core/support/support.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/support/support.module.ts",
+   "target": "class:backend/src/modules/core/support/support.module.ts:SupportModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/support/support.module.ts",
+   "target": "class:backend/src/modules/core/support/support.module.ts:SupportModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/support/support.service.ts",
+   "target": "file:backend/src/modules/core/support/dto/contact-support.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/support/support.service.ts",
+   "target": "class:backend/src/modules/core/support/support.service.ts:SupportService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/support/support.service.ts",
+   "target": "class:backend/src/modules/core/support/support.service.ts:SupportService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/tenant-init.ts:main",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:loadTenantConfig",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/main.ts:bootstrap",
+   "target": "function:backend/src/common/tenant/tenant-infra.helper.ts:tenantInfra",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/seed-subscriptions-payments.ts:main",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:createRng",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/database/seeds/seed-subscriptions-payments.ts:main",
+   "target": "function:backend/src/database/seeds/seed-shared.ts:buildBulkInsert",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/cities/city.controller.ts:CityController",
+   "target": "class:backend/src/modules/core/cities/city.service.ts:CityService",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:backend/src/modules/core/support/support.controller.ts:SupportController",
+   "target": "class:backend/src/modules/core/support/support.service.ts:SupportService",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:backend/src/modules/core/cities/city.service.ts:CityService",
+   "target": "class:backend/src/modules/core/profile/entities/city.entity.ts:City",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

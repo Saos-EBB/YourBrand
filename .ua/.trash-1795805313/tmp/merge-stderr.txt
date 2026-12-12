@@ -1,0 +1,124 @@
+Found 60 batch files (39 logical batches, 16 multi-part):
+  batch-1-part-1.json: 29 nodes, 101 edges
+  batch-1-part-2.json: 30 nodes, 41 edges
+  batch-2-part-1.json: 24 nodes, 127 edges
+  batch-2-part-2.json: 31 nodes, 120 edges
+  batch-2-part-3.json: 29 nodes, 94 edges
+  batch-2-part-4.json: 22 nodes, 44 edges
+  batch-3-part-1.json: 24 nodes, 65 edges
+  batch-3-part-2.json: 41 nodes, 82 edges
+  batch-3-part-3.json: 33 nodes, 72 edges
+  batch-4-part-1.json: 24 nodes, 126 edges
+  batch-4-part-2.json: 23 nodes, 67 edges
+  batch-4-part-3.json: 21 nodes, 51 edges
+  batch-5-part-1.json: 28 nodes, 51 edges
+  batch-5-part-2.json: 44 nodes, 64 edges
+  batch-6-part-1.json: 24 nodes, 61 edges
+  batch-6-part-2.json: 20 nodes, 56 edges
+  batch-6-part-3.json: 19 nodes, 110 edges
+  batch-7-part-1.json: 30 nodes, 99 edges
+  batch-7-part-2.json: 26 nodes, 72 edges
+  batch-8-part-1.json: 30 nodes, 47 edges
+  batch-8-part-2.json: 28 nodes, 74 edges
+  batch-9-part-1.json: 29 nodes, 93 edges
+  batch-9-part-2.json: 48 nodes, 101 edges
+  batch-10-part-1.json: 34 nodes, 80 edges
+  batch-10-part-2.json: 28 nodes, 76 edges
+  batch-11-part-1.json: 41 nodes, 69 edges
+  batch-11-part-2.json: 40 nodes, 73 edges
+  batch-12-part-1.json: 29 nodes, 74 edges
+  batch-12-part-2.json: 25 nodes, 91 edges
+  batch-13-part-1.json: 43 nodes, 126 edges
+  batch-13-part-2.json: 50 nodes, 97 edges
+  batch-14-part-1.json: 38 nodes, 82 edges
+  batch-14-part-2.json: 24 nodes, 73 edges
+  batch-15-part-1.json: 26 nodes, 89 edges
+  batch-15-part-2.json: 20 nodes, 82 edges
+  batch-16.json: 39 nodes, 112 edges
+  batch-17.json: 54 nodes, 116 edges
+  batch-18.json: 26 nodes, 70 edges
+  batch-19.json: 7 nodes, 10 edges
+  batch-20.json: 2 nodes, 1 edges
+  batch-21.json: 1 nodes, 0 edges
+  batch-22.json: 1 nodes, 0 edges
+  batch-23-part-1.json: 49 nodes, 54 edges
+  batch-23-part-2.json: 20 nodes, 42 edges
+  batch-24.json: 9 nodes, 10 edges
+  batch-25.json: 10 nodes, 6 edges
+  batch-26.json: 3 nodes, 0 edges
+  batch-27.json: 5 nodes, 3 edges
+  batch-28.json: 24 nodes, 4 edges
+  batch-29.json: 33 nodes, 13 edges
+  batch-30.json: 26 nodes, 24 edges
+  batch-31.json: 12 nodes, 16 edges
+  batch-32.json: 3 nodes, 3 edges
+  batch-33.json: 4 nodes, 3 edges
+  batch-34.json: 4 nodes, 2 edges
+  batch-35.json: 3 nodes, 0 edges
+  batch-36.json: 5 nodes, 4 edges
+  batch-37.json: 3 nodes, 2 edges
+  batch-38.json: 35 nodes, 16 edges
+  batch-39.json: 20 nodes, 15 edges
+
+Input: 1453 nodes, 3356 edges
+
+Could not fix (52 issues — needs agent review):
+  - Edge function:frontend/app/(app)/admin/page.tsx:AdminPage → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/app/(app)/admin/page.tsx:AdminPage → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/app/(app)/beef/[id]/page.tsx:LiveBeefPage → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/app/(app)/beef/page.tsx:BeefPage → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/app/(app)/beef/page.tsx:BeefPage → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/app/(app)/chat/[id]/page.tsx:ConversationPage → function:frontend/lib/store/conversationStore.ts:useConversationStore (calls): dropped, missing target 'function:frontend/lib/store/conversationStore.ts:useConversationStore'
+  - Edge function:frontend/app/(app)/chat/page.tsx:ChatPage → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/app/(app)/chat/page.tsx:ChatPage → function:frontend/lib/store/conversationStore.ts:useConversationStore (calls): dropped, missing target 'function:frontend/lib/store/conversationStore.ts:useConversationStore'
+  - Edge function:frontend/app/(app)/dashboard/page.tsx:DashboardPage → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/app/(app)/dashboard/page.tsx:DashboardPage → function:frontend/lib/store/notificationStore.ts:useNotificationStore (calls): dropped, missing target 'function:frontend/lib/store/notificationStore.ts:useNotificationStore'
+  - Edge function:frontend/app/(app)/layout.tsx:AppLayout → function:frontend/lib/store/accessibilityStore.ts:useAccessibilityStore (calls): dropped, missing target 'function:frontend/lib/store/accessibilityStore.ts:useAccessibilityStore'
+  - Edge function:frontend/app/(app)/notifications/page.tsx:NotificationsPage → function:frontend/lib/store/notificationStore.ts:useNotificationStore (calls): dropped, missing target 'function:frontend/lib/store/notificationStore.ts:useNotificationStore'
+  - Edge function:frontend/app/(app)/profile/[nickname]/page.tsx:PublicProfilePage → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/app/(app)/profile/[nickname]/page.tsx:PublicProfilePage → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/app/(app)/profile/page.tsx:ProfilePage → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/app/(app)/profile/page.tsx:ProfilePage → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/app/(app)/settings/page.tsx:SettingsPage → function:frontend/lib/store/languageStore.ts:useLanguageStore (calls): dropped, missing target 'function:frontend/lib/store/languageStore.ts:useLanguageStore'
+  - Edge function:frontend/app/(app)/settings/page.tsx:SettingsPage → function:frontend/lib/store/themeStore.ts:useThemeStore (calls): dropped, missing target 'function:frontend/lib/store/themeStore.ts:useThemeStore'
+  - Edge function:frontend/app/(app)/settings/page.tsx:SettingsPage → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/app/(app)/shop/orders/[id]/page.tsx:Order → function:frontend/lib/store/shopCartStore.ts:useShopCartStore (calls): dropped, missing target 'function:frontend/lib/store/shopCartStore.ts:useShopCartStore'
+  - Edge function:frontend/app/(auth)/consent/page.tsx:ConsentPage → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/app/(auth)/login/page.tsx:LoginPage → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/app/(onboarding)/onboarding/page.tsx:StepWelcome → function:frontend/hooks/useTranslation.ts:useTranslation (calls): dropped, missing target 'function:frontend/hooks/useTranslation.ts:useTranslation'
+  - Edge function:frontend/app/(onboarding)/onboarding/page.tsx:StepProfileInfo → function:frontend/hooks/useTranslation.ts:useTranslation (calls): dropped, missing target 'function:frontend/hooks/useTranslation.ts:useTranslation'
+  - Edge function:frontend/app/(onboarding)/onboarding/page.tsx:StepPhoto → function:frontend/hooks/useTranslation.ts:useTranslation (calls): dropped, missing target 'function:frontend/hooks/useTranslation.ts:useTranslation'
+  - Edge function:frontend/app/(onboarding)/onboarding/page.tsx:StepInterests → function:frontend/hooks/useTranslation.ts:useTranslation (calls): dropped, missing target 'function:frontend/hooks/useTranslation.ts:useTranslation'
+  - Edge function:frontend/app/(onboarding)/onboarding/page.tsx:StepDone → function:frontend/hooks/useTranslation.ts:useTranslation (calls): dropped, missing target 'function:frontend/hooks/useTranslation.ts:useTranslation'
+  - Edge function:frontend/app/(onboarding)/onboarding/page.tsx:OnboardingPage → function:frontend/hooks/useTranslation.ts:useTranslation (calls): dropped, missing target 'function:frontend/hooks/useTranslation.ts:useTranslation'
+  - Edge function:frontend/components/dashboard/DepartureBoard.tsx:DepartureBoard → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/components/nav/AdminBadge.tsx:AdminBadge → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/components/nav/AdminBadge.tsx:AdminBadge → function:frontend/lib/store/notificationStore.ts:useNotificationStore (calls): dropped, missing target 'function:frontend/lib/store/notificationStore.ts:useNotificationStore'
+  - Edge function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar → function:frontend/lib/store/notificationStore.ts:useNotificationStore (calls): dropped, missing target 'function:frontend/lib/store/notificationStore.ts:useNotificationStore'
+  - Edge function:frontend/components/nav/HiddenShortcut.tsx:HiddenLogoButton → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/components/nav/HiddenShortcut.tsx:HiddenZoneControls → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/components/nav/NotificationBell.tsx:NotificationBell → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/components/nav/NotificationBell.tsx:NotificationBell → function:frontend/lib/store/notificationStore.ts:useNotificationStore (calls): dropped, missing target 'function:frontend/lib/store/notificationStore.ts:useNotificationStore'
+  - Edge function:frontend/components/nav/StatusPicker.tsx:StatusPicker → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/components/nav/TopNav.tsx:TopNav → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/components/nav/navItems.ts:useNavItems → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/components/nav/navItems.ts:useNavItems → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/components/ui/ToastNotification.tsx:ToastItem → function:frontend/lib/store/toastStore.ts:useToastStore (calls): dropped, missing target 'function:frontend/lib/store/toastStore.ts:useToastStore'
+  - Edge function:frontend/components/ui/ToastNotification.tsx:ToastNotification → function:frontend/lib/store/toastStore.ts:useToastStore (calls): dropped, missing target 'function:frontend/lib/store/toastStore.ts:useToastStore'
+  - Edge function:frontend/hooks/useHiddenZone.ts:useHiddenZone → function:frontend/lib/store/authStore.ts:useAuthStore (calls): dropped, missing target 'function:frontend/lib/store/authStore.ts:useAuthStore'
+  - Edge function:frontend/hooks/useHiddenZone.ts:useHiddenZone → function:frontend/lib/store/hiddenStore.ts:useHiddenStore (calls): dropped, missing target 'function:frontend/lib/store/hiddenStore.ts:useHiddenStore'
+  - Edge function:frontend/hooks/useSocketBus.ts:useSocketBus → function:frontend/lib/store/notificationStore.ts:useNotificationStore (calls): dropped, missing target 'function:frontend/lib/store/notificationStore.ts:useNotificationStore'
+  - Edge function:frontend/components/admin/TicketsTab.tsx:TicketsTab → function:frontend/lib/store/notificationStore.ts:useNotificationStore (calls): dropped, missing target 'function:frontend/lib/store/notificationStore.ts:useNotificationStore'
+  - Edge file:scripts/shop_test.sh → file:backend/src/modules/core/shop/shop.integration.spec.ts (depends_on): dropped, missing target 'file:backend/src/modules/core/shop/shop.integration.spec.ts'
+
+Output: 1453 nodes, 3304 edges
+
+Imports edge recovery:
+  Recovered 0 `imports` edges from importMap (611 entries scanned)
+
+Written to /home/silence/YourBrand/.ua/intermediate/assembled-graph.json (1432 KB)

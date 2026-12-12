@@ -1,0 +1,850 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 12,
+   "files": [
+    {
+     "path": "backend/src/modules/core/chat/entities/message.entity.ts",
+     "language": "typescript",
+     "sizeLines": 62,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/matching/deck-cache.ts",
+     "language": "typescript",
+     "sizeLines": 17,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/matching/discover.controller.ts",
+     "language": "typescript",
+     "sizeLines": 43,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/matching/dto/swipe.dto.ts",
+     "language": "typescript",
+     "sizeLines": 10,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/matching/entities/match.entity.ts",
+     "language": "typescript",
+     "sizeLines": 33,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/matching/entities/swipe.entity.ts",
+     "language": "typescript",
+     "sizeLines": 33,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/matching/matching.module.ts",
+     "language": "typescript",
+     "sizeLines": 21,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/matching/matching.service.ts",
+     "language": "typescript",
+     "sizeLines": 335,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/matching/swipe.service.ts",
+     "language": "typescript",
+     "sizeLines": 148,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/dto/search-profile.dto.ts",
+     "language": "typescript",
+     "sizeLines": 73,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts",
+     "language": "typescript",
+     "sizeLines": 12,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/dto/update-profile.dto.ts",
+     "language": "typescript",
+     "sizeLines": 121,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/entities/agb-version.entity.ts",
+     "language": "typescript",
+     "sizeLines": 37,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/entities/block.entity.ts",
+     "language": "typescript",
+     "sizeLines": 26,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/entities/consent-log.entity.ts",
+     "language": "typescript",
+     "sizeLines": 41,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/entities/interest.entity.ts",
+     "language": "typescript",
+     "sizeLines": 16,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+     "language": "typescript",
+     "sizeLines": 35,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/entities/profile.entity.ts",
+     "language": "typescript",
+     "sizeLines": 129,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/entities/user-interest.entity.ts",
+     "language": "typescript",
+     "sizeLines": 29,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/profile.controller.ts",
+     "language": "typescript",
+     "sizeLines": 188,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/profile.module.ts",
+     "language": "typescript",
+     "sizeLines": 26,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/profile.service.ts",
+     "language": "typescript",
+     "sizeLines": 939,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/profile/profile.types.ts",
+     "language": "typescript",
+     "sizeLines": 61,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/setup/dto/create-owner.dto.ts",
+     "language": "typescript",
+     "sizeLines": 15,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/setup/setup.controller.ts",
+     "language": "typescript",
+     "sizeLines": 38,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/setup/setup.module.ts",
+     "language": "typescript",
+     "sizeLines": 13,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/setup/setup.service.ts",
+     "language": "typescript",
+     "sizeLines": 80,
+     "fileCategory": "code"
+    }
+   ],
+   "batchImportData": {
+    "backend/src/modules/core/chat/entities/message.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/chat/entities/conversation.entity.ts"
+    ],
+    "backend/src/modules/core/matching/deck-cache.ts": [
+     "backend/src/common/redis/redis-fail-open.ts"
+    ],
+    "backend/src/modules/core/matching/discover.controller.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/route-class/route-class.decorator.ts",
+     "backend/src/common/tenant/requires-module.decorator.ts",
+     "backend/src/modules/core/matching/dto/swipe.dto.ts",
+     "backend/src/modules/core/matching/matching.service.ts",
+     "backend/src/modules/core/matching/swipe.service.ts"
+    ],
+    "backend/src/modules/core/matching/dto/swipe.dto.ts": [
+     "backend/src/modules/core/matching/entities/swipe.entity.ts"
+    ],
+    "backend/src/modules/core/matching/entities/match.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/chat/entities/conversation.entity.ts"
+    ],
+    "backend/src/modules/core/matching/entities/swipe.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts"
+    ],
+    "backend/src/modules/core/matching/matching.module.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/modules/core/chat/chat.module.ts",
+     "backend/src/modules/core/matching/discover.controller.ts",
+     "backend/src/modules/core/matching/entities/match.entity.ts",
+     "backend/src/modules/core/matching/entities/swipe.entity.ts",
+     "backend/src/modules/core/matching/matching.service.ts",
+     "backend/src/modules/core/matching/swipe.service.ts",
+     "backend/src/modules/core/payment/entities/subscription.entity.ts",
+     "backend/src/modules/core/profile/entities/profile.entity.ts"
+    ],
+    "backend/src/modules/core/matching/matching.service.ts": [
+     "backend/src/common/redis/redis-fail-open.ts",
+     "backend/src/common/redis/redis.constants.ts",
+     "backend/src/modules/core/matching/deck-cache.ts"
+    ],
+    "backend/src/modules/core/matching/swipe.service.ts": [
+     "backend/src/common/redis/redis.constants.ts",
+     "backend/src/modules/core/chat/conversations.service.ts",
+     "backend/src/modules/core/matching/deck-cache.ts",
+     "backend/src/modules/core/matching/dto/swipe.dto.ts",
+     "backend/src/modules/core/matching/entities/match.entity.ts",
+     "backend/src/modules/core/matching/entities/swipe.entity.ts",
+     "backend/src/modules/core/payment/entities/subscription.entity.ts",
+     "backend/src/modules/core/profile/entities/profile.entity.ts"
+    ],
+    "backend/src/modules/core/profile/dto/search-profile.dto.ts": [
+     "backend/src/modules/core/profile/entities/profile.entity.ts"
+    ],
+    "backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts": [],
+    "backend/src/modules/core/profile/dto/update-profile.dto.ts": [
+     "backend/src/modules/core/profile/entities/profile.entity.ts"
+    ],
+    "backend/src/modules/core/profile/entities/agb-version.entity.ts": [],
+    "backend/src/modules/core/profile/entities/block.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts"
+    ],
+    "backend/src/modules/core/profile/entities/consent-log.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/profile/entities/agb-version.entity.ts"
+    ],
+    "backend/src/modules/core/profile/entities/interest.entity.ts": [],
+    "backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/profile/entities/consent-log.entity.ts"
+    ],
+    "backend/src/modules/core/profile/entities/profile.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts"
+    ],
+    "backend/src/modules/core/profile/entities/user-interest.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/profile/entities/interest.entity.ts"
+    ],
+    "backend/src/modules/core/profile/profile.controller.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/guards/optional-jwt.guard.ts",
+     "backend/src/common/route-class/route-class.decorator.ts",
+     "backend/src/modules/core/profile/dto/search-profile.dto.ts",
+     "backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts",
+     "backend/src/modules/core/profile/dto/update-profile.dto.ts",
+     "backend/src/modules/core/profile/profile.service.ts",
+     "backend/src/modules/core/profile/profile.types.ts"
+    ],
+    "backend/src/modules/core/profile/profile.module.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/guards/optional-jwt.guard.ts",
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/media/entities/media-upload.entity.ts",
+     "backend/src/modules/core/moderation/moderation.module.ts",
+     "backend/src/modules/core/profile/entities/agb-version.entity.ts",
+     "backend/src/modules/core/profile/entities/block.entity.ts",
+     "backend/src/modules/core/profile/entities/consent-log.entity.ts",
+     "backend/src/modules/core/profile/entities/interest.entity.ts",
+     "backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+     "backend/src/modules/core/profile/entities/profile.entity.ts",
+     "backend/src/modules/core/profile/entities/user-interest.entity.ts",
+     "backend/src/modules/core/profile/profile.controller.ts",
+     "backend/src/modules/core/profile/profile.service.ts"
+    ],
+    "backend/src/modules/core/profile/profile.service.ts": [
+     "backend/src/common/crypto/crypto.helper.ts",
+     "backend/src/common/database/rls.helper.ts",
+     "backend/src/common/redis/redis.constants.ts",
+     "backend/src/common/storage/object-storage.helper.ts",
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/matching/deck-cache.ts",
+     "backend/src/modules/core/media/entities/media-upload.entity.ts",
+     "backend/src/modules/core/moderation/profanity.service.ts",
+     "backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts",
+     "backend/src/modules/core/profile/dto/update-profile.dto.ts",
+     "backend/src/modules/core/profile/entities/agb-version.entity.ts",
+     "backend/src/modules/core/profile/entities/block.entity.ts",
+     "backend/src/modules/core/profile/entities/consent-log.entity.ts",
+     "backend/src/modules/core/profile/entities/interest.entity.ts",
+     "backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+     "backend/src/modules/core/profile/entities/profile.entity.ts",
+     "backend/src/modules/core/profile/entities/user-interest.entity.ts",
+     "backend/src/modules/core/profile/profile.types.ts"
+    ],
+    "backend/src/modules/core/profile/profile.types.ts": [],
+    "backend/src/modules/core/setup/dto/create-owner.dto.ts": [],
+    "backend/src/modules/core/setup/setup.controller.ts": [
+     "backend/src/common/redis/redis.constants.ts",
+     "backend/src/modules/core/setup/dto/create-owner.dto.ts",
+     "backend/src/modules/core/setup/setup.service.ts"
+    ],
+    "backend/src/modules/core/setup/setup.module.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/profile/entities/profile.entity.ts",
+     "backend/src/modules/core/setup/setup.controller.ts",
+     "backend/src/modules/core/setup/setup.service.ts"
+    ],
+    "backend/src/modules/core/setup/setup.service.ts": [
+     "backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+     "backend/src/common/crypto/crypto.helper.ts",
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/profile/entities/profile.entity.ts",
+     "backend/src/modules/core/setup/dto/create-owner.dto.ts"
+    ]
+   },
+   "neighborMap": {
+    "backend/src/modules/core/chat/entities/message.entity.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/entities/conversation.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "Conversation"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.gateway.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatGateway"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.service.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/dto/send-message.dto.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "SendMessageDto"
+      ]
+     }
+    ],
+    "backend/src/modules/core/matching/deck-cache.ts": [
+     {
+      "path": "backend/src/common/redis/redis-fail-open.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "redisOr"
+      ]
+     }
+    ],
+    "backend/src/modules/core/matching/discover.controller.ts": [
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     },
+     {
+      "path": "backend/src/common/route-class/route-class.decorator.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ROUTE_CLASS",
+       "RouteClass"
+      ]
+     },
+     {
+      "path": "backend/src/common/tenant/requires-module.decorator.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "REQUIRES_MODULE_KEY",
+       "RequiresModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/matching/entities/match.entity.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/entities/conversation.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "Conversation"
+      ]
+     }
+    ],
+    "backend/src/modules/core/matching/entities/swipe.entity.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     }
+    ],
+    "backend/src/modules/core/matching/matching.module.ts": [
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/payment/entities/subscription.entity.ts",
+      "batchIndex": 18,
+      "symbols": [
+       "Subscription"
+      ]
+     },
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/matching/matching.service.ts": [
+     {
+      "path": "backend/src/common/redis/redis-fail-open.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "redisOr"
+      ]
+     },
+     {
+      "path": "backend/src/common/redis/redis.constants.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "REDIS_CLIENT"
+      ]
+     }
+    ],
+    "backend/src/modules/core/matching/swipe.service.ts": [
+     {
+      "path": "backend/src/common/redis/redis.constants.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "REDIS_CLIENT"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/conversations.service.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ConversationsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/payment/entities/subscription.entity.ts",
+      "batchIndex": 18,
+      "symbols": [
+       "Subscription"
+      ]
+     }
+    ],
+    "backend/src/modules/core/profile/entities/agb-version.entity.ts": [
+     {
+      "path": "backend/src/modules/core/auth/auth.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "AuthModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/auth.service.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "AuthService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/seeds/agb.seed.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "AgbSeedService"
+      ]
+     }
+    ],
+    "backend/src/modules/core/profile/entities/block.entity.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.service.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatService"
+      ]
+     }
+    ],
+    "backend/src/modules/core/profile/entities/consent-log.entity.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/auth.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "AuthModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/auth.service.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "AuthService"
+      ]
+     }
+    ],
+    "backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     }
+    ],
+    "backend/src/modules/core/profile/entities/profile.entity.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/admin/admin.module.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/admin/admin.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/auth.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "AuthModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/auth.service.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "AuthService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.gateway.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatGateway"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.module.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/chat.service.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ChatService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/media/media.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "MediaModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/media/media.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "MAX_SIZE_BYTES",
+       "MediaService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/moderation.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ModerationModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/moderation.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ModerationService"
+      ]
+     }
+    ],
+    "backend/src/modules/core/profile/entities/user-interest.entity.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     }
+    ],
+    "backend/src/modules/core/profile/profile.controller.ts": [
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     },
+     {
+      "path": "backend/src/common/guards/optional-jwt.guard.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "OptionalJwtGuard"
+      ]
+     },
+     {
+      "path": "backend/src/common/route-class/route-class.decorator.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "ROUTE_CLASS",
+       "RouteClass"
+      ]
+     }
+    ],
+    "backend/src/modules/core/profile/profile.module.ts": [
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     },
+     {
+      "path": "backend/src/common/guards/optional-jwt.guard.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "OptionalJwtGuard"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/media/entities/media-upload.entity.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MediaUpload"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/moderation.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ModerationModule"
+      ]
+     },
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/profile/profile.service.ts": [
+     {
+      "path": "backend/src/common/crypto/crypto.helper.ts",
+      "batchIndex": 14,
+      "symbols": [
+       "encryptField",
+       "decryptField",
+       "decryptEmail",
+       "hashEmail"
+      ]
+     },
+     {
+      "path": "backend/src/common/database/rls.helper.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "withRls"
+      ]
+     },
+     {
+      "path": "backend/src/common/redis/redis.constants.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "REDIS_CLIENT"
+      ]
+     },
+     {
+      "path": "backend/src/common/storage/object-storage.helper.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "uploadObject",
+       "downloadObject",
+       "streamObject",
+       "deleteObject",
+       "publicUrlForKey",
+       "keyFromPublicUrl",
+       "guessContentType"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/media/entities/media-upload.entity.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MediaUpload"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/profanity.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ProfanityService"
+      ]
+     }
+    ],
+    "backend/src/modules/core/setup/setup.controller.ts": [
+     {
+      "path": "backend/src/common/redis/redis.constants.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "REDIS_CLIENT"
+      ]
+     }
+    ],
+    "backend/src/modules/core/setup/setup.module.ts": [
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     },
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/setup/setup.service.ts": [
+     {
+      "path": "backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "BCRYPT_ROUNDS",
+       "needsRehash",
+       "hashPassword",
+       "comparePassword"
+      ]
+     },
+     {
+      "path": "backend/src/common/crypto/crypto.helper.ts",
+      "batchIndex": 14,
+      "symbols": [
+       "encryptField",
+       "decryptField",
+       "decryptEmail",
+       "hashEmail"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "batchIndex": 10,
+      "symbols": [
+       "User"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

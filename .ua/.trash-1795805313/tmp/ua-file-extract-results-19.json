@@ -1,0 +1,207 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/components/BackendHealthGate.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 10,
+      "functions": [
+        {
+          "name": "BackendHealthGate",
+          "startLine": 6,
+          "endLine": 12,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BackendHealthGate",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "BackendHealthGate",
+          "callee": "useBackendHealth",
+          "lineNumber": 7
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/components/OfflineFallback.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 108,
+      "nonEmptyLines": 97,
+      "functions": [
+        {
+          "name": "ContactForm",
+          "startLine": 14,
+          "endLine": 60,
+          "params": []
+        },
+        {
+          "name": "OfflineFallback",
+          "startLine": 62,
+          "endLine": 108,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OfflineFallback",
+          "line": 62,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ContactForm",
+          "callee": "useState",
+          "lineNumber": 15
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.preventDefault",
+          "lineNumber": 18
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setStatus",
+          "lineNumber": 20
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "fetch",
+          "lineNumber": 23
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setStatus",
+          "lineNumber": 24
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setStatus",
+          "lineNumber": 26
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/hooks/useBackendHealth.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 34,
+      "functions": [
+        {
+          "name": "useBackendHealth",
+          "startLine": 15,
+          "endLine": 43,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "useBackendHealth",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useBackendHealth",
+          "callee": "useState",
+          "lineNumber": 16
+        },
+        {
+          "caller": "useBackendHealth",
+          "callee": "useEffect",
+          "lineNumber": 18
+        },
+        {
+          "caller": "check",
+          "callee": "setTimeout",
+          "lineNumber": 23
+        },
+        {
+          "caller": "check",
+          "callee": "controller.abort",
+          "lineNumber": 23
+        },
+        {
+          "caller": "check",
+          "callee": "fetch",
+          "lineNumber": 25
+        },
+        {
+          "caller": "check",
+          "callee": "setStatus",
+          "lineNumber": 26
+        },
+        {
+          "caller": "check",
+          "callee": "setStatus",
+          "lineNumber": 28
+        },
+        {
+          "caller": "check",
+          "callee": "clearTimeout",
+          "lineNumber": 30
+        },
+        {
+          "caller": "useBackendHealth",
+          "callee": "check",
+          "lineNumber": 34
+        },
+        {
+          "caller": "useBackendHealth",
+          "callee": "setInterval",
+          "lineNumber": 35
+        },
+        {
+          "caller": "useBackendHealth",
+          "callee": "clearInterval",
+          "lineNumber": 38
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

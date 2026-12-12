@@ -1,0 +1,1528 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 14,
+  "filesSkipped": [
+    "frontend/yellow-flower-5351712_640.webp"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 14,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 5,
+      "failed": 0,
+      "skipped": 9
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/eslint.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 16,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/next.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 40,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/postcss.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/shop-demo/autologin-proxy.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 52,
+      "nonEmptyLines": 48,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/shop-demo/tenant.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 14,
+      "nonEmptyLines": 14,
+      "sections": [
+        {
+          "heading": "slug",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "brand",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "theme",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "locale",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "tier",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "modules",
+          "level": 1,
+          "line": 7
+        },
+        {
+          "heading": "legal",
+          "level": 1,
+          "line": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "showcase/showcase.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 233,
+      "nonEmptyLines": 217,
+      "functions": [
+        {
+          "name": "envValue",
+          "startLine": 34,
+          "endLine": 37,
+          "params": [
+            "file",
+            "key"
+          ]
+        },
+        {
+          "name": "discoverTenants",
+          "startLine": 40,
+          "endLine": 52,
+          "params": []
+        },
+        {
+          "name": "fetchTenant",
+          "startLine": 54,
+          "endLine": 61,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "run",
+          "startLine": 63,
+          "endLine": 169,
+          "params": [
+            "t",
+            "config"
+          ]
+        },
+        {
+          "name": "compose",
+          "startLine": 172,
+          "endLine": 221,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "envValue",
+          "callee": "fs.readFileSync(file, 'utf8').split('\\n').find",
+          "lineNumber": 35
+        },
+        {
+          "caller": "envValue",
+          "callee": "fs.readFileSync(file, 'utf8').split",
+          "lineNumber": 35
+        },
+        {
+          "caller": "envValue",
+          "callee": "fs.readFileSync",
+          "lineNumber": 35
+        },
+        {
+          "caller": "envValue",
+          "callee": "l.startsWith",
+          "lineNumber": 35
+        },
+        {
+          "caller": "envValue",
+          "callee": "line?.slice(key.length + 1).trim",
+          "lineNumber": 36
+        },
+        {
+          "caller": "envValue",
+          "callee": "line?.slice",
+          "lineNumber": 36
+        },
+        {
+          "caller": "discoverTenants",
+          "callee": "fs.readdirSync",
+          "lineNumber": 42
+        },
+        {
+          "caller": "discoverTenants",
+          "callee": "path.join",
+          "lineNumber": 42
+        },
+        {
+          "caller": "discoverTenants",
+          "callee": "path.join",
+          "lineNumber": 43
+        },
+        {
+          "caller": "discoverTenants",
+          "callee": "slug.startsWith",
+          "lineNumber": 44
+        },
+        {
+          "caller": "discoverTenants",
+          "callee": "fs.existsSync",
+          "lineNumber": 44
+        },
+        {
+          "caller": "discoverTenants",
+          "callee": "list.push",
+          "lineNumber": 45
+        },
+        {
+          "caller": "discoverTenants",
+          "callee": "envValue",
+          "lineNumber": 47
+        },
+        {
+          "caller": "discoverTenants",
+          "callee": "envValue",
+          "lineNumber": 48
+        },
+        {
+          "caller": "discoverTenants",
+          "callee": "list.filter",
+          "lineNumber": 51
+        },
+        {
+          "caller": "discoverTenants",
+          "callee": "only.includes",
+          "lineNumber": 51
+        },
+        {
+          "caller": "fetchTenant",
+          "callee": "fetch",
+          "lineNumber": 56
+        },
+        {
+          "caller": "fetchTenant",
+          "callee": "AbortSignal.timeout",
+          "lineNumber": 56
+        },
+        {
+          "caller": "fetchTenant",
+          "callee": "res.json",
+          "lineNumber": 57
+        },
+        {
+          "caller": "run",
+          "callee": "console.log",
+          "lineNumber": 65
+        },
+        {
+          "caller": "run",
+          "callee": "path.join",
+          "lineNumber": 66
+        },
+        {
+          "caller": "run",
+          "callee": "fs.rmSync",
+          "lineNumber": 67
+        },
+        {
+          "caller": "run",
+          "callee": "fs.mkdirSync",
+          "lineNumber": 68
+        },
+        {
+          "caller": "run",
+          "callee": "chromium.launch",
+          "lineNumber": 70
+        },
+        {
+          "caller": "run",
+          "callee": "browser.newContext",
+          "lineNumber": 71
+        },
+        {
+          "caller": "run",
+          "callee": "context.addInitScript",
+          "lineNumber": 76
+        },
+        {
+          "caller": "run",
+          "callee": "sheet.replaceSync",
+          "lineNumber": 78
+        },
+        {
+          "caller": "run",
+          "callee": "context.newPage",
+          "lineNumber": 81
+        },
+        {
+          "caller": "shot",
+          "callee": "path.join",
+          "lineNumber": 84
+        },
+        {
+          "caller": "shot",
+          "callee": "String(++n).padStart",
+          "lineNumber": 84
+        },
+        {
+          "caller": "shot",
+          "callee": "String",
+          "lineNumber": 84
+        },
+        {
+          "caller": "shot",
+          "callee": "page.screenshot",
+          "lineNumber": 85
+        },
+        {
+          "caller": "shot",
+          "callee": "console.log",
+          "lineNumber": 86
+        },
+        {
+          "caller": "shot",
+          "callee": "path.relative",
+          "lineNumber": 86
+        },
+        {
+          "caller": "settle",
+          "callee": "page.waitForTimeout",
+          "lineNumber": 88
+        },
+        {
+          "caller": "closeBanner",
+          "callee": "page.locator('[aria-label*=\"schlie\" i], [aria-label*=\"close\" i]').first",
+          "lineNumber": 91
+        },
+        {
+          "caller": "closeBanner",
+          "callee": "page.locator",
+          "lineNumber": 91
+        },
+        {
+          "caller": "closeBanner",
+          "callee": "close.isVisible().catch",
+          "lineNumber": 92
+        },
+        {
+          "caller": "closeBanner",
+          "callee": "close.isVisible",
+          "lineNumber": 92
+        },
+        {
+          "caller": "closeBanner",
+          "callee": "close.click().catch",
+          "lineNumber": 92
+        },
+        {
+          "caller": "closeBanner",
+          "callee": "close.click",
+          "lineNumber": 92
+        },
+        {
+          "caller": "run",
+          "callee": "page.goto",
+          "lineNumber": 96
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 97
+        },
+        {
+          "caller": "run",
+          "callee": "closeBanner",
+          "lineNumber": 98
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator('input:not([type=password])').first().pressSequentially",
+          "lineNumber": 99
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator('input:not([type=password])').first",
+          "lineNumber": 99
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator",
+          "lineNumber": 99
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator('input[type=password]').pressSequentially",
+          "lineNumber": 100
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator",
+          "lineNumber": 100
+        },
+        {
+          "caller": "run",
+          "callee": "shot",
+          "lineNumber": 101
+        },
+        {
+          "caller": "run",
+          "callee": "page.keyboard.press",
+          "lineNumber": 102
+        },
+        {
+          "caller": "run",
+          "callee": "page.waitForURL",
+          "lineNumber": 105
+        },
+        {
+          "caller": "run",
+          "callee": "page.url().includes",
+          "lineNumber": 106
+        },
+        {
+          "caller": "run",
+          "callee": "page.url",
+          "lineNumber": 106
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 107
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator('form input[type=checkbox]').all",
+          "lineNumber": 108
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator",
+          "lineNumber": 108
+        },
+        {
+          "caller": "run",
+          "callee": "box.check",
+          "lineNumber": 108
+        },
+        {
+          "caller": "run",
+          "callee": "shot",
+          "lineNumber": 109
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator('form button[type=submit]').click",
+          "lineNumber": 110
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator",
+          "lineNumber": 110
+        },
+        {
+          "caller": "run",
+          "callee": "page.waitForURL",
+          "lineNumber": 111
+        },
+        {
+          "caller": "run",
+          "callee": "page.goto",
+          "lineNumber": 114
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 115
+        },
+        {
+          "caller": "run",
+          "callee": "shot",
+          "lineNumber": 116
+        },
+        {
+          "caller": "run",
+          "callee": "page.goto",
+          "lineNumber": 119
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 120
+        },
+        {
+          "caller": "run",
+          "callee": "shot",
+          "lineNumber": 121
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator(`li [aria-label*=\"${persona.chatWith}\"]`).first().click",
+          "lineNumber": 124
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator(`li [aria-label*=\"${persona.chatWith}\"]`).first",
+          "lineNumber": 124
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator",
+          "lineNumber": 124
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 125
+        },
+        {
+          "caller": "run",
+          "callee": "shot",
+          "lineNumber": 126
+        },
+        {
+          "caller": "run",
+          "callee": "page.goto",
+          "lineNumber": 130
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 131
+        },
+        {
+          "caller": "run",
+          "callee": "shot",
+          "lineNumber": 132
+        },
+        {
+          "caller": "run",
+          "callee": "page.goto",
+          "lineNumber": 137
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 138
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator",
+          "lineNumber": 139
+        },
+        {
+          "caller": "run",
+          "callee": "logo.click",
+          "lineNumber": 140
+        },
+        {
+          "caller": "run",
+          "callee": "page.waitForTimeout",
+          "lineNumber": 140
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator",
+          "lineNumber": 141
+        },
+        {
+          "caller": "run",
+          "callee": "input.waitFor",
+          "lineNumber": 142
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 143
+        },
+        {
+          "caller": "run",
+          "callee": "input.pressSequentially",
+          "lineNumber": 144
+        },
+        {
+          "caller": "run",
+          "callee": "page.keyboard.press",
+          "lineNumber": 145
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 146
+        },
+        {
+          "caller": "run",
+          "callee": "page.goto",
+          "lineNumber": 147
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 148
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator('main').last().locator('div.flex.border-b').first().locator('button').nth(2).click",
+          "lineNumber": 152
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator('main').last().locator('div.flex.border-b').first().locator('button').nth",
+          "lineNumber": 152
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator('main').last().locator('div.flex.border-b').first().locator",
+          "lineNumber": 152
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator('main').last().locator('div.flex.border-b').first",
+          "lineNumber": 152
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator('main').last().locator",
+          "lineNumber": 152
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator('main').last",
+          "lineNumber": 152
+        },
+        {
+          "caller": "run",
+          "callee": "page.locator",
+          "lineNumber": 152
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 153
+        },
+        {
+          "caller": "run",
+          "callee": "shot",
+          "lineNumber": 154
+        },
+        {
+          "caller": "run",
+          "callee": "page.goto",
+          "lineNumber": 157
+        },
+        {
+          "caller": "run",
+          "callee": "settle",
+          "lineNumber": 158
+        },
+        {
+          "caller": "run",
+          "callee": "shot",
+          "lineNumber": 159
+        },
+        {
+          "caller": "run",
+          "callee": "console.log",
+          "lineNumber": 161
+        },
+        {
+          "caller": "run",
+          "callee": "err.message.split",
+          "lineNumber": 161
+        },
+        {
+          "caller": "run",
+          "callee": "shot('fehler').catch",
+          "lineNumber": 162
+        },
+        {
+          "caller": "run",
+          "callee": "shot",
+          "lineNumber": 162
+        },
+        {
+          "caller": "run",
+          "callee": "page.video",
+          "lineNumber": 164
+        },
+        {
+          "caller": "run",
+          "callee": "context.close",
+          "lineNumber": 165
+        },
+        {
+          "caller": "run",
+          "callee": "browser.close",
+          "lineNumber": 166
+        },
+        {
+          "caller": "run",
+          "callee": "fs.renameSync",
+          "lineNumber": 167
+        },
+        {
+          "caller": "run",
+          "callee": "video.path",
+          "lineNumber": 167
+        },
+        {
+          "caller": "run",
+          "callee": "path.join",
+          "lineNumber": 167
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.readdirSync(outDir).filter((d) => fs.statSync(path.join(outDir, d)).isDirectory()).sort",
+          "lineNumber": 173
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.readdirSync(outDir).filter",
+          "lineNumber": 173
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.readdirSync",
+          "lineNumber": 173
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.statSync(path.join(outDir, d)).isDirectory",
+          "lineNumber": 173
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.statSync",
+          "lineNumber": 173
+        },
+        {
+          "caller": "compose",
+          "callee": "path.join",
+          "lineNumber": 173
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.readdirSync(path.join(outDir, slug)).filter",
+          "lineNumber": 177
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.readdirSync",
+          "lineNumber": 177
+        },
+        {
+          "caller": "compose",
+          "callee": "path.join",
+          "lineNumber": 177
+        },
+        {
+          "caller": "compose",
+          "callee": "f.endsWith",
+          "lineNumber": 177
+        },
+        {
+          "caller": "compose",
+          "callee": "f.replace(/^\\d+-/, '').replace",
+          "lineNumber": 178
+        },
+        {
+          "caller": "compose",
+          "callee": "f.replace",
+          "lineNumber": 178
+        },
+        {
+          "caller": "compose",
+          "callee": "steps.has",
+          "lineNumber": 179
+        },
+        {
+          "caller": "compose",
+          "callee": "steps.set",
+          "lineNumber": 179
+        },
+        {
+          "caller": "compose",
+          "callee": "steps.get(step).push",
+          "lineNumber": 180
+        },
+        {
+          "caller": "compose",
+          "callee": "steps.get",
+          "lineNumber": 180
+        },
+        {
+          "caller": "compose",
+          "callee": "path.join",
+          "lineNumber": 180
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.readdirSync(outDir).filter",
+          "lineNumber": 185
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.readdirSync",
+          "lineNumber": 185
+        },
+        {
+          "caller": "compose",
+          "callee": "f.startsWith",
+          "lineNumber": 185
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.rmSync",
+          "lineNumber": 185
+        },
+        {
+          "caller": "compose",
+          "callee": "path.join",
+          "lineNumber": 185
+        },
+        {
+          "caller": "compose",
+          "callee": "chromium.launch",
+          "lineNumber": 186
+        },
+        {
+          "caller": "compose",
+          "callee": "browser.newPage",
+          "lineNumber": 187
+        },
+        {
+          "caller": "compose",
+          "callee": "order.filter",
+          "lineNumber": 188
+        },
+        {
+          "caller": "compose",
+          "callee": "steps.has",
+          "lineNumber": 188
+        },
+        {
+          "caller": "compose",
+          "callee": "steps.get",
+          "lineNumber": 189
+        },
+        {
+          "caller": "compose",
+          "callee": "cells.map((c) => `<div>${c.slug}<img src=\"file://${c.file}\" style=\"width:100%;display:block;margin-top:6px;border-radius:6px\"></div>`).join",
+          "lineNumber": 192
+        },
+        {
+          "caller": "compose",
+          "callee": "cells.map",
+          "lineNumber": 192
+        },
+        {
+          "caller": "compose",
+          "callee": "path.join",
+          "lineNumber": 193
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.writeFileSync",
+          "lineNumber": 194
+        },
+        {
+          "caller": "compose",
+          "callee": "page.goto",
+          "lineNumber": 195
+        },
+        {
+          "caller": "compose",
+          "callee": "page.waitForTimeout",
+          "lineNumber": 196
+        },
+        {
+          "caller": "compose",
+          "callee": "path.join",
+          "lineNumber": 198
+        },
+        {
+          "caller": "compose",
+          "callee": "String(order.indexOf(step) + 1).padStart",
+          "lineNumber": 198
+        },
+        {
+          "caller": "compose",
+          "callee": "String",
+          "lineNumber": 198
+        },
+        {
+          "caller": "compose",
+          "callee": "order.indexOf",
+          "lineNumber": 198
+        },
+        {
+          "caller": "compose",
+          "callee": "page.screenshot",
+          "lineNumber": 199
+        },
+        {
+          "caller": "compose",
+          "callee": "console.log",
+          "lineNumber": 200
+        },
+        {
+          "caller": "compose",
+          "callee": "path.relative",
+          "lineNumber": 200
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.rmSync",
+          "lineNumber": 201
+        },
+        {
+          "caller": "compose",
+          "callee": "browser.close",
+          "lineNumber": 203
+        },
+        {
+          "caller": "compose",
+          "callee": "tenants.map((s) => path.join(outDir, s, 'ablauf.webm')).filter((f) => fs.existsSync(f)).slice",
+          "lineNumber": 206
+        },
+        {
+          "caller": "compose",
+          "callee": "tenants.map((s) => path.join(outDir, s, 'ablauf.webm')).filter",
+          "lineNumber": 206
+        },
+        {
+          "caller": "compose",
+          "callee": "tenants.map",
+          "lineNumber": 206
+        },
+        {
+          "caller": "compose",
+          "callee": "path.join",
+          "lineNumber": 206
+        },
+        {
+          "caller": "compose",
+          "callee": "fs.existsSync",
+          "lineNumber": 206
+        },
+        {
+          "caller": "compose",
+          "callee": "execFileSync",
+          "lineNumber": 209
+        },
+        {
+          "caller": "compose",
+          "callee": "console.log",
+          "lineNumber": 211
+        },
+        {
+          "caller": "compose",
+          "callee": "videos.flatMap",
+          "lineNumber": 214
+        },
+        {
+          "caller": "compose",
+          "callee": "videos.map((_, k) => `[${k}:v]scale=${w}:${h},setpts=PTS-STARTPTS[v${k}]`).join",
+          "lineNumber": 215
+        },
+        {
+          "caller": "compose",
+          "callee": "videos.map",
+          "lineNumber": 215
+        },
+        {
+          "caller": "compose",
+          "callee": "videos.map((_, k) => `[v${k}]`).join",
+          "lineNumber": 217
+        },
+        {
+          "caller": "compose",
+          "callee": "videos.map",
+          "lineNumber": 217
+        },
+        {
+          "caller": "compose",
+          "callee": "path.join",
+          "lineNumber": 218
+        },
+        {
+          "caller": "compose",
+          "callee": "execFileSync",
+          "lineNumber": 219
+        },
+        {
+          "caller": "compose",
+          "callee": "console.log",
+          "lineNumber": 220
+        },
+        {
+          "caller": "compose",
+          "callee": "path.relative",
+          "lineNumber": 220
+        },
+        {
+          "caller": "compose",
+          "callee": "videos.map((v) => path.basename(path.dirname(v))).join",
+          "lineNumber": 220
+        },
+        {
+          "caller": "compose",
+          "callee": "videos.map",
+          "lineNumber": 220
+        },
+        {
+          "caller": "compose",
+          "callee": "path.basename",
+          "lineNumber": 220
+        },
+        {
+          "caller": "compose",
+          "callee": "path.dirname",
+          "lineNumber": 220
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tenants/README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 189,
+      "nonEmptyLines": 156,
+      "sections": [
+        {
+          "heading": "Mandanten (Tenants)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Die Showcase-Mandanten",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Die neuen Module",
+          "level": 3,
+          "line": 69
+        },
+        {
+          "heading": "Isolation",
+          "level": 2,
+          "line": 99
+        },
+        {
+          "heading": "Demo-Daten",
+          "level": 2,
+          "line": 115
+        },
+        {
+          "heading": "Docker",
+          "level": 2,
+          "line": 141
+        },
+        {
+          "heading": "Mandanten-Console",
+          "level": 2,
+          "line": 173
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "tenants/_template/.env.example",
+      "language": "config",
+      "fileCategory": "config",
+      "totalLines": 31,
+      "nonEmptyLines": 27,
+      "definitions": [
+        {
+          "name": "TENANT_SLUG",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 10,
+          "endLine": 10
+        },
+        {
+          "name": "BACKEND_PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "FRONTEND_PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "JWT_SECRET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 18,
+          "endLine": 18
+        },
+        {
+          "name": "EMAIL_SALT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 19,
+          "endLine": 19
+        },
+        {
+          "name": "APP_ENCRYPTION_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 20,
+          "endLine": 20
+        },
+        {
+          "name": "RESEND_API_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 23,
+          "endLine": 23
+        },
+        {
+          "name": "STRIPE_PUBLISHABLE_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 24,
+          "endLine": 24
+        },
+        {
+          "name": "STRIPE_SECRET_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 25,
+          "endLine": 25
+        },
+        {
+          "name": "STRIPE_WEBHOOK_SECRET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 26,
+          "endLine": 26
+        },
+        {
+          "name": "NODE_ENV",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 29,
+          "endLine": 29
+        },
+        {
+          "name": "COOKIE_SAMESITE",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 30,
+          "endLine": 30
+        },
+        {
+          "name": "LOADTEST_MODE",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 31,
+          "endLine": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 13
+      }
+    },
+    {
+      "path": "tenants/_template/tenant.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 13,
+      "nonEmptyLines": 13,
+      "sections": [
+        {
+          "heading": "slug",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "brand",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "theme",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "locale",
+          "level": 1,
+          "line": 8
+        },
+        {
+          "heading": "tier",
+          "level": 1,
+          "line": 9
+        },
+        {
+          "heading": "modules",
+          "level": 1,
+          "line": 10
+        },
+        {
+          "heading": "legal",
+          "level": 1,
+          "line": 11
+        },
+        {
+          "heading": "seed",
+          "level": 1,
+          "line": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "tenants/campus-match/tenant.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 95,
+      "nonEmptyLines": 95,
+      "sections": [
+        {
+          "heading": "slug",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "brand",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "theme",
+          "level": 1,
+          "line": 8
+        },
+        {
+          "heading": "locale",
+          "level": 1,
+          "line": 78
+        },
+        {
+          "heading": "tier",
+          "level": 1,
+          "line": 85
+        },
+        {
+          "heading": "modules",
+          "level": 1,
+          "line": 86
+        },
+        {
+          "heading": "legal",
+          "level": 1,
+          "line": 89
+        },
+        {
+          "heading": "seedAgeDays",
+          "level": 1,
+          "line": 94
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "tenants/default/tenant.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 79,
+      "nonEmptyLines": 79,
+      "sections": [
+        {
+          "heading": "slug",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "brand",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "theme",
+          "level": 1,
+          "line": 8
+        },
+        {
+          "heading": "locale",
+          "level": 1,
+          "line": 58
+        },
+        {
+          "heading": "tier",
+          "level": 1,
+          "line": 72
+        },
+        {
+          "heading": "legal",
+          "level": 1,
+          "line": 73
+        },
+        {
+          "heading": "seedAgeDays",
+          "level": 1,
+          "line": 78
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "tenants/kiez/tenant.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 104,
+      "nonEmptyLines": 104,
+      "sections": [
+        {
+          "heading": "slug",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "brand",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "theme",
+          "level": 1,
+          "line": 8
+        },
+        {
+          "heading": "locale",
+          "level": 1,
+          "line": 86
+        },
+        {
+          "heading": "tier",
+          "level": 1,
+          "line": 94
+        },
+        {
+          "heading": "legal",
+          "level": 1,
+          "line": 95
+        },
+        {
+          "heading": "seedAgeDays",
+          "level": 1,
+          "line": 100
+        },
+        {
+          "heading": "modules",
+          "level": 1,
+          "line": 101
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "tenants/miteinander/tenant.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 93,
+      "nonEmptyLines": 93,
+      "sections": [
+        {
+          "heading": "slug",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "brand",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "theme",
+          "level": 1,
+          "line": 8
+        },
+        {
+          "heading": "locale",
+          "level": 1,
+          "line": 74
+        },
+        {
+          "heading": "tier",
+          "level": 1,
+          "line": 81
+        },
+        {
+          "heading": "modules",
+          "level": 1,
+          "line": 82
+        },
+        {
+          "heading": "legal",
+          "level": 1,
+          "line": 87
+        },
+        {
+          "heading": "seedAgeDays",
+          "level": 1,
+          "line": 92
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "tenants/underground/tenant.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 101,
+      "nonEmptyLines": 101,
+      "sections": [
+        {
+          "heading": "slug",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "brand",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "theme",
+          "level": 1,
+          "line": 8
+        },
+        {
+          "heading": "locale",
+          "level": 1,
+          "line": 86
+        },
+        {
+          "heading": "tier",
+          "level": 1,
+          "line": 94
+        },
+        {
+          "heading": "legal",
+          "level": 1,
+          "line": 95
+        },
+        {
+          "heading": "seedAgeDays",
+          "level": 1,
+          "line": 100
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    }
+  ]
+}

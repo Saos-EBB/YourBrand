@@ -1,0 +1,2251 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 30,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 30,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 30,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/hooks/useUnreadMessageCount.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 27,
+      "functions": [
+        {
+          "name": "isUnread",
+          "startLine": 9,
+          "endLine": 16,
+          "params": [
+            "conv",
+            "currentUserId"
+          ]
+        },
+        {
+          "name": "useUnreadMessageCount",
+          "startLine": 18,
+          "endLine": 32,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "useUnreadMessageCount",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "useConversationStore",
+          "lineNumber": 19
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "useAuthStore",
+          "lineNumber": 20
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "useModuleEnabled",
+          "lineNumber": 21
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "useEffect",
+          "lineNumber": 23
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "useConversationStore.getState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "fetchApi<Conversation[] | { data: Conversation[] }>('/chat/conversations')\n      .then((res) => normalise(res))\n      .then((convs) => useConversationStore.getState().setConversations(convs))\n      .catch",
+          "lineNumber": 25
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "fetchApi<Conversation[] | { data: Conversation[] }>('/chat/conversations')\n      .then((res) => normalise(res))\n      .then",
+          "lineNumber": 25
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "fetchApi<Conversation[] | { data: Conversation[] }>('/chat/conversations')\n      .then",
+          "lineNumber": 25
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "fetchApi",
+          "lineNumber": 25
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "normalise",
+          "lineNumber": 26
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "useConversationStore.getState().setConversations",
+          "lineNumber": 27
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "useConversationStore.getState",
+          "lineNumber": 27
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "conversations.filter",
+          "lineNumber": 31
+        },
+        {
+          "caller": "useUnreadMessageCount",
+          "callee": "isUnread",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/api.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 110,
+      "nonEmptyLines": 97,
+      "functions": [
+        {
+          "name": "normalise",
+          "startLine": 5,
+          "endLine": 7,
+          "params": [
+            "res"
+          ]
+        },
+        {
+          "name": "tryRefresh",
+          "startLine": 15,
+          "endLine": 34,
+          "params": []
+        },
+        {
+          "name": "buildHeaders",
+          "startLine": 40,
+          "endLine": 45,
+          "params": [
+            "token",
+            "init",
+            "rawBody"
+          ]
+        },
+        {
+          "name": "request",
+          "startLine": 48,
+          "endLine": 80,
+          "params": [
+            "path",
+            "options"
+          ]
+        },
+        {
+          "name": "fetchApi",
+          "startLine": 82,
+          "endLine": 89,
+          "params": [
+            "path",
+            "options"
+          ]
+        },
+        {
+          "name": "fetchMediaObjectUrl",
+          "startLine": 93,
+          "endLine": 97,
+          "params": [
+            "fileUrl"
+          ]
+        },
+        {
+          "name": "downloadApiFile",
+          "startLine": 100,
+          "endLine": 110,
+          "params": [
+            "path",
+            "filename"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "normalise",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "fetchApi",
+          "line": 82,
+          "isDefault": false
+        },
+        {
+          "name": "fetchMediaObjectUrl",
+          "line": 93,
+          "isDefault": false
+        },
+        {
+          "name": "downloadApiFile",
+          "line": 100,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "normalise",
+          "callee": "Array.isArray",
+          "lineNumber": 6
+        },
+        {
+          "caller": "tryRefresh",
+          "callee": "(async () => {\n    try {\n      const res = await fetch(`${BASE_URL}/auth/refresh`, {\n        method: 'POST',\n        credentials: 'include',\n      })\n      if (!res.ok) return false\n      const data = await res.json() as { accessToken: string }\n      useAuthStore.getState().setAccessToken(data.accessToken)\n      return true\n    } catch {\n      return false\n    } finally {\n      refreshPromise = null\n    }\n  })",
+          "lineNumber": 17
+        },
+        {
+          "caller": "tryRefresh",
+          "callee": "fetch",
+          "lineNumber": 19
+        },
+        {
+          "caller": "tryRefresh",
+          "callee": "res.json",
+          "lineNumber": 24
+        },
+        {
+          "caller": "tryRefresh",
+          "callee": "useAuthStore.getState().setAccessToken",
+          "lineNumber": 25
+        },
+        {
+          "caller": "tryRefresh",
+          "callee": "useAuthStore.getState",
+          "lineNumber": 25
+        },
+        {
+          "caller": "buildHeaders",
+          "callee": "headers.set",
+          "lineNumber": 42
+        },
+        {
+          "caller": "buildHeaders",
+          "callee": "headers.set",
+          "lineNumber": 43
+        },
+        {
+          "caller": "request",
+          "callee": "useAuthStore.getState",
+          "lineNumber": 50
+        },
+        {
+          "caller": "request",
+          "callee": "buildHeaders",
+          "lineNumber": 52
+        },
+        {
+          "caller": "request",
+          "callee": "fetch",
+          "lineNumber": 54
+        },
+        {
+          "caller": "request",
+          "callee": "tryRefresh",
+          "lineNumber": 61
+        },
+        {
+          "caller": "request",
+          "callee": "useAuthStore.getState().logout",
+          "lineNumber": 63
+        },
+        {
+          "caller": "request",
+          "callee": "useAuthStore.getState",
+          "lineNumber": 63
+        },
+        {
+          "caller": "request",
+          "callee": "useAuthStore.getState",
+          "lineNumber": 66
+        },
+        {
+          "caller": "request",
+          "callee": "buildHeaders",
+          "lineNumber": 67
+        },
+        {
+          "caller": "request",
+          "callee": "fetch",
+          "lineNumber": 68
+        },
+        {
+          "caller": "request",
+          "callee": "res.json().catch",
+          "lineNumber": 76
+        },
+        {
+          "caller": "request",
+          "callee": "res.json",
+          "lineNumber": 76
+        },
+        {
+          "caller": "fetchApi",
+          "callee": "request",
+          "lineNumber": 86
+        },
+        {
+          "caller": "fetchApi",
+          "callee": "res.headers.get",
+          "lineNumber": 87
+        },
+        {
+          "caller": "fetchApi",
+          "callee": "res.json",
+          "lineNumber": 88
+        },
+        {
+          "caller": "fetchMediaObjectUrl",
+          "callee": "new URL(fileUrl, window.location.href).pathname.replace",
+          "lineNumber": 94
+        },
+        {
+          "caller": "fetchMediaObjectUrl",
+          "callee": "(await request(path, { rawBody: true })).blob",
+          "lineNumber": 95
+        },
+        {
+          "caller": "fetchMediaObjectUrl",
+          "callee": "request",
+          "lineNumber": 95
+        },
+        {
+          "caller": "fetchMediaObjectUrl",
+          "callee": "URL.createObjectURL",
+          "lineNumber": 96
+        },
+        {
+          "caller": "downloadApiFile",
+          "callee": "(await request(path)).blob",
+          "lineNumber": 101
+        },
+        {
+          "caller": "downloadApiFile",
+          "callee": "request",
+          "lineNumber": 101
+        },
+        {
+          "caller": "downloadApiFile",
+          "callee": "URL.createObjectURL",
+          "lineNumber": 102
+        },
+        {
+          "caller": "downloadApiFile",
+          "callee": "document.createElement",
+          "lineNumber": 103
+        },
+        {
+          "caller": "downloadApiFile",
+          "callee": "document.body.appendChild",
+          "lineNumber": 106
+        },
+        {
+          "caller": "downloadApiFile",
+          "callee": "a.click",
+          "lineNumber": 107
+        },
+        {
+          "caller": "downloadApiFile",
+          "callee": "a.remove",
+          "lineNumber": 108
+        },
+        {
+          "caller": "downloadApiFile",
+          "callee": "setTimeout",
+          "lineNumber": 109
+        },
+        {
+          "caller": "downloadApiFile",
+          "callee": "URL.revokeObjectURL",
+          "lineNumber": 109
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/board.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 25,
+      "functions": [
+        {
+          "name": "daysLeft",
+          "startLine": 25,
+          "endLine": 27,
+          "params": [
+            "expiresAt"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BOARD_KINDS",
+          "line": 2,
+          "isDefault": false
+        },
+        {
+          "name": "BOARD_VISIBILITIES",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "BOARD_RANGES",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "daysLeft",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "daysLeft",
+          "callee": "Math.max",
+          "lineNumber": 26
+        },
+        {
+          "caller": "daysLeft",
+          "callee": "Math.floor",
+          "lineNumber": 26
+        },
+        {
+          "caller": "daysLeft",
+          "callee": "new Date(expiresAt).getTime",
+          "lineNumber": 26
+        },
+        {
+          "caller": "daysLeft",
+          "callee": "Date.now",
+          "lineNumber": 26
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/care.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 101,
+      "nonEmptyLines": 92,
+      "functions": [
+        {
+          "name": "fill",
+          "startLine": 88,
+          "endLine": 90,
+          "params": [
+            "template",
+            "vars"
+          ]
+        },
+        {
+          "name": "daysUntil",
+          "startLine": 92,
+          "endLine": 95,
+          "params": [
+            "date"
+          ]
+        },
+        {
+          "name": "formatDate",
+          "startLine": 97,
+          "endLine": 101,
+          "params": [
+            "date",
+            "locale"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "fill",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "daysUntil",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "formatDate",
+          "line": 97,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "fill",
+          "callee": "template.replace",
+          "lineNumber": 89
+        },
+        {
+          "caller": "fill",
+          "callee": "String",
+          "lineNumber": 89
+        },
+        {
+          "caller": "daysUntil",
+          "callee": "Math.ceil",
+          "lineNumber": 94
+        },
+        {
+          "caller": "daysUntil",
+          "callee": "new Date(date).getTime",
+          "lineNumber": 94
+        },
+        {
+          "caller": "daysUntil",
+          "callee": "Date.now",
+          "lineNumber": 94
+        },
+        {
+          "caller": "formatDate",
+          "callee": "new Date(date).toLocaleDateString",
+          "lineNumber": 98
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/hooks/useCountdown.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "useCountdown",
+          "startLine": 5,
+          "endLine": 24,
+          "params": [
+            "endsAt"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useCountdown",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useCountdown",
+          "callee": "useState",
+          "lineNumber": 6
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "useEffect",
+          "lineNumber": 8
+        },
+        {
+          "caller": "tick",
+          "callee": "new Date(endsAt as string | Date).getTime",
+          "lineNumber": 11
+        },
+        {
+          "caller": "tick",
+          "callee": "Date.now",
+          "lineNumber": 11
+        },
+        {
+          "caller": "tick",
+          "callee": "setRemaining",
+          "lineNumber": 12
+        },
+        {
+          "caller": "tick",
+          "callee": "Math.floor",
+          "lineNumber": 13
+        },
+        {
+          "caller": "tick",
+          "callee": "Math.floor",
+          "lineNumber": 14
+        },
+        {
+          "caller": "tick",
+          "callee": "Math.floor",
+          "lineNumber": 15
+        },
+        {
+          "caller": "tick",
+          "callee": "setRemaining",
+          "lineNumber": 16
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "tick",
+          "lineNumber": 18
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "setInterval",
+          "lineNumber": 19
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "clearInterval",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/i18n/de.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1282,
+      "nonEmptyLines": 1257,
+      "exports": [
+        {
+          "name": "Translations",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "de",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/i18n/de_easy.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1243,
+      "nonEmptyLines": 1219,
+      "exports": [
+        {
+          "name": "deEasy",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/i18n/en.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1271,
+      "nonEmptyLines": 1247,
+      "exports": [
+        {
+          "name": "en",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/i18n/es.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1244,
+      "nonEmptyLines": 1219,
+      "exports": [
+        {
+          "name": "es",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/i18n/fr.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1244,
+      "nonEmptyLines": 1219,
+      "exports": [
+        {
+          "name": "fr",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/i18n/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "useTranslation",
+          "startLine": 17,
+          "endLine": 21,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TranslationKeys",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "Locale",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "useTranslation",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useTranslation",
+          "callee": "useLanguageStore",
+          "lineNumber": 18
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/i18n/it.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1244,
+      "nonEmptyLines": 1219,
+      "exports": [
+        {
+          "name": "it",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/i18n/ja.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1244,
+      "nonEmptyLines": 1219,
+      "exports": [
+        {
+          "name": "ja",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/i18n/leet.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1254,
+      "nonEmptyLines": 1246,
+      "exports": [
+        {
+          "name": "leetspeak",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/i18n/ru.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1244,
+      "nonEmptyLines": 1219,
+      "exports": [
+        {
+          "name": "ru",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/i18n/types.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1258,
+      "nonEmptyLines": 1258,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/notification-resolver.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 31,
+      "nonEmptyLines": 28,
+      "functions": [
+        {
+          "name": "interpolate",
+          "startLine": 3,
+          "endLine": 5,
+          "params": [
+            "template",
+            "vars"
+          ]
+        },
+        {
+          "name": "resolveNotificationContent",
+          "startLine": 12,
+          "endLine": 31,
+          "params": [
+            "notification",
+            "t"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "resolveNotificationContent",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "interpolate",
+          "callee": "template.replace",
+          "lineNumber": 4
+        },
+        {
+          "caller": "interpolate",
+          "callee": "String",
+          "lineNumber": 4
+        },
+        {
+          "caller": "resolveNotificationContent",
+          "callee": "notification.content.indexOf",
+          "lineNumber": 17
+        },
+        {
+          "caller": "resolveNotificationContent",
+          "callee": "notification.content.slice",
+          "lineNumber": 19
+        },
+        {
+          "caller": "resolveNotificationContent",
+          "callee": "notification.content.slice",
+          "lineNumber": 20
+        },
+        {
+          "caller": "resolveNotificationContent",
+          "callee": "interpolate",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/physics/letterPhysics.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 285,
+      "nonEmptyLines": 250,
+      "functions": [
+        {
+          "name": "createLetterEl",
+          "startLine": 36,
+          "endLine": 58,
+          "params": [
+            "char",
+            "fontSize"
+          ]
+        },
+        {
+          "name": "measureAndPlace",
+          "startLine": 60,
+          "endLine": 103,
+          "params": [
+            "chars",
+            "originRect",
+            "fontSize"
+          ]
+        },
+        {
+          "name": "startPhysicsLoop",
+          "startLine": 107,
+          "endLine": 192,
+          "params": []
+        },
+        {
+          "name": "initLogoLetters",
+          "startLine": 196,
+          "endLine": 200,
+          "params": [
+            "text",
+            "originRect"
+          ]
+        },
+        {
+          "name": "startShaking",
+          "startLine": 202,
+          "endLine": 219,
+          "params": []
+        },
+        {
+          "name": "triggerBreak",
+          "startLine": 221,
+          "endLine": 237,
+          "params": []
+        },
+        {
+          "name": "spawnTextLetters",
+          "startLine": 239,
+          "endLine": 258,
+          "params": [
+            "text",
+            "originEl"
+          ]
+        },
+        {
+          "name": "triggerExplosion",
+          "startLine": 260,
+          "endLine": 271,
+          "params": [
+            "onDone"
+          ]
+        },
+        {
+          "name": "cleanup",
+          "startLine": 273,
+          "endLine": 278,
+          "params": []
+        },
+        {
+          "name": "runLogoBreak",
+          "startLine": 280,
+          "endLine": 285,
+          "params": [
+            "text",
+            "rect",
+            "onDone"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "initLogoLetters",
+          "line": 196,
+          "isDefault": false
+        },
+        {
+          "name": "startShaking",
+          "line": 202,
+          "isDefault": false
+        },
+        {
+          "name": "triggerBreak",
+          "line": 221,
+          "isDefault": false
+        },
+        {
+          "name": "spawnTextLetters",
+          "line": 239,
+          "isDefault": false
+        },
+        {
+          "name": "triggerExplosion",
+          "line": 260,
+          "isDefault": false
+        },
+        {
+          "name": "cleanup",
+          "line": 273,
+          "isDefault": false
+        },
+        {
+          "name": "runLogoBreak",
+          "line": 280,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createLetterEl",
+          "callee": "document.createElement",
+          "lineNumber": 37
+        },
+        {
+          "caller": "createLetterEl",
+          "callee": "getComputedStyle(document.documentElement).getPropertyValue('--color-on-surface').trim",
+          "lineNumber": 40
+        },
+        {
+          "caller": "createLetterEl",
+          "callee": "getComputedStyle(document.documentElement).getPropertyValue",
+          "lineNumber": 40
+        },
+        {
+          "caller": "createLetterEl",
+          "callee": "getComputedStyle",
+          "lineNumber": 40
+        },
+        {
+          "caller": "createLetterEl",
+          "callee": "document.body.appendChild",
+          "lineNumber": 56
+        },
+        {
+          "caller": "measureAndPlace",
+          "callee": "document.createElement",
+          "lineNumber": 66
+        },
+        {
+          "caller": "measureAndPlace",
+          "callee": "chars.forEach",
+          "lineNumber": 71
+        },
+        {
+          "caller": "measureAndPlace",
+          "callee": "document.createElement",
+          "lineNumber": 72
+        },
+        {
+          "caller": "measureAndPlace",
+          "callee": "measDiv.appendChild",
+          "lineNumber": 74
+        },
+        {
+          "caller": "measureAndPlace",
+          "callee": "document.body.appendChild",
+          "lineNumber": 76
+        },
+        {
+          "caller": "measureAndPlace",
+          "callee": "measDiv.querySelectorAll",
+          "lineNumber": 78
+        },
+        {
+          "caller": "measureAndPlace",
+          "callee": "chars.map",
+          "lineNumber": 79
+        },
+        {
+          "caller": "measureAndPlace",
+          "callee": "createLetterEl",
+          "lineNumber": 84
+        },
+        {
+          "caller": "measureAndPlace",
+          "callee": "document.body.removeChild",
+          "lineNumber": 101
+        },
+        {
+          "caller": "step",
+          "callee": "letters.forEach",
+          "lineNumber": 114
+        },
+        {
+          "caller": "step",
+          "callee": "Math.abs",
+          "lineNumber": 129
+        },
+        {
+          "caller": "step",
+          "callee": "Math.abs",
+          "lineNumber": 133
+        },
+        {
+          "caller": "step",
+          "callee": "Math.abs",
+          "lineNumber": 139
+        },
+        {
+          "caller": "step",
+          "callee": "Math.abs",
+          "lineNumber": 142
+        },
+        {
+          "caller": "step",
+          "callee": "Math.abs",
+          "lineNumber": 142
+        },
+        {
+          "caller": "step",
+          "callee": "letters.filter",
+          "lineNumber": 156
+        },
+        {
+          "caller": "step",
+          "callee": "Math.sqrt",
+          "lineNumber": 163
+        },
+        {
+          "caller": "step",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 188
+        },
+        {
+          "caller": "startPhysicsLoop",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 191
+        },
+        {
+          "caller": "initLogoLetters",
+          "callee": "cleanup",
+          "lineNumber": 197
+        },
+        {
+          "caller": "initLogoLetters",
+          "callee": "text.split('').filter",
+          "lineNumber": 198
+        },
+        {
+          "caller": "initLogoLetters",
+          "callee": "text.split",
+          "lineNumber": 198
+        },
+        {
+          "caller": "initLogoLetters",
+          "callee": "c.trim",
+          "lineNumber": 198
+        },
+        {
+          "caller": "initLogoLetters",
+          "callee": "measureAndPlace",
+          "lineNumber": 199
+        },
+        {
+          "caller": "shakeFrame",
+          "callee": "Math.min",
+          "lineNumber": 208
+        },
+        {
+          "caller": "shakeFrame",
+          "callee": "letters.forEach",
+          "lineNumber": 209
+        },
+        {
+          "caller": "shakeFrame",
+          "callee": "Math.random",
+          "lineNumber": 210
+        },
+        {
+          "caller": "shakeFrame",
+          "callee": "Math.random",
+          "lineNumber": 211
+        },
+        {
+          "caller": "shakeFrame",
+          "callee": "Math.random",
+          "lineNumber": 212
+        },
+        {
+          "caller": "shakeFrame",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 215
+        },
+        {
+          "caller": "startShaking",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 218
+        },
+        {
+          "caller": "triggerBreak",
+          "callee": "cancelAnimationFrame",
+          "lineNumber": 222
+        },
+        {
+          "caller": "triggerBreak",
+          "callee": "letters.forEach",
+          "lineNumber": 223
+        },
+        {
+          "caller": "triggerBreak",
+          "callee": "d.el.getBoundingClientRect",
+          "lineNumber": 224
+        },
+        {
+          "caller": "triggerBreak",
+          "callee": "Math.random",
+          "lineNumber": 230
+        },
+        {
+          "caller": "triggerBreak",
+          "callee": "Math.random",
+          "lineNumber": 231
+        },
+        {
+          "caller": "triggerBreak",
+          "callee": "Math.random",
+          "lineNumber": 232
+        },
+        {
+          "caller": "triggerBreak",
+          "callee": "startPhysicsLoop",
+          "lineNumber": 236
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "originEl.getBoundingClientRect",
+          "lineNumber": 241
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "text.split('').filter",
+          "lineNumber": 242
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "text.split",
+          "lineNumber": 242
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "c.trim",
+          "lineNumber": 242
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "measureAndPlace",
+          "lineNumber": 244
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "newLetters.forEach",
+          "lineNumber": 245
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "Math.random",
+          "lineNumber": 246
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "Math.random",
+          "lineNumber": 248
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "Math.random",
+          "lineNumber": 249
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "Math.random",
+          "lineNumber": 250
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "letters.push",
+          "lineNumber": 256
+        },
+        {
+          "caller": "spawnTextLetters",
+          "callee": "startPhysicsLoop",
+          "lineNumber": 257
+        },
+        {
+          "caller": "triggerExplosion",
+          "callee": "cancelAnimationFrame",
+          "lineNumber": 261
+        },
+        {
+          "caller": "triggerExplosion",
+          "callee": "letters.forEach",
+          "lineNumber": 262
+        },
+        {
+          "caller": "triggerExplosion",
+          "callee": "Math.random",
+          "lineNumber": 264
+        },
+        {
+          "caller": "triggerExplosion",
+          "callee": "Math.random",
+          "lineNumber": 265
+        },
+        {
+          "caller": "triggerExplosion",
+          "callee": "Math.random",
+          "lineNumber": 266
+        },
+        {
+          "caller": "triggerExplosion",
+          "callee": "startPhysicsLoop",
+          "lineNumber": 269
+        },
+        {
+          "caller": "triggerExplosion",
+          "callee": "setTimeout",
+          "lineNumber": 270
+        },
+        {
+          "caller": "triggerExplosion",
+          "callee": "cleanup",
+          "lineNumber": 270
+        },
+        {
+          "caller": "triggerExplosion",
+          "callee": "onDone",
+          "lineNumber": 270
+        },
+        {
+          "caller": "cleanup",
+          "callee": "cancelAnimationFrame",
+          "lineNumber": 274
+        },
+        {
+          "caller": "cleanup",
+          "callee": "cancelAnimationFrame",
+          "lineNumber": 275
+        },
+        {
+          "caller": "cleanup",
+          "callee": "letters.forEach",
+          "lineNumber": 276
+        },
+        {
+          "caller": "cleanup",
+          "callee": "d.el.remove",
+          "lineNumber": 276
+        },
+        {
+          "caller": "runLogoBreak",
+          "callee": "initLogoLetters",
+          "lineNumber": 281
+        },
+        {
+          "caller": "runLogoBreak",
+          "callee": "startShaking",
+          "lineNumber": 282
+        },
+        {
+          "caller": "runLogoBreak",
+          "callee": "setTimeout",
+          "lineNumber": 283
+        },
+        {
+          "caller": "runLogoBreak",
+          "callee": "triggerBreak",
+          "lineNumber": 283
+        },
+        {
+          "caller": "runLogoBreak",
+          "callee": "setTimeout",
+          "lineNumber": 284
+        },
+        {
+          "caller": "runLogoBreak",
+          "callee": "onDone",
+          "lineNumber": 284
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 7,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/profanity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "initProfanityFilter",
+          "startLine": 7,
+          "endLine": 17,
+          "params": []
+        },
+        {
+          "name": "blurText",
+          "startLine": 19,
+          "endLine": 21,
+          "params": [
+            "text"
+          ]
+        },
+        {
+          "name": "hasProfanity",
+          "startLine": 23,
+          "endLine": 25,
+          "params": [
+            "text"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "initProfanityFilter",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "blurText",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "hasProfanity",
+          "line": 23,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "initProfanityFilter",
+          "callee": "fetch",
+          "lineNumber": 9
+        },
+        {
+          "caller": "initProfanityFilter",
+          "callee": "res.json",
+          "lineNumber": 11
+        },
+        {
+          "caller": "initProfanityFilter",
+          "callee": "leoProfanity.add",
+          "lineNumber": 13
+        },
+        {
+          "caller": "blurText",
+          "callee": "leoProfanity.clean",
+          "lineNumber": 20
+        },
+        {
+          "caller": "hasProfanity",
+          "callee": "leoProfanity.check",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/socket.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 52,
+      "nonEmptyLines": 44,
+      "functions": [
+        {
+          "name": "connect",
+          "startLine": 6,
+          "endLine": 17,
+          "params": []
+        },
+        {
+          "name": "reconnect",
+          "startLine": 19,
+          "endLine": 25,
+          "params": []
+        },
+        {
+          "name": "disconnect",
+          "startLine": 27,
+          "endLine": 32,
+          "params": []
+        },
+        {
+          "name": "getSocket",
+          "startLine": 34,
+          "endLine": 36,
+          "params": []
+        },
+        {
+          "name": "connectHiddenBeef",
+          "startLine": 40,
+          "endLine": 48,
+          "params": []
+        },
+        {
+          "name": "disconnectHiddenBeef",
+          "startLine": 50,
+          "endLine": 52,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "connect",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "reconnect",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "disconnect",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "getSocket",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "connectHiddenBeef",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "disconnectHiddenBeef",
+          "line": 50,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "connect",
+          "callee": "useAuthStore.getState",
+          "lineNumber": 7
+        },
+        {
+          "caller": "connect",
+          "callee": "socket.disconnect",
+          "lineNumber": 10
+        },
+        {
+          "caller": "connect",
+          "callee": "io",
+          "lineNumber": 13
+        },
+        {
+          "caller": "reconnect",
+          "callee": "socket.disconnect",
+          "lineNumber": 21
+        },
+        {
+          "caller": "reconnect",
+          "callee": "connect",
+          "lineNumber": 24
+        },
+        {
+          "caller": "disconnect",
+          "callee": "socket.disconnect",
+          "lineNumber": 29
+        },
+        {
+          "caller": "connectHiddenBeef",
+          "callee": "import",
+          "lineNumber": 40
+        },
+        {
+          "caller": "connectHiddenBeef",
+          "callee": "useAuthStore.getState",
+          "lineNumber": 41
+        },
+        {
+          "caller": "connectHiddenBeef",
+          "callee": "hiddenBeefSocket.disconnect",
+          "lineNumber": 43
+        },
+        {
+          "caller": "connectHiddenBeef",
+          "callee": "io",
+          "lineNumber": 44
+        },
+        {
+          "caller": "disconnectHiddenBeef",
+          "callee": "hiddenBeefSocket.disconnect",
+          "lineNumber": 51
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 6,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/store/accessibilityStore.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 25,
+      "exports": [
+        {
+          "name": "useAccessibilityStore",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/store/authStore.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 80,
+      "nonEmptyLines": 73,
+      "functions": [
+        {
+          "name": "decodeJwtRole",
+          "startLine": 27,
+          "endLine": 33,
+          "params": [
+            "token"
+          ]
+        },
+        {
+          "name": "selectUserRole",
+          "startLine": 64,
+          "endLine": 67,
+          "params": [
+            "state"
+          ]
+        },
+        {
+          "name": "selectUserId",
+          "startLine": 71,
+          "endLine": 80,
+          "params": [
+            "state"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useAuthStore",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "selectUserRole",
+          "line": 64,
+          "isDefault": false
+        },
+        {
+          "name": "selectUserId",
+          "line": 71,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "decodeJwtRole",
+          "callee": "JSON.parse",
+          "lineNumber": 29
+        },
+        {
+          "caller": "decodeJwtRole",
+          "callee": "atob",
+          "lineNumber": 29
+        },
+        {
+          "caller": "decodeJwtRole",
+          "callee": "token.split('.')[1].replace(/-/g, '+').replace",
+          "lineNumber": 29
+        },
+        {
+          "caller": "decodeJwtRole",
+          "callee": "token.split('.')[1].replace",
+          "lineNumber": 29
+        },
+        {
+          "caller": "decodeJwtRole",
+          "callee": "token.split",
+          "lineNumber": 29
+        },
+        {
+          "caller": "selectUserRole",
+          "callee": "useAuthStore.getState",
+          "lineNumber": 65
+        },
+        {
+          "caller": "selectUserRole",
+          "callee": "decodeJwtRole",
+          "lineNumber": 66
+        },
+        {
+          "caller": "selectUserId",
+          "callee": "useAuthStore.getState",
+          "lineNumber": 72
+        },
+        {
+          "caller": "selectUserId",
+          "callee": "JSON.parse",
+          "lineNumber": 75
+        },
+        {
+          "caller": "selectUserId",
+          "callee": "atob",
+          "lineNumber": 75
+        },
+        {
+          "caller": "selectUserId",
+          "callee": "token.split('.')[1].replace(/-/g, '+').replace",
+          "lineNumber": 75
+        },
+        {
+          "caller": "selectUserId",
+          "callee": "token.split('.')[1].replace",
+          "lineNumber": 75
+        },
+        {
+          "caller": "selectUserId",
+          "callee": "token.split",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/store/conversationStore.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 81,
+      "nonEmptyLines": 76,
+      "exports": [
+        {
+          "name": "useConversationStore",
+          "line": 52,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/store/hiddenStore.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 46,
+      "nonEmptyLines": 43,
+      "exports": [
+        {
+          "name": "useHiddenStore",
+          "line": 23,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/store/languageStore.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 16,
+      "exports": [
+        {
+          "name": "useLanguageStore",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/store/notificationStore.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 149,
+      "nonEmptyLines": 141,
+      "functions": [
+        {
+          "name": "mergeNotification",
+          "startLine": 47,
+          "endLine": 87,
+          "params": [
+            "existing",
+            "incoming"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "mergeNotification",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "useNotificationStore",
+          "line": 89,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mergeNotification",
+          "callee": "existing.findIndex",
+          "lineNumber": 49
+        },
+        {
+          "caller": "mergeNotification",
+          "callee": "existing.findIndex",
+          "lineNumber": 62
+        },
+        {
+          "caller": "mergeNotification",
+          "callee": "existing.filter",
+          "lineNumber": 82
+        },
+        {
+          "caller": "mergeNotification",
+          "callee": "existing.some",
+          "lineNumber": 85
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/store/themeStore.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 56,
+      "nonEmptyLines": 51,
+      "functions": [
+        {
+          "name": "applyPalette",
+          "startLine": 15,
+          "endLine": 18,
+          "params": [
+            "classic"
+          ]
+        },
+        {
+          "name": "applyTheme",
+          "startLine": 20,
+          "endLine": 25,
+          "params": [
+            "theme"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useThemeStore",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "applyPalette",
+          "callee": "document.documentElement.classList.toggle",
+          "lineNumber": 17
+        },
+        {
+          "caller": "applyTheme",
+          "callee": "root.classList.remove",
+          "lineNumber": 23
+        },
+        {
+          "caller": "applyTheme",
+          "callee": "root.classList.add",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/store/toastStore.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 22,
+      "exports": [
+        {
+          "name": "useToastStore",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/tenant/server.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 26,
+      "exports": [
+        {
+          "name": "getTenant",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/lib/tenant/types.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 124,
+      "nonEmptyLines": 109,
+      "functions": [
+        {
+          "name": "moduleForPath",
+          "startLine": 71,
+          "endLine": 75,
+          "params": [
+            "href"
+          ]
+        },
+        {
+          "name": "isRouteEnabled",
+          "startLine": 78,
+          "endLine": 81,
+          "params": [
+            "href",
+            "modules"
+          ]
+        },
+        {
+          "name": "decls",
+          "startLine": 95,
+          "endLine": 100,
+          "params": [
+            "tokens"
+          ]
+        },
+        {
+          "name": "themeTokensCss",
+          "startLine": 102,
+          "endLine": 111,
+          "params": [
+            "theme"
+          ]
+        },
+        {
+          "name": "hasTenantColors",
+          "startLine": 113,
+          "endLine": 115,
+          "params": [
+            "theme"
+          ]
+        },
+        {
+          "name": "navLabel",
+          "startLine": 119,
+          "endLine": 124,
+          "params": [
+            "layout",
+            "key",
+            "lang",
+            "fallback"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "DEFAULT_LAYOUT",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "FALLBACK_TENANT",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "ROUTE_MODULES",
+          "line": 59,
+          "isDefault": false
+        },
+        {
+          "name": "moduleForPath",
+          "line": 71,
+          "isDefault": false
+        },
+        {
+          "name": "isRouteEnabled",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "themeTokensCss",
+          "line": 102,
+          "isDefault": false
+        },
+        {
+          "name": "hasTenantColors",
+          "line": 113,
+          "isDefault": false
+        },
+        {
+          "name": "navLabel",
+          "line": 119,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "moduleForPath",
+          "callee": "href.split",
+          "lineNumber": 72
+        },
+        {
+          "caller": "moduleForPath",
+          "callee": "ROUTE_MODULES.find",
+          "lineNumber": 73
+        },
+        {
+          "caller": "moduleForPath",
+          "callee": "pathname.startsWith",
+          "lineNumber": 73
+        },
+        {
+          "caller": "isRouteEnabled",
+          "callee": "moduleForPath",
+          "lineNumber": 79
+        },
+        {
+          "caller": "decls",
+          "callee": "Object.entries(tokens)\n    .filter(([k, v]) => TOKEN_KEY.test(k) && TOKEN_VALUE.test(v))\n    .map(([k, v]) => `${k}:${v}`)\n    .join",
+          "lineNumber": 96
+        },
+        {
+          "caller": "decls",
+          "callee": "Object.entries(tokens)\n    .filter(([k, v]) => TOKEN_KEY.test(k) && TOKEN_VALUE.test(v))\n    .map",
+          "lineNumber": 96
+        },
+        {
+          "caller": "decls",
+          "callee": "Object.entries(tokens)\n    .filter",
+          "lineNumber": 96
+        },
+        {
+          "caller": "decls",
+          "callee": "Object.entries",
+          "lineNumber": 96
+        },
+        {
+          "caller": "decls",
+          "callee": "TOKEN_KEY.test",
+          "lineNumber": 97
+        },
+        {
+          "caller": "decls",
+          "callee": "TOKEN_VALUE.test",
+          "lineNumber": 97
+        },
+        {
+          "caller": "themeTokensCss",
+          "callee": "decls",
+          "lineNumber": 104
+        },
+        {
+          "caller": "themeTokensCss",
+          "callee": "decls",
+          "lineNumber": 105
+        },
+        {
+          "caller": "themeTokensCss",
+          "callee": "decls",
+          "lineNumber": 106
+        },
+        {
+          "caller": "themeTokensCss",
+          "callee": "rules.push",
+          "lineNumber": 107
+        },
+        {
+          "caller": "themeTokensCss",
+          "callee": "rules.push",
+          "lineNumber": 108
+        },
+        {
+          "caller": "themeTokensCss",
+          "callee": "rules.push",
+          "lineNumber": 109
+        },
+        {
+          "caller": "themeTokensCss",
+          "callee": "rules.join",
+          "lineNumber": 110
+        },
+        {
+          "caller": "hasTenantColors",
+          "callee": "[theme.tokens, theme.dark, theme.light].some",
+          "lineNumber": 114
+        },
+        {
+          "caller": "hasTenantColors",
+          "callee": "Object.keys",
+          "lineNumber": 114
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 8,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,2789 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 27,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 27,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 27,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/modules/core/chat/entities/message.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 62,
+      "nonEmptyLines": 45,
+      "classes": [
+        {
+          "name": "Message",
+          "startLine": 12,
+          "endLine": 62,
+          "methods": [],
+          "properties": [
+            "id",
+            "conversation_id",
+            "conversation",
+            "sender_id",
+            "sender",
+            "content",
+            "type",
+            "media_id",
+            "is_deleted",
+            "deleted_at",
+            "flagged",
+            "flagged_by",
+            "flagged_at",
+            "read_at",
+            "purged_at",
+            "sent_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Message",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/matching/deck-cache.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 14,
+      "functions": [
+        {
+          "name": "deckKey",
+          "startLine": 12,
+          "endLine": 12,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "dropDeck",
+          "startLine": 14,
+          "endLine": 17,
+          "params": [
+            "redis",
+            "userId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "DECK_POOL",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "DECK_CACHE_S",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "deckKey",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "dropDeck",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "dropDeck",
+          "callee": "Promise.resolve",
+          "lineNumber": 15
+        },
+        {
+          "caller": "dropDeck",
+          "callee": "redisOr",
+          "lineNumber": 16
+        },
+        {
+          "caller": "dropDeck",
+          "callee": "redis.del",
+          "lineNumber": 16
+        },
+        {
+          "caller": "dropDeck",
+          "callee": "deckKey",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/matching/discover.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 38,
+      "classes": [
+        {
+          "name": "DiscoverController",
+          "startLine": 12,
+          "endLine": 43,
+          "methods": [
+            "constructor",
+            "getDeck",
+            "getMatches",
+            "swipe",
+            "resetSwipes"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DiscoverController",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getDeck",
+          "callee": "Req",
+          "lineNumber": 20
+        },
+        {
+          "caller": "getDeck",
+          "callee": "this.matchingService.buildDeck",
+          "lineNumber": 22
+        },
+        {
+          "caller": "getMatches",
+          "callee": "Req",
+          "lineNumber": 26
+        },
+        {
+          "caller": "getMatches",
+          "callee": "this.matchingService.getMatches",
+          "lineNumber": 28
+        },
+        {
+          "caller": "swipe",
+          "callee": "Req",
+          "lineNumber": 32
+        },
+        {
+          "caller": "swipe",
+          "callee": "Body",
+          "lineNumber": 32
+        },
+        {
+          "caller": "swipe",
+          "callee": "this.swipeService.swipe",
+          "lineNumber": 34
+        },
+        {
+          "caller": "resetSwipes",
+          "callee": "Req",
+          "lineNumber": 38
+        },
+        {
+          "caller": "resetSwipes",
+          "callee": "this.swipeService.resetSwipes",
+          "lineNumber": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/matching/dto/swipe.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "classes": [
+        {
+          "name": "SwipeDto",
+          "startLine": 4,
+          "endLine": 10,
+          "methods": [],
+          "properties": [
+            "target_user_id",
+            "action"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SwipeDto",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/matching/entities/match.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 25,
+      "classes": [
+        {
+          "name": "Match",
+          "startLine": 6,
+          "endLine": 33,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_a_id",
+            "user_a",
+            "user_b_id",
+            "user_b",
+            "conversation_id",
+            "conversation",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Match",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/matching/entities/swipe.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 25,
+      "classes": [
+        {
+          "name": "Swipe",
+          "startLine": 10,
+          "endLine": 33,
+          "methods": [],
+          "properties": [
+            "id",
+            "swiper_id",
+            "swiper",
+            "swiped_id",
+            "swiped",
+            "action",
+            "swiped_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Swipe",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/matching/matching.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 20,
+      "classes": [
+        {
+          "name": "MatchingModule",
+          "startLine": 21,
+          "endLine": 21,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MatchingModule",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/matching/matching.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 335,
+      "nonEmptyLines": 317,
+      "classes": [
+        {
+          "name": "MatchingService",
+          "startLine": 36,
+          "endLine": 335,
+          "methods": [
+            "constructor",
+            "buildDeck",
+            "stillEligible",
+            "rankCandidates",
+            "getMatches",
+            "rankCandidatesWithoutLocation",
+            "attachInterests"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MatchingService",
+          "line": 35,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 38
+        },
+        {
+          "caller": "constructor",
+          "callee": "Inject",
+          "lineNumber": 40
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "redisOr",
+          "lineNumber": 47
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "this.redis.get",
+          "lineNumber": 47
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "deckKey",
+          "lineNumber": 47
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "JSON.parse",
+          "lineNumber": 49
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "this.stillEligible",
+          "lineNumber": 50
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "this.attachInterests",
+          "lineNumber": 53
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "deck.slice",
+          "lineNumber": 53
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "this.rankCandidates",
+          "lineNumber": 57
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "redisOr",
+          "lineNumber": 58
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "this.redis.set",
+          "lineNumber": 58
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "deckKey",
+          "lineNumber": 58
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "JSON.stringify",
+          "lineNumber": 58
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "this.attachInterests",
+          "lineNumber": 59
+        },
+        {
+          "caller": "buildDeck",
+          "callee": "ranked.slice",
+          "lineNumber": 59
+        },
+        {
+          "caller": "stillEligible",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 65
+        },
+        {
+          "caller": "stillEligible",
+          "callee": "pool.map",
+          "lineNumber": 84
+        },
+        {
+          "caller": "stillEligible",
+          "callee": "ok.map",
+          "lineNumber": 86
+        },
+        {
+          "caller": "stillEligible",
+          "callee": "pool.filter",
+          "lineNumber": 87
+        },
+        {
+          "caller": "stillEligible",
+          "callee": "okIds.has",
+          "lineNumber": 87
+        },
+        {
+          "caller": "rankCandidates",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 94
+        },
+        {
+          "caller": "rankCandidates",
+          "callee": "this.rankCandidatesWithoutLocation",
+          "lineNumber": 103
+        },
+        {
+          "caller": "rankCandidates",
+          "callee": "this.dataSource.query",
+          "lineNumber": 108
+        },
+        {
+          "caller": "getMatches",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 195
+        },
+        {
+          "caller": "getMatches",
+          "callee": "rows.map",
+          "lineNumber": 222
+        },
+        {
+          "caller": "getMatches",
+          "callee": "r.matched_at.toISOString",
+          "lineNumber": 226
+        },
+        {
+          "caller": "getMatches",
+          "callee": "String",
+          "lineNumber": 227
+        },
+        {
+          "caller": "getMatches",
+          "callee": "Number",
+          "lineNumber": 229
+        },
+        {
+          "caller": "rankCandidatesWithoutLocation",
+          "callee": "this.dataSource.query",
+          "lineNumber": 236
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "rows.map",
+          "lineNumber": 300
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 301
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "byUser.has",
+          "lineNumber": 313
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "byUser.set",
+          "lineNumber": 313
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "byUser.get(row.user_id)!.push",
+          "lineNumber": 314
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "byUser.get",
+          "lineNumber": 314
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "rows.map",
+          "lineNumber": 317
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "Number",
+          "lineNumber": 322
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "Number",
+          "lineNumber": 326
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "Number",
+          "lineNumber": 327
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "(byUser.get(r.user_id) ?? []).map",
+          "lineNumber": 328
+        },
+        {
+          "caller": "attachInterests",
+          "callee": "byUser.get",
+          "lineNumber": 328
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/matching/swipe.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 148,
+      "nonEmptyLines": 132,
+      "classes": [
+        {
+          "name": "SwipeService",
+          "startLine": 24,
+          "endLine": 148,
+          "methods": [
+            "constructor",
+            "swipe",
+            "resetSwipes",
+            "enforceSwipeLimit"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SwipeService",
+          "line": 23,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 26
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 28
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 31
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 33
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 35
+        },
+        {
+          "caller": "constructor",
+          "callee": "Inject",
+          "lineNumber": 37
+        },
+        {
+          "caller": "swipe",
+          "callee": "this.enforceSwipeLimit",
+          "lineNumber": 49
+        },
+        {
+          "caller": "swipe",
+          "callee": "this.profileRepo.findOne",
+          "lineNumber": 51
+        },
+        {
+          "caller": "swipe",
+          "callee": "this.dataSource.query",
+          "lineNumber": 58
+        },
+        {
+          "caller": "swipe",
+          "callee": "this.swipeRepo.findOne",
+          "lineNumber": 71
+        },
+        {
+          "caller": "swipe",
+          "callee": "this.matchRepo.findOne",
+          "lineNumber": 91
+        },
+        {
+          "caller": "swipe",
+          "callee": "this.conversationsService.getOrCreate",
+          "lineNumber": 102
+        },
+        {
+          "caller": "swipe",
+          "callee": "this.matchRepo.create",
+          "lineNumber": 105
+        },
+        {
+          "caller": "swipe",
+          "callee": "this.matchRepo.save",
+          "lineNumber": 110
+        },
+        {
+          "caller": "resetSwipes",
+          "callee": "this.dataSource.query",
+          "lineNumber": 116
+        },
+        {
+          "caller": "resetSwipes",
+          "callee": "dropDeck",
+          "lineNumber": 120
+        },
+        {
+          "caller": "enforceSwipeLimit",
+          "callee": "Promise.all",
+          "lineNumber": 125
+        },
+        {
+          "caller": "enforceSwipeLimit",
+          "callee": "this.subscriptionRepo.findOne",
+          "lineNumber": 126
+        },
+        {
+          "caller": "enforceSwipeLimit",
+          "callee": "IsNull",
+          "lineNumber": 128
+        },
+        {
+          "caller": "enforceSwipeLimit",
+          "callee": "MoreThan",
+          "lineNumber": 129
+        },
+        {
+          "caller": "enforceSwipeLimit",
+          "callee": "this.dataSource.query",
+          "lineNumber": 133
+        },
+        {
+          "caller": "enforceSwipeLimit",
+          "callee": "Number",
+          "lineNumber": 142
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/dto/search-profile.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 73,
+      "nonEmptyLines": 61,
+      "classes": [
+        {
+          "name": "SearchProfileDto",
+          "startLine": 5,
+          "endLine": 73,
+          "methods": [],
+          "properties": [
+            "city",
+            "lat",
+            "lng",
+            "radius",
+            "interests",
+            "gender",
+            "looking_for",
+            "min_age",
+            "max_age",
+            "online_only",
+            "connection_status",
+            "cursor"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SearchProfileDto",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 9,
+      "classes": [
+        {
+          "name": "SubmitSensitiveDataDto",
+          "startLine": 3,
+          "endLine": 12,
+          "methods": [],
+          "properties": [
+            "consent_id",
+            "disability_type",
+            "disability_visible"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SubmitSensitiveDataDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/dto/update-profile.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 121,
+      "nonEmptyLines": 99,
+      "classes": [
+        {
+          "name": "UpdateProfileDto",
+          "startLine": 18,
+          "endLine": 121,
+          "methods": [],
+          "properties": [
+            "nickname",
+            "bio",
+            "city",
+            "lat",
+            "lng",
+            "lang_simple",
+            "font_size",
+            "high_contrast",
+            "search_radius_km",
+            "birthdate",
+            "is_published",
+            "gender",
+            "looking_for",
+            "profanity_filter",
+            "status_visible",
+            "show_bio",
+            "show_city",
+            "show_age",
+            "show_gender",
+            "show_interests",
+            "show_audio",
+            "status_message"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UpdateProfileDto",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/entities/agb-version.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 37,
+      "nonEmptyLines": 27,
+      "classes": [
+        {
+          "name": "AgbVersion",
+          "startLine": 10,
+          "endLine": 37,
+          "methods": [],
+          "properties": [
+            "id",
+            "version",
+            "type",
+            "content_normal",
+            "content_simple",
+            "content_url",
+            "valid_from",
+            "valid_until",
+            "is_current"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AgbVersion",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/entities/block.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 20,
+      "classes": [
+        {
+          "name": "Block",
+          "startLine": 6,
+          "endLine": 26,
+          "methods": [],
+          "properties": [
+            "id",
+            "blocker_id",
+            "blocked_id",
+            "blocker",
+            "blocked",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Block",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/entities/consent-log.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 30,
+      "classes": [
+        {
+          "name": "ConsentLog",
+          "startLine": 6,
+          "endLine": 41,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "user",
+            "agb_version_id",
+            "agb_version",
+            "accepted",
+            "accepted_at",
+            "ip_hash",
+            "tp_hash",
+            "withdrawn_at",
+            "withdraw_reason"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConsentLog",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/entities/interest.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 12,
+      "classes": [
+        {
+          "name": "Interest",
+          "startLine": 4,
+          "endLine": 16,
+          "methods": [],
+          "properties": [
+            "id",
+            "name_de",
+            "name_en",
+            "category"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Interest",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 26,
+      "classes": [
+        {
+          "name": "ProfileSensitiveData",
+          "startLine": 6,
+          "endLine": 35,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "user",
+            "consent_id",
+            "consent",
+            "disability_type",
+            "disability_visible",
+            "collected_at",
+            "updated_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProfileSensitiveData",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/entities/profile.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 129,
+      "nonEmptyLines": 94,
+      "classes": [
+        {
+          "name": "Profile",
+          "startLine": 34,
+          "endLine": 129,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "user",
+            "nickname",
+            "birthdate",
+            "bio",
+            "photo_id",
+            "audio_id",
+            "city",
+            "location",
+            "search_radius_km",
+            "lang_simple",
+            "font_size",
+            "high_contrast",
+            "is_published",
+            "onboarding_completed",
+            "gender",
+            "looking_for",
+            "last_active_at",
+            "nickname_changed_at",
+            "gender_changed_at",
+            "profanity_filter",
+            "status_visible",
+            "show_bio",
+            "show_city",
+            "show_age",
+            "show_gender",
+            "show_interests",
+            "show_audio",
+            "status_message",
+            "updated_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Profile",
+          "line": 33,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/entities/user-interest.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 22,
+      "classes": [
+        {
+          "name": "UserInterest",
+          "startLine": 6,
+          "endLine": 29,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "user",
+            "interest_id",
+            "interest",
+            "is_green",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UserInterest",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/profile.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 189,
+      "nonEmptyLines": 165,
+      "classes": [
+        {
+          "name": "ProfileController",
+          "startLine": 32,
+          "endLine": 189,
+          "methods": [
+            "constructor",
+            "getInterests",
+            "getOwnProfile",
+            "updateOwnProfile",
+            "publishProfile",
+            "getUserInterests",
+            "addInterest",
+            "updateInterestFlag",
+            "removeInterest",
+            "searchProfiles",
+            "createSensitiveDataConsent",
+            "submitSensitiveData",
+            "uploadProfileAudio",
+            "deleteProfileAudio",
+            "getBlocks",
+            "blockUser",
+            "unblockUser",
+            "getProfileByUserId",
+            "getPublicProfileInterests",
+            "getPublicProfile"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProfileController",
+          "line": 31,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getInterests",
+          "callee": "this.profileService.getInterests",
+          "lineNumber": 37
+        },
+        {
+          "caller": "getOwnProfile",
+          "callee": "Request",
+          "lineNumber": 42
+        },
+        {
+          "caller": "getOwnProfile",
+          "callee": "this.profileService.getOwnProfileWithPhoto",
+          "lineNumber": 43
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "Request",
+          "lineNumber": 48
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "Body",
+          "lineNumber": 48
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profileService.updateOwnProfile",
+          "lineNumber": 49
+        },
+        {
+          "caller": "publishProfile",
+          "callee": "Request",
+          "lineNumber": 54
+        },
+        {
+          "caller": "publishProfile",
+          "callee": "this.profileService.publishProfile",
+          "lineNumber": 55
+        },
+        {
+          "caller": "getUserInterests",
+          "callee": "Request",
+          "lineNumber": 60
+        },
+        {
+          "caller": "getUserInterests",
+          "callee": "this.profileService.getUserInterests",
+          "lineNumber": 61
+        },
+        {
+          "caller": "addInterest",
+          "callee": "Request",
+          "lineNumber": 66
+        },
+        {
+          "caller": "addInterest",
+          "callee": "Param",
+          "lineNumber": 66
+        },
+        {
+          "caller": "addInterest",
+          "callee": "this.profileService.addInterest",
+          "lineNumber": 67
+        },
+        {
+          "caller": "updateInterestFlag",
+          "callee": "Request",
+          "lineNumber": 73
+        },
+        {
+          "caller": "updateInterestFlag",
+          "callee": "Param",
+          "lineNumber": 74
+        },
+        {
+          "caller": "updateInterestFlag",
+          "callee": "Body",
+          "lineNumber": 75
+        },
+        {
+          "caller": "updateInterestFlag",
+          "callee": "this.profileService.updateInterestFlag",
+          "lineNumber": 77
+        },
+        {
+          "caller": "removeInterest",
+          "callee": "Request",
+          "lineNumber": 82
+        },
+        {
+          "caller": "removeInterest",
+          "callee": "Param",
+          "lineNumber": 82
+        },
+        {
+          "caller": "removeInterest",
+          "callee": "this.profileService.removeInterest",
+          "lineNumber": 83
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "Request",
+          "lineNumber": 90
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "Query",
+          "lineNumber": 90
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "this.profileService.searchProfiles",
+          "lineNumber": 91
+        },
+        {
+          "caller": "createSensitiveDataConsent",
+          "callee": "Request",
+          "lineNumber": 111
+        },
+        {
+          "caller": "createSensitiveDataConsent",
+          "callee": "this.profileService.createSensitiveDataConsent",
+          "lineNumber": 113
+        },
+        {
+          "caller": "submitSensitiveData",
+          "callee": "Request",
+          "lineNumber": 118
+        },
+        {
+          "caller": "submitSensitiveData",
+          "callee": "Body",
+          "lineNumber": 118
+        },
+        {
+          "caller": "submitSensitiveData",
+          "callee": "this.profileService.submitSensitiveData",
+          "lineNumber": 119
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "Request",
+          "lineNumber": 140
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "UploadedFile",
+          "lineNumber": 141
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "this.profileService.uploadProfileAudio",
+          "lineNumber": 144
+        },
+        {
+          "caller": "deleteProfileAudio",
+          "callee": "Request",
+          "lineNumber": 150
+        },
+        {
+          "caller": "deleteProfileAudio",
+          "callee": "this.profileService.deleteProfileAudio",
+          "lineNumber": 151
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "Request",
+          "lineNumber": 156
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "this.profileService.getBlocks",
+          "lineNumber": 157
+        },
+        {
+          "caller": "blockUser",
+          "callee": "Request",
+          "lineNumber": 162
+        },
+        {
+          "caller": "blockUser",
+          "callee": "Param",
+          "lineNumber": 162
+        },
+        {
+          "caller": "blockUser",
+          "callee": "this.profileService.blockUser",
+          "lineNumber": 163
+        },
+        {
+          "caller": "unblockUser",
+          "callee": "Request",
+          "lineNumber": 168
+        },
+        {
+          "caller": "unblockUser",
+          "callee": "Param",
+          "lineNumber": 168
+        },
+        {
+          "caller": "unblockUser",
+          "callee": "this.profileService.unblockUser",
+          "lineNumber": 169
+        },
+        {
+          "caller": "getProfileByUserId",
+          "callee": "Param",
+          "lineNumber": 174
+        },
+        {
+          "caller": "getProfileByUserId",
+          "callee": "this.profileService.getProfileByUserId",
+          "lineNumber": 175
+        },
+        {
+          "caller": "getPublicProfileInterests",
+          "callee": "Param",
+          "lineNumber": 179
+        },
+        {
+          "caller": "getPublicProfileInterests",
+          "callee": "this.profileService.getPublicProfileInterests",
+          "lineNumber": 180
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "Request",
+          "lineNumber": 185
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "Param",
+          "lineNumber": 185
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "this.profileService.getPublicProfile",
+          "lineNumber": 186
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/profile.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 25,
+      "classes": [
+        {
+          "name": "ProfileModule",
+          "startLine": 26,
+          "endLine": 26,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProfileModule",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 14,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/profile.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 939,
+      "nonEmptyLines": 840,
+      "functions": [
+        {
+          "name": "encodeSearchCursor",
+          "startLine": 37,
+          "endLine": 39,
+          "params": [
+            "t",
+            "id"
+          ]
+        },
+        {
+          "name": "decodeSearchCursor",
+          "startLine": 41,
+          "endLine": 47,
+          "params": [
+            "cursor"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ProfileService",
+          "startLine": 50,
+          "endLine": 939,
+          "methods": [
+            "constructor",
+            "getOwnProfile",
+            "getOwnProfileWithPhoto",
+            "updateOwnProfile",
+            "checkAndCompleteOnboarding",
+            "publishProfile",
+            "getInterests",
+            "getUserInterests",
+            "addInterest",
+            "updateInterestFlag",
+            "removeInterest",
+            "getPublicProfile",
+            "getPublicProfileInterests",
+            "getProfileByUserId",
+            "searchProfiles",
+            "createSensitiveDataConsent",
+            "submitSensitiveData",
+            "getBlocks",
+            "blockUser",
+            "unblockUser",
+            "uploadProfileAudio",
+            "deleteProfileAudio"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProfileService",
+          "line": 49,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "encodeSearchCursor",
+          "callee": "Buffer.from(JSON.stringify([t, id])).toString",
+          "lineNumber": 38
+        },
+        {
+          "caller": "encodeSearchCursor",
+          "callee": "Buffer.from",
+          "lineNumber": 38
+        },
+        {
+          "caller": "encodeSearchCursor",
+          "callee": "JSON.stringify",
+          "lineNumber": 38
+        },
+        {
+          "caller": "decodeSearchCursor",
+          "callee": "JSON.parse",
+          "lineNumber": 43
+        },
+        {
+          "caller": "decodeSearchCursor",
+          "callee": "Buffer.from(cursor, 'base64url').toString",
+          "lineNumber": 43
+        },
+        {
+          "caller": "decodeSearchCursor",
+          "callee": "Buffer.from",
+          "lineNumber": 43
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 52
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 54
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 56
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 58
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 60
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 62
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 64
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 66
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 68
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 71
+        },
+        {
+          "caller": "constructor",
+          "callee": "Optional",
+          "lineNumber": 74
+        },
+        {
+          "caller": "constructor",
+          "callee": "Inject",
+          "lineNumber": 74
+        },
+        {
+          "caller": "getOwnProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .where('p.user_id = :userId', { userId })\n            .andWhere('u.deleted_at IS NULL')\n            .getOne",
+          "lineNumber": 79
+        },
+        {
+          "caller": "getOwnProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .where('p.user_id = :userId', { userId })\n            .andWhere",
+          "lineNumber": 79
+        },
+        {
+          "caller": "getOwnProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .where",
+          "lineNumber": 79
+        },
+        {
+          "caller": "getOwnProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin",
+          "lineNumber": 79
+        },
+        {
+          "caller": "getOwnProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder",
+          "lineNumber": 79
+        },
+        {
+          "caller": "getOwnProfileWithPhoto",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 92
+        },
+        {
+          "caller": "getOwnProfileWithPhoto",
+          "callee": "new Date(r.nickname_changed_at).toISOString",
+          "lineNumber": 147
+        },
+        {
+          "caller": "getOwnProfileWithPhoto",
+          "callee": "new Date(r.gender_changed_at).toISOString",
+          "lineNumber": 148
+        },
+        {
+          "caller": "getOwnProfileWithPhoto",
+          "callee": "new Date(r.sub_expires_at).toISOString",
+          "lineNumber": 153
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.getOwnProfile",
+          "lineNumber": 160
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "Date.now",
+          "lineNumber": 162
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "dto.nickname.toLowerCase().trim",
+          "lineNumber": 165
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "dto.nickname.toLowerCase",
+          "lineNumber": 165
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "/^[a-z0-9_\\-äöüß]{3,30}$/.test",
+          "lineNumber": 171
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profileRepo.findOne",
+          "lineNumber": 174
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profanityService.check",
+          "lineNumber": 179
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profanityService.createNicknameTicket(userId, dto.nickname).catch",
+          "lineNumber": 180
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profanityService.createNicknameTicket",
+          "lineNumber": 180
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profanityService.check",
+          "lineNumber": 189
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profanityService.flagUser(userId, '', 'bio').catch",
+          "lineNumber": 190
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profanityService.flagUser",
+          "lineNumber": 190
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profanityService.check",
+          "lineNumber": 224
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profanityService.flagUser(userId, '', 'status_message').catch",
+          "lineNumber": 225
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profanityService.flagUser",
+          "lineNumber": 225
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profileRepo.save",
+          "lineNumber": 229
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.profileRepo.manager.query",
+          "lineNumber": 232
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "this.checkAndCompleteOnboarding",
+          "lineNumber": 238
+        },
+        {
+          "caller": "updateOwnProfile",
+          "callee": "dropDeck",
+          "lineNumber": 239
+        },
+        {
+          "caller": "checkAndCompleteOnboarding",
+          "callee": "this.profileRepo.findOne",
+          "lineNumber": 244
+        },
+        {
+          "caller": "checkAndCompleteOnboarding",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 250
+        },
+        {
+          "caller": "checkAndCompleteOnboarding",
+          "callee": "await this.profileRepo.manager.query",
+          "lineNumber": 253
+        },
+        {
+          "caller": "checkAndCompleteOnboarding",
+          "callee": "parseInt",
+          "lineNumber": 258
+        },
+        {
+          "caller": "checkAndCompleteOnboarding",
+          "callee": "this.profileRepo.save",
+          "lineNumber": 266
+        },
+        {
+          "caller": "publishProfile",
+          "callee": "this.getOwnProfile",
+          "lineNumber": 271
+        },
+        {
+          "caller": "publishProfile",
+          "callee": "this.profileRepo.save",
+          "lineNumber": 276
+        },
+        {
+          "caller": "getInterests",
+          "callee": "this.interestRepo.find",
+          "lineNumber": 280
+        },
+        {
+          "caller": "getUserInterests",
+          "callee": "this.userInterestRepo.find",
+          "lineNumber": 284
+        },
+        {
+          "caller": "addInterest",
+          "callee": "this.interestRepo.findOne",
+          "lineNumber": 291
+        },
+        {
+          "caller": "addInterest",
+          "callee": "this.userInterestRepo\n            .createQueryBuilder()\n            .insert()\n            .into(UserInterest)\n            .values({ user_id: userId, interest_id: interestId })\n            .orIgnore()\n            .execute",
+          "lineNumber": 296
+        },
+        {
+          "caller": "addInterest",
+          "callee": "this.userInterestRepo\n            .createQueryBuilder()\n            .insert()\n            .into(UserInterest)\n            .values({ user_id: userId, interest_id: interestId })\n            .orIgnore",
+          "lineNumber": 296
+        },
+        {
+          "caller": "addInterest",
+          "callee": "this.userInterestRepo\n            .createQueryBuilder()\n            .insert()\n            .into(UserInterest)\n            .values",
+          "lineNumber": 296
+        },
+        {
+          "caller": "addInterest",
+          "callee": "this.userInterestRepo\n            .createQueryBuilder()\n            .insert()\n            .into",
+          "lineNumber": 296
+        },
+        {
+          "caller": "addInterest",
+          "callee": "this.userInterestRepo\n            .createQueryBuilder()\n            .insert",
+          "lineNumber": 296
+        },
+        {
+          "caller": "addInterest",
+          "callee": "this.userInterestRepo\n            .createQueryBuilder",
+          "lineNumber": 296
+        },
+        {
+          "caller": "addInterest",
+          "callee": "this.checkAndCompleteOnboarding",
+          "lineNumber": 304
+        },
+        {
+          "caller": "addInterest",
+          "callee": "dropDeck",
+          "lineNumber": 305
+        },
+        {
+          "caller": "addInterest",
+          "callee": "this.getUserInterests",
+          "lineNumber": 306
+        },
+        {
+          "caller": "updateInterestFlag",
+          "callee": "this.userInterestRepo.update",
+          "lineNumber": 310
+        },
+        {
+          "caller": "updateInterestFlag",
+          "callee": "dropDeck",
+          "lineNumber": 314
+        },
+        {
+          "caller": "updateInterestFlag",
+          "callee": "this.getUserInterests",
+          "lineNumber": 315
+        },
+        {
+          "caller": "removeInterest",
+          "callee": "this.userInterestRepo.delete",
+          "lineNumber": 319
+        },
+        {
+          "caller": "removeInterest",
+          "callee": "dropDeck",
+          "lineNumber": 320
+        },
+        {
+          "caller": "removeInterest",
+          "callee": "this.getUserInterests",
+          "lineNumber": 321
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select([\n                'p.id', 'p.user_id', 'p.nickname', 'p.bio', 'p.city', 'p.birthdate',\n                'p.photo_id', 'p.audio_id', 'p.gender', 'p.looking_for',\n                'p.last_active_at', 'p.status_visible', 'p.status_message',\n                'p.show_bio', 'p.show_city', 'p.show_age', 'p.show_gender',\n                'p.show_interests', 'p.show_audio',\n            ])\n            .where('p.nickname = :nickname', { nickname })\n            .andWhere('p.is_published = true')\n            .andWhere('u.deleted_at IS NULL')\n            .getOne",
+          "lineNumber": 325
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select([\n                'p.id', 'p.user_id', 'p.nickname', 'p.bio', 'p.city', 'p.birthdate',\n                'p.photo_id', 'p.audio_id', 'p.gender', 'p.looking_for',\n                'p.last_active_at', 'p.status_visible', 'p.status_message',\n                'p.show_bio', 'p.show_city', 'p.show_age', 'p.show_gender',\n                'p.show_interests', 'p.show_audio',\n            ])\n            .where('p.nickname = :nickname', { nickname })\n            .andWhere('p.is_published = true')\n            .andWhere",
+          "lineNumber": 325
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select([\n                'p.id', 'p.user_id', 'p.nickname', 'p.bio', 'p.city', 'p.birthdate',\n                'p.photo_id', 'p.audio_id', 'p.gender', 'p.looking_for',\n                'p.last_active_at', 'p.status_visible', 'p.status_message',\n                'p.show_bio', 'p.show_city', 'p.show_age', 'p.show_gender',\n                'p.show_interests', 'p.show_audio',\n            ])\n            .where('p.nickname = :nickname', { nickname })\n            .andWhere",
+          "lineNumber": 325
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select([\n                'p.id', 'p.user_id', 'p.nickname', 'p.bio', 'p.city', 'p.birthdate',\n                'p.photo_id', 'p.audio_id', 'p.gender', 'p.looking_for',\n                'p.last_active_at', 'p.status_visible', 'p.status_message',\n                'p.show_bio', 'p.show_city', 'p.show_age', 'p.show_gender',\n                'p.show_interests', 'p.show_audio',\n            ])\n            .where",
+          "lineNumber": 325
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select",
+          "lineNumber": 325
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin",
+          "lineNumber": 325
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "this.profileRepo\n            .createQueryBuilder",
+          "lineNumber": 325
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "await this.profileRepo.manager.query",
+          "lineNumber": 345
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "await this.profileRepo.manager.query",
+          "lineNumber": 360
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "Date.now",
+          "lineNumber": 369
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "await this.profileRepo.manager.query",
+          "lineNumber": 378
+        },
+        {
+          "caller": "getPublicProfile",
+          "callee": "await this.profileRepo.manager.query",
+          "lineNumber": 420
+        },
+        {
+          "caller": "getPublicProfileInterests",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select(['p.user_id', 'p.show_interests'])\n            .where('p.nickname = :nickname', { nickname })\n            .andWhere('p.is_published = true')\n            .andWhere('u.deleted_at IS NULL')\n            .getOne",
+          "lineNumber": 450
+        },
+        {
+          "caller": "getPublicProfileInterests",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select(['p.user_id', 'p.show_interests'])\n            .where('p.nickname = :nickname', { nickname })\n            .andWhere('p.is_published = true')\n            .andWhere",
+          "lineNumber": 450
+        },
+        {
+          "caller": "getPublicProfileInterests",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select(['p.user_id', 'p.show_interests'])\n            .where('p.nickname = :nickname', { nickname })\n            .andWhere",
+          "lineNumber": 450
+        },
+        {
+          "caller": "getPublicProfileInterests",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select(['p.user_id', 'p.show_interests'])\n            .where",
+          "lineNumber": 450
+        },
+        {
+          "caller": "getPublicProfileInterests",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select",
+          "lineNumber": 450
+        },
+        {
+          "caller": "getPublicProfileInterests",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin",
+          "lineNumber": 450
+        },
+        {
+          "caller": "getPublicProfileInterests",
+          "callee": "this.profileRepo\n            .createQueryBuilder",
+          "lineNumber": 450
+        },
+        {
+          "caller": "getPublicProfileInterests",
+          "callee": "this.userInterestRepo.find",
+          "lineNumber": 462
+        },
+        {
+          "caller": "getProfileByUserId",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select(['p.nickname', 'p.photo_id'])\n            .where('p.user_id = :userId', { userId })\n            .andWhere('u.deleted_at IS NULL')\n            .getOne",
+          "lineNumber": 471
+        },
+        {
+          "caller": "getProfileByUserId",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select(['p.nickname', 'p.photo_id'])\n            .where('p.user_id = :userId', { userId })\n            .andWhere",
+          "lineNumber": 471
+        },
+        {
+          "caller": "getProfileByUserId",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select(['p.nickname', 'p.photo_id'])\n            .where",
+          "lineNumber": 471
+        },
+        {
+          "caller": "getProfileByUserId",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select",
+          "lineNumber": 471
+        },
+        {
+          "caller": "getProfileByUserId",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin",
+          "lineNumber": 471
+        },
+        {
+          "caller": "getProfileByUserId",
+          "callee": "this.profileRepo\n            .createQueryBuilder",
+          "lineNumber": 471
+        },
+        {
+          "caller": "getProfileByUserId",
+          "callee": "await this.profileRepo.manager.query",
+          "lineNumber": 483
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select([\n                'p.id', 'p.user_id', 'p.nickname', 'p.bio', 'p.city', 'p.birthdate',\n                'p.photo_id', 'p.gender', 'p.looking_for', 'p.last_active_at',\n                'p.status_visible', 'p.status_message',\n                'p.show_bio', 'p.show_city', 'p.show_age', 'p.show_gender',\n                'p.show_interests', 'p.show_audio',\n            ])\n            .where('p.is_published = true')\n            .andWhere('u.is_banned = false')\n            .andWhere('u.deleted_at IS NULL')\n            .andWhere('u.enhanced_protection = false')\n            .andWhere('u.vulnerable_flag = false')\n            .andWhere('p.user_id != :requestingUserId', { requestingUserId })\n            .andWhere",
+          "lineNumber": 512
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select([\n                'p.id', 'p.user_id', 'p.nickname', 'p.bio', 'p.city', 'p.birthdate',\n                'p.photo_id', 'p.gender', 'p.looking_for', 'p.last_active_at',\n                'p.status_visible', 'p.status_message',\n                'p.show_bio', 'p.show_city', 'p.show_age', 'p.show_gender',\n                'p.show_interests', 'p.show_audio',\n            ])\n            .where('p.is_published = true')\n            .andWhere('u.is_banned = false')\n            .andWhere('u.deleted_at IS NULL')\n            .andWhere('u.enhanced_protection = false')\n            .andWhere('u.vulnerable_flag = false')\n            .andWhere",
+          "lineNumber": 512
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select([\n                'p.id', 'p.user_id', 'p.nickname', 'p.bio', 'p.city', 'p.birthdate',\n                'p.photo_id', 'p.gender', 'p.looking_for', 'p.last_active_at',\n                'p.status_visible', 'p.status_message',\n                'p.show_bio', 'p.show_city', 'p.show_age', 'p.show_gender',\n                'p.show_interests', 'p.show_audio',\n            ])\n            .where('p.is_published = true')\n            .andWhere('u.is_banned = false')\n            .andWhere('u.deleted_at IS NULL')\n            .andWhere('u.enhanced_protection = false')\n            .andWhere",
+          "lineNumber": 512
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select([\n                'p.id', 'p.user_id', 'p.nickname', 'p.bio', 'p.city', 'p.birthdate',\n                'p.photo_id', 'p.gender', 'p.looking_for', 'p.last_active_at',\n                'p.status_visible', 'p.status_message',\n                'p.show_bio', 'p.show_city', 'p.show_age', 'p.show_gender',\n                'p.show_interests', 'p.show_audio',\n            ])\n            .where('p.is_published = true')\n            .andWhere('u.is_banned = false')\n            .andWhere('u.deleted_at IS NULL')\n            .andWhere",
+          "lineNumber": 512
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select([\n                'p.id', 'p.user_id', 'p.nickname', 'p.bio', 'p.city', 'p.birthdate',\n                'p.photo_id', 'p.gender', 'p.looking_for', 'p.last_active_at',\n                'p.status_visible', 'p.status_message',\n                'p.show_bio', 'p.show_city', 'p.show_age', 'p.show_gender',\n                'p.show_interests', 'p.show_audio',\n            ])\n            .where('p.is_published = true')\n            .andWhere('u.is_banned = false')\n            .andWhere",
+          "lineNumber": 512
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select([\n                'p.id', 'p.user_id', 'p.nickname', 'p.bio', 'p.city', 'p.birthdate',\n                'p.photo_id', 'p.gender', 'p.looking_for', 'p.last_active_at',\n                'p.status_visible', 'p.status_message',\n                'p.show_bio', 'p.show_city', 'p.show_age', 'p.show_gender',\n                'p.show_interests', 'p.show_audio',\n            ])\n            .where('p.is_published = true')\n            .andWhere",
+          "lineNumber": 512
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select([\n                'p.id', 'p.user_id', 'p.nickname', 'p.bio', 'p.city', 'p.birthdate',\n                'p.photo_id', 'p.gender', 'p.looking_for', 'p.last_active_at',\n                'p.status_visible', 'p.status_message',\n                'p.show_bio', 'p.show_city', 'p.show_age', 'p.show_gender',\n                'p.show_interests', 'p.show_audio',\n            ])\n            .where",
+          "lineNumber": 512
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin('p.user', 'u')\n            .select",
+          "lineNumber": 512
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .innerJoin",
+          "lineNumber": 512
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "this.profileRepo\n            .createQueryBuilder",
+          "lineNumber": 512
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 538
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 543
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 547
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 557
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 561
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 565
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 569
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 573
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 577
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 586
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 594
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 602
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 610
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "decodeSearchCursor",
+          "lineNumber": 625
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 627
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.andWhere",
+          "lineNumber": 629
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.orderBy(activity, 'DESC', 'NULLS LAST').addOrderBy('p.id', 'DESC').limit",
+          "lineNumber": 635
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.orderBy(activity, 'DESC', 'NULLS LAST').addOrderBy",
+          "lineNumber": 635
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.orderBy",
+          "lineNumber": 635
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "qb.getMany",
+          "lineNumber": 636
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "page.slice",
+          "lineNumber": 637
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "encodeSearchCursor",
+          "lineNumber": 640
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "new Date(last.last_active_at).toISOString",
+          "lineNumber": 640
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "Date.now",
+          "lineNumber": 642
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "profiles.map",
+          "lineNumber": 644
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "maskedProfiles\n            .map(p => p.photo_id)\n            .filter",
+          "lineNumber": 655
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "maskedProfiles\n            .map",
+          "lineNumber": 655
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "await this.profileRepo.manager.query",
+          "lineNumber": 662
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "maskedProfiles.map",
+          "lineNumber": 675
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "await this.profileRepo.manager.query",
+          "lineNumber": 679
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "(interestsMap[row.user_id] ??= []).push",
+          "lineNumber": 690
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "await this.profileRepo.manager.query",
+          "lineNumber": 700
+        },
+        {
+          "caller": "searchProfiles",
+          "callee": "maskedProfiles.map",
+          "lineNumber": 743
+        },
+        {
+          "caller": "createSensitiveDataConsent",
+          "callee": "this.agbVersionRepo.findOne",
+          "lineNumber": 758
+        },
+        {
+          "caller": "createSensitiveDataConsent",
+          "callee": "crypto.createHash('sha256').update(ip).digest",
+          "lineNumber": 763
+        },
+        {
+          "caller": "createSensitiveDataConsent",
+          "callee": "crypto.createHash('sha256').update",
+          "lineNumber": 763
+        },
+        {
+          "caller": "createSensitiveDataConsent",
+          "callee": "crypto.createHash",
+          "lineNumber": 763
+        },
+        {
+          "caller": "createSensitiveDataConsent",
+          "callee": "this.consentLogRepo.create",
+          "lineNumber": 765
+        },
+        {
+          "caller": "createSensitiveDataConsent",
+          "callee": "this.consentLogRepo.save",
+          "lineNumber": 772
+        },
+        {
+          "caller": "submitSensitiveData",
+          "callee": "this.consentLogRepo.findOne",
+          "lineNumber": 782
+        },
+        {
+          "caller": "submitSensitiveData",
+          "callee": "encryptField",
+          "lineNumber": 789
+        },
+        {
+          "caller": "submitSensitiveData",
+          "callee": "withRls",
+          "lineNumber": 796
+        },
+        {
+          "caller": "submitSensitiveData",
+          "callee": "manager.findOne",
+          "lineNumber": 797
+        },
+        {
+          "caller": "submitSensitiveData",
+          "callee": "manager.save",
+          "lineNumber": 806
+        },
+        {
+          "caller": "submitSensitiveData",
+          "callee": "manager.create",
+          "lineNumber": 810
+        },
+        {
+          "caller": "submitSensitiveData",
+          "callee": "manager.save",
+          "lineNumber": 818
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "this.blockRepo.find",
+          "lineNumber": 825
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "blocks.map",
+          "lineNumber": 832
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .select(['p.user_id', 'p.nickname', 'p.photo_id'])\n            .where('p.user_id IN (:...blockedUserIds)', { blockedUserIds })\n            .getMany",
+          "lineNumber": 834
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .select(['p.user_id', 'p.nickname', 'p.photo_id'])\n            .where",
+          "lineNumber": 834
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "this.profileRepo\n            .createQueryBuilder('p')\n            .select",
+          "lineNumber": 834
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "this.profileRepo\n            .createQueryBuilder",
+          "lineNumber": 834
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "profiles.map",
+          "lineNumber": 840
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "profiles.filter(p => p.photo_id).map",
+          "lineNumber": 842
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "profiles.filter",
+          "lineNumber": 842
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "await this.profileRepo.manager.query",
+          "lineNumber": 845
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "blocks.map",
+          "lineNumber": 855
+        },
+        {
+          "caller": "getBlocks",
+          "callee": "profileMap.get",
+          "lineNumber": 856
+        },
+        {
+          "caller": "blockUser",
+          "callee": "this.blockRepo.findOne",
+          "lineNumber": 869
+        },
+        {
+          "caller": "blockUser",
+          "callee": "this.blockRepo.save",
+          "lineNumber": 872
+        },
+        {
+          "caller": "blockUser",
+          "callee": "this.blockRepo.create",
+          "lineNumber": 872
+        },
+        {
+          "caller": "unblockUser",
+          "callee": "this.blockRepo.findOne",
+          "lineNumber": 876
+        },
+        {
+          "caller": "unblockUser",
+          "callee": "this.blockRepo.delete",
+          "lineNumber": 879
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "file.mimetype.split(';')[0].trim",
+          "lineNumber": 890
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "file.mimetype.split",
+          "lineNumber": 890
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "Date.now",
+          "lineNumber": 899
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "uploadObject",
+          "lineNumber": 900
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "this.getOwnProfile",
+          "lineNumber": 902
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "this.mediaUploadRepo.update",
+          "lineNumber": 904
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "this.mediaUploadRepo.create",
+          "lineNumber": 909
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "Math.ceil",
+          "lineNumber": 917
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "this.mediaUploadRepo.save",
+          "lineNumber": 922
+        },
+        {
+          "caller": "uploadProfileAudio",
+          "callee": "this.profileRepo.update",
+          "lineNumber": 924
+        },
+        {
+          "caller": "deleteProfileAudio",
+          "callee": "this.getOwnProfile",
+          "lineNumber": 930
+        },
+        {
+          "caller": "deleteProfileAudio",
+          "callee": "this.mediaUploadRepo.update",
+          "lineNumber": 933
+        },
+        {
+          "caller": "deleteProfileAudio",
+          "callee": "this.profileRepo.update",
+          "lineNumber": 936
+        }
+      ],
+      "metrics": {
+        "importCount": 18,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/profile/profile.types.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 59,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/setup/dto/create-owner.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 12,
+      "classes": [
+        {
+          "name": "CreateOwnerDto",
+          "startLine": 3,
+          "endLine": 15,
+          "methods": [],
+          "properties": [
+            "email",
+            "password",
+            "nickname"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateOwnerDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/setup/setup.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 32,
+      "classes": [
+        {
+          "name": "SetupController",
+          "startLine": 12,
+          "endLine": 38,
+          "methods": [
+            "constructor",
+            "getStatus",
+            "createOwner"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SetupController",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "Inject",
+          "lineNumber": 15
+        },
+        {
+          "caller": "getStatus",
+          "callee": "this.setupService.getStatus",
+          "lineNumber": 20
+        },
+        {
+          "caller": "createOwner",
+          "callee": "Body",
+          "lineNumber": 24
+        },
+        {
+          "caller": "createOwner",
+          "callee": "Req",
+          "lineNumber": 24
+        },
+        {
+          "caller": "createOwner",
+          "callee": "(req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim",
+          "lineNumber": 25
+        },
+        {
+          "caller": "createOwner",
+          "callee": "(req.headers['x-forwarded-for'] as string)?.split",
+          "lineNumber": 25
+        },
+        {
+          "caller": "createOwner",
+          "callee": "this.redis.incr",
+          "lineNumber": 31
+        },
+        {
+          "caller": "createOwner",
+          "callee": "this.setupService.createOwner",
+          "lineNumber": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/setup/setup.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 12,
+      "classes": [
+        {
+          "name": "SetupModule",
+          "startLine": 13,
+          "endLine": 13,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SetupModule",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/setup/setup.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 80,
+      "nonEmptyLines": 71,
+      "classes": [
+        {
+          "name": "SetupService",
+          "startLine": 14,
+          "endLine": 80,
+          "methods": [
+            "constructor",
+            "getStatus",
+            "createOwner",
+            "hashEmail",
+            "generatePublicId"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SetupService",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 16
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 18
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 20
+        },
+        {
+          "caller": "getStatus",
+          "callee": "this.dataSource.query",
+          "lineNumber": 25
+        },
+        {
+          "caller": "getStatus",
+          "callee": "parseInt",
+          "lineNumber": 28
+        },
+        {
+          "caller": "createOwner",
+          "callee": "this.getStatus",
+          "lineNumber": 32
+        },
+        {
+          "caller": "createOwner",
+          "callee": "this.hashEmail",
+          "lineNumber": 35
+        },
+        {
+          "caller": "createOwner",
+          "callee": "hashPassword",
+          "lineNumber": 36
+        },
+        {
+          "caller": "createOwner",
+          "callee": "this.generatePublicId",
+          "lineNumber": 37
+        },
+        {
+          "caller": "createOwner",
+          "callee": "this.userRepo.create",
+          "lineNumber": 39
+        },
+        {
+          "caller": "createOwner",
+          "callee": "encryptField",
+          "lineNumber": 41
+        },
+        {
+          "caller": "createOwner",
+          "callee": "this.userRepo.save",
+          "lineNumber": 48
+        },
+        {
+          "caller": "createOwner",
+          "callee": "this.profileRepo.create",
+          "lineNumber": 50
+        },
+        {
+          "caller": "createOwner",
+          "callee": "this.profileRepo.save",
+          "lineNumber": 58
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "crypto\n            .createHash('sha256')\n            .update(email.toLowerCase().trim() + process.env.EMAIL_SALT)\n            .digest",
+          "lineNumber": 65
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "crypto\n            .createHash('sha256')\n            .update",
+          "lineNumber": 65
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "crypto\n            .createHash",
+          "lineNumber": 65
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "email.toLowerCase().trim",
+          "lineNumber": 67
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "email.toLowerCase",
+          "lineNumber": 67
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Array.from({ length: 4 }, () => charset[Math.floor(Math.random() * 36)]).join",
+          "lineNumber": 74
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Array.from",
+          "lineNumber": 74
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Math.floor",
+          "lineNumber": 74
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Math.random",
+          "lineNumber": 74
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "this.userRepo.findOne",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

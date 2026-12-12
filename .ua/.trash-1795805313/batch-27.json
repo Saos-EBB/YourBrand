@@ -1,0 +1,93 @@
+{
+ "nodes": [
+  {
+   "id": "document:backend/docs/architecture.md",
+   "type": "document",
+   "name": "architecture.md",
+   "filePath": "backend/docs/architecture.md",
+   "summary": "Architekturübersicht des Backends: Module, Schichten und Zusammenspiel der NestJS-Dienste.",
+   "tags": [
+    "dokumentation",
+    "architektur",
+    "backend"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/docs/audit.html",
+   "type": "file",
+   "name": "audit.html",
+   "filePath": "backend/docs/audit.html",
+   "summary": "HTML-Bericht des Belastbarkeits-Audits (Lasttests, Engpässe, Messwerte) für das Backend.",
+   "tags": [
+    "dokumentation",
+    "audit",
+    "lasttest",
+    "html"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "document:backend/docs/build-log.md",
+   "type": "document",
+   "name": "build-log.md",
+   "filePath": "backend/docs/build-log.md",
+   "summary": "Sehr umfangreiches, chronologisches Baulog (neueste oben) mit Änderungen, Begründungen und Messungen pro Eintrag.",
+   "tags": [
+    "dokumentation",
+    "changelog",
+    "build-log"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "document:backend/docs/errors.md",
+   "type": "document",
+   "name": "errors.md",
+   "filePath": "backend/docs/errors.md",
+   "summary": "Fehlerprotokoll mit Symptom, Ursache und Fix je Vorfall, z. B. Dependency-Probleme im Loadtest-Stack und Beef-Chicken-500.",
+   "tags": [
+    "dokumentation",
+    "fehleranalyse",
+    "betrieb"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "document:backend/docs/shop.md",
+   "type": "document",
+   "name": "shop.md",
+   "filePath": "backend/docs/shop.md",
+   "summary": "Beschreibt das Mandanten-Modul Shop (Essen, Merch, Lizenz-Keys, Freischalt-Codes), Stripe-Reservierung und manuelle Freigabe.",
+   "tags": [
+    "dokumentation",
+    "shop",
+    "zahlungen"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "document:backend/docs/build-log.md",
+   "target": "file:backend/docs/audit.html",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:backend/docs/shop.md",
+   "target": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:backend/docs/shop.md",
+   "target": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

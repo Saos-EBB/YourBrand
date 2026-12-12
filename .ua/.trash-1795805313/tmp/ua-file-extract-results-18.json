@@ -1,0 +1,879 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 13,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 13,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 13,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/common/common.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 10,
+      "classes": [
+        {
+          "name": "CommonModule",
+          "startLine": 11,
+          "endLine": 11,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CommonModule",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/common/decorators/requires-premium.decorator.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "functions": [
+        {
+          "name": "RequiresPremium",
+          "startLine": 5,
+          "endLine": 7,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "RequiresPremium",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RequiresPremium",
+          "callee": "applyDecorators",
+          "lineNumber": 6
+        },
+        {
+          "caller": "RequiresPremium",
+          "callee": "UseGuards",
+          "lineNumber": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/common/guards/premium.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 23,
+      "classes": [
+        {
+          "name": "PremiumGuard",
+          "startLine": 7,
+          "endLine": 28,
+          "methods": [
+            "constructor",
+            "canActivate"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PremiumGuard",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 9
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp().getRequest",
+          "lineNumber": 14
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp",
+          "lineNumber": 14
+        },
+        {
+          "caller": "canActivate",
+          "callee": "this.subscriptionRepository.findOne",
+          "lineNumber": 17
+        },
+        {
+          "caller": "canActivate",
+          "callee": "IsNull",
+          "lineNumber": 19
+        },
+        {
+          "caller": "canActivate",
+          "callee": "MoreThan",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/payment/dto/create-subscription.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "CreateSubscriptionDto",
+          "startLine": 3,
+          "endLine": 9,
+          "methods": [],
+          "properties": [
+            "plan",
+            "payment_method"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateSubscriptionDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/payment/entities/payment-log.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 26,
+      "classes": [
+        {
+          "name": "PaymentLog",
+          "startLine": 5,
+          "endLine": 36,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "user",
+            "subscription_id",
+            "amount",
+            "tax_amount",
+            "currency",
+            "status",
+            "provider_tx_id",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PaymentLog",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/payment/entities/subscription.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 26,
+      "classes": [
+        {
+          "name": "Subscription",
+          "startLine": 5,
+          "endLine": 36,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "user",
+            "plan",
+            "status",
+            "payment_provider",
+            "provider_subscription_id",
+            "started_at",
+            "expires_at",
+            "cancelled_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Subscription",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/payment/payment-events.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 71,
+      "nonEmptyLines": 68,
+      "functions": [
+        {
+          "name": "toPaymentEvent",
+          "startLine": 12,
+          "endLine": 71,
+          "params": [
+            "stripe",
+            "event"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "toPaymentEvent",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "fromIntent",
+          "callee": "stripe.paymentIntents.retrieve",
+          "lineNumber": 15
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "piId",
+          "lineNumber": 24
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "stripe.charges.retrieve",
+          "lineNumber": 25
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "[a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' '), a.country]\n                .filter((x: string | null | undefined) => x && String(x).trim()).join",
+          "lineNumber": 28
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "[a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' '), a.country]\n                .filter",
+          "lineNumber": 28
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "[a.postal_code, a.city].filter(Boolean).join",
+          "lineNumber": 28
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "[a.postal_code, a.city].filter",
+          "lineNumber": 28
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "String(x).trim",
+          "lineNumber": 29
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "String",
+          "lineNumber": 29
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "piId",
+          "lineNumber": 44
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "piId",
+          "lineNumber": 48
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "fromIntent",
+          "lineNumber": 49
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "stripe.refunds.list",
+          "lineNumber": 51
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "refunds.data.filter((r) => r.status === 'succeeded' || r.status === 'pending').map",
+          "lineNumber": 54
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "refunds.data.filter",
+          "lineNumber": 54
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "piId",
+          "lineNumber": 60
+        },
+        {
+          "caller": "toPaymentEvent",
+          "callee": "fromIntent",
+          "lineNumber": 61
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/payment/payment-gateway.provider.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 45,
+      "classes": [
+        {
+          "name": "StripePaymentGateway",
+          "startLine": 8,
+          "endLine": 51,
+          "methods": [
+            "constructor",
+            "onModuleInit",
+            "createReservedCheckout",
+            "capture",
+            "cancel",
+            "refund"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "StripePaymentGateway",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "onModuleInit",
+          "callee": "this.broker.providePayments",
+          "lineNumber": 15
+        },
+        {
+          "caller": "createReservedCheckout",
+          "callee": "this.stripeService.stripe.checkout.sessions.create",
+          "lineNumber": 19
+        },
+        {
+          "caller": "createReservedCheckout",
+          "callee": "input.lines.map",
+          "lineNumber": 22
+        },
+        {
+          "caller": "capture",
+          "callee": "this.stripeService.stripe.paymentIntents.capture",
+          "lineNumber": 37
+        },
+        {
+          "caller": "cancel",
+          "callee": "this.stripeService.stripe.paymentIntents.cancel",
+          "lineNumber": 41
+        },
+        {
+          "caller": "refund",
+          "callee": "this.stripeService.stripe.refunds.create",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/payment/payment.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 47,
+      "classes": [
+        {
+          "name": "PaymentController",
+          "startLine": 18,
+          "endLine": 54,
+          "methods": [
+            "constructor",
+            "getActiveSubscription",
+            "createSubscription",
+            "cancelSubscription",
+            "getPaymentLogs",
+            "handleWebhook"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PaymentController",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getActiveSubscription",
+          "callee": "Request",
+          "lineNumber": 23
+        },
+        {
+          "caller": "getActiveSubscription",
+          "callee": "this.paymentService.getActiveSubscription",
+          "lineNumber": 24
+        },
+        {
+          "caller": "createSubscription",
+          "callee": "Request",
+          "lineNumber": 29
+        },
+        {
+          "caller": "createSubscription",
+          "callee": "Body",
+          "lineNumber": 29
+        },
+        {
+          "caller": "createSubscription",
+          "callee": "this.paymentService.createSubscription",
+          "lineNumber": 30
+        },
+        {
+          "caller": "cancelSubscription",
+          "callee": "Request",
+          "lineNumber": 35
+        },
+        {
+          "caller": "cancelSubscription",
+          "callee": "Param",
+          "lineNumber": 35
+        },
+        {
+          "caller": "cancelSubscription",
+          "callee": "this.paymentService.cancelSubscription",
+          "lineNumber": 36
+        },
+        {
+          "caller": "getPaymentLogs",
+          "callee": "Request",
+          "lineNumber": 41
+        },
+        {
+          "caller": "getPaymentLogs",
+          "callee": "this.paymentService.getPaymentLogs",
+          "lineNumber": 42
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "Headers",
+          "lineNumber": 49
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "Req",
+          "lineNumber": 50
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "this.paymentService.handleWebhook",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/payment/payment.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 20,
+      "classes": [
+        {
+          "name": "PaymentModule",
+          "startLine": 21,
+          "endLine": 21,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PaymentModule",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/payment/payment.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 195,
+      "nonEmptyLines": 165,
+      "classes": [
+        {
+          "name": "PaymentService",
+          "startLine": 22,
+          "endLine": 195,
+          "methods": [
+            "constructor",
+            "getActiveSubscription",
+            "createSubscription",
+            "cancelSubscription",
+            "getPaymentLogs",
+            "handleWebhook",
+            "handleSubscriptionExpiryCheck"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PaymentService",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 24
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 26
+        },
+        {
+          "caller": "getActiveSubscription",
+          "callee": "this.subscriptionRepository.findOne",
+          "lineNumber": 35
+        },
+        {
+          "caller": "createSubscription",
+          "callee": "this.stripeService.stripe.checkout.sessions.create",
+          "lineNumber": 41
+        },
+        {
+          "caller": "cancelSubscription",
+          "callee": "this.subscriptionRepository.findOne",
+          "lineNumber": 53
+        },
+        {
+          "caller": "cancelSubscription",
+          "callee": "this.subscriptionRepository.save",
+          "lineNumber": 63
+        },
+        {
+          "caller": "cancelSubscription",
+          "callee": "this.stripeService.stripe.subscriptions.cancel",
+          "lineNumber": 67
+        },
+        {
+          "caller": "cancelSubscription",
+          "callee": "console.error",
+          "lineNumber": 71
+        },
+        {
+          "caller": "getPaymentLogs",
+          "callee": "this.paymentLogRepository.find",
+          "lineNumber": 82
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "this.stripeService.stripe.webhooks.constructEvent",
+          "lineNumber": 94
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "toPaymentEvent",
+          "lineNumber": 105
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "this.broker.dispatchPaymentEvent",
+          "lineNumber": 107
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "this.subscriptionRepository.create",
+          "lineNumber": 119
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "this.subscriptionRepository.save",
+          "lineNumber": 127
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "this.paymentLogRepository.create",
+          "lineNumber": 129
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "(session.currency ?? 'eur').toUpperCase",
+          "lineNumber": 133
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "this.paymentLogRepository.save",
+          "lineNumber": 137
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "this.notificationsService.createNotification",
+          "lineNumber": 139
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "this.subscriptionRepository.findOne",
+          "lineNumber": 147
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "this.notificationsService.createNotification",
+          "lineNumber": 151
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "this.subscriptionRepository.update",
+          "lineNumber": 159
+        },
+        {
+          "caller": "handleSubscriptionExpiryCheck",
+          "callee": "this.cronLock.runOnce",
+          "lineNumber": 172
+        },
+        {
+          "caller": "handleSubscriptionExpiryCheck",
+          "callee": "now.getTime",
+          "lineNumber": 174
+        },
+        {
+          "caller": "handleSubscriptionExpiryCheck",
+          "callee": "this.subscriptionRepository.find",
+          "lineNumber": 176
+        },
+        {
+          "caller": "handleSubscriptionExpiryCheck",
+          "callee": "Between",
+          "lineNumber": 177
+        },
+        {
+          "caller": "handleSubscriptionExpiryCheck",
+          "callee": "this.notificationsService.createNotification",
+          "lineNumber": 181
+        },
+        {
+          "caller": "handleSubscriptionExpiryCheck",
+          "callee": "this.subscriptionRepository.find",
+          "lineNumber": 184
+        },
+        {
+          "caller": "handleSubscriptionExpiryCheck",
+          "callee": "LessThan",
+          "lineNumber": 185
+        },
+        {
+          "caller": "handleSubscriptionExpiryCheck",
+          "callee": "this.subscriptionRepository.save",
+          "lineNumber": 190
+        },
+        {
+          "caller": "handleSubscriptionExpiryCheck",
+          "callee": "this.notificationsService.createNotification",
+          "lineNumber": 191
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/payment/premium-unlock.provider.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 35,
+      "classes": [
+        {
+          "name": "PremiumUnlockProvider",
+          "startLine": 11,
+          "endLine": 38,
+          "methods": [
+            "constructor",
+            "onModuleInit",
+            "grant"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PremiumUnlockProvider",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 13
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "this.broker.provideUnlock",
+          "lineNumber": 18
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "this.grant",
+          "lineNumber": 18
+        },
+        {
+          "caller": "grant",
+          "callee": "Number.isInteger",
+          "lineNumber": 22
+        },
+        {
+          "caller": "grant",
+          "callee": "this.dataSource.transaction",
+          "lineNumber": 23
+        },
+        {
+          "caller": "grant",
+          "callee": "tx.query",
+          "lineNumber": 25
+        },
+        {
+          "caller": "grant",
+          "callee": "tx.query",
+          "lineNumber": 26
+        },
+        {
+          "caller": "grant",
+          "callee": "tx.query",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/payment/stripe.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 12,
+      "classes": [
+        {
+          "name": "StripeService",
+          "startLine": 5,
+          "endLine": 14,
+          "methods": [
+            "constructor"
+          ],
+          "properties": [
+            "stripe"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "StripeService",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,850 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [
+    "backend/docs/audit.html"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": "backend/docs/architecture.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 392,
+      "nonEmptyLines": 347,
+      "sections": [
+        {
+          "heading": "Architektur",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Überblick",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Module",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Datenfluss (Ziel)",
+          "level": 2,
+          "line": 74
+        },
+        {
+          "heading": "Was bleibt (straight kopiert — Review lobt das explizit, nicht anfassen außer bei Bedarf)",
+          "level": 2,
+          "line": 94
+        },
+        {
+          "heading": "Was neu / umgebaut werden muss",
+          "level": 2,
+          "line": 106
+        },
+        {
+          "heading": "Entscheidungen",
+          "level": 2,
+          "line": 133
+        },
+        {
+          "heading": "Phase-3-Messung (2026-09-10)",
+          "level": 2,
+          "line": 252
+        },
+        {
+          "heading": "Roadmap",
+          "level": 2,
+          "line": 294
+        },
+        {
+          "heading": "Offene Punkte (Backlog)",
+          "level": 2,
+          "line": 340
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "backend/docs/build-log.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 1555,
+      "nonEmptyLines": 1431,
+      "sections": [
+        {
+          "heading": "2026-10-27 — fix(admin): Moderations-Warteschlange seitenweise",
+          "level": 2,
+          "line": 1
+        },
+        {
+          "heading": "2026-10-26 — fix(media): Proxy liefert nicht freigegebene Medien nur an Besitzer und Admins",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "2026-10-26 — fix(auth): Bann wirkt sofort",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "2026-10-26 — feat(cron): Crons auf allen Instanzen, ein Lauf pro Termin",
+          "level": 2,
+          "line": 36
+        },
+        {
+          "heading": "2026-10-26 — chore(db): Migrationen 010 und 011 auf XXX_db angewandt",
+          "level": 2,
+          "line": 47
+        },
+        {
+          "heading": "2026-10-26 — fix(beef): Einsaetze atomar mit dem Beef buchen",
+          "level": 2,
+          "line": 52
+        },
+        {
+          "heading": "2026-10-26 — test: drei veraltete Tests an den Code angepasst",
+          "level": 2,
+          "line": 64
+        },
+        {
+          "heading": "2026-10-26 — feat(test): Parallel-Tests fuer Erst-Anlage und Beef-Zustandswechsel",
+          "level": 2,
+          "line": 71
+        },
+        {
+          "heading": "2026-10-26 — fix(auth): bcrypt-Threads pro Instanz begrenzen",
+          "level": 2,
+          "line": 80
+        },
+        {
+          "heading": "2026-10-26 — fix(db): doppelten UNIQUE auf user_interests entfernen",
+          "level": 2,
+          "line": 87
+        },
+        {
+          "heading": "2026-10-26 — feat(logging): Log-Stufe nach Status, Request-ID",
+          "level": 2,
+          "line": 94
+        },
+        {
+          "heading": "2026-10-26 — chore(beef): Zugtimer bleibt im Speicher",
+          "level": 2,
+          "line": 102
+        },
+        {
+          "heading": "2026-10-26 — feat(realtime): Socket.IO ueber Redis, Sticky Sessions in nginx",
+          "level": 2,
+          "line": 107
+        },
+        {
+          "heading": "2026-10-24 — feat(ops): Crons nur in einer Instanz",
+          "level": 2,
+          "line": 116
+        },
+        {
+          "heading": "2026-10-24 — fix(beef): Zustandswechsel atomar, ein Spiel pro Beef",
+          "level": 2,
+          "line": 123
+        },
+        {
+          "heading": "2026-10-24 — fix(beef): Beef ausschlagen funktioniert wieder",
+          "level": 2,
+          "line": 133
+        },
+        {
+          "heading": "2026-10-24 — perf(auth): Last-Active hoechstens einmal pro Minute und User",
+          "level": 2,
+          "line": 138
+        },
+        {
+          "heading": "2026-10-24 — fix(loadtest): Ueberlast fuehrt nicht mehr zum Totalausfall",
+          "level": 2,
+          "line": 147
+        },
+        {
+          "heading": "2026-10-24 — feat(notifications): Benachrichtigungen seitenweise",
+          "level": 2,
+          "line": 155
+        },
+        {
+          "heading": "2026-10-24 — feat(admin): Owner-Transaktionen seitenweise",
+          "level": 2,
+          "line": 163
+        },
+        {
+          "heading": "2026-10-24 — feat(chat): Chat-Verlauf seitenweise",
+          "level": 2,
+          "line": 172
+        },
+        {
+          "heading": "2026-10-24 — feat(search): Profilsuche seitenweise",
+          "level": 2,
+          "line": 182
+        },
+        {
+          "heading": "2026-10-24 — feat(db): Zeitlimit je Instanz-Gruppe per Env",
+          "level": 2,
+          "line": 191
+        },
+        {
+          "heading": "2026-10-24 — feat(loadtest): eigene Instanzen fuer schwere Routen",
+          "level": 2,
+          "line": 199
+        },
+        {
+          "heading": "2026-10-24 — feat(ops): Routen-Klassen mit Gate je Instanz",
+          "level": 2,
+          "line": 210
+        },
+        {
+          "heading": "2026-10-24 — feat(docker): Prod-Ziel im Dockerfile",
+          "level": 2,
+          "line": 219
+        },
+        {
+          "heading": "2026-10-24 — feat(ops): sauberer Shutdown, Keep-Alive ueber dem Proxy, Readiness mit DB und Redis",
+          "level": 2,
+          "line": 228
+        },
+        {
+          "heading": "2026-10-24 — fix(media): Upload-Grenze beim Einlesen, Medien gestreamt ausliefern",
+          "level": 2,
+          "line": 237
+        },
+        {
+          "heading": "2026-10-24 — fix(coin): Buchungen in der aeusseren Transaktion",
+          "level": 2,
+          "line": 244
+        },
+        {
+          "heading": "2026-10-24 — fix(errors): DB-Konflikte als 409, abgebrochene Abfragen als 503",
+          "level": 2,
+          "line": 252
+        },
+        {
+          "heading": "2026-10-24 — fix(db): Zeitlimit fuer Abfragen und offene Transaktionen",
+          "level": 2,
+          "line": 258
+        },
+        {
+          "heading": "2026-10-24 — fix(redis): Timeouts und fail-open, Redis-Ausfall legt die API nicht mehr lahm",
+          "level": 2,
+          "line": 264
+        },
+        {
+          "heading": "2026-10-24 — fix(notifications,profile): Erst-Anlage sicher bei parallelen Requests",
+          "level": 2,
+          "line": 270
+        },
+        {
+          "heading": "2026-10-24 — fix(coin): Konto-Anlage sicher bei parallelen Requests",
+          "level": 2,
+          "line": 276
+        },
+        {
+          "heading": "2026-10-24 — feat(auth): Loadtest-Modus nur mit passendem Schluessel",
+          "level": 2,
+          "line": 282
+        },
+        {
+          "heading": "2026-10-24 — chore: Notiz „need to fix.txt“ einchecken",
+          "level": 2,
+          "line": 289
+        },
+        {
+          "heading": "2026-10-24 — feat(loadtest): Load Balancer mit Backend-Replikas, Skripte dafuer angepasst",
+          "level": 2,
+          "line": 293
+        },
+        {
+          "heading": "2026-10-19 — fix(shop-demo): Reset-Befehl in der Doku",
+          "level": 2,
+          "line": 300
+        },
+        {
+          "heading": "2026-10-19 — chore(shop-demo): Demo-Bestellung mit Premium-Code",
+          "level": 2,
+          "line": 306
+        },
+        {
+          "heading": "2026-10-19 — fix(payment): Enum payment_provider kennt 'stripe'",
+          "level": 2,
+          "line": 311
+        },
+        {
+          "heading": "2026-10-19 — feat(shop): Premium-Codes schalten Premium direkt frei",
+          "level": 2,
+          "line": 317
+        },
+        {
+          "heading": "2026-10-19 — fix(shop): Seed-Titel passen zum Freischalt-Ziel",
+          "level": 2,
+          "line": 327
+        },
+        {
+          "heading": "2026-10-12 — docs/test(shop): Modul-Doku + Integrationstest — Shop Schritt 12",
+          "level": 2,
+          "line": 333
+        },
+        {
+          "heading": "2026-10-12 — fix(shop): Bestand beim Annehmen herunterzaehlen",
+          "level": 2,
+          "line": 345
+        },
+        {
+          "heading": "2026-10-12 — feat(shop): Stripe-Webhook + Risiko-Regeln, automatische Annahme — Shop Schritt 5",
+          "level": 2,
+          "line": 355
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Rechnungen + Stornorechnungen — Shop Schritt 8",
+          "level": 2,
+          "line": 382
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Alarme + Nachfass-Cron — Shop Schritt 6c",
+          "level": 2,
+          "line": 403
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Erstatten + Shop-Sperre — Shop Schritt 6b",
+          "level": 2,
+          "line": 422
+        },
+        {
+          "heading": "2026-10-11 — chore(scripts): Shop-Demo mit einem Befehl — scripts/shop_demo.sh",
+          "level": 2,
+          "line": 441
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Faelle — Problem melden, Kaeufer melden — Shop Schritt 9 (Backend)",
+          "level": 2,
+          "line": 452
+        },
+        {
+          "heading": "2026-10-11 — feat(shared): Vermittlung zwischen Modulen + Codes einloesen — Shop Schritt 7b",
+          "level": 2,
+          "line": 469
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Auslieferung nach der Annahme — Shop Schritt 7a",
+          "level": 2,
+          "line": 485
+        },
+        {
+          "heading": "2026-10-11 — feat(shop): Bestellungen fuer Admins entscheiden — Shop Schritt 6 (Teil 1)",
+          "level": 2,
+          "line": 500
+        },
+        {
+          "heading": "2026-10-10 — feat(shop): Artikelpflege fuer Admins — Shop Schritt 11",
+          "level": 2,
+          "line": 515
+        },
+        {
+          "heading": "2026-10-10 — feat(shop): GET /shop/settings — Shop Schritt 10b",
+          "level": 2,
+          "line": 531
+        },
+        {
+          "heading": "2026-10-10 — feat(shop): Artikelliste zeigt Lieferbares zuerst — Shop Schritt 10a",
+          "level": 2,
+          "line": 536
+        },
+        {
+          "heading": "2026-10-10 — feat(shop): Checkout mit Reservierung — Shop Schritt 4",
+          "level": 2,
+          "line": 541
+        },
+        {
+          "heading": "2026-10-10 — chore(docs): ShopSession.md — Übergabe für die Shop-Arbeit",
+          "level": 2,
+          "line": 552
+        },
+        {
+          "heading": "2026-10-10 — feat(shop): Artikel-API mit Filtern und Bewertungen — Shop Schritt 3",
+          "level": 2,
+          "line": 557
+        },
+        {
+          "heading": "2026-10-09 — fix(mail): Reset-Link zeigt auf /reset-password",
+          "level": 2,
+          "line": 565
+        },
+        {
+          "heading": "2026-10-07 — fix(console): „Mandant neu starten“ auch nach Logo-Upload",
+          "level": 2,
+          "line": 570
+        },
+        {
+          "heading": "2026-10-07 — feat(tenant): GET /tenant/asset/:name — Console Schritt 8",
+          "level": 2,
+          "line": 575
+        },
+        {
+          "heading": "2026-10-07 — feat(console): Logo-Upload mit Favicon — Console Schritt 7",
+          "level": 2,
+          "line": 580
+        },
+        {
+          "heading": "2026-10-07 — feat(console): Farb-Editor mit Preview und Kontrast-Check — Console Schritt 6",
+          "level": 2,
+          "line": 589
+        },
+        {
+          "heading": "2026-10-07 — feat(console): tenant.json-Editor mit Diff und Auto-Commit — Console Schritt 5",
+          "level": 2,
+          "line": 597
+        },
+        {
+          "heading": "2026-10-07 — docs: findings.md — Console Schritt 4",
+          "level": 2,
+          "line": 604
+        },
+        {
+          "heading": "2026-10-07 — feat(console): Stats-Snapshots, Summen und Verlauf pro Mandant — Console Schritt 3",
+          "level": 2,
+          "line": 608
+        },
+        {
+          "heading": "2026-10-07 — feat(console): Mandanten-Console mit Uebersicht — Console Schritt 2",
+          "level": 2,
+          "line": 617
+        },
+        {
+          "heading": "2026-10-07 — refactor(admin): Dashboard-Stats als reine Funktion — Console Schritt 1",
+          "level": 2,
+          "line": 623
+        },
+        {
+          "heading": "2026-10-06 — feat(showcase): Screenshots + Videos aller Mandanten — Schritt 8",
+          "level": 2,
+          "line": 631
+        },
+        {
+          "heading": "2026-10-06 — feat(tenant): die vier Showcase-Mandanten + Smoke-Test — Schritt 7",
+          "level": 2,
+          "line": 648
+        },
+        {
+          "heading": "2026-10-06 — feat(tenant): Demo-Daten pro Mandant — Schritt 6 des Multitenant-Umbaus",
+          "level": 2,
+          "line": 665
+        },
+        {
+          "heading": "2026-10-06 — feat(tenant): eigene Secrets und eigene .env pro Mandant",
+          "level": 2,
+          "line": 685
+        },
+        {
+          "heading": "2026-10-06 — feat(tenant): Docker-Setup pro Mandant — Schritt 5 des Multitenant-Umbaus",
+          "level": 2,
+          "line": 706
+        },
+        {
+          "heading": "2026-10-06 — feat(tenant): Isolation pro Mandant — Schritt 3 des Multitenant-Umbaus",
+          "level": 2,
+          "line": 738
+        },
+        {
+          "heading": "2026-10-06 — feat(tenant): Feature-Gating im Backend — Schritt 2 des Multitenant-Umbaus",
+          "level": 2,
+          "line": 755
+        },
+        {
+          "heading": "2026-10-06 — feat(tenant): Tenant-Config — Schritt 1 des Multitenant-Umbaus",
+          "level": 2,
+          "line": 774
+        },
+        {
+          "heading": "2026-10-05 — chore(deploy): Railway, ngrok, Vercel und Render entfernt — nur noch Docker",
+          "level": 2,
+          "line": 793
+        },
+        {
+          "heading": "2026-09-17 — fix(discover): Deck-Groesse 20 -> 6 gegen ngrok-Refusals",
+          "level": 2,
+          "line": 807
+        },
+        {
+          "heading": "2026-09-17 — fix(media): ngrok-Free-Concurrency-Limit + fehlendes SkipThrottle",
+          "level": 2,
+          "line": 820
+        },
+        {
+          "heading": "2026-09-17 — fix(media): MinIO war weder getunnelt noch HTTPS — Medien app-weit kaputt",
+          "level": 2,
+          "line": 843
+        },
+        {
+          "heading": "2026-09-17 — feat(demo): echter Full-Reset auf kuratierten Zustand bei jedem Neustart",
+          "level": 2,
+          "line": 886
+        },
+        {
+          "heading": "2026-09-15 — docs(deployment): Runbook fuer Vercel+ngrok-Demo-Hosting",
+          "level": 2,
+          "line": 919
+        },
+        {
+          "heading": "2026-09-15 — chore(deploy): systemd-Units fuer Fedora-Autostart + Wake-Timer",
+          "level": 2,
+          "line": 932
+        },
+        {
+          "heading": "2026-09-15 — feat(cors): Multi-Origin-CORS + ngrok-skip-browser-warning",
+          "level": 2,
+          "line": 948
+        },
+        {
+          "heading": "2026-09-15 — feat(health): unprefixed /health-Endpoint fuer ngrok-Smoketest",
+          "level": 2,
+          "line": 961
+        },
+        {
+          "heading": "2026-09-12 — docs: Worker-Prozessrolle in CLAUDE.md + architecture.md nachgetragen",
+          "level": 2,
+          "line": 976
+        },
+        {
+          "heading": "2026-09-12 — chore(notifications): Verweis-Kommentar auf DB-Enum ergänzt",
+          "level": 2,
+          "line": 988
+        },
+        {
+          "heading": "2026-09-12 — fix(db): doppelten CHECK-Constraint auf beefs.status entfernt",
+          "level": 2,
+          "line": 998
+        },
+        {
+          "heading": "2026-09-12 — chore(db): Usage-Kommentar für delete-user.ts/run-sql.ts ergänzt",
+          "level": 2,
+          "line": 1008
+        },
+        {
+          "heading": "2026-09-12 — delete: verwaistes Debug-Skript check-columns.ts entfernt",
+          "level": 2,
+          "line": 1017
+        },
+        {
+          "heading": "2026-09-12 — chore(db): post-baseline-Migrationen 002-004 in db/Dockerfile gebacken",
+          "level": 2,
+          "line": 1023
+        },
+        {
+          "heading": "2026-09-12 — refactor(auth): zentrales UserRole-Enum statt drei unabhängiger Definitionen",
+          "level": 2,
+          "line": 1037
+        },
+        {
+          "heading": "2026-09-12 — delete: tote TypeORM-Migration CreateCitiesTable.ts entfernt",
+          "level": 2,
+          "line": 1052
+        },
+        {
+          "heading": "2026-09-12 — refactor(chat): gemeinsamer ConversationsService.getOrCreate() für swipe/chat/admin",
+          "level": 2,
+          "line": 1063
+        },
+        {
+          "heading": "2026-09-12 — fix(moderation): DB-Trigger für Ban-Aufhebung entfernt, App-Code ist einzige Wahrheit",
+          "level": 2,
+          "line": 1078
+        },
+        {
+          "heading": "2026-09-12 — feat(profile): harter Moderation-Gate-Check für alle Foto-Auslieferungspfade",
+          "level": 2,
+          "line": 1090
+        },
+        {
+          "heading": "2026-09-11 — chore: drop stale HANDOFF.md, gitignore .idea/",
+          "level": 2,
+          "line": 1102
+        },
+        {
+          "heading": "2026-09-11 — fix(docs): root README pointed at archived schema_v4.sql",
+          "level": 2,
+          "line": 1110
+        },
+        {
+          "heading": "2026-09-11 — chore(docs): archive orphaned root-level docs/ folder",
+          "level": 2,
+          "line": 1118
+        },
+        {
+          "heading": "2026-09-10 — fix(db): missing indexes on beef_votes/beef_comments/coin_transactions/teeth/badges (Track B)",
+          "level": 2,
+          "line": 1127
+        },
+        {
+          "heading": "2026-09-10 — fix(moderation): Access-Scope-Bug in getReports/getReport/getStrikes (Track B)",
+          "level": 2,
+          "line": 1140
+        },
+        {
+          "heading": "2026-09-10 — fix(teeth): Race-Condition in transform() behoben (Track B — Correctness)",
+          "level": 2,
+          "line": 1161
+        },
+        {
+          "heading": "2026-09-10 — feat(bcrypt): dedizierter piscina-Worker-Thread-Pool",
+          "level": 2,
+          "line": 1178
+        },
+        {
+          "heading": "2026-09-10 — chore(loadtest): minio-load-Hostname-Bug gefixt + Phase-3-Messung durchgeführt",
+          "level": 2,
+          "line": 1203
+        },
+        {
+          "heading": "2026-09-10 — docs(architecture): Phase 2 abgeschlossen, vollständiges Backlog nachgetragen",
+          "level": 2,
+          "line": 1227
+        },
+        {
+          "heading": "2026-09-10 — feat(gdpr): Export async, PDF als Mail-Anhang (Phase 2, Punkt 5/6)",
+          "level": 2,
+          "line": 1240
+        },
+        {
+          "heading": "2026-09-10 — feat(moderation): createImageTicket über die Queue (Phase 2, Punkt 4/6)",
+          "level": 2,
+          "line": 1265
+        },
+        {
+          "heading": "2026-09-10 — fix(moderation): checkAutoSuspend als idempotenter Job + System-User-Bug gefixt (Phase 2, Punkt 3/6)",
+          "level": 2,
+          "line": 1281
+        },
+        {
+          "heading": "2026-09-10 — feat(media): Media-Pipeline async — Raw-Upload + Worker-Processing (Phase 2, Punkt 2/6)",
+          "level": 2,
+          "line": 1304
+        },
+        {
+          "heading": "2026-09-10 — feat(queue): BullMQ-Infra + eigener Worker-Prozess (Phase 2, Punkt 1/6)",
+          "level": 2,
+          "line": 1334
+        },
+        {
+          "heading": "2026-09-10 — docs(architecture): Phase 2 durchdacht, fünf Design-Entscheidungen getroffen",
+          "level": 2,
+          "line": 1357
+        },
+        {
+          "heading": "2026-09-10 — test: voller docker-compose-Boot-Test für Phase 1",
+          "level": 2,
+          "line": 1367
+        },
+        {
+          "heading": "2026-09-10 — refactor(auth): Shared-Auth-Modul — JwtModule-Duplikat über 14 Module beseitigt",
+          "level": 2,
+          "line": 1383
+        },
+        {
+          "heading": "2026-09-10 — feat(system-settings): Cache nach Redis, Misses mitgecacht",
+          "level": 2,
+          "line": 1402
+        },
+        {
+          "heading": "2026-09-10 — feat(auth): jwt.guard entlastet — Redis-Cache + gebatchtes last_active",
+          "level": 2,
+          "line": 1416
+        },
+        {
+          "heading": "2026-09-10 — feat(media): Object Storage statt lokalem Dateisystem",
+          "level": 2,
+          "line": 1437
+        },
+        {
+          "heading": "2026-09-10 — feat(rate-limit): Rate-Limiting nach Redis",
+          "level": 2,
+          "line": 1461
+        },
+        {
+          "heading": "2026-09-10 — feat(beef): Reaction-Ready-State nach Redis, TicTacToe-Timer-Bug gefixt",
+          "level": 2,
+          "line": 1473
+        },
+        {
+          "heading": "2026-09-10 — feat(redis): Phase-1-Auftakt — Redis-Infra",
+          "level": 2,
+          "line": 1491
+        },
+        {
+          "heading": "2026-09-10 — docs(architecture): Phase 0 als erledigt markieren",
+          "level": 2,
+          "line": 1504
+        },
+        {
+          "heading": "2026-09-10 — fix(deploy): Schema-Baseline-Regression in Railway-WIP behoben",
+          "level": 2,
+          "line": 1513
+        },
+        {
+          "heading": "2026-09-10 — chore(deploy): Railway als einzigen Deploy-Pfad festlegen",
+          "level": 2,
+          "line": 1527
+        },
+        {
+          "heading": "2026-09-10 — chore(migrations): Schema-Baseline konsolidieren",
+          "level": 2,
+          "line": 1538
+        },
+        {
+          "heading": "2026-09-10 — docs(architecture): Zielarchitektur + Keep/Rework-Plan für Skalierungs-Rework",
+          "level": 2,
+          "line": 1550
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 125
+      }
+    },
+    {
+      "path": "backend/docs/errors.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 58,
+      "nonEmptyLines": 51,
+      "sections": [
+        {
+          "heading": "Fehler",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "2026-10-26 — Neue Dependency legt Replikas und heavy im Loadtest-Stack lahm",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "2026-10-24 — Beef ausschlagen („Chicken“) endete immer mit 500",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "2026-10-24 — Ueberlast wurde zum Totalausfall (502 „no live upstreams“)",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "2026-10-24 — Redis haengt, ganze API haengt",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "2026-10-23 — 500 bei parallelem Erstzugriff (Coins, Notification-Settings, Interessen)",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "2026-10-19 — Demo-Reset: Volume laesst sich nicht loeschen",
+          "level": 2,
+          "line": 47
+        },
+        {
+          "heading": "2026-10-10 — ts-node-Script ausserhalb von backend/ laeuft still nicht",
+          "level": 2,
+          "line": 53
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "backend/docs/shop.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 143,
+      "nonEmptyLines": 112,
+      "sections": [
+        {
+          "heading": "Shop-Modul",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Ablauf einer Bestellung",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Risiko-Regeln",
+          "level": 2,
+          "line": 40
+        },
+        {
+          "heading": "Module reden nur über den Broker",
+          "level": 2,
+          "line": 58
+        },
+        {
+          "heading": "Auslieferung",
+          "level": 2,
+          "line": 77
+        },
+        {
+          "heading": "Erstatten, Sperren, Fälle",
+          "level": 2,
+          "line": 91
+        },
+        {
+          "heading": "Alarme und Nachfass-Cron",
+          "level": 2,
+          "line": 102
+        },
+        {
+          "heading": "Rechnungen",
+          "level": 2,
+          "line": 111
+        },
+        {
+          "heading": "Endpunkte",
+          "level": 2,
+          "line": 119
+        },
+        {
+          "heading": "Ausprobieren und testen",
+          "level": 2,
+          "line": 132
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    }
+  ]
+}

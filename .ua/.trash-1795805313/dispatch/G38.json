@@ -1,0 +1,310 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 38,
+   "files": [
+    {
+     "path": "backend/.gitattributes",
+     "language": "unknown",
+     "sizeLines": 1,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/Postman Agent.lnk",
+     "language": "lnk",
+     "sizeLines": 3,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/Postman.lnk",
+     "language": "lnk",
+     "sizeLines": 3,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/docs/adr/0001-beef-game-system.md",
+     "language": "markdown",
+     "sizeLines": 77,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "backend/docs/adr/0001-matching-engine-isolated-module.md",
+     "language": "markdown",
+     "sizeLines": 23,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "backend/eslint.config.mjs",
+     "language": "javascript",
+     "sizeLines": 35,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/scripts/loadtest/dashboard/package.json",
+     "language": "json",
+     "sizeLines": 10,
+     "fileCategory": "config"
+    },
+    {
+     "path": "backend/scripts/loadtest/dashboard/public/app.js",
+     "language": "javascript",
+     "sizeLines": 1296,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/scripts/loadtest/dashboard/public/index.html",
+     "language": "html",
+     "sizeLines": 277,
+     "fileCategory": "markup"
+    },
+    {
+     "path": "backend/scripts/loadtest/dashboard/public/style.css",
+     "language": "css",
+     "sizeLines": 423,
+     "fileCategory": "markup"
+    },
+    {
+     "path": "backend/scripts/loadtest/dashboard/public/tooltips.js",
+     "language": "javascript",
+     "sizeLines": 185,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/scripts/loadtest/nginx-lb.conf",
+     "language": "conf",
+     "sizeLines": 137,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/bcrypt/bcrypt.worker.ts",
+     "language": "typescript",
+     "sizeLines": 15,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/console/index.html",
+     "language": "html",
+     "sizeLines": 1021,
+     "fileCategory": "markup"
+    },
+    {
+     "path": "backend/src/database/seeds/.gitkeep",
+     "language": "unknown",
+     "sizeLines": 0,
+     "fileCategory": "code"
+    },
+    {
+     "path": "demo",
+     "language": "unknown",
+     "sizeLines": 336,
+     "fileCategory": "code"
+    },
+    {
+     "path": "docs/mockups/mandanten-designs.html",
+     "language": "html",
+     "sizeLines": 1711,
+     "fileCategory": "markup"
+    },
+    {
+     "path": "frontend/app/error.tsx",
+     "language": "typescript",
+     "sizeLines": 45,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/global-error.tsx",
+     "language": "typescript",
+     "sizeLines": 116,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/globals.css",
+     "language": "css",
+     "sizeLines": 245,
+     "fileCategory": "markup"
+    },
+    {
+     "path": "frontend/app/not-found.tsx",
+     "language": "typescript",
+     "sizeLines": 38,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/page.tsx",
+     "language": "typescript",
+     "sizeLines": 5,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/config/translations.ts",
+     "language": "typescript",
+     "sizeLines": 72,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/docs/build-log.md",
+     "language": "markdown",
+     "sizeLines": 426,
+     "fileCategory": "docs"
+    }
+   ],
+   "batchImportData": {
+    ".ua/config.json": [],
+    "backend/.gitattributes": [],
+    "backend/Postman Agent.lnk": [],
+    "backend/Postman.lnk": [],
+    "backend/docs/adr/0001-beef-game-system.md": [],
+    "backend/docs/adr/0001-matching-engine-isolated-module.md": [],
+    "backend/eslint.config.mjs": [],
+    "backend/scripts/loadtest/dashboard/package.json": [],
+    "backend/scripts/loadtest/dashboard/public/app.js": [],
+    "backend/scripts/loadtest/dashboard/public/index.html": [],
+    "backend/scripts/loadtest/dashboard/public/style.css": [],
+    "backend/scripts/loadtest/dashboard/public/tooltips.js": [],
+    "backend/scripts/loadtest/nginx-lb.conf": [],
+    "backend/src/common/bcrypt/bcrypt.worker.ts": [],
+    "backend/src/console/index.html": [],
+    "backend/src/database/seeds/.gitkeep": [],
+    "demo": [],
+    "docs/mockups/mandanten-designs.html": [],
+    "frontend/app/error.tsx": [],
+    "frontend/app/global-error.tsx": [
+     "frontend/app/globals.css"
+    ],
+    "frontend/app/globals.css": [],
+    "frontend/app/not-found.tsx": [],
+    "frontend/app/page.tsx": [],
+    "frontend/config/translations.ts": [],
+    "frontend/docs/build-log.md": []
+   },
+   "neighborMap": {
+    "frontend/app/globals.css": [
+     {
+      "path": "frontend/app/layout.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "generateMetadata",
+       "RootLayout"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "batchIndex": 39,
+   "files": [
+    {
+     "path": "frontend/eslint.config.mjs",
+     "language": "javascript",
+     "sizeLines": 18,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/next.config.ts",
+     "language": "typescript",
+     "sizeLines": 43,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/postcss.config.mjs",
+     "language": "javascript",
+     "sizeLines": 7,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/yellow-flower-5351712_640.webp",
+     "language": "webp",
+     "sizeLines": 87,
+     "fileCategory": "code"
+    },
+    {
+     "path": "scripts/shop-demo/autologin-proxy.js",
+     "language": "javascript",
+     "sizeLines": 52,
+     "fileCategory": "code"
+    },
+    {
+     "path": "scripts/shop-demo/tenant.json",
+     "language": "json",
+     "sizeLines": 14,
+     "fileCategory": "config"
+    },
+    {
+     "path": "showcase/showcase.mjs",
+     "language": "javascript",
+     "sizeLines": 233,
+     "fileCategory": "code"
+    },
+    {
+     "path": "tenants/README.md",
+     "language": "markdown",
+     "sizeLines": 189,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "tenants/_template/.env.example",
+     "language": "config",
+     "sizeLines": 31,
+     "fileCategory": "config"
+    },
+    {
+     "path": "tenants/_template/tenant.json",
+     "language": "json",
+     "sizeLines": 13,
+     "fileCategory": "config"
+    },
+    {
+     "path": "tenants/campus-match/tenant.json",
+     "language": "json",
+     "sizeLines": 95,
+     "fileCategory": "config"
+    },
+    {
+     "path": "tenants/default/tenant.json",
+     "language": "json",
+     "sizeLines": 79,
+     "fileCategory": "config"
+    },
+    {
+     "path": "tenants/kiez/tenant.json",
+     "language": "json",
+     "sizeLines": 104,
+     "fileCategory": "config"
+    },
+    {
+     "path": "tenants/miteinander/tenant.json",
+     "language": "json",
+     "sizeLines": 93,
+     "fileCategory": "config"
+    },
+    {
+     "path": "tenants/underground/tenant.json",
+     "language": "json",
+     "sizeLines": 101,
+     "fileCategory": "config"
+    }
+   ],
+   "batchImportData": {
+    "frontend/eslint.config.mjs": [],
+    "frontend/next.config.ts": [],
+    "frontend/postcss.config.mjs": [],
+    "frontend/yellow-flower-5351712_640.webp": [],
+    "scripts/shop-demo/autologin-proxy.js": [],
+    "scripts/shop-demo/tenant.json": [],
+    "showcase/showcase.mjs": [],
+    "tenants/README.md": [],
+    "tenants/_template/.env.example": [],
+    "tenants/_template/tenant.json": [],
+    "tenants/campus-match/tenant.json": [],
+    "tenants/default/tenant.json": [],
+    "tenants/kiez/tenant.json": [],
+    "tenants/miteinander/tenant.json": [],
+    "tenants/underground/tenant.json": []
+   },
+   "neighborMap": {}
+  }
+ ]
+}

@@ -1,0 +1,1782 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 2,
+   "files": [
+    {
+     "path": "frontend/app/(app)/admin/page.tsx",
+     "language": "typescript",
+     "sizeLines": 264,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/beef/[id]/page.tsx",
+     "language": "typescript",
+     "sizeLines": 546,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/beef/page.tsx",
+     "language": "typescript",
+     "sizeLines": 802,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/board/[id]/page.tsx",
+     "language": "typescript",
+     "sizeLines": 115,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/board/new/page.tsx",
+     "language": "typescript",
+     "sizeLines": 144,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/board/page.tsx",
+     "language": "typescript",
+     "sizeLines": 99,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/care/page.tsx",
+     "language": "typescript",
+     "sizeLines": 476,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/chat/[id]/page.tsx",
+     "language": "typescript",
+     "sizeLines": 1174,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/chat/page.tsx",
+     "language": "typescript",
+     "sizeLines": 216,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/dashboard/page.tsx",
+     "language": "typescript",
+     "sizeLines": 517,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/discover/page.tsx",
+     "language": "typescript",
+     "sizeLines": 518,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/layout.tsx",
+     "language": "typescript",
+     "sizeLines": 52,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/matches/page.tsx",
+     "language": "typescript",
+     "sizeLines": 567,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/notifications/page.tsx",
+     "language": "typescript",
+     "sizeLines": 331,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/org/page.tsx",
+     "language": "typescript",
+     "sizeLines": 199,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/profile/[nickname]/page.tsx",
+     "language": "typescript",
+     "sizeLines": 568,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/profile/page.tsx",
+     "language": "typescript",
+     "sizeLines": 1178,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/requests/page.tsx",
+     "language": "typescript",
+     "sizeLines": 438,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/settings/page.tsx",
+     "language": "typescript",
+     "sizeLines": 1396,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/shop/orders/[id]/page.tsx",
+     "language": "typescript",
+     "sizeLines": 232,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(auth)/consent/page.tsx",
+     "language": "typescript",
+     "sizeLines": 159,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(auth)/forgot-password/page.tsx",
+     "language": "typescript",
+     "sizeLines": 86,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(auth)/layout.tsx",
+     "language": "typescript",
+     "sizeLines": 33,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(auth)/login/page.tsx",
+     "language": "typescript",
+     "sizeLines": 170,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(auth)/register/page.tsx",
+     "language": "typescript",
+     "sizeLines": 127,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(auth)/reset-password/page.tsx",
+     "language": "typescript",
+     "sizeLines": 134,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(auth)/setup/page.tsx",
+     "language": "typescript",
+     "sizeLines": 161,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(auth)/verify/page.tsx",
+     "language": "typescript",
+     "sizeLines": 104,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(onboarding)/layout.tsx",
+     "language": "typescript",
+     "sizeLines": 14,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(onboarding)/onboarding/page.tsx",
+     "language": "typescript",
+     "sizeLines": 752,
+     "fileCategory": "code"
+    }
+   ],
+   "batchImportData": {
+    "frontend/app/(app)/admin/page.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/admin/shared/types.ts",
+     "frontend/components/ui/BanModal.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/store/authStore.ts",
+     "frontend/lib/store/hiddenStore.ts"
+    ],
+    "frontend/app/(app)/beef/[id]/page.tsx": [
+     "frontend/components/beef/GameOverlay.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/hooks/useCountdown.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/socket.ts",
+     "frontend/lib/store/authStore.ts",
+     "frontend/lib/store/hiddenStore.ts"
+    ],
+    "frontend/app/(app)/beef/page.tsx": [
+     "frontend/components/beef/DevQuickFight.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/store/authStore.ts",
+     "frontend/lib/store/hiddenStore.ts"
+    ],
+    "frontend/app/(app)/board/[id]/page.tsx": [
+     "frontend/components/board/BoardNote.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/board.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/app/(app)/board/new/page.tsx": [
+     "frontend/components/board/BoardNote.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/board.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/app/(app)/board/page.tsx": [
+     "frontend/components/board/BoardNote.tsx",
+     "frontend/components/nav/useNavLabel.ts",
+     "frontend/lib/api.ts",
+     "frontend/lib/board.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/app/(app)/care/page.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/assist/ReadAloud.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/care.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/app/(app)/chat/[id]/page.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/assist/QuickReplies.tsx",
+     "frontend/components/assist/ReadAloud.tsx",
+     "frontend/components/ui/OnlineIndicator.tsx",
+     "frontend/components/ui/ReportModal.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/profanity.ts",
+     "frontend/lib/socket.ts",
+     "frontend/lib/store/authStore.ts",
+     "frontend/lib/store/conversationStore.ts",
+     "frontend/lib/store/hiddenStore.ts",
+     "frontend/lib/store/notificationStore.ts"
+    ],
+    "frontend/app/(app)/chat/page.tsx": [
+     "frontend/components/ui/OnlineIndicator.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/store/authStore.ts",
+     "frontend/lib/store/conversationStore.ts"
+    ],
+    "frontend/app/(app)/dashboard/page.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/analytics/AnalyticsSection.tsx",
+     "frontend/components/dashboard/DepartureBoard.tsx",
+     "frontend/components/dashboard/TenantHighlights.tsx",
+     "frontend/hooks/useUnreadMessageCount.ts",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/store/authStore.ts",
+     "frontend/lib/store/notificationStore.ts"
+    ],
+    "frontend/app/(app)/discover/page.tsx": [
+     "frontend/components/ui/CityAutocomplete.tsx",
+     "frontend/components/ui/OnlineIndicator.tsx",
+     "frontend/hooks/useConnectionAction.ts",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/app/(app)/layout.tsx": [
+     "frontend/components/AuthProvider.tsx",
+     "frontend/components/HiddenEntryOverlay.tsx",
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/nav/BottomNav.tsx",
+     "frontend/components/nav/DesktopSidebar.tsx",
+     "frontend/components/nav/TopNav.tsx",
+     "frontend/components/tenant/KiezBar.tsx",
+     "frontend/components/ui/ToastNotification.tsx",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/store/accessibilityStore.ts",
+     "frontend/lib/tenant/types.ts"
+    ],
+    "frontend/app/(app)/matches/page.tsx": [
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/app/(app)/notifications/page.tsx": [
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/notification-resolver.ts",
+     "frontend/lib/store/notificationStore.ts"
+    ],
+    "frontend/app/(app)/org/page.tsx": [
+     "frontend/lib/api.ts",
+     "frontend/lib/care.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/app/(app)/profile/[nickname]/page.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/ui/AudioPlayer.tsx",
+     "frontend/components/ui/OnlineIndicator.tsx",
+     "frontend/components/ui/ReportModal.tsx",
+     "frontend/hooks/useConnectionAction.ts",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/profanity.ts",
+     "frontend/lib/store/authStore.ts",
+     "frontend/lib/store/hiddenStore.ts"
+    ],
+    "frontend/app/(app)/profile/page.tsx": [
+     "frontend/components/ui/AudioPlayer.tsx",
+     "frontend/components/ui/AuthedMedia.tsx",
+     "frontend/components/ui/CityAutocomplete.tsx",
+     "frontend/components/ui/OnlineIndicator.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/store/authStore.ts",
+     "frontend/lib/store/hiddenStore.ts"
+    ],
+    "frontend/app/(app)/requests/page.tsx": [
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/store/notificationStore.ts"
+    ],
+    "frontend/app/(app)/settings/page.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/ui/ReportModal.tsx",
+     "frontend/components/ui/StripeCheckoutModal.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/store/accessibilityStore.ts",
+     "frontend/lib/store/authStore.ts",
+     "frontend/lib/store/languageStore.ts",
+     "frontend/lib/store/themeStore.ts",
+     "frontend/lib/tenant/types.ts"
+    ],
+    "frontend/app/(app)/shop/orders/[id]/page.tsx": [
+     "frontend/components/shop/OrderCases.tsx",
+     "frontend/components/shop/OrderInvoices.tsx",
+     "frontend/components/shop/OrderStatus.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts",
+     "frontend/lib/store/shopCartStore.ts"
+    ],
+    "frontend/app/(auth)/consent/page.tsx": [
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/store/authStore.ts"
+    ],
+    "frontend/app/(auth)/forgot-password/page.tsx": [
+     "frontend/lib/api.ts"
+    ],
+    "frontend/app/(auth)/layout.tsx": [
+     "frontend/components/TenantProvider.tsx"
+    ],
+    "frontend/app/(auth)/login/page.tsx": [
+     "frontend/components/board/PublicBoardPreview.tsx",
+     "frontend/components/ui/ContactSupportModal.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/store/authStore.ts"
+    ],
+    "frontend/app/(auth)/register/page.tsx": [
+     "frontend/lib/api.ts"
+    ],
+    "frontend/app/(auth)/reset-password/page.tsx": [
+     "frontend/lib/api.ts"
+    ],
+    "frontend/app/(auth)/setup/page.tsx": [
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/app/(auth)/verify/page.tsx": [
+     "frontend/lib/api.ts"
+    ],
+    "frontend/app/(onboarding)/layout.tsx": [
+     "frontend/components/TenantProvider.tsx"
+    ],
+    "frontend/app/(onboarding)/onboarding/page.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/ui/CityAutocomplete.tsx",
+     "frontend/hooks/useTranslation.ts",
+     "frontend/lib/api.ts",
+     "frontend/lib/store/authStore.ts"
+    ]
+   },
+   "neighborMap": {
+    "frontend/app/(app)/admin/page.tsx": [
+     {
+      "path": "frontend/components/TenantProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "TenantProvider",
+       "useTenant",
+       "useModuleEnabled",
+       "BrandName",
+       "BrandLogo"
+      ]
+     },
+     {
+      "path": "frontend/components/admin/shared/types.ts",
+      "batchIndex": 16,
+      "symbols": []
+     },
+     {
+      "path": "frontend/components/ui/BanModal.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "BanModal"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/hiddenStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useHiddenStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/beef/[id]/page.tsx": [
+     {
+      "path": "frontend/components/beef/GameOverlay.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "GameOverlay"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/hooks/useCountdown.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useCountdown"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/socket.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "connect",
+       "reconnect",
+       "disconnect",
+       "getSocket",
+       "connectHiddenBeef",
+       "disconnectHiddenBeef"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/hiddenStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useHiddenStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/beef/page.tsx": [
+     {
+      "path": "frontend/components/beef/DevQuickFight.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "DevQuickFight"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/hiddenStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useHiddenStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/board/[id]/page.tsx": [
+     {
+      "path": "frontend/components/board/BoardNote.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "BoardNote",
+       "kindLabel",
+       "rangeLabel",
+       "formatDistance"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/board.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "BOARD_KINDS",
+       "BOARD_VISIBILITIES",
+       "BOARD_RANGES",
+       "daysLeft"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/board/new/page.tsx": [
+     {
+      "path": "frontend/components/board/BoardNote.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "BoardNote",
+       "kindLabel",
+       "rangeLabel",
+       "formatDistance"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/board.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "BOARD_KINDS",
+       "BOARD_VISIBILITIES",
+       "BOARD_RANGES",
+       "daysLeft"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/board/page.tsx": [
+     {
+      "path": "frontend/components/board/BoardNote.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "BoardNote",
+       "kindLabel",
+       "rangeLabel",
+       "formatDistance"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/useNavLabel.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "useNavLabel"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/board.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "BOARD_KINDS",
+       "BOARD_VISIBILITIES",
+       "BOARD_RANGES",
+       "daysLeft"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/care/page.tsx": [
+     {
+      "path": "frontend/components/TenantProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "TenantProvider",
+       "useTenant",
+       "useModuleEnabled",
+       "BrandName",
+       "BrandLogo"
+      ]
+     },
+     {
+      "path": "frontend/components/assist/ReadAloud.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "ReadAloud"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/care.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "fill",
+       "daysUntil",
+       "formatDate"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/chat/[id]/page.tsx": [
+     {
+      "path": "frontend/components/TenantProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "TenantProvider",
+       "useTenant",
+       "useModuleEnabled",
+       "BrandName",
+       "BrandLogo"
+      ]
+     },
+     {
+      "path": "frontend/components/assist/QuickReplies.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "QuickReplies"
+      ]
+     },
+     {
+      "path": "frontend/components/assist/ReadAloud.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "ReadAloud"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/OnlineIndicator.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "getStatusColor",
+       "OnlineIndicator"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/ReportModal.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "ReportModal"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/profanity.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "initProfanityFilter",
+       "blurText",
+       "hasProfanity"
+      ]
+     },
+     {
+      "path": "frontend/lib/socket.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "connect",
+       "reconnect",
+       "disconnect",
+       "getSocket",
+       "connectHiddenBeef",
+       "disconnectHiddenBeef"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/conversationStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useConversationStore"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/hiddenStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useHiddenStore"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/notificationStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "mergeNotification",
+       "useNotificationStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/chat/page.tsx": [
+     {
+      "path": "frontend/components/ui/OnlineIndicator.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "getStatusColor",
+       "OnlineIndicator"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/conversationStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useConversationStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/dashboard/page.tsx": [
+     {
+      "path": "frontend/components/TenantProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "TenantProvider",
+       "useTenant",
+       "useModuleEnabled",
+       "BrandName",
+       "BrandLogo"
+      ]
+     },
+     {
+      "path": "frontend/components/analytics/AnalyticsSection.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "AnalyticsSection"
+      ]
+     },
+     {
+      "path": "frontend/components/dashboard/DepartureBoard.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "DepartureBoard"
+      ]
+     },
+     {
+      "path": "frontend/components/dashboard/TenantHighlights.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "TenantHighlights"
+      ]
+     },
+     {
+      "path": "frontend/hooks/useUnreadMessageCount.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useUnreadMessageCount"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/notificationStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "mergeNotification",
+       "useNotificationStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/discover/page.tsx": [
+     {
+      "path": "frontend/components/ui/CityAutocomplete.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "CityAutocomplete"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/OnlineIndicator.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "getStatusColor",
+       "OnlineIndicator"
+      ]
+     },
+     {
+      "path": "frontend/hooks/useConnectionAction.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "useConnectionAction"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/layout.tsx": [
+     {
+      "path": "frontend/components/AuthProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "AuthProvider"
+      ]
+     },
+     {
+      "path": "frontend/components/HiddenEntryOverlay.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "HiddenEntryOverlay"
+      ]
+     },
+     {
+      "path": "frontend/components/TenantProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "TenantProvider",
+       "useTenant",
+       "useModuleEnabled",
+       "BrandName",
+       "BrandLogo"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/BottomNav.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "BottomNav"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/DesktopSidebar.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "DesktopSidebar"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/TopNav.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "TopNav"
+      ]
+     },
+     {
+      "path": "frontend/components/tenant/KiezBar.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "KiezBar"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/ToastNotification.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "ToastNotification"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/accessibilityStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAccessibilityStore"
+      ]
+     },
+     {
+      "path": "frontend/lib/tenant/types.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "DEFAULT_LAYOUT",
+       "FALLBACK_TENANT",
+       "ROUTE_MODULES",
+       "moduleForPath",
+       "isRouteEnabled",
+       "themeTokensCss",
+       "hasTenantColors",
+       "navLabel"
+      ]
+     }
+    ],
+    "frontend/app/(app)/matches/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/notifications/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/notification-resolver.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "resolveNotificationContent"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/notificationStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "mergeNotification",
+       "useNotificationStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/org/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/care.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "fill",
+       "daysUntil",
+       "formatDate"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/profile/[nickname]/page.tsx": [
+     {
+      "path": "frontend/components/TenantProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "TenantProvider",
+       "useTenant",
+       "useModuleEnabled",
+       "BrandName",
+       "BrandLogo"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/AudioPlayer.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "AudioPlayer"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/OnlineIndicator.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "getStatusColor",
+       "OnlineIndicator"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/ReportModal.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "ReportModal"
+      ]
+     },
+     {
+      "path": "frontend/hooks/useConnectionAction.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "useConnectionAction"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/profanity.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "initProfanityFilter",
+       "blurText",
+       "hasProfanity"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/hiddenStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useHiddenStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/profile/page.tsx": [
+     {
+      "path": "frontend/components/ui/AudioPlayer.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "AudioPlayer"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/AuthedMedia.tsx",
+      "batchIndex": 16,
+      "symbols": [
+       "AuthedImg",
+       "AuthedAudio"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/CityAutocomplete.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "CityAutocomplete"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/OnlineIndicator.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "getStatusColor",
+       "OnlineIndicator"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/hiddenStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useHiddenStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/requests/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/notificationStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "mergeNotification",
+       "useNotificationStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/settings/page.tsx": [
+     {
+      "path": "frontend/components/TenantProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "TenantProvider",
+       "useTenant",
+       "useModuleEnabled",
+       "BrandName",
+       "BrandLogo"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/ReportModal.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "ReportModal"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/StripeCheckoutModal.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "StripeCheckoutModal"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/accessibilityStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAccessibilityStore"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/languageStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useLanguageStore"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/themeStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useThemeStore"
+      ]
+     },
+     {
+      "path": "frontend/lib/tenant/types.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "DEFAULT_LAYOUT",
+       "FALLBACK_TENANT",
+       "ROUTE_MODULES",
+       "moduleForPath",
+       "isRouteEnabled",
+       "themeTokensCss",
+       "hasTenantColors",
+       "navLabel"
+      ]
+     }
+    ],
+    "frontend/app/(app)/shop/orders/[id]/page.tsx": [
+     {
+      "path": "frontend/components/shop/OrderCases.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "OrderCases"
+      ]
+     },
+     {
+      "path": "frontend/components/shop/OrderInvoices.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "OrderInvoices"
+      ]
+     },
+     {
+      "path": "frontend/components/shop/OrderStatus.tsx",
+      "batchIndex": 13,
+      "symbols": [
+       "progressLabel",
+       "buyerStatus",
+       "TONE_BADGE",
+       "ProgressTracker",
+       "OrdersButton",
+       "redeemMessage"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/shop.ts",
+      "batchIndex": 13,
+      "symbols": [
+       "SHOP_FULFILLMENTS",
+       "SHOP_SORTS",
+       "SHOP_PAGE_SIZE",
+       "formatPrice",
+       "formatDate",
+       "categoryLabel",
+       "cartGroup",
+       "MODES_BY_GROUP",
+       "SHOP_VAT_RATES",
+       "defaultVat",
+       "euroToCents",
+       "centsToEuroInput",
+       "ORDER_STATUS_LABEL",
+       "DELIVERY_MODE_LABEL",
+       "HOLD_REASON_LABEL",
+       "orderNumber",
+       "PROGRESS_FLOW",
+       "PROGRESS_LABEL",
+       "NOT_MET_FROM",
+       "PROBLEM_REASONS",
+       "CASE_KIND_LABEL",
+       "CASE_STATUS_LABEL",
+       "CASE_REASON_LABEL",
+       "REPORT_REASONS"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/shopCartStore.ts",
+      "batchIndex": 13,
+      "symbols": [
+       "CART_MAX_QUANTITY",
+       "useShopCartStore",
+       "useCartItems",
+       "cartConflict"
+      ]
+     }
+    ],
+    "frontend/app/(auth)/consent/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     }
+    ],
+    "frontend/app/(auth)/forgot-password/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     }
+    ],
+    "frontend/app/(auth)/layout.tsx": [
+     {
+      "path": "frontend/components/TenantProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "TenantProvider",
+       "useTenant",
+       "useModuleEnabled",
+       "BrandName",
+       "BrandLogo"
+      ]
+     }
+    ],
+    "frontend/app/(auth)/login/page.tsx": [
+     {
+      "path": "frontend/components/board/PublicBoardPreview.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "PublicBoardPreview"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/ContactSupportModal.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "ContactSupportModal"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     }
+    ],
+    "frontend/app/(auth)/register/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     }
+    ],
+    "frontend/app/(auth)/reset-password/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     }
+    ],
+    "frontend/app/(auth)/setup/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(auth)/verify/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     }
+    ],
+    "frontend/app/(onboarding)/layout.tsx": [
+     {
+      "path": "frontend/components/TenantProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "TenantProvider",
+       "useTenant",
+       "useModuleEnabled",
+       "BrandName",
+       "BrandLogo"
+      ]
+     }
+    ],
+    "frontend/app/(onboarding)/onboarding/page.tsx": [
+     {
+      "path": "frontend/components/TenantProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "TenantProvider",
+       "useTenant",
+       "useModuleEnabled",
+       "BrandName",
+       "BrandLogo"
+      ]
+     },
+     {
+      "path": "frontend/components/ui/CityAutocomplete.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "CityAutocomplete"
+      ]
+     },
+     {
+      "path": "frontend/hooks/useTranslation.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "useTranslation",
+       "TranslationKeys",
+       "Locale"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

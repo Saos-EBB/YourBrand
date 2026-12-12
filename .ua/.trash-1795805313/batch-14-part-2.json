@@ -1,0 +1,893 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "type": "file",
+   "name": "shop-admin.service.ts",
+   "filePath": "backend/src/modules/core/shop/shop-admin.service.ts",
+   "summary": "Service für Artikelverwaltung: Auflisten, Anlegen, Teil-Updates, transaktionaler CSV-Import (alles oder nichts) und verschlüsseltes Ablegen digitaler Keys.",
+   "tags": [
+    "service",
+    "shop",
+    "admin",
+    "csv-import"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop-admin.service.ts:hashShopCode",
+   "type": "function",
+   "name": "hashShopCode",
+   "filePath": "backend/src/modules/core/shop/shop-admin.service.ts",
+   "lineRange": [
+    25,
+    28
+   ],
+   "summary": "Hasht einen Key/Code, um ihn ohne Klartext zu suchen (Einlösen, Duplikate).",
+   "tags": [
+    "utility",
+    "shop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop-admin.service.ts:ShopAdminService",
+   "type": "class",
+   "name": "ShopAdminService",
+   "filePath": "backend/src/modules/core/shop/shop-admin.service.ts",
+   "lineRange": [
+    35,
+    172
+   ],
+   "summary": "Artikelverwaltung inklusive CSV-Import und verschlüsselter Key-Ablage.",
+   "tags": [
+    "service",
+    "shop",
+    "nestjs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "type": "file",
+   "name": "shop-alert.service.ts",
+   "filePath": "backend/src/modules/core/shop/shop-alert.service.ts",
+   "summary": "Verschickt Shop-Alarme an alle Admins per Socket-Event und bei Dringendem per Mail; liefert Zähler für Admin-Badges.",
+   "tags": [
+    "service",
+    "notification",
+    "shop",
+    "event-handler"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop-alert.service.ts:ShopAlertService",
+   "type": "class",
+   "name": "ShopAlertService",
+   "filePath": "backend/src/modules/core/shop/shop-alert.service.ts",
+   "lineRange": [
+    20,
+    60
+   ],
+   "summary": "Sendet Admin-Alarme per Socket/Mail und zählt offene Aufgaben.",
+   "tags": [
+    "service",
+    "shop",
+    "nestjs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+   "type": "file",
+   "name": "shop-buyer-mail.service.ts",
+   "filePath": "backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+   "summary": "Sendet Käufer-Mails zum Bestellstatus (eingegangen, abgelehnt), fehlertolerant ohne den Bestellablauf zu blockieren.",
+   "tags": [
+    "service",
+    "mail",
+    "notification",
+    "shop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop-buyer-mail.service.ts:ShopBuyerMailService",
+   "type": "class",
+   "name": "ShopBuyerMailService",
+   "filePath": "backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+   "lineRange": [
+    11,
+    44
+   ],
+   "summary": "Versendet Statusmails an Käufer.",
+   "tags": [
+    "service",
+    "shop",
+    "nestjs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop-cases.service.ts",
+   "type": "file",
+   "name": "shop-cases.service.ts",
+   "filePath": "backend/src/modules/core/shop/shop-cases.service.ts",
+   "summary": "Verwaltet Fälle rund um Bestellungen: Problemmeldungen der Käufer, interne Käufer-Meldungen, 'nicht angetroffen' und Stripe-Rückbuchungen mit Fristen und Verlauf.",
+   "tags": [
+    "service",
+    "support",
+    "shop",
+    "stripe",
+    "dispute"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop-cases.service.ts:ShopCasesService",
+   "type": "class",
+   "name": "ShopCasesService",
+   "filePath": "backend/src/modules/core/shop/shop-cases.service.ts",
+   "lineRange": [
+    18,
+    229
+   ],
+   "summary": "Fallverwaltung für Käufer- und Teamseite inklusive Stripe-Disputes.",
+   "tags": [
+    "service",
+    "shop",
+    "nestjs"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "type": "file",
+   "name": "shop-checkout.service.ts",
+   "filePath": "backend/src/modules/core/shop/shop-checkout.service.ts",
+   "summary": "Prüft den Warenkorb gegen DB-Artikel und Lieferart, legt die Bestellung als 'pending' an und öffnet über den Modul-Broker eine Stripe-Session mit manueller Abbuchung.",
+   "tags": [
+    "service",
+    "checkout",
+    "payment",
+    "shop",
+    "stripe"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop-checkout.service.ts:validateCart",
+   "type": "function",
+   "name": "validateCart",
+   "filePath": "backend/src/modules/core/shop/shop-checkout.service.ts",
+   "lineRange": [
+    30,
+    76
+   ],
+   "summary": "Reine Funktion: prüft Warenkorb gegen Artikel und Pflichtangaben der Lieferart, wirft BadRequest beim ersten Problem.",
+   "tags": [
+    "utility",
+    "shop"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop-checkout.service.ts:ShopCheckoutService",
+   "type": "class",
+   "name": "ShopCheckoutService",
+   "filePath": "backend/src/modules/core/shop/shop-checkout.service.ts",
+   "lineRange": [
+    79,
+    161
+   ],
+   "summary": "Erstellt Bestellung und Stripe-Checkout-Session über den Broker.",
+   "tags": [
+    "service",
+    "shop",
+    "nestjs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "type": "file",
+   "name": "shop-csv.ts",
+   "filePath": "backend/src/modules/core/shop/shop-csv.ts",
+   "summary": "RFC-4180-artiger CSV-Parser mit Trenner-Erkennung (Excel ';'), deutscher Preisinterpretation und Umwandlung von Zeilen in geprüfte Shop-Artikel.",
+   "tags": [
+    "utility",
+    "csv",
+    "parser",
+    "validation",
+    "shop"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop-csv.ts:productRuleError",
+   "type": "function",
+   "name": "productRuleError",
+   "filePath": "backend/src/modules/core/shop/shop-csv.ts",
+   "lineRange": [
+    16,
+    20
+   ],
+   "summary": "Prüft feldübergreifende Artikelregeln, gemeinsam für Formular und Import.",
+   "tags": [
+    "utility",
+    "shop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop-csv.ts:parseCsv",
+   "type": "function",
+   "name": "parseCsv",
+   "filePath": "backend/src/modules/core/shop/shop-csv.ts",
+   "lineRange": [
+    24,
+    49
+   ],
+   "summary": "Parst CSV mit Anführungszeichen, Escapes, mehrzeiligen Feldern, BOM und automatisch erkanntem Trenner.",
+   "tags": [
+    "utility",
+    "shop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop-csv.ts:parsePriceCents",
+   "type": "function",
+   "name": "parsePriceCents",
+   "filePath": "backend/src/modules/core/shop/shop-csv.ts",
+   "lineRange": [
+    52,
+    60
+   ],
+   "summary": "Wandelt deutsche/englische Preisangaben in Cent um, lehnt mehrdeutige Werte ab.",
+   "tags": [
+    "utility",
+    "shop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop-csv.ts:csvToProducts",
+   "type": "function",
+   "name": "csvToProducts",
+   "filePath": "backend/src/modules/core/shop/shop-csv.ts",
+   "lineRange": [
+    80,
+    141
+   ],
+   "summary": "Wandelt CSV-Zeilen in geprüfte Artikel mit Excel-Zeilennummern für Fehlermeldungen um.",
+   "tags": [
+    "utility",
+    "shop"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop-follow-up.service.ts",
+   "type": "file",
+   "name": "shop-follow-up.service.ts",
+   "filePath": "backend/src/modules/core/shop/shop-follow-up.service.ts",
+   "summary": "Cron-Service mit Redis-Lock für Nachfass-Aufgaben: hängende Bestellungen anhalten, an Entscheidungen erinnern, reservierte Zahlungen verfallen lassen und überfällige Fälle melden.",
+   "tags": [
+    "service",
+    "cron",
+    "scheduler",
+    "shop"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop-follow-up.service.ts:ShopFollowUpService",
+   "type": "class",
+   "name": "ShopFollowUpService",
+   "filePath": "backend/src/modules/core/shop/shop-follow-up.service.ts",
+   "lineRange": [
+    23,
+    126
+   ],
+   "summary": "Periodischer Nachfass-Job für Bestellungen und Fälle.",
+   "tags": [
+    "service",
+    "shop",
+    "nestjs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "type": "file",
+   "name": "shop-fulfillment.service.ts",
+   "filePath": "backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "summary": "Abwicklung angenommener Bestellungen: Verfügbarkeit prüfen, Bestand abbuchen, digitale Keys zuweisen, Freischalt-Codes erzeugen und Lieferfortschritt setzen.",
+   "tags": [
+    "service",
+    "fulfillment",
+    "shop",
+    "inventory"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop-fulfillment.service.ts:ShopFulfillmentService",
+   "type": "class",
+   "name": "ShopFulfillmentService",
+   "filePath": "backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "lineRange": [
+    15,
+    169
+   ],
+   "summary": "Abwicklung nach Annahme: Bestand, Keys, Codes, Fortschritt.",
+   "tags": [
+    "service",
+    "shop",
+    "nestjs"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop-fulfillment.ts",
+   "type": "file",
+   "name": "shop-fulfillment.ts",
+   "filePath": "backend/src/modules/core/shop/shop-fulfillment.ts",
+   "summary": "Reine Logik zum Lieferfortschritt (erlaubte Schritte je Lieferart, nur vorwärts) und Generator für 12-stellige Freischalt-Codes.",
+   "tags": [
+    "utility",
+    "state-machine",
+    "fulfillment",
+    "shop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop-fulfillment.ts:progressError",
+   "type": "function",
+   "name": "progressError",
+   "filePath": "backend/src/modules/core/shop/shop-fulfillment.ts",
+   "lineRange": [
+    19,
+    31
+   ],
+   "summary": "Prüft, ob ein Fortschrittsschritt für die Lieferart erlaubt und vorwärts ist.",
+   "tags": [
+    "utility",
+    "shop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop-fulfillment.ts:generateUnlockCode",
+   "type": "function",
+   "name": "generateUnlockCode",
+   "filePath": "backend/src/modules/core/shop/shop-fulfillment.ts",
+   "lineRange": [
+    35,
+    38
+   ],
+   "summary": "Erzeugt einen 12-stelligen Freischalt-Code ohne verwechselbare Zeichen.",
+   "tags": [
+    "utility",
+    "shop"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "target": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "target": "function:backend/src/modules/core/shop/shop-admin.service.ts:hashShopCode",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "target": "function:backend/src/modules/core/shop/shop-admin.service.ts:hashShopCode",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-admin.service.ts:ShopAdminService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-admin.service.ts:ShopAdminService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "target": "file:backend/src/common/mail/mail.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "target": "file:backend/src/modules/shared/events/app-events.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-alert.service.ts:ShopAlertService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-alert.service.ts:ShopAlertService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+   "target": "file:backend/src/common/mail/mail.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-invoice.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-buyer-mail.service.ts:ShopBuyerMailService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-buyer-mail.service.ts:ShopBuyerMailService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-cases.service.ts",
+   "target": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-cases.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-cases.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-cases.service.ts:ShopCasesService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-cases.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-cases.service.ts:ShopCasesService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "target": "file:backend/src/modules/core/shop/dto/checkout.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "target": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "target": "function:backend/src/modules/core/shop/shop-checkout.service.ts:validateCart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "target": "function:backend/src/modules/core/shop/shop-checkout.service.ts:validateCart",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-checkout.service.ts:ShopCheckoutService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-checkout.service.ts:ShopCheckoutService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "target": "file:backend/src/modules/core/shop/dto/admin-product.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "target": "file:backend/src/modules/core/shop/shop.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "target": "function:backend/src/modules/core/shop/shop-csv.ts:productRuleError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "target": "function:backend/src/modules/core/shop/shop-csv.ts:productRuleError",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "target": "function:backend/src/modules/core/shop/shop-csv.ts:parseCsv",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "target": "function:backend/src/modules/core/shop/shop-csv.ts:parseCsv",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "target": "function:backend/src/modules/core/shop/shop-csv.ts:parsePriceCents",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "target": "function:backend/src/modules/core/shop/shop-csv.ts:parsePriceCents",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "target": "function:backend/src/modules/core/shop/shop-csv.ts:csvToProducts",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-csv.ts",
+   "target": "function:backend/src/modules/core/shop/shop-csv.ts:csvToProducts",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-follow-up.service.ts",
+   "target": "file:backend/src/common/redis/cron-lock.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-follow-up.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-follow-up.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-follow-up.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-intake.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-follow-up.service.ts",
+   "target": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-follow-up.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-follow-up.service.ts:ShopFollowUpService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-follow-up.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-follow-up.service.ts:ShopFollowUpService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-cases.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-fulfillment.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-fulfillment.service.ts:ShopFulfillmentService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-fulfillment.service.ts:ShopFulfillmentService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-fulfillment.ts",
+   "target": "function:backend/src/modules/core/shop/shop-fulfillment.ts:progressError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-fulfillment.ts",
+   "target": "function:backend/src/modules/core/shop/shop-fulfillment.ts:progressError",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-fulfillment.ts",
+   "target": "function:backend/src/modules/core/shop/shop-fulfillment.ts:generateUnlockCode",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-fulfillment.ts",
+   "target": "function:backend/src/modules/core/shop/shop-fulfillment.ts:generateUnlockCode",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-admin.service.ts:ShopAdminService",
+   "target": "function:backend/src/modules/core/shop/shop-csv.ts:csvToProducts",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-admin.service.ts:ShopAdminService",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:encryptField",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-cases.service.ts:ShopCasesService",
+   "target": "class:backend/src/modules/core/shop/shop-alert.service.ts:ShopAlertService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-fulfillment.service.ts:ShopFulfillmentService",
+   "target": "function:backend/src/modules/core/shop/shop-fulfillment.ts:progressError",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-fulfillment.service.ts:ShopFulfillmentService",
+   "target": "function:backend/src/modules/core/shop/shop-fulfillment.ts:generateUnlockCode",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-fulfillment.service.ts:ShopFulfillmentService",
+   "target": "class:backend/src/modules/core/shop/shop-cases.service.ts:ShopCasesService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-fulfillment.service.ts:ShopFulfillmentService",
+   "target": "function:backend/src/modules/core/shop/shop-admin.service.ts:hashShopCode",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-checkout.service.ts:ShopCheckoutService",
+   "target": "function:backend/src/modules/core/shop/shop-checkout.service.ts:validateCart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-checkout.service.ts:ShopCheckoutService",
+   "target": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleBroker",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-checkout.service.ts:ShopCheckoutService",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.service.ts:SystemSettingsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-follow-up.service.ts:ShopFollowUpService",
+   "target": "class:backend/src/common/redis/cron-lock.service.ts:CronLockService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-follow-up.service.ts:ShopFollowUpService",
+   "target": "class:backend/src/modules/core/shop/shop-alert.service.ts:ShopAlertService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-follow-up.service.ts:ShopFollowUpService",
+   "target": "class:backend/src/modules/core/shop/shop-buyer-mail.service.ts:ShopBuyerMailService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-alert.service.ts:ShopAlertService",
+   "target": "class:backend/src/common/mail/mail.service.ts:MailService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-buyer-mail.service.ts:ShopBuyerMailService",
+   "target": "class:backend/src/common/mail/mail.service.ts:MailService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

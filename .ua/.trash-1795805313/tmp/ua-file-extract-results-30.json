@@ -1,0 +1,762 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 3
+    }
+  },
+  "results": [
+    {
+      "path": "backend/migrations/_archive/042_fix_demo_encoding.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 43,
+      "nonEmptyLines": 35,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/043_onboard_all_except_saos43.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 16,
+      "nonEmptyLines": 14,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/schema_v4.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 1029,
+      "nonEmptyLines": 884,
+      "definitions": [
+        {
+          "name": "users",
+          "kind": "table",
+          "fields": [
+            "id",
+            "Suche",
+            "email_search_hash",
+            "password_hash",
+            "google_id_hash",
+            "preferred_locale",
+            "role",
+            "account_type",
+            "is_verified",
+            "is_banned",
+            "ban_reason",
+            "ban_expires_at",
+            "enhanced_protection",
+            "email_verified_at",
+            "email_verification_token",
+            "email_verification_expires_at",
+            "password_reset_token",
+            "password_reset_expires_at",
+            "created_at",
+            "last_login",
+            "deleted_at",
+            "pseudonymized_at"
+          ],
+          "startLine": 280,
+          "endLine": 334
+        },
+        {
+          "name": "vulnerable_flag_audit",
+          "kind": "table",
+          "fields": [
+            "id",
+            "old_value",
+            "new_value",
+            "changed_at"
+          ],
+          "startLine": 342,
+          "endLine": 351
+        },
+        {
+          "name": "refresh_tokens",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "token_hash",
+            "device_info",
+            "is_revoked",
+            "expires_at",
+            "created_at"
+          ],
+          "startLine": 378,
+          "endLine": 392
+        },
+        {
+          "name": "agb_versions",
+          "kind": "table",
+          "fields": [
+            "id",
+            "version",
+            "type",
+            "content_normal",
+            "content_simple",
+            "content_url",
+            "valid_from",
+            "valid_until",
+            "is_current"
+          ],
+          "startLine": 398,
+          "endLine": 415
+        },
+        {
+          "name": "consent_logs",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "agb_version_id",
+            "accepted",
+            "accepted_at",
+            "ip_hash",
+            "tp_hash",
+            "withdrawn_at",
+            "withdraw_reason"
+          ],
+          "startLine": 430,
+          "endLine": 445
+        },
+        {
+          "name": "media_uploads",
+          "kind": "table",
+          "fields": [
+            "id",
+            "uploaded_by",
+            "file_url",
+            "file_type",
+            "file_use_for",
+            "context",
+            "conversation_id",
+            "org_id",
+            "moderation_status",
+            "is_encrypted",
+            "file_size_kb",
+            "uploaded_at",
+            "deleted_at",
+            "purged_at"
+          ],
+          "startLine": 459,
+          "endLine": 480
+        },
+        {
+          "name": "profiles",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "nickname",
+            "birthdate",
+            "bio",
+            "photo_id",
+            "city",
+            "location",
+            "lang_simple",
+            "font_size",
+            "high_contrast",
+            "is_published",
+            "onboarding_completed",
+            "updated_at"
+          ],
+          "startLine": 486,
+          "endLine": 521
+        },
+        {
+          "name": "profile_sensitive_data",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "consent_id",
+            "disability_type",
+            "disability_visible",
+            "collected_at",
+            "updated_at"
+          ],
+          "startLine": 533,
+          "endLine": 542
+        },
+        {
+          "name": "managed_accounts",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "caretaker_id",
+            "consent_log_id",
+            "can_read_chat",
+            "can_write_chat",
+            "can_set_protection",
+            "expires_at",
+            "revoked_at",
+            "created_at"
+          ],
+          "startLine": 562,
+          "endLine": 577
+        },
+        {
+          "name": "organizations",
+          "kind": "table",
+          "fields": [
+            "id",
+            "owner_user_id",
+            "name",
+            "logo_id",
+            "description",
+            "is_verified",
+            "created_at",
+            "deleted_at"
+          ],
+          "startLine": 583,
+          "endLine": 596
+        },
+        {
+          "name": "org_members",
+          "kind": "table",
+          "fields": [
+            "id",
+            "org_id",
+            "user_id",
+            "is_verified",
+            "role",
+            "joined_at",
+            "left_at"
+          ],
+          "startLine": 602,
+          "endLine": 613
+        },
+        {
+          "name": "interests",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name_de",
+            "name_en",
+            "category"
+          ],
+          "startLine": 619,
+          "endLine": 627
+        },
+        {
+          "name": "user_interests",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "interest_id",
+            "created_at"
+          ],
+          "startLine": 633,
+          "endLine": 639
+        },
+        {
+          "name": "contact_requests",
+          "kind": "table",
+          "fields": [
+            "id",
+            "sender_id",
+            "receiver_id",
+            "status",
+            "message_preview",
+            "expired_at",
+            "created_at",
+            "responded_at",
+            "receiver_id"
+          ],
+          "startLine": 646,
+          "endLine": 666
+        },
+        {
+          "name": "conversations",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_a_id",
+            "user_b_id",
+            "contact_request_id",
+            "status",
+            "images_enabled",
+            "audio_enabled",
+            "video_enabled",
+            "created_at",
+            "last_message_at",
+            "deleted_at",
+            "purged_at"
+          ],
+          "startLine": 672,
+          "endLine": 690
+        },
+        {
+          "name": "messages",
+          "kind": "table",
+          "fields": [
+            "id",
+            "conversation_id",
+            "sender_id",
+            "content",
+            "media_id",
+            "type",
+            "is_deleted",
+            "flagged",
+            "flagged_by",
+            "flagged_at",
+            "read_at",
+            "sent_at",
+            "deleted_at",
+            "purged_at"
+          ],
+          "startLine": 705,
+          "endLine": 736
+        },
+        {
+          "name": "blocks",
+          "kind": "table",
+          "fields": [
+            "id",
+            "blocker_id",
+            "blocked_id",
+            "reason",
+            "created_at"
+          ],
+          "startLine": 742,
+          "endLine": 752
+        },
+        {
+          "name": "reports",
+          "kind": "table",
+          "fields": [
+            "id",
+            "reporter_id",
+            "reported_user_id",
+            "message_id",
+            "reason",
+            "description",
+            "status",
+            "intent_category",
+            "reviewed_by",
+            "created_at",
+            "reviewed_at",
+            "deleted_at"
+          ],
+          "startLine": 759,
+          "endLine": 777
+        },
+        {
+          "name": "strikes",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "report_id",
+            "issued_by",
+            "type",
+            "reason",
+            "expires_at",
+            "ban_lifted_at",
+            "lifted_by_job",
+            "created_at"
+          ],
+          "startLine": 780,
+          "endLine": 798
+        },
+        {
+          "name": "subscriptions",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "plan",
+            "status",
+            "payment_provider",
+            "provider_subscription_id",
+            "started_at",
+            "expires_at",
+            "cancelled_at"
+          ],
+          "startLine": 811,
+          "endLine": 827
+        },
+        {
+          "name": "payment_logs",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "subscription_id",
+            "amount",
+            "tax_amount",
+            "currency",
+            "status",
+            "provider_tx_id",
+            "created_at"
+          ],
+          "startLine": 830,
+          "endLine": 846
+        },
+        {
+          "name": "notification_settings",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "email_messages",
+            "email_matches",
+            "email_system",
+            "push_messages",
+            "push_matches",
+            "push_system",
+            "updated_at"
+          ],
+          "startLine": 855,
+          "endLine": 866
+        },
+        {
+          "name": "notifications",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "type",
+            "content",
+            "is_read",
+            "created_at"
+          ],
+          "startLine": 875,
+          "endLine": 884
+        },
+        {
+          "name": "users_pending_pseudonymization",
+          "kind": "view",
+          "fields": [],
+          "startLine": 970,
+          "endLine": 970
+        },
+        {
+          "name": "users_with_expired_bans",
+          "kind": "view",
+          "fields": [],
+          "startLine": 988,
+          "endLine": 988
+        },
+        {
+          "name": "idx_users_role",
+          "kind": "index",
+          "fields": [],
+          "startLine": 892,
+          "endLine": 892
+        },
+        {
+          "name": "idx_users_is_banned",
+          "kind": "index",
+          "fields": [],
+          "startLine": 893,
+          "endLine": 893
+        },
+        {
+          "name": "idx_users_deleted_at",
+          "kind": "index",
+          "fields": [],
+          "startLine": 894,
+          "endLine": 894
+        },
+        {
+          "name": "idx_users_pseudonymized",
+          "kind": "index",
+          "fields": [],
+          "startLine": 895,
+          "endLine": 895
+        },
+        {
+          "name": "idx_users_vulnerable",
+          "kind": "index",
+          "fields": [],
+          "startLine": 896,
+          "endLine": 896
+        },
+        {
+          "name": "idx_profiles_location",
+          "kind": "index",
+          "fields": [],
+          "startLine": 899,
+          "endLine": 899
+        },
+        {
+          "name": "idx_profiles_published",
+          "kind": "index",
+          "fields": [],
+          "startLine": 900,
+          "endLine": 900
+        },
+        {
+          "name": "idx_profiles_city",
+          "kind": "index",
+          "fields": [],
+          "startLine": 901,
+          "endLine": 901
+        },
+        {
+          "name": "idx_sensitive_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 904,
+          "endLine": 904
+        },
+        {
+          "name": "idx_sensitive_visible",
+          "kind": "index",
+          "fields": [],
+          "startLine": 905,
+          "endLine": 905
+        },
+        {
+          "name": "idx_refresh_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 908,
+          "endLine": 908
+        },
+        {
+          "name": "idx_refresh_expires",
+          "kind": "index",
+          "fields": [],
+          "startLine": 909,
+          "endLine": 909
+        },
+        {
+          "name": "idx_refresh_revoked",
+          "kind": "index",
+          "fields": [],
+          "startLine": 910,
+          "endLine": 910
+        },
+        {
+          "name": "idx_contact_receiver",
+          "kind": "index",
+          "fields": [],
+          "startLine": 913,
+          "endLine": 913
+        },
+        {
+          "name": "idx_contact_status",
+          "kind": "index",
+          "fields": [],
+          "startLine": 914,
+          "endLine": 914
+        },
+        {
+          "name": "idx_conv_user_a",
+          "kind": "index",
+          "fields": [],
+          "startLine": 917,
+          "endLine": 917
+        },
+        {
+          "name": "idx_conv_user_b",
+          "kind": "index",
+          "fields": [],
+          "startLine": 918,
+          "endLine": 918
+        },
+        {
+          "name": "idx_conv_last_msg",
+          "kind": "index",
+          "fields": [],
+          "startLine": 919,
+          "endLine": 919
+        },
+        {
+          "name": "idx_conv_deleted",
+          "kind": "index",
+          "fields": [],
+          "startLine": 920,
+          "endLine": 920
+        },
+        {
+          "name": "idx_msg_conversation",
+          "kind": "index",
+          "fields": [],
+          "startLine": 923,
+          "endLine": 923
+        },
+        {
+          "name": "idx_msg_sender",
+          "kind": "index",
+          "fields": [],
+          "startLine": 924,
+          "endLine": 924
+        },
+        {
+          "name": "idx_msg_flagged",
+          "kind": "index",
+          "fields": [],
+          "startLine": 925,
+          "endLine": 925
+        },
+        {
+          "name": "idx_msg_unread",
+          "kind": "index",
+          "fields": [],
+          "startLine": 926,
+          "endLine": 926
+        },
+        {
+          "name": "idx_msg_deleted",
+          "kind": "index",
+          "fields": [],
+          "startLine": 927,
+          "endLine": 927
+        },
+        {
+          "name": "idx_blocks_blocker",
+          "kind": "index",
+          "fields": [],
+          "startLine": 930,
+          "endLine": 930
+        },
+        {
+          "name": "idx_blocks_blocked",
+          "kind": "index",
+          "fields": [],
+          "startLine": 931,
+          "endLine": 931
+        },
+        {
+          "name": "idx_reports_status",
+          "kind": "index",
+          "fields": [],
+          "startLine": 934,
+          "endLine": 934
+        },
+        {
+          "name": "idx_reports_reported",
+          "kind": "index",
+          "fields": [],
+          "startLine": 935,
+          "endLine": 935
+        },
+        {
+          "name": "idx_strikes_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 938,
+          "endLine": 938
+        },
+        {
+          "name": "idx_strikes_expires",
+          "kind": "index",
+          "fields": [],
+          "startLine": 939,
+          "endLine": 939
+        },
+        {
+          "name": "idx_sub_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 942,
+          "endLine": 942
+        },
+        {
+          "name": "idx_sub_status",
+          "kind": "index",
+          "fields": [],
+          "startLine": 943,
+          "endLine": 943
+        },
+        {
+          "name": "idx_sub_expires",
+          "kind": "index",
+          "fields": [],
+          "startLine": 944,
+          "endLine": 944
+        },
+        {
+          "name": "idx_notif_user_unread",
+          "kind": "index",
+          "fields": [],
+          "startLine": 947,
+          "endLine": 947
+        },
+        {
+          "name": "idx_consent_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 950,
+          "endLine": 950
+        },
+        {
+          "name": "idx_user_interests_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 953,
+          "endLine": 953
+        },
+        {
+          "name": "idx_media_uploader",
+          "kind": "index",
+          "fields": [],
+          "startLine": 956,
+          "endLine": 956
+        },
+        {
+          "name": "idx_media_moderation",
+          "kind": "index",
+          "fields": [],
+          "startLine": 957,
+          "endLine": 957
+        },
+        {
+          "name": "idx_media_deleted",
+          "kind": "index",
+          "fields": [],
+          "startLine": 958,
+          "endLine": 958
+        },
+        {
+          "name": "idx_vuln_audit_user",
+          "kind": "index",
+          "fields": [],
+          "startLine": 961,
+          "endLine": 961
+        },
+        {
+          "name": "idx_vuln_audit_changed",
+          "kind": "index",
+          "fields": [],
+          "startLine": 962,
+          "endLine": 962
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 66
+      }
+    }
+  ]
+}

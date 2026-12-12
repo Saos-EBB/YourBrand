@@ -1,0 +1,1168 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/common/decorators/roles.decorator.ts",
+   "type": "file",
+   "name": "roles.decorator.ts",
+   "filePath": "backend/src/common/decorators/roles.decorator.ts",
+   "summary": "Decorator @Roles, der per SetMetadata die für eine Route erforderlichen Benutzerrollen hinterlegt; wird vom RolesGuard ausgewertet.",
+   "tags": [
+    "decorator",
+    "autorisierung",
+    "rollen",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/decorators/roles.decorator.ts:Roles",
+   "type": "function",
+   "name": "Roles",
+   "filePath": "backend/src/common/decorators/roles.decorator.ts",
+   "lineRange": [
+    3,
+    3
+   ],
+   "summary": "Setzt die Metadaten 'roles' mit den erlaubten Rollen für Controller oder Handler.",
+   "tags": [
+    "decorator",
+    "rollen",
+    "metadaten"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/guards/owner.guard.ts",
+   "type": "file",
+   "name": "owner.guard.ts",
+   "filePath": "backend/src/common/guards/owner.guard.ts",
+   "summary": "NestJS-Guard, der nur Anfragen von Benutzern mit der Rolle 'owner' durchlässt und sonst eine ForbiddenException wirft.",
+   "tags": [
+    "guard",
+    "autorisierung",
+    "middleware",
+    "owner"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/guards/owner.guard.ts:OwnerGuard",
+   "type": "class",
+   "name": "OwnerGuard",
+   "filePath": "backend/src/common/guards/owner.guard.ts",
+   "lineRange": [
+    4,
+    13
+   ],
+   "summary": "CanActivate-Guard, der request.user.role auf 'owner' prüft.",
+   "tags": [
+    "guard",
+    "autorisierung",
+    "owner"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/guards/roles.guard.ts",
+   "type": "file",
+   "name": "roles.guard.ts",
+   "filePath": "backend/src/common/guards/roles.guard.ts",
+   "summary": "Rollenbasierter NestJS-Guard, der per Reflector die @Roles-Metadaten liest und die Rolle des angemeldeten Benutzers dagegen prüft.",
+   "tags": [
+    "guard",
+    "autorisierung",
+    "rollen",
+    "middleware"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/guards/roles.guard.ts:RolesGuard",
+   "type": "class",
+   "name": "RolesGuard",
+   "filePath": "backend/src/common/guards/roles.guard.ts",
+   "lineRange": [
+    5,
+    24
+   ],
+   "summary": "Guard, der die mit @Roles hinterlegten Rollen mit der Benutzerrolle abgleicht.",
+   "tags": [
+    "guard",
+    "rollen",
+    "reflector"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/mail/mail.module.ts",
+   "type": "file",
+   "name": "mail.module.ts",
+   "filePath": "backend/src/common/mail/mail.module.ts",
+   "summary": "NestJS-Modul, das den MailService bereitstellt und exportiert.",
+   "tags": [
+    "nestjs-module",
+    "mail",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/mail/mail.module.ts:MailModule",
+   "type": "class",
+   "name": "MailModule",
+   "filePath": "backend/src/common/mail/mail.module.ts",
+   "lineRange": [
+    8,
+    8
+   ],
+   "summary": "Modul-Klasse, die MailService als Provider registriert und exportiert.",
+   "tags": [
+    "nestjs-module",
+    "mail"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/mail/mail.service.ts",
+   "type": "file",
+   "name": "mail.service.ts",
+   "filePath": "backend/src/common/mail/mail.service.ts",
+   "summary": "Zentraler E-Mail-Dienst, der transaktionale Mails versendet: Verifizierung, Passwort-Reset, Sperrung, DSGVO-Export, Auto-Suspend sowie Shop-Benachrichtigungen und Rechnungen.",
+   "tags": [
+    "service",
+    "mail",
+    "benachrichtigung",
+    "transaktional"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/common/mail/mail.service.ts:MailService",
+   "type": "class",
+   "name": "MailService",
+   "filePath": "backend/src/common/mail/mail.service.ts",
+   "lineRange": [
+    5,
+    151
+   ],
+   "summary": "Injectable-Service mit je einer Methode pro Mail-Typ (Verifizierung, Reset, Bann, DSGVO-Export, Shop-Bestellung, Rechnung).",
+   "tags": [
+    "service",
+    "mail",
+    "shop",
+    "dsgvo"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "file",
+   "name": "queue.constants.ts",
+   "filePath": "backend/src/common/queue/queue.constants.ts",
+   "summary": "Konstanten für BullMQ-Queue-Namen (Medienverarbeitung, Auto-Suspend, Medien-Tickets, DSGVO-Export, Shop-Rechnungen) und Standard-Job-Optionen.",
+   "tags": [
+    "konstanten",
+    "queue",
+    "bullmq",
+    "konfiguration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/queue/queue.module.ts",
+   "type": "file",
+   "name": "queue.module.ts",
+   "filePath": "backend/src/common/queue/queue.module.ts",
+   "summary": "Konfiguriert die gemeinsame BullMQ-Verbindung zu Redis mit mandantenspezifischem Queue-Prefix; wird von AppModule (Producer) und WorkerModule (Consumer) importiert.",
+   "tags": [
+    "nestjs-module",
+    "queue",
+    "bullmq",
+    "mandantenfaehig",
+    "redis"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/queue/queue.module.ts:QueueModule",
+   "type": "class",
+   "name": "QueueModule",
+   "filePath": "backend/src/common/queue/queue.module.ts",
+   "lineRange": [
+    31,
+    31
+   ],
+   "summary": "Modul, das BullModule.forRootAsync mit Redis-Verbindung und Mandanten-Prefix einrichtet und exportiert.",
+   "tags": [
+    "nestjs-module",
+    "bullmq",
+    "redis"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/redis/ban-list.service.ts",
+   "type": "file",
+   "name": "ban-list.service.ts",
+   "filePath": "backend/src/common/redis/ban-list.service.ts",
+   "summary": "Redis-basierte Sperrliste für bereits ausgegebene Access-Tokens gebannter Benutzer, damit ein Bann sofort statt erst mit Token-Ablauf greift.",
+   "tags": [
+    "service",
+    "redis",
+    "sicherheit",
+    "bann",
+    "jwt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/redis/ban-list.service.ts:bannedKey",
+   "type": "function",
+   "name": "bannedKey",
+   "filePath": "backend/src/common/redis/ban-list.service.ts",
+   "lineRange": [
+    6,
+    6
+   ],
+   "summary": "Erzeugt den Redis-Schlüssel 'user:banned:<id>' für einen Benutzer.",
+   "tags": [
+    "utility",
+    "redis",
+    "schluessel"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/redis/ban-list.service.ts:BanListService",
+   "type": "class",
+   "name": "BanListService",
+   "filePath": "backend/src/common/redis/ban-list.service.ts",
+   "lineRange": [
+    15,
+    33
+   ],
+   "summary": "Schreibt und löscht Bann-Einträge in Redis mit TTL entsprechend der maximalen Token-Lebensdauer bzw. Bann-Dauer.",
+   "tags": [
+    "service",
+    "redis",
+    "bann",
+    "ttl"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/config/app.config.ts",
+   "type": "file",
+   "name": "app.config.ts",
+   "filePath": "backend/src/config/app.config.ts",
+   "summary": "Registriert die 'app'-Konfiguration (NODE_ENV, Port, Verschlüsselungsschlüssel, JWT-Secret und Ablaufzeiten) aus Umgebungsvariablen.",
+   "tags": [
+    "konfiguration",
+    "nestjs-config",
+    "umgebungsvariablen",
+    "jwt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/config/database.config.ts",
+   "type": "file",
+   "name": "database.config.ts",
+   "filePath": "backend/src/config/database.config.ts",
+   "summary": "Registriert die 'database'-Konfiguration mit Host, Port, mandantenspezifischem Datenbanknamen, Pool-Größe und Statement-Timeout.",
+   "tags": [
+    "konfiguration",
+    "datenbank",
+    "postgresql",
+    "mandantenfaehig"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "type": "file",
+   "name": "admin.controller.ts",
+   "filePath": "backend/src/modules/core/admin/admin.controller.ts",
+   "summary": "REST-Controller für den Admin-/Owner-Bereich: Medienfreigabe, Benutzerverwaltung (Bann, Rollen, E-Mail, Export), Meldungen, Strikes, Profanity-Liste, Tickets, Dashboard-Statistiken, Transaktionen und Systemeinstellungen.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "admin",
+    "moderation",
+    "dashboard"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/admin.controller.ts:AdminController",
+   "type": "class",
+   "name": "AdminController",
+   "filePath": "backend/src/modules/core/admin/admin.controller.ts",
+   "lineRange": [
+    26,
+    303
+   ],
+   "summary": "Controller mit über 30 Admin-Endpunkten, abgesichert über JwtGuard, RolesGuard und OwnerGuard, die an den AdminService delegieren.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "admin",
+    "guards"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/admin.module.ts",
+   "type": "file",
+   "name": "admin.module.ts",
+   "filePath": "backend/src/modules/core/admin/admin.module.ts",
+   "summary": "NestJS-Modul des Admin-Bereichs, das Controller, Service, Pseudonymisierungs-Task, Entities sowie Chat-, Moderations-, Benachrichtigungs- und Systemeinstellungs-Module zusammenführt.",
+   "tags": [
+    "nestjs-module",
+    "admin",
+    "dependency-injection",
+    "verdrahtung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/admin.module.ts:AdminModule",
+   "type": "class",
+   "name": "AdminModule",
+   "filePath": "backend/src/modules/core/admin/admin.module.ts",
+   "lineRange": [
+    32,
+    32
+   ],
+   "summary": "Modul-Klasse, die Admin-Controller, -Service und benötigte Repositories registriert.",
+   "tags": [
+    "nestjs-module",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/admin.service.ts",
+   "type": "file",
+   "name": "admin.service.ts",
+   "filePath": "backend/src/modules/core/admin/admin.service.ts",
+   "summary": "Kern-Geschäftslogik des Admin-Bereichs: Medienmoderation, Benutzersperren inkl. Redis-Sperrliste, Rollen- und Admin-Verwaltung, Meldungen, Strikes, Profanity-Filter, Tickets, Einstellungen sowie gecachte Dashboard-Statistiken und Analytics.",
+   "tags": [
+    "service",
+    "admin",
+    "moderation",
+    "dashboard",
+    "benutzerverwaltung"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/admin.service.ts:AdminService",
+   "type": "class",
+   "name": "AdminService",
+   "filePath": "backend/src/modules/core/admin/admin.service.ts",
+   "lineRange": [
+    46,
+    836
+   ],
+   "summary": "Umfangreicher Service mit ca. 35 Methoden für Moderation, Benutzerverwaltung, Strikes, Tickets, Einstellungen und Dashboard-Auswertungen.",
+   "tags": [
+    "service",
+    "admin",
+    "moderation",
+    "statistik"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dashboard-analytics.query.ts",
+   "type": "file",
+   "name": "dashboard-analytics.query.ts",
+   "filePath": "backend/src/modules/core/admin/dashboard-analytics.query.ts",
+   "summary": "DI-freie Abfragefunktionen für Zeitreihen, KPIs, Funnel, Aktivitäts-Heatmap und Top-Listen der Analytics-Ansicht; genutzt vom AdminService und der Mandanten-Console.",
+   "tags": [
+    "query",
+    "analytics",
+    "sql",
+    "dashboard",
+    "utility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/modules/core/admin/dashboard-analytics.query.ts:parseAnalyticsRange",
+   "type": "function",
+   "name": "parseAnalyticsRange",
+   "filePath": "backend/src/modules/core/admin/dashboard-analytics.query.ts",
+   "lineRange": [
+    48,
+    51
+   ],
+   "summary": "Validiert einen Zeitraum-Parameter auf 7, 30 oder 90 Tage mit Fallback 30.",
+   "tags": [
+    "validierung",
+    "analytics",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/admin/dashboard-analytics.query.ts:collectDashboardAnalytics",
+   "type": "function",
+   "name": "collectDashboardAnalytics",
+   "filePath": "backend/src/modules/core/admin/dashboard-analytics.query.ts",
+   "lineRange": [
+    53,
+    191
+   ],
+   "summary": "Führt die SQL-Abfragen für Buckets, Serien, KPIs, Funnel, Heatmap, Abos und Top-Interessen/-Städte aus und baut das DashboardAnalytics-Objekt.",
+   "tags": [
+    "query",
+    "analytics",
+    "sql",
+    "zeitreihen"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dashboard-stats.query.ts",
+   "type": "file",
+   "name": "dashboard-stats.query.ts",
+   "filePath": "backend/src/modules/core/admin/dashboard-stats.query.ts",
+   "summary": "DI-freie Sammlung von COUNT/SUM-Abfragen für die Kennzahlen des Admin-Dashboards (Benutzer, Abos, Umsatz, Nachrichten, Meldungen, Tickets, Medien).",
+   "tags": [
+    "query",
+    "statistik",
+    "sql",
+    "dashboard"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/admin/dashboard-stats.query.ts:collectDashboardStats",
+   "type": "function",
+   "name": "collectDashboardStats",
+   "filePath": "backend/src/modules/core/admin/dashboard-stats.query.ts",
+   "lineRange": [
+    27,
+    36
+   ],
+   "summary": "Führt alle Kennzahlen-Abfragen parallel über eine übergebene Query-Funktion aus und mappt sie auf AdminDashboardStatsDto.",
+   "tags": [
+    "query",
+    "statistik",
+    "parallel"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/common/decorators/roles.decorator.ts",
+   "target": "function:backend/src/common/decorators/roles.decorator.ts:Roles",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/decorators/roles.decorator.ts",
+   "target": "function:backend/src/common/decorators/roles.decorator.ts:Roles",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/guards/owner.guard.ts",
+   "target": "class:backend/src/common/guards/owner.guard.ts:OwnerGuard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/guards/owner.guard.ts",
+   "target": "class:backend/src/common/guards/owner.guard.ts:OwnerGuard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/guards/roles.guard.ts",
+   "target": "class:backend/src/common/guards/roles.guard.ts:RolesGuard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/guards/roles.guard.ts",
+   "target": "class:backend/src/common/guards/roles.guard.ts:RolesGuard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/guards/roles.guard.ts",
+   "target": "file:backend/src/common/decorators/roles.decorator.ts",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:backend/src/common/mail/mail.module.ts",
+   "target": "file:backend/src/common/mail/mail.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/mail/mail.module.ts",
+   "target": "class:backend/src/common/mail/mail.module.ts:MailModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/mail/mail.module.ts",
+   "target": "class:backend/src/common/mail/mail.module.ts:MailModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/mail/mail.service.ts",
+   "target": "class:backend/src/common/mail/mail.service.ts:MailService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/mail/mail.service.ts",
+   "target": "class:backend/src/common/mail/mail.service.ts:MailService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/queue/queue.module.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/queue/queue.module.ts",
+   "target": "class:backend/src/common/queue/queue.module.ts:QueueModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/queue/queue.module.ts",
+   "target": "class:backend/src/common/queue/queue.module.ts:QueueModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/redis/ban-list.service.ts",
+   "target": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/redis/ban-list.service.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/redis/ban-list.service.ts",
+   "target": "function:backend/src/common/redis/ban-list.service.ts:bannedKey",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/redis/ban-list.service.ts",
+   "target": "function:backend/src/common/redis/ban-list.service.ts:bannedKey",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/redis/ban-list.service.ts",
+   "target": "class:backend/src/common/redis/ban-list.service.ts:BanListService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/redis/ban-list.service.ts",
+   "target": "class:backend/src/common/redis/ban-list.service.ts:BanListService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/config/database.config.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/common/decorators/roles.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/common/guards/owner.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/common/guards/roles.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/common/route-class/route-class.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/admin/admin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/admin/dashboard-analytics.query.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/admin/dto/add-profanity-word.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/admin/dto/admin-create-strike.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/admin/dto/ban-user.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/admin/dto/create-admin-user.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/admin/dto/set-vulnerable-flag.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/admin/dto/update-report.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/admin/dto/update-setting.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/admin/dto/update-user-email.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/admin/dto/update-user-role.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "file:backend/src/modules/core/moderation/dto/reject-media.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "class:backend/src/modules/core/admin/admin.controller.ts:AdminController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "target": "class:backend/src/modules/core/admin/admin.controller.ts:AdminController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/admin/admin.controller.ts:AdminController",
+   "target": "function:backend/src/modules/core/admin/dashboard-analytics.query.ts:parseAnalyticsRange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/admin/admin.controller.ts:AdminController",
+   "target": "class:backend/src/modules/core/admin/admin.service.ts:AdminService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/common/guards/owner.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/common/guards/roles.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/common/mail/mail.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/admin/admin.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/admin/admin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/admin/tasks/pseudonymization.task.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/chat/chat.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/moderation/entities/report.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "class:backend/src/modules/core/admin/admin.module.ts:AdminModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.module.ts",
+   "target": "class:backend/src/modules/core/admin/admin.module.ts:AdminModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/common/mail/mail.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/common/redis/ban-list.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dashboard-analytics.query.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dashboard-stats.query.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dto/add-profanity-word.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dto/admin-create-strike.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dto/admin-dashboard-stats.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dto/admin-stats.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dto/ban-user.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dto/create-admin-user.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dto/set-vulnerable-flag.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dto/update-report.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dto/update-user-email.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dto/update-user-role.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/admin/dto/user-dashboard-stats.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/chat/conversations.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/moderation/dto/create-strike.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/moderation/entities/report.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/moderation/profanity.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "class:backend/src/modules/core/admin/admin.service.ts:AdminService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/admin.service.ts",
+   "target": "class:backend/src/modules/core/admin/admin.service.ts:AdminService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/admin/admin.service.ts:AdminService",
+   "target": "function:backend/src/modules/core/admin/dashboard-stats.query.ts:collectDashboardStats",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/admin/admin.service.ts:AdminService",
+   "target": "function:backend/src/modules/core/admin/dashboard-analytics.query.ts:collectDashboardAnalytics",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/admin/admin.service.ts:AdminService",
+   "target": "class:backend/src/common/redis/ban-list.service.ts:BanListService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dashboard-analytics.query.ts",
+   "target": "function:backend/src/modules/core/admin/dashboard-analytics.query.ts:parseAnalyticsRange",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dashboard-analytics.query.ts",
+   "target": "function:backend/src/modules/core/admin/dashboard-analytics.query.ts:parseAnalyticsRange",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dashboard-analytics.query.ts",
+   "target": "function:backend/src/modules/core/admin/dashboard-analytics.query.ts:collectDashboardAnalytics",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dashboard-analytics.query.ts",
+   "target": "function:backend/src/modules/core/admin/dashboard-analytics.query.ts:collectDashboardAnalytics",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dashboard-stats.query.ts",
+   "target": "file:backend/src/modules/core/admin/dto/admin-dashboard-stats.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dashboard-stats.query.ts",
+   "target": "function:backend/src/modules/core/admin/dashboard-stats.query.ts:collectDashboardStats",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dashboard-stats.query.ts",
+   "target": "function:backend/src/modules/core/admin/dashboard-stats.query.ts:collectDashboardStats",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

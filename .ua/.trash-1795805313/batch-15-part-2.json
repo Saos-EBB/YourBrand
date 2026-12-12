@@ -1,0 +1,894 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/core/shop/shop-refund.service.ts",
+   "type": "file",
+   "name": "shop-refund.service.ts",
+   "filePath": "backend/src/modules/core/shop/shop-refund.service.ts",
+   "summary": "Erstattungen und Käufersperren: führt Teil-/Vollerstattungen über den Zahlungsanbieter aus, übernimmt externe Erstattungen und stößt Gutschriften an.",
+   "tags": [
+    "service",
+    "erstattung",
+    "zahlung",
+    "sperre",
+    "gutschrift"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop-risk.service.ts",
+   "type": "file",
+   "name": "shop-risk.service.ts",
+   "filePath": "backend/src/modules/core/shop/shop-risk.service.ts",
+   "summary": "Lädt Risiko-Schwellen aus den Systemeinstellungen und ermittelt Risiko-Fakten eines Käufers (Vorbestellungen, Frequenz, Kartenwiederverwendung, Disputes) aus der Datenbank.",
+   "tags": [
+    "service",
+    "risikopruefung",
+    "datenbank",
+    "einstellungen"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop-risk.ts",
+   "type": "file",
+   "name": "shop-risk.ts",
+   "filePath": "backend/src/modules/core/shop/shop-risk.ts",
+   "summary": "DB-freie Risikoregeln: Standard-Schwellen und Funktionen, die aus Fakten Haltegründe und Entscheidungsfristen ableiten.",
+   "tags": [
+    "risikopruefung",
+    "business-rules",
+    "pure-functions",
+    "type-definition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop.constants.ts",
+   "type": "file",
+   "name": "shop.constants.ts",
+   "filePath": "backend/src/modules/core/shop/shop.constants.ts",
+   "summary": "Zentrale Shop-Konstanten: Fulfillment-Arten, Sortierungen, Seitengröße, Liefermodi, Versandkosten und MwSt-Sätze.",
+   "tags": [
+    "konstanten",
+    "config",
+    "shop",
+    "type-definition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "type": "file",
+   "name": "shop.controller.ts",
+   "filePath": "backend/src/modules/core/shop/shop.controller.ts",
+   "summary": "Öffentlicher Shop-REST-Controller (Modul-geschützt) für Produkte, Bewertungen, Checkout, eigene Bestellungen/Rechnungen, Code-Einlösung und Problemfälle.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "rest",
+    "shop"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop.module.ts",
+   "type": "file",
+   "name": "shop.module.ts",
+   "filePath": "backend/src/modules/core/shop/shop.module.ts",
+   "summary": "NestJS-Modul, das alle Shop-Controller und -Services, die Rechnungsqueue sowie Mail- und Systemeinstellungsmodul zusammenführt.",
+   "tags": [
+    "nestjs-module",
+    "dependency-injection",
+    "shop",
+    "entry-point"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/shop/shop.service.ts",
+   "type": "file",
+   "name": "shop.service.ts",
+   "filePath": "backend/src/modules/core/shop/shop.service.ts",
+   "summary": "Katalog-Service: Shop-Einstellungen, gefilterte Produktlisten, Produktdetails und Bewertungen nur für Käufer, die das Produkt gekauft haben.",
+   "tags": [
+    "service",
+    "katalog",
+    "bewertungen",
+    "query-builder"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "type": "file",
+   "name": "module-broker.ts",
+   "filePath": "backend/src/modules/shared/broker/module-broker.ts",
+   "summary": "Zentraler Vermittler zwischen pro Mandant abschaltbaren Feature-Modulen: definiert Zahlungs-Gateway-, Event- und Unlock-Verträge und vermittelt Anbieter an Nutzer ohne direkte Modulkopplung.",
+   "tags": [
+    "broker",
+    "entkopplung",
+    "zahlung",
+    "type-definition",
+    "singleton"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Broker-Pattern mit Registrierung zur Laufzeit (onModuleInit) statt Modul-Imports; diskriminierte Union-Typen für PaymentEvent."
+  },
+  {
+   "id": "file:scripts/shop-demo/seed-orders.ts",
+   "type": "file",
+   "name": "seed-orders.ts",
+   "filePath": "scripts/shop-demo/seed-orders.ts",
+   "summary": "Demo-Seed-Skript, das Testbestellungen in allen Zuständen anlegt (über den echten ShopFulfillmentService, ohne Stripe), damit Admin-Konsole und 'Meine Bestellungen' gefüllt sind.",
+   "tags": [
+    "script",
+    "seed",
+    "demo",
+    "testdaten"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop-refund.service.ts:ShopRefundService",
+   "type": "class",
+   "name": "ShopRefundService",
+   "filePath": "backend/src/modules/core/shop/shop-refund.service.ts",
+   "lineRange": [
+    16,
+    174
+   ],
+   "summary": "Führt Erstattungen über das Zahlungs-Gateway aus, übernimmt externe Erstattungen, erstellt Gutschriften und sperrt/entsperrt Käufer.",
+   "tags": [
+    "service",
+    "erstattung",
+    "sperre"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop-risk.service.ts:ShopRiskService",
+   "type": "class",
+   "name": "ShopRiskService",
+   "filePath": "backend/src/modules/core/shop/shop-risk.service.ts",
+   "lineRange": [
+    8,
+    36
+   ],
+   "summary": "Liefert Risiko-Schwellen aus den Systemeinstellungen und sammelt Risiko-Fakten per SQL.",
+   "tags": [
+    "service",
+    "risikopruefung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop-risk.ts:holdReasons",
+   "type": "function",
+   "name": "holdReasons",
+   "filePath": "backend/src/modules/core/shop/shop-risk.ts",
+   "lineRange": [
+    29,
+    39
+   ],
+   "summary": "Bestimmt aus Risiko-Fakten und Schwellen die Gründe, eine Bestellung anzuhalten.",
+   "tags": [
+    "business-rules",
+    "risikopruefung",
+    "pure-functions"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop-risk.ts:decideMinutes",
+   "type": "function",
+   "name": "decideMinutes",
+   "filePath": "backend/src/modules/core/shop/shop-risk.ts",
+   "lineRange": [
+    42,
+    44
+   ],
+   "summary": "Liefert die Entscheidungsfrist in Minuten abhängig vom Liefermodus (Essen kurz, sonst lang).",
+   "tags": [
+    "business-rules",
+    "frist",
+    "pure-functions"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop.controller.ts:ShopController",
+   "type": "class",
+   "name": "ShopController",
+   "filePath": "backend/src/modules/core/shop/shop.controller.ts",
+   "lineRange": [
+    23,
+    106
+   ],
+   "summary": "REST-Endpunkte für Käufer: Produkte, Bewertungen, Checkout, Bestellungen, Rechnungen, Code-Einlösung und Problemfälle.",
+   "tags": [
+    "controller",
+    "api-handler",
+    "rest"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop.module.ts:ShopModule",
+   "type": "class",
+   "name": "ShopModule",
+   "filePath": "backend/src/modules/core/shop/shop.module.ts",
+   "lineRange": [
+    39,
+    39
+   ],
+   "summary": "NestJS-Moduldefinition des Shops mit allen Providern, Controllern und der Rechnungsqueue.",
+   "tags": [
+    "nestjs-module",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/shop/shop.service.ts:buildProductFilter",
+   "type": "function",
+   "name": "buildProductFilter",
+   "filePath": "backend/src/modules/core/shop/shop.service.ts",
+   "lineRange": [
+    51,
+    70
+   ],
+   "summary": "Baut aus Listen-Query-Parametern die SQL-Filterbedingungen für Produkte.",
+   "tags": [
+    "query-builder",
+    "filter",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/shop/shop.service.ts:ShopService",
+   "type": "class",
+   "name": "ShopService",
+   "filePath": "backend/src/modules/core/shop/shop.service.ts",
+   "lineRange": [
+    73,
+    147
+   ],
+   "summary": "Katalog-Service für Einstellungen, Produktlisten/-details und kaufgebundene Bewertungen.",
+   "tags": [
+    "service",
+    "katalog",
+    "bewertungen"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleUnavailableError",
+   "type": "class",
+   "name": "ModuleUnavailableError",
+   "filePath": "backend/src/modules/shared/broker/module-broker.ts",
+   "lineRange": [
+    51,
+    55
+   ],
+   "summary": "Fehler, wenn kein Modul die angefragte Fähigkeit anbietet (Modul für Mandanten deaktiviert).",
+   "tags": [
+    "fehler",
+    "broker",
+    "exception"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleBroker",
+   "type": "class",
+   "name": "ModuleBroker",
+   "filePath": "backend/src/modules/shared/broker/module-broker.ts",
+   "lineRange": [
+    58,
+    101
+   ],
+   "summary": "Injectable-Vermittler, bei dem sich Zahlungs-, Unlock- und Event-Anbieter registrieren und über den Nutzer sie aufrufen.",
+   "tags": [
+    "broker",
+    "registry",
+    "entkopplung"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:scripts/shop-demo/seed-orders.ts:main",
+   "type": "function",
+   "name": "main",
+   "filePath": "scripts/shop-demo/seed-orders.ts",
+   "lineRange": [
+    39,
+    129
+   ],
+   "summary": "Legt idempotent Demo-Bestellungen in allen Zuständen samt Keys, Codes und Fällen per DataSource an.",
+   "tags": [
+    "seed",
+    "demo",
+    "datenbank"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/core/shop/shop-refund.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-refund.service.ts:ShopRefundService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-refund.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-refund.service.ts:ShopRefundService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-risk.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-risk.service.ts:ShopRiskService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-risk.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop-risk.service.ts:ShopRiskService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-risk.ts",
+   "target": "function:backend/src/modules/core/shop/shop-risk.ts:holdReasons",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-risk.ts",
+   "target": "function:backend/src/modules/core/shop/shop-risk.ts:holdReasons",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-risk.ts",
+   "target": "function:backend/src/modules/core/shop/shop-risk.ts:decideMinutes",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-risk.ts",
+   "target": "function:backend/src/modules/core/shop/shop-risk.ts:decideMinutes",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "class:backend/src/modules/core/shop/shop.controller.ts:ShopController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "class:backend/src/modules/core/shop/shop.controller.ts:ShopController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "class:backend/src/modules/core/shop/shop.module.ts:ShopModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "class:backend/src/modules/core/shop/shop.module.ts:ShopModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.service.ts",
+   "target": "function:backend/src/modules/core/shop/shop.service.ts:buildProductFilter",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.service.ts",
+   "target": "function:backend/src/modules/core/shop/shop.service.ts:buildProductFilter",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop.service.ts:ShopService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.service.ts",
+   "target": "class:backend/src/modules/core/shop/shop.service.ts:ShopService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "target": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleUnavailableError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "target": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleUnavailableError",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "target": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleBroker",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "target": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleBroker",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:scripts/shop-demo/seed-orders.ts",
+   "target": "function:scripts/shop-demo/seed-orders.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-refund.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-invoice.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-refund.service.ts",
+   "target": "file:backend/src/modules/shared/broker/module-broker.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-risk.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop-risk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop-risk.service.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/dto/case.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/dto/checkout.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/dto/create-review.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/dto/list-products.query.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/dto/my-orders.query.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/dto/redeem.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-cases.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-invoice.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-orders.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop-redeem.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "target": "file:backend/src/modules/core/shop/shop.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/common/mail/mail.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-admin.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-buyer-mail.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-cases.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-checkout.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-follow-up.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-intake.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-invoice.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-orders-admin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-orders.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-payment-events.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-redeem.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-refund.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-risk.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.module.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.service.ts",
+   "target": "file:backend/src/modules/core/shop/dto/create-review.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.service.ts",
+   "target": "file:backend/src/modules/core/shop/dto/list-products.query.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.service.ts",
+   "target": "file:backend/src/modules/core/shop/shop.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/shop/shop.service.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/shop-demo/seed-orders.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/shop-demo/seed-orders.ts",
+   "target": "file:backend/src/modules/core/shop/shop-admin.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/shop-demo/seed-orders.ts",
+   "target": "file:backend/src/modules/core/shop/shop-alert.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/shop-demo/seed-orders.ts",
+   "target": "file:backend/src/modules/core/shop/shop-cases.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/shop-demo/seed-orders.ts",
+   "target": "file:backend/src/modules/core/shop/shop-fulfillment.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-refund.service.ts:ShopRefundService",
+   "target": "class:backend/src/modules/shared/broker/module-broker.ts:ModuleBroker",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-refund.service.ts:ShopRefundService",
+   "target": "class:backend/src/modules/core/shop/shop-invoice.service.ts:ShopInvoiceService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop-risk.service.ts:ShopRiskService",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.service.ts:SystemSettingsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop.service.ts:ShopService",
+   "target": "function:backend/src/modules/core/shop/shop.service.ts:buildProductFilter",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop.service.ts:ShopService",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.service.ts:SystemSettingsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop.controller.ts:ShopController",
+   "target": "class:backend/src/modules/core/shop/shop.service.ts:ShopService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop.controller.ts:ShopController",
+   "target": "class:backend/src/modules/core/shop/shop-invoice.service.ts:ShopInvoiceService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/shop/shop.controller.ts:ShopController",
+   "target": "class:backend/src/modules/core/shop/shop-redeem.service.ts:ShopRedeemService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:scripts/shop-demo/seed-orders.ts:main",
+   "target": "class:backend/src/modules/core/shop/shop-fulfillment.service.ts:ShopFulfillmentService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:scripts/shop-demo/seed-orders.ts:main",
+   "target": "function:backend/src/modules/core/shop/shop-admin.service.ts:hashShopCode",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:scripts/shop-demo/seed-orders.ts:main",
+   "target": "function:backend/src/common/crypto/crypto.helper.ts:encryptField",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

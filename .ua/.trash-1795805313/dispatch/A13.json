@@ -1,0 +1,667 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 13,
+   "files": [
+    {
+     "path": "frontend/app/(app)/admin/shop/cases/page.tsx",
+     "language": "typescript",
+     "sizeLines": 143,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/admin/shop/page.tsx",
+     "language": "typescript",
+     "sizeLines": 190,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/admin/shop/products/page.tsx",
+     "language": "typescript",
+     "sizeLines": 207,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/shop/[id]/page.tsx",
+     "language": "typescript",
+     "sizeLines": 226,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/shop/cart/page.tsx",
+     "language": "typescript",
+     "sizeLines": 97,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/shop/checkout/page.tsx",
+     "language": "typescript",
+     "sizeLines": 250,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/shop/orders/page.tsx",
+     "language": "typescript",
+     "sizeLines": 87,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/shop/page.tsx",
+     "language": "typescript",
+     "sizeLines": 365,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(app)/shop/redeem/page.tsx",
+     "language": "typescript",
+     "sizeLines": 65,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/shop/Cart.tsx",
+     "language": "typescript",
+     "sizeLines": 108,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/shop/OrderStatus.tsx",
+     "language": "typescript",
+     "sizeLines": 83,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/shop/ProductCard.tsx",
+     "language": "typescript",
+     "sizeLines": 117,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/shop/admin/AdminShopShell.tsx",
+     "language": "typescript",
+     "sizeLines": 75,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/shop/admin/CaseSheet.tsx",
+     "language": "typescript",
+     "sizeLines": 150,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/shop/admin/CodesDialog.tsx",
+     "language": "typescript",
+     "sizeLines": 89,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/shop/admin/ImportDialog.tsx",
+     "language": "typescript",
+     "sizeLines": 161,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/shop/admin/OrderSheet.tsx",
+     "language": "typescript",
+     "sizeLines": 744,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/shop/admin/ProductEditor.tsx",
+     "language": "typescript",
+     "sizeLines": 209,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/shop/admin/Sheet.tsx",
+     "language": "typescript",
+     "sizeLines": 53,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/shop/admin/time.ts",
+     "language": "typescript",
+     "sizeLines": 28,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/lib/shop.ts",
+     "language": "typescript",
+     "sizeLines": 372,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/lib/store/shopCartStore.ts",
+     "language": "typescript",
+     "sizeLines": 75,
+     "fileCategory": "code"
+    }
+   ],
+   "batchImportData": {
+    "frontend/app/(app)/admin/shop/cases/page.tsx": [
+     "frontend/components/shop/admin/AdminShopShell.tsx",
+     "frontend/components/shop/admin/CaseSheet.tsx",
+     "frontend/components/shop/admin/time.ts",
+     "frontend/lib/api.ts",
+     "frontend/lib/shop.ts",
+     "frontend/lib/store/notificationStore.ts"
+    ],
+    "frontend/app/(app)/admin/shop/page.tsx": [
+     "frontend/components/shop/admin/AdminShopShell.tsx",
+     "frontend/components/shop/admin/OrderSheet.tsx",
+     "frontend/components/shop/admin/Sheet.tsx",
+     "frontend/components/shop/admin/time.ts",
+     "frontend/lib/api.ts",
+     "frontend/lib/shop.ts",
+     "frontend/lib/store/notificationStore.ts"
+    ],
+    "frontend/app/(app)/admin/shop/products/page.tsx": [
+     "frontend/components/shop/ProductCard.tsx",
+     "frontend/components/shop/admin/AdminShopShell.tsx",
+     "frontend/components/shop/admin/CodesDialog.tsx",
+     "frontend/components/shop/admin/ImportDialog.tsx",
+     "frontend/components/shop/admin/ProductEditor.tsx",
+     "frontend/components/shop/admin/Sheet.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts"
+    ],
+    "frontend/app/(app)/shop/[id]/page.tsx": [
+     "frontend/components/shop/Cart.tsx",
+     "frontend/components/shop/ProductCard.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts"
+    ],
+    "frontend/app/(app)/shop/cart/page.tsx": [
+     "frontend/components/shop/Cart.tsx",
+     "frontend/components/shop/ProductCard.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts",
+     "frontend/lib/store/shopCartStore.ts"
+    ],
+    "frontend/app/(app)/shop/checkout/page.tsx": [
+     "frontend/components/shop/Cart.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts",
+     "frontend/lib/store/shopCartStore.ts"
+    ],
+    "frontend/app/(app)/shop/orders/page.tsx": [
+     "frontend/components/shop/OrderStatus.tsx",
+     "frontend/components/shop/ProductCard.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts"
+    ],
+    "frontend/app/(app)/shop/page.tsx": [
+     "frontend/components/nav/useNavLabel.ts",
+     "frontend/components/shop/Cart.tsx",
+     "frontend/components/shop/OrderStatus.tsx",
+     "frontend/components/shop/ProductCard.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts"
+    ],
+    "frontend/app/(app)/shop/redeem/page.tsx": [
+     "frontend/components/shop/OrderStatus.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts"
+    ],
+    "frontend/components/shop/Cart.tsx": [
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts",
+     "frontend/lib/store/shopCartStore.ts"
+    ],
+    "frontend/components/shop/OrderStatus.tsx": [
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts"
+    ],
+    "frontend/components/shop/ProductCard.tsx": [
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts"
+    ],
+    "frontend/components/shop/admin/AdminShopShell.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/shop/Cart.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/shop.ts",
+     "frontend/lib/store/authStore.ts",
+     "frontend/lib/store/notificationStore.ts"
+    ],
+    "frontend/components/shop/admin/CaseSheet.tsx": [
+     "frontend/components/shop/admin/Sheet.tsx",
+     "frontend/components/shop/admin/time.ts",
+     "frontend/lib/api.ts",
+     "frontend/lib/shop.ts"
+    ],
+    "frontend/components/shop/admin/CodesDialog.tsx": [
+     "frontend/components/shop/admin/Sheet.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/shop.ts"
+    ],
+    "frontend/components/shop/admin/ImportDialog.tsx": [
+     "frontend/components/shop/admin/Sheet.tsx",
+     "frontend/lib/api.ts"
+    ],
+    "frontend/components/shop/admin/OrderSheet.tsx": [
+     "frontend/components/shop/admin/Sheet.tsx",
+     "frontend/components/shop/admin/time.ts",
+     "frontend/lib/api.ts",
+     "frontend/lib/shop.ts"
+    ],
+    "frontend/components/shop/admin/ProductEditor.tsx": [
+     "frontend/components/shop/ProductCard.tsx",
+     "frontend/components/shop/admin/Sheet.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/shop.ts"
+    ],
+    "frontend/components/shop/admin/Sheet.tsx": [],
+    "frontend/components/shop/admin/time.ts": [],
+    "frontend/lib/shop.ts": [],
+    "frontend/lib/store/shopCartStore.ts": [
+     "frontend/lib/shop.ts",
+     "frontend/lib/store/authStore.ts"
+    ]
+   },
+   "neighborMap": {
+    "frontend/app/(app)/admin/shop/cases/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/notificationStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "mergeNotification",
+       "useNotificationStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/admin/shop/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/notificationStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "mergeNotification",
+       "useNotificationStore"
+      ]
+     }
+    ],
+    "frontend/app/(app)/admin/shop/products/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/shop/[id]/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/shop/cart/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/shop/checkout/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/shop/orders/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/shop/page.tsx": [
+     {
+      "path": "frontend/components/nav/useNavLabel.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "useNavLabel"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/app/(app)/shop/redeem/page.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/components/shop/Cart.tsx": [
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/components/shop/OrderStatus.tsx": [
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/shop/orders/[id]/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "ShopOrderPage"
+      ]
+     }
+    ],
+    "frontend/components/shop/ProductCard.tsx": [
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/components/shop/admin/AdminShopShell.tsx": [
+     {
+      "path": "frontend/components/TenantProvider.tsx",
+      "batchIndex": 3,
+      "symbols": [
+       "TenantProvider",
+       "useTenant",
+       "useModuleEnabled",
+       "BrandName",
+       "BrandLogo"
+      ]
+     },
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/notificationStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "mergeNotification",
+       "useNotificationStore"
+      ]
+     }
+    ],
+    "frontend/components/shop/admin/CaseSheet.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     }
+    ],
+    "frontend/components/shop/admin/CodesDialog.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     }
+    ],
+    "frontend/components/shop/admin/ImportDialog.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     }
+    ],
+    "frontend/components/shop/admin/OrderSheet.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     }
+    ],
+    "frontend/components/shop/admin/ProductEditor.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/lib/shop.ts": [
+     {
+      "path": "frontend/app/(app)/shop/orders/[id]/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "ShopOrderPage"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/AdminBadge.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "AdminBadge"
+      ]
+     },
+     {
+      "path": "frontend/components/shop/OrderCases.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "OrderCases"
+      ]
+     },
+     {
+      "path": "frontend/components/shop/OrderInvoices.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "OrderInvoices"
+      ]
+     }
+    ],
+    "frontend/lib/store/shopCartStore.ts": [
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/shop/orders/[id]/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "ShopOrderPage"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

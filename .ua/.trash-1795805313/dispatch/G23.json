@@ -1,0 +1,149 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 23,
+   "files": [
+    {
+     "path": "backend/migrations/001_baseline.sql",
+     "language": "sql",
+     "sizeLines": 3304,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/002_seed_system_user.sql",
+     "language": "sql",
+     "sizeLines": 20,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/003_track_b_missing_indexes.sql",
+     "language": "sql",
+     "sizeLines": 22,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/004_drop_redundant_ban_expiry_trigger.sql",
+     "language": "sql",
+     "sizeLines": 19,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/005_drop_duplicate_beef_status_check.sql",
+     "language": "sql",
+     "sizeLines": 12,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/006_board_and_care.sql",
+     "language": "sql",
+     "sizeLines": 67,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/007_shop.sql",
+     "language": "sql",
+     "sizeLines": 328,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/008_premium_codes.sql",
+     "language": "sql",
+     "sizeLines": 15,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/009_payment_provider_stripe.sql",
+     "language": "sql",
+     "sizeLines": 9,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/010_beef_games_unique_beef.sql",
+     "language": "sql",
+     "sizeLines": 4,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/011_user_interests_drop_duplicate_unique.sql",
+     "language": "sql",
+     "sizeLines": 4,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/012_media_uploads_file_url_index.sql",
+     "language": "sql",
+     "sizeLines": 3,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/013_media_uploads_pending_queue_index.sql",
+     "language": "sql",
+     "sizeLines": 5,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/014_fk_missing_indexes.sql",
+     "language": "sql",
+     "sizeLines": 46,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/015_notifications_feed_index.sql",
+     "language": "sql",
+     "sizeLines": 5,
+     "fileCategory": "data"
+    }
+   ],
+   "batchImportData": {
+    "backend/migrations/001_baseline.sql": [],
+    "backend/migrations/002_seed_system_user.sql": [],
+    "backend/migrations/003_track_b_missing_indexes.sql": [],
+    "backend/migrations/004_drop_redundant_ban_expiry_trigger.sql": [],
+    "backend/migrations/005_drop_duplicate_beef_status_check.sql": [],
+    "backend/migrations/006_board_and_care.sql": [],
+    "backend/migrations/007_shop.sql": [],
+    "backend/migrations/008_premium_codes.sql": [],
+    "backend/migrations/009_payment_provider_stripe.sql": [],
+    "backend/migrations/010_beef_games_unique_beef.sql": [],
+    "backend/migrations/011_user_interests_drop_duplicate_unique.sql": [],
+    "backend/migrations/012_media_uploads_file_url_index.sql": [],
+    "backend/migrations/013_media_uploads_pending_queue_index.sql": [],
+    "backend/migrations/014_fk_missing_indexes.sql": [],
+    "backend/migrations/015_notifications_feed_index.sql": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 30,
+   "files": [
+    {
+     "path": "backend/migrations/_archive/042_fix_demo_encoding.sql",
+     "language": "sql",
+     "sizeLines": 43,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/_archive/043_onboard_all_except_saos43.sql",
+     "language": "sql",
+     "sizeLines": 16,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/migrations/_archive/schema_v4.sql",
+     "language": "sql",
+     "sizeLines": 1028,
+     "fileCategory": "data"
+    }
+   ],
+   "batchImportData": {
+    "backend/migrations/_archive/042_fix_demo_encoding.sql": [],
+    "backend/migrations/_archive/043_onboard_all_except_saos43.sql": [],
+    "backend/migrations/_archive/schema_v4.sql": []
+   },
+   "neighborMap": {}
+  }
+ ]
+}

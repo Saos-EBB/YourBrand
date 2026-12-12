@@ -1,0 +1,1113 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/app.controller.ts",
+   "type": "file",
+   "name": "app.controller.ts",
+   "filePath": "backend/src/app.controller.ts",
+   "summary": "NestJS-Controller für Status-, Health- und Readiness-Routen; prüft DB und Redis mit Timeout und ist vom Throttling ausgenommen.",
+   "tags": [
+    "api-handler",
+    "healthcheck",
+    "controller",
+    "monitoring"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/app.controller.ts:AppController",
+   "type": "class",
+   "name": "AppController",
+   "filePath": "backend/src/app.controller.ts",
+   "lineRange": [
+    21,
+    58
+   ],
+   "summary": "Controller mit Status-, Health- und Ready-Endpunkten; Ready prüft Postgres und Redis parallel mit Timeout.",
+   "tags": [
+    "controller",
+    "healthcheck",
+    "api-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/app.module.ts",
+   "type": "file",
+   "name": "app.module.ts",
+   "filePath": "backend/src/app.module.ts",
+   "summary": "Root-Modul des Backends: bindet Config, TypeORM, Throttler (mit Fail-open-Redis-Storage), alle Core-Module und nur die pro Mandant aktivierten Feature-Module ein; registriert globale Guards, Interceptor und RLS-Middleware.",
+   "tags": [
+    "entry-point",
+    "nestjs-module",
+    "dependency-injection",
+    "multi-tenant",
+    "configuration"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Feature-Module werden zur Bootzeit über isModuleEnabled() aus der Mandanten-Config gefiltert (dynamische imports-Liste)."
+  },
+  {
+   "id": "class:backend/src/app.module.ts:AppModule",
+   "type": "class",
+   "name": "AppModule",
+   "filePath": "backend/src/app.module.ts",
+   "lineRange": [
+    162,
+    168
+   ],
+   "summary": "Root-Modul, das alle Module zusammensetzt und die RLS-Middleware global anwendet.",
+   "tags": [
+    "nestjs-module",
+    "entry-point",
+    "middleware"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/app.service.ts",
+   "type": "file",
+   "name": "app.service.ts",
+   "filePath": "backend/src/app.service.ts",
+   "summary": "Minimaler Service, der die Statusantwort für die Root-Route liefert.",
+   "tags": [
+    "service",
+    "healthcheck",
+    "nestjs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/app.service.ts:AppService",
+   "type": "class",
+   "name": "AppService",
+   "filePath": "backend/src/app.service.ts",
+   "lineRange": [
+    4,
+    11
+   ],
+   "summary": "Liefert die Statusmeldung des Backends.",
+   "tags": [
+    "service",
+    "healthcheck",
+    "nestjs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/auth/shared-jwt.module.ts",
+   "type": "file",
+   "name": "shared-jwt.module.ts",
+   "filePath": "backend/src/common/auth/shared-jwt.module.ts",
+   "summary": "Globales NestJS-Modul, das JwtModule einmalig mit dem JWT_SECRET als KeyObject registriert, damit alle JWT-Guards denselben JwtService nutzen.",
+   "tags": [
+    "authentication",
+    "nestjs-module",
+    "jwt",
+    "performance"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Secret als crypto-KeyObject statt String vermeidet teures Public-Key-Parsing bei jedem verify/sign."
+  },
+  {
+   "id": "class:backend/src/common/auth/shared-jwt.module.ts:SharedJwtModule",
+   "type": "class",
+   "name": "SharedJwtModule",
+   "filePath": "backend/src/common/auth/shared-jwt.module.ts",
+   "lineRange": [
+    27,
+    27
+   ],
+   "summary": "Globale JwtModule-Registrierung mit KeyObject-Secret und 15-Minuten-Ablauf.",
+   "tags": [
+    "nestjs-module",
+    "jwt",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/config/cors-origins.helper.ts",
+   "type": "file",
+   "name": "cors-origins.helper.ts",
+   "filePath": "backend/src/common/config/cors-origins.helper.ts",
+   "summary": "Liest die erlaubten CORS-Origins aus der Umgebung und liefert sie als Liste für HTTP und WebSocket-Gateways.",
+   "tags": [
+    "utility",
+    "configuration",
+    "cors",
+    "security"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/config/cors-origins.helper.ts:getCorsOrigins",
+   "type": "function",
+   "name": "getCorsOrigins",
+   "filePath": "backend/src/common/config/cors-origins.helper.ts",
+   "lineRange": [
+    4,
+    7
+   ],
+   "summary": "Parst die CORS-Origin-Liste aus der Umgebungsvariable.",
+   "tags": [
+    "utility",
+    "cors",
+    "configuration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/filters/http-exception.filter.ts",
+   "type": "file",
+   "name": "http-exception.filter.ts",
+   "filePath": "backend/src/common/filters/http-exception.filter.ts",
+   "summary": "Globaler Exception-Filter, der HTTP-Fehler und bekannte Postgres-Fehlercodes (Unique/FK-Konflikte, statement_timeout) in saubere JSON-Antworten mit passendem Status übersetzt und erwartbare Fehler nur leise loggt.",
+   "tags": [
+    "middleware",
+    "error-handling",
+    "postgres",
+    "logging"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/common/filters/http-exception.filter.ts:HttpExceptionFilter",
+   "type": "class",
+   "name": "HttpExceptionFilter",
+   "filePath": "backend/src/common/filters/http-exception.filter.ts",
+   "lineRange": [
+    18,
+    64
+   ],
+   "summary": "Fängt alle Exceptions ab und mappt HTTP- und Postgres-Fehler auf Statuscodes und Meldungen.",
+   "tags": [
+    "error-handling",
+    "filter",
+    "postgres"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/common/guards/jwt-verify.helper.ts",
+   "type": "file",
+   "name": "jwt-verify.helper.ts",
+   "filePath": "backend/src/common/guards/jwt-verify.helper.ts",
+   "summary": "Hilfsfunktionen für JWT-Guards: Bearer-Token-Extraktion und ein per Redis gecachter Nutzerstatus-Check (existiert/gelöscht/gebannt) mit Fail-open auf die DB.",
+   "tags": [
+    "authentication",
+    "utility",
+    "caching",
+    "redis"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/guards/jwt-verify.helper.ts:extractToken",
+   "type": "function",
+   "name": "extractToken",
+   "filePath": "backend/src/common/guards/jwt-verify.helper.ts",
+   "lineRange": [
+    9,
+    13
+   ],
+   "summary": "Extrahiert das Bearer-Token aus dem Authorization-Header.",
+   "tags": [
+    "utility",
+    "authentication",
+    "jwt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/guards/jwt-verify.helper.ts:userStatusCached",
+   "type": "function",
+   "name": "userStatusCached",
+   "filePath": "backend/src/common/guards/jwt-verify.helper.ts",
+   "lineRange": [
+    22,
+    39
+   ],
+   "summary": "Ermittelt per Redis-Cache (15 min) und Sperrliste, ob ein Nutzer existiert oder gebannt ist; fällt bei Redis-Ausfall auf die DB zurück.",
+   "tags": [
+    "caching",
+    "authentication",
+    "redis"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/guards/optional-jwt.guard.ts",
+   "type": "file",
+   "name": "optional-jwt.guard.ts",
+   "filePath": "backend/src/common/guards/optional-jwt.guard.ts",
+   "summary": "Guard, der ein vorhandenes JWT prüft und den Nutzer anhängt, Anfragen ohne Token aber durchlässt; aktualisiert dabei die Last-Active-Zeit.",
+   "tags": [
+    "authentication",
+    "guard",
+    "middleware",
+    "jwt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/guards/optional-jwt.guard.ts:OptionalJwtGuard",
+   "type": "class",
+   "name": "OptionalJwtGuard",
+   "filePath": "backend/src/common/guards/optional-jwt.guard.ts",
+   "lineRange": [
+    12,
+    43
+   ],
+   "summary": "Optionaler Auth-Guard: verifiziert vorhandene Tokens, prüft Nutzerstatus und lässt anonyme Anfragen durch.",
+   "tags": [
+    "guard",
+    "authentication",
+    "jwt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/last-active/last-active.module.ts",
+   "type": "file",
+   "name": "last-active.module.ts",
+   "filePath": "backend/src/common/last-active/last-active.module.ts",
+   "summary": "Globales Modul, das den LastActiveService bereitstellt.",
+   "tags": [
+    "nestjs-module",
+    "barrel",
+    "user-activity"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/last-active/last-active.module.ts:LastActiveModule",
+   "type": "class",
+   "name": "LastActiveModule",
+   "filePath": "backend/src/common/last-active/last-active.module.ts",
+   "lineRange": [
+    13,
+    13
+   ],
+   "summary": "Globales Modul für den LastActiveService.",
+   "tags": [
+    "nestjs-module",
+    "user-activity",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/last-active/last-active.service.ts",
+   "type": "file",
+   "name": "last-active.service.ts",
+   "filePath": "backend/src/common/last-active/last-active.service.ts",
+   "summary": "Bündelt Schreibzugriffe auf profiles.last_active_at: touch() markiert Nutzer in Redis (mit In-Memory-Drosselung), ein Cron-flush() schreibt die Werte minütlich gesammelt in Postgres.",
+   "tags": [
+    "service",
+    "batching",
+    "redis",
+    "cron",
+    "performance"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/common/last-active/last-active.service.ts:LastActiveService",
+   "type": "class",
+   "name": "LastActiveService",
+   "filePath": "backend/src/common/last-active/last-active.service.ts",
+   "lineRange": [
+    23,
+    75
+   ],
+   "summary": "Puffert Aktivitätszeitpunkte in Redis und schreibt sie minütlich per Cron-Lock gesammelt nach Postgres.",
+   "tags": [
+    "service",
+    "batching",
+    "cron"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/common/load-shed/load-shed.middleware.ts",
+   "type": "file",
+   "name": "load-shed.middleware.ts",
+   "filePath": "backend/src/common/load-shed/load-shed.middleware.ts",
+   "summary": "Express-Middleware für Lastabwurf: begrenzt gleichzeitige Requests (GATE_INFLIGHT) und verwirft zu alte Requests anhand X-Request-Start mit 503, Health-Routen ausgenommen.",
+   "tags": [
+    "middleware",
+    "load-shedding",
+    "resilience",
+    "performance"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/load-shed/load-shed.middleware.ts:loadShed",
+   "type": "function",
+   "name": "loadShed",
+   "filePath": "backend/src/common/load-shed/load-shed.middleware.ts",
+   "lineRange": [
+    11,
+    35
+   ],
+   "summary": "Factory für die Lastabwurf-Middleware mit In-Flight-Limit und Request-Deadline.",
+   "tags": [
+    "middleware",
+    "factory",
+    "load-shedding"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/middleware/rls-context.middleware.ts",
+   "type": "file",
+   "name": "rls-context.middleware.ts",
+   "filePath": "backend/src/common/middleware/rls-context.middleware.ts",
+   "summary": "Leichtgewichtige Middleware, die das Bearer-Token nur dekodiert und die User-ID als rlsUserId für Row-Level-Security-Abfragen am Request ablegt.",
+   "tags": [
+    "middleware",
+    "row-level-security",
+    "security",
+    "jwt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/middleware/rls-context.middleware.ts:RlsContextMiddleware",
+   "type": "class",
+   "name": "RlsContextMiddleware",
+   "filePath": "backend/src/common/middleware/rls-context.middleware.ts",
+   "lineRange": [
+    24,
+    35
+   ],
+   "summary": "Dekodiert das JWT ohne Verifikation und setzt req.rlsUserId für RLS-Helfer.",
+   "tags": [
+    "middleware",
+    "row-level-security",
+    "jwt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/realtime/redis-io.adapter.ts",
+   "type": "file",
+   "name": "redis-io.adapter.ts",
+   "filePath": "backend/src/common/realtime/redis-io.adapter.ts",
+   "summary": "Socket.IO-Adapter auf Redis-Pub/Sub-Basis, damit WebSocket-Events über mehrere Backend-Instanzen verteilt werden; nutzt den mandantenspezifischen Redis-Prefix.",
+   "tags": [
+    "realtime",
+    "websocket",
+    "redis",
+    "adapter",
+    "multi-tenant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/realtime/redis-io.adapter.ts:RedisIoAdapter",
+   "type": "class",
+   "name": "RedisIoAdapter",
+   "filePath": "backend/src/common/realtime/redis-io.adapter.ts",
+   "lineRange": [
+    11,
+    33
+   ],
+   "summary": "IoAdapter, der Pub/Sub-Redis-Clients verbindet und den Socket.IO-Redis-Adapter auf den Server setzt.",
+   "tags": [
+    "adapter",
+    "websocket",
+    "redis"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/redis/cron-lock.service.ts",
+   "type": "file",
+   "name": "cron-lock.service.ts",
+   "filePath": "backend/src/common/redis/cron-lock.service.ts",
+   "summary": "Verteilte Cron-Sperre über Redis: pro Termin führt genau eine Instanz den Job aus, mit Mindestabstand und sicherer Freigabe per Lua-Skript.",
+   "tags": [
+    "service",
+    "distributed-lock",
+    "redis",
+    "cron",
+    "resilience"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Freigabe über ein Lua-Skript prüft atomar, ob die Sperre noch vom eigenen Token gehalten wird."
+  },
+  {
+   "id": "class:backend/src/common/redis/cron-lock.service.ts:CronLockService",
+   "type": "class",
+   "name": "CronLockService",
+   "filePath": "backend/src/common/redis/cron-lock.service.ts",
+   "lineRange": [
+    22,
+    44
+   ],
+   "summary": "Stellt runOnce() bereit, das einen Cron-Job clusterweit nur einmal pro Termin ausführt.",
+   "tags": [
+    "distributed-lock",
+    "cron",
+    "service"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/app.controller.ts",
+   "target": "file:backend/src/app.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.controller.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.controller.ts",
+   "target": "class:backend/src/app.controller.ts:AppController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/app.controller.ts",
+   "target": "class:backend/src/app.controller.ts:AppController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/app.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/app.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/auth/shared-jwt.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/common.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/last-active/last-active.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/mail/mail.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/middleware/rls-context.middleware.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/queue/queue.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/redis/fail-open-throttler-storage.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/redis/redis.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/route-class/route-class.gate.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/tenant/feature.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/tenant/tenant.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/common/tenant/tenant.types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/config/app.config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/config/database.config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/admin/admin.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/auth/auth.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/board/board.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/care/care.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/care/org.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/chat/chat.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/cities/cities.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/gdpr/gdpr.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/matching/matching.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/media/media.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/payment/payment.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/profile/profile.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/setup/setup.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/core/support/support.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/hidden/badge/badge.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/hidden/beef/beef.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/hidden/coin/coin.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/hidden/teeth/teeth.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "file:backend/src/modules/shared/shared.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "class:backend/src/app.module.ts:AppModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "class:backend/src/app.module.ts:AppModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/app.service.ts",
+   "target": "class:backend/src/app.service.ts:AppService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/app.service.ts",
+   "target": "class:backend/src/app.service.ts:AppService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/auth/shared-jwt.module.ts",
+   "target": "class:backend/src/common/auth/shared-jwt.module.ts:SharedJwtModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/auth/shared-jwt.module.ts",
+   "target": "class:backend/src/common/auth/shared-jwt.module.ts:SharedJwtModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/config/cors-origins.helper.ts",
+   "target": "function:backend/src/common/config/cors-origins.helper.ts:getCorsOrigins",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/config/cors-origins.helper.ts",
+   "target": "function:backend/src/common/config/cors-origins.helper.ts:getCorsOrigins",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/filters/http-exception.filter.ts",
+   "target": "class:backend/src/common/filters/http-exception.filter.ts:HttpExceptionFilter",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/filters/http-exception.filter.ts",
+   "target": "class:backend/src/common/filters/http-exception.filter.ts:HttpExceptionFilter",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/guards/jwt-verify.helper.ts",
+   "target": "file:backend/src/common/redis/ban-list.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/guards/jwt-verify.helper.ts",
+   "target": "file:backend/src/common/redis/redis-fail-open.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/guards/jwt-verify.helper.ts",
+   "target": "function:backend/src/common/guards/jwt-verify.helper.ts:extractToken",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/guards/jwt-verify.helper.ts",
+   "target": "function:backend/src/common/guards/jwt-verify.helper.ts:extractToken",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/guards/jwt-verify.helper.ts",
+   "target": "function:backend/src/common/guards/jwt-verify.helper.ts:userStatusCached",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/guards/jwt-verify.helper.ts",
+   "target": "function:backend/src/common/guards/jwt-verify.helper.ts:userStatusCached",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/guards/optional-jwt.guard.ts",
+   "target": "file:backend/src/common/guards/jwt-verify.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/guards/optional-jwt.guard.ts",
+   "target": "file:backend/src/common/last-active/last-active.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/guards/optional-jwt.guard.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/guards/optional-jwt.guard.ts",
+   "target": "class:backend/src/common/guards/optional-jwt.guard.ts:OptionalJwtGuard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/guards/optional-jwt.guard.ts",
+   "target": "class:backend/src/common/guards/optional-jwt.guard.ts:OptionalJwtGuard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/last-active/last-active.module.ts",
+   "target": "file:backend/src/common/last-active/last-active.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/last-active/last-active.module.ts",
+   "target": "class:backend/src/common/last-active/last-active.module.ts:LastActiveModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/last-active/last-active.module.ts",
+   "target": "class:backend/src/common/last-active/last-active.module.ts:LastActiveModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/last-active/last-active.service.ts",
+   "target": "file:backend/src/common/redis/cron-lock.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/last-active/last-active.service.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/last-active/last-active.service.ts",
+   "target": "class:backend/src/common/last-active/last-active.service.ts:LastActiveService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/last-active/last-active.service.ts",
+   "target": "class:backend/src/common/last-active/last-active.service.ts:LastActiveService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/load-shed/load-shed.middleware.ts",
+   "target": "function:backend/src/common/load-shed/load-shed.middleware.ts:loadShed",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/load-shed/load-shed.middleware.ts",
+   "target": "function:backend/src/common/load-shed/load-shed.middleware.ts:loadShed",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/middleware/rls-context.middleware.ts",
+   "target": "class:backend/src/common/middleware/rls-context.middleware.ts:RlsContextMiddleware",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/middleware/rls-context.middleware.ts",
+   "target": "class:backend/src/common/middleware/rls-context.middleware.ts:RlsContextMiddleware",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/realtime/redis-io.adapter.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/realtime/redis-io.adapter.ts",
+   "target": "class:backend/src/common/realtime/redis-io.adapter.ts:RedisIoAdapter",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/realtime/redis-io.adapter.ts",
+   "target": "class:backend/src/common/realtime/redis-io.adapter.ts:RedisIoAdapter",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/redis/cron-lock.service.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/redis/cron-lock.service.ts",
+   "target": "class:backend/src/common/redis/cron-lock.service.ts:CronLockService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/redis/cron-lock.service.ts",
+   "target": "class:backend/src/common/redis/cron-lock.service.ts:CronLockService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/guards/optional-jwt.guard.ts:OptionalJwtGuard",
+   "target": "function:backend/src/common/guards/jwt-verify.helper.ts:extractToken",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/guards/optional-jwt.guard.ts:OptionalJwtGuard",
+   "target": "function:backend/src/common/guards/jwt-verify.helper.ts:userStatusCached",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/common/guards/jwt-verify.helper.ts:userStatusCached",
+   "target": "function:backend/src/common/redis/redis-fail-open.ts:redisOr",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/common/guards/jwt-verify.helper.ts:userStatusCached",
+   "target": "function:backend/src/common/redis/ban-list.service.ts:bannedKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/realtime/redis-io.adapter.ts:RedisIoAdapter",
+   "target": "function:backend/src/common/tenant/tenant-infra.helper.ts:tenantInfra",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/app.controller.ts:AppController",
+   "target": "class:backend/src/app.service.ts:AppService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/last-active/last-active.service.ts:LastActiveService",
+   "target": "class:backend/src/common/redis/cron-lock.service.ts:CronLockService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/guards/optional-jwt.guard.ts:OptionalJwtGuard",
+   "target": "class:backend/src/common/last-active/last-active.service.ts:LastActiveService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:isModuleEnabled",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/app.module.ts",
+   "target": "class:backend/src/common/redis/fail-open-throttler-storage.ts:FailOpenThrottlerStorage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

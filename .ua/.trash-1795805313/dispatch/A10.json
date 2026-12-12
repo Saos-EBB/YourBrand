@@ -1,0 +1,1035 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 10,
+   "files": [
+    {
+     "path": "backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+     "language": "typescript",
+     "sizeLines": 46,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/database/rls.helper.ts",
+     "language": "typescript",
+     "sizeLines": 43,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/loadtest/loadtest-key.guard.ts",
+     "language": "typescript",
+     "sizeLines": 12,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/loadtest/loadtest-key.ts",
+     "language": "typescript",
+     "sizeLines": 33,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/route-class/route-class.decorator.ts",
+     "language": "typescript",
+     "sizeLines": 9,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/common/route-class/route-class.gate.ts",
+     "language": "typescript",
+     "sizeLines": 34,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/auth.controller.ts",
+     "language": "typescript",
+     "sizeLines": 151,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/auth.module.ts",
+     "language": "typescript",
+     "sizeLines": 22,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/auth.service.ts",
+     "language": "typescript",
+     "sizeLines": 401,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/dto/change-email.dto.ts",
+     "language": "typescript",
+     "sizeLines": 9,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/dto/change-password.dto.ts",
+     "language": "typescript",
+     "sizeLines": 10,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/dto/consent.dto.ts",
+     "language": "typescript",
+     "sizeLines": 18,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/dto/forgot-password.dto.ts",
+     "language": "typescript",
+     "sizeLines": 6,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/dto/login.dto.ts",
+     "language": "typescript",
+     "sizeLines": 9,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/dto/register.dto.ts",
+     "language": "typescript",
+     "sizeLines": 14,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/dto/reset-password.dto.ts",
+     "language": "typescript",
+     "sizeLines": 16,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+     "language": "typescript",
+     "sizeLines": 29,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+     "language": "typescript",
+     "sizeLines": 90,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/auth/seeds/agb.seed.ts",
+     "language": "typescript",
+     "sizeLines": 47,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/chat/chat.controller.ts",
+     "language": "typescript",
+     "sizeLines": 101,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/chat/chat.gateway.ts",
+     "language": "typescript",
+     "sizeLines": 258,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/chat/chat.module.ts",
+     "language": "typescript",
+     "sizeLines": 27,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/chat/chat.service.ts",
+     "language": "typescript",
+     "sizeLines": 463,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/chat/conversations.service.ts",
+     "language": "typescript",
+     "sizeLines": 49,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/chat/dto/send-contact-request.dto.ts",
+     "language": "typescript",
+     "sizeLines": 11,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/chat/dto/send-message.dto.ts",
+     "language": "typescript",
+     "sizeLines": 13,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/chat/entities/contact-request.entity.ts",
+     "language": "typescript",
+     "sizeLines": 38,
+     "fileCategory": "code"
+    },
+    {
+     "path": "backend/src/modules/core/chat/entities/conversation.entity.ts",
+     "language": "typescript",
+     "sizeLines": 63,
+     "fileCategory": "code"
+    }
+   ],
+   "batchImportData": {
+    "backend/src/common/bcrypt/bcrypt-pool.helper.ts": [],
+    "backend/src/common/database/rls.helper.ts": [],
+    "backend/src/common/loadtest/loadtest-key.guard.ts": [
+     "backend/src/common/loadtest/loadtest-key.ts"
+    ],
+    "backend/src/common/loadtest/loadtest-key.ts": [],
+    "backend/src/common/route-class/route-class.decorator.ts": [],
+    "backend/src/common/route-class/route-class.gate.ts": [
+     "backend/src/common/route-class/route-class.decorator.ts"
+    ],
+    "backend/src/modules/core/auth/auth.controller.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/loadtest/loadtest-key.ts",
+     "backend/src/common/route-class/route-class.decorator.ts",
+     "backend/src/modules/core/auth/auth.service.ts",
+     "backend/src/modules/core/auth/dto/change-email.dto.ts",
+     "backend/src/modules/core/auth/dto/change-password.dto.ts",
+     "backend/src/modules/core/auth/dto/consent.dto.ts",
+     "backend/src/modules/core/auth/dto/forgot-password.dto.ts",
+     "backend/src/modules/core/auth/dto/login.dto.ts",
+     "backend/src/modules/core/auth/dto/register.dto.ts",
+     "backend/src/modules/core/auth/dto/reset-password.dto.ts"
+    ],
+    "backend/src/modules/core/auth/auth.module.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/mail/mail.module.ts",
+     "backend/src/modules/core/auth/auth.controller.ts",
+     "backend/src/modules/core/auth/auth.service.ts",
+     "backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/auth/seeds/agb.seed.ts",
+     "backend/src/modules/core/profile/entities/agb-version.entity.ts",
+     "backend/src/modules/core/profile/entities/consent-log.entity.ts",
+     "backend/src/modules/core/profile/entities/profile.entity.ts"
+    ],
+    "backend/src/modules/core/auth/auth.service.ts": [
+     "backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+     "backend/src/common/crypto/crypto.helper.ts",
+     "backend/src/common/loadtest/loadtest-key.ts",
+     "backend/src/common/mail/mail.service.ts",
+     "backend/src/modules/core/auth/dto/consent.dto.ts",
+     "backend/src/modules/core/auth/dto/login.dto.ts",
+     "backend/src/modules/core/auth/dto/register.dto.ts",
+     "backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/profile/entities/agb-version.entity.ts",
+     "backend/src/modules/core/profile/entities/consent-log.entity.ts",
+     "backend/src/modules/core/profile/entities/profile.entity.ts"
+    ],
+    "backend/src/modules/core/auth/dto/change-email.dto.ts": [],
+    "backend/src/modules/core/auth/dto/change-password.dto.ts": [],
+    "backend/src/modules/core/auth/dto/consent.dto.ts": [],
+    "backend/src/modules/core/auth/dto/forgot-password.dto.ts": [],
+    "backend/src/modules/core/auth/dto/login.dto.ts": [],
+    "backend/src/modules/core/auth/dto/register.dto.ts": [],
+    "backend/src/modules/core/auth/dto/reset-password.dto.ts": [],
+    "backend/src/modules/core/auth/entities/refresh-token.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts"
+    ],
+    "backend/src/modules/core/auth/entities/user.entity.ts": [],
+    "backend/src/modules/core/auth/seeds/agb.seed.ts": [
+     "backend/src/modules/core/profile/entities/agb-version.entity.ts"
+    ],
+    "backend/src/modules/core/chat/chat.controller.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/common/route-class/route-class.decorator.ts",
+     "backend/src/common/tenant/requires-module.decorator.ts",
+     "backend/src/modules/core/chat/chat.service.ts",
+     "backend/src/modules/core/chat/dto/send-contact-request.dto.ts",
+     "backend/src/modules/core/chat/dto/send-message.dto.ts"
+    ],
+    "backend/src/modules/core/chat/chat.gateway.ts": [
+     "backend/src/common/config/cors-origins.helper.ts",
+     "backend/src/common/tenant/tenant-config.loader.ts",
+     "backend/src/modules/core/chat/entities/conversation.entity.ts",
+     "backend/src/modules/core/chat/entities/message.entity.ts",
+     "backend/src/modules/core/moderation/profanity.service.ts",
+     "backend/src/modules/core/profile/entities/profile.entity.ts",
+     "backend/src/modules/shared/events/app-events.ts"
+    ],
+    "backend/src/modules/core/chat/chat.module.ts": [
+     "backend/src/common/guards/jwt.guard.ts",
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/chat/chat.controller.ts",
+     "backend/src/modules/core/chat/chat.gateway.ts",
+     "backend/src/modules/core/chat/chat.service.ts",
+     "backend/src/modules/core/chat/conversations.service.ts",
+     "backend/src/modules/core/chat/entities/contact-request.entity.ts",
+     "backend/src/modules/core/chat/entities/conversation.entity.ts",
+     "backend/src/modules/core/chat/entities/message.entity.ts",
+     "backend/src/modules/core/moderation/moderation.module.ts",
+     "backend/src/modules/core/notifications/notifications.module.ts",
+     "backend/src/modules/core/profile/entities/block.entity.ts",
+     "backend/src/modules/core/profile/entities/profile.entity.ts"
+    ],
+    "backend/src/modules/core/chat/chat.service.ts": [
+     "backend/src/common/tenant/tenant-config.loader.ts",
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/chat/conversations.service.ts",
+     "backend/src/modules/core/chat/dto/send-contact-request.dto.ts",
+     "backend/src/modules/core/chat/dto/send-message.dto.ts",
+     "backend/src/modules/core/chat/entities/contact-request.entity.ts",
+     "backend/src/modules/core/chat/entities/conversation.entity.ts",
+     "backend/src/modules/core/chat/entities/message.entity.ts",
+     "backend/src/modules/core/moderation/profanity.service.ts",
+     "backend/src/modules/core/notifications/notifications.service.ts",
+     "backend/src/modules/core/profile/entities/block.entity.ts",
+     "backend/src/modules/core/profile/entities/profile.entity.ts",
+     "backend/src/modules/shared/events/app-events.ts"
+    ],
+    "backend/src/modules/core/chat/conversations.service.ts": [
+     "backend/src/modules/core/chat/entities/conversation.entity.ts"
+    ],
+    "backend/src/modules/core/chat/dto/send-contact-request.dto.ts": [],
+    "backend/src/modules/core/chat/dto/send-message.dto.ts": [
+     "backend/src/modules/core/chat/entities/message.entity.ts"
+    ],
+    "backend/src/modules/core/chat/entities/contact-request.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts"
+    ],
+    "backend/src/modules/core/chat/entities/conversation.entity.ts": [
+     "backend/src/modules/core/auth/entities/user.entity.ts",
+     "backend/src/modules/core/chat/entities/contact-request.entity.ts"
+    ]
+   },
+   "neighborMap": {
+    "backend/src/common/bcrypt/bcrypt-pool.helper.ts": [
+     {
+      "path": "backend/src/modules/core/admin/admin.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/setup/setup.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "SetupService"
+      ]
+     }
+    ],
+    "backend/src/common/database/rls.helper.ts": [
+     {
+      "path": "backend/src/modules/core/profile/profile.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileService"
+      ]
+     }
+    ],
+    "backend/src/common/loadtest/loadtest-key.guard.ts": [
+     {
+      "path": "backend/src/modules/hidden/coin/coin-test-purchase.controller.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinTestPurchaseController"
+      ]
+     }
+    ],
+    "backend/src/common/loadtest/loadtest-key.ts": [
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     },
+     {
+      "path": "backend/src/common/redis/ban-list.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "bannedKey",
+       "BanListService"
+      ]
+     }
+    ],
+    "backend/src/common/route-class/route-class.decorator.ts": [
+     {
+      "path": "backend/src/modules/core/admin/admin.controller.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/discover.controller.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "DiscoverController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/media/media.controller.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MediaController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/profile.controller.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileController"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/shop/shop-admin.controller.ts",
+      "batchIndex": 14,
+      "symbols": [
+       "ShopAdminController",
+       "pdfFile"
+      ]
+     }
+    ],
+    "backend/src/common/route-class/route-class.gate.ts": [
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/auth/auth.controller.ts": [
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     }
+    ],
+    "backend/src/modules/core/auth/auth.module.ts": [
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     },
+     {
+      "path": "backend/src/common/mail/mail.module.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MailModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/agb-version.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "AgbVersion"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/consent-log.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ConsentLog"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/profile.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Profile"
+      ]
+     },
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/auth/auth.service.ts": [
+     {
+      "path": "backend/src/common/crypto/crypto.helper.ts",
+      "batchIndex": 14,
+      "symbols": [
+       "encryptField",
+       "decryptField",
+       "decryptEmail",
+       "hashEmail"
+      ]
+     },
+     {
+      "path": "backend/src/common/mail/mail.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "MailService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/agb-version.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "AgbVersion"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/consent-log.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ConsentLog"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/profile.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Profile"
+      ]
+     }
+    ],
+    "backend/src/modules/core/auth/entities/user.entity.ts": [
+     {
+      "path": "backend/src/modules/core/admin/admin.module.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/admin/admin.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/entities/message.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Message"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/entities/match.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Match"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/entities/swipe.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Swipe"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/media/media.processor.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "MediaProcessor"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/auto-suspend.processor.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "AutoSuspendProcessor"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/entities/report.entity.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "Report"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/entities/strike.entity.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "Strike"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/moderation.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ModerationModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/moderation.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ModerationService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/notifications/entities/notification-settings.entity.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "NotificationSettings"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/payment/entities/payment-log.entity.ts",
+      "batchIndex": 18,
+      "symbols": [
+       "PaymentLog"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/payment/entities/subscription.entity.ts",
+      "batchIndex": 18,
+      "symbols": [
+       "Subscription"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/block.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Block"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/consent-log.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ConsentLog"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/profile-sensitive-data.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileSensitiveData"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/profile.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Profile"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/user-interest.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "UserInterest"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/profile.module.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/profile.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "ProfileService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/setup/setup.module.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "SetupModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/setup/setup.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "SetupService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/badge/badge.module.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "BadgeModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/badge/entities/badge.entity.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "Badge"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/beef-resolution.service.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "BeefResolutionService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/beef.module.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "BeefModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/beef.service.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "BeefService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-comment.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefComment"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-game.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefGame"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef-vote.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "BeefVote"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/beef/entities/beef.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Beef"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/coin.module.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/entities/coin-transaction.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "CoinTransaction"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/coin/entities/user-coin-balance.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "UserCoinBalance"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/teeth/entities/tooth-chain.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "ToothChain"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/teeth/entities/tooth.entity.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "Tooth"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/teeth/teeth.module.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "TeethModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/hidden/teeth/teeth.service.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "TeethService"
+      ]
+     },
+     {
+      "path": "backend/src/worker.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "WorkerModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/auth/seeds/agb.seed.ts": [
+     {
+      "path": "backend/src/modules/core/profile/entities/agb-version.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "AgbVersion"
+      ]
+     }
+    ],
+    "backend/src/modules/core/chat/chat.controller.ts": [
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     },
+     {
+      "path": "backend/src/common/tenant/requires-module.decorator.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "REQUIRES_MODULE_KEY",
+       "RequiresModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/chat/chat.gateway.ts": [
+     {
+      "path": "backend/src/common/config/cors-origins.helper.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "getCorsOrigins"
+      ]
+     },
+     {
+      "path": "backend/src/common/tenant/tenant-config.loader.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "tenantDir",
+       "tenantSlug",
+       "parseTenantConfig",
+       "loadTenantConfig",
+       "isModuleEnabled",
+       "toPublicTenantConfig"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/entities/message.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Message"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/profanity.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ProfanityService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/profile.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Profile"
+      ]
+     },
+     {
+      "path": "backend/src/modules/shared/events/app-events.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "AppEvents",
+       "TypedEventBus"
+      ]
+     }
+    ],
+    "backend/src/modules/core/chat/chat.module.ts": [
+     {
+      "path": "backend/src/common/guards/jwt.guard.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "JwtGuard"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/entities/message.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Message"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/moderation.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ModerationModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/notifications/notifications.module.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "NotificationsModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/block.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Block"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/profile.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Profile"
+      ]
+     },
+     {
+      "path": "backend/src/app.module.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "AppModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/admin/admin.module.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/care/care.module.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "CareModule"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/matching.module.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "MatchingModule"
+      ]
+     }
+    ],
+    "backend/src/modules/core/chat/chat.service.ts": [
+     {
+      "path": "backend/src/common/tenant/tenant-config.loader.ts",
+      "batchIndex": 9,
+      "symbols": [
+       "tenantDir",
+       "tenantSlug",
+       "parseTenantConfig",
+       "loadTenantConfig",
+       "isModuleEnabled",
+       "toPublicTenantConfig"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/chat/entities/message.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Message"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/moderation/profanity.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "ProfanityService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/notifications/notifications.service.ts",
+      "batchIndex": 7,
+      "symbols": [
+       "NotificationsService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/block.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Block"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/profile/entities/profile.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Profile"
+      ]
+     },
+     {
+      "path": "backend/src/modules/shared/events/app-events.ts",
+      "batchIndex": 8,
+      "symbols": [
+       "AppEvents",
+       "TypedEventBus"
+      ]
+     }
+    ],
+    "backend/src/modules/core/chat/conversations.service.ts": [
+     {
+      "path": "backend/src/modules/core/admin/admin.service.ts",
+      "batchIndex": 1,
+      "symbols": [
+       "AdminService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/care/care.service.ts",
+      "batchIndex": 6,
+      "symbols": [
+       "ACTIVE_CARE_SQL",
+       "CareService"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/swipe.service.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "SwipeService"
+      ]
+     }
+    ],
+    "backend/src/modules/core/chat/dto/send-message.dto.ts": [
+     {
+      "path": "backend/src/modules/core/chat/entities/message.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Message"
+      ]
+     }
+    ],
+    "backend/src/modules/core/chat/entities/conversation.entity.ts": [
+     {
+      "path": "backend/src/modules/core/chat/entities/message.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Message"
+      ]
+     },
+     {
+      "path": "backend/src/modules/core/matching/entities/match.entity.ts",
+      "batchIndex": 12,
+      "symbols": [
+       "Match"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

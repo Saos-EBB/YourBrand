@@ -1,0 +1,466 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 8,
+  "filesSkipped": [
+    "need to fix.txt"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 8,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 8
+    }
+  },
+  "results": [
+    {
+      "path": ".env.example",
+      "language": "config",
+      "fileCategory": "config",
+      "totalLines": 23,
+      "nonEmptyLines": 20,
+      "definitions": [
+        {
+          "name": "DB_NAME",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 3,
+          "endLine": 3
+        },
+        {
+          "name": "DB_USER",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 4,
+          "endLine": 4
+        },
+        {
+          "name": "DB_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 5,
+          "endLine": 5
+        },
+        {
+          "name": "PGADMIN_EMAIL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 6,
+          "endLine": 6
+        },
+        {
+          "name": "PGADMIN_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 7,
+          "endLine": 7
+        },
+        {
+          "name": "JWT_SECRET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 8,
+          "endLine": 8
+        },
+        {
+          "name": "CORS_ORIGIN",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 9,
+          "endLine": 9
+        },
+        {
+          "name": "MINIO_ROOT_USER",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 13,
+          "endLine": 13
+        },
+        {
+          "name": "MINIO_ROOT_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 14,
+          "endLine": 14
+        },
+        {
+          "name": "BACKEND_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 20,
+          "endLine": 20
+        },
+        {
+          "name": "TENANT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 23,
+          "endLine": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 11
+      }
+    },
+    {
+      "path": "ASSETS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 52,
+      "nonEmptyLines": 43,
+      "sections": [
+        {
+          "heading": "Third-party demo media & data",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Music and sound effects",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "Images",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "Data",
+          "level": 2,
+          "line": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 198,
+      "nonEmptyLines": 134,
+      "sections": [
+        {
+          "heading": "YourBrand — White-Label Community Platform",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "About",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Motivation",
+          "level": 3,
+          "line": 18
+        },
+        {
+          "heading": "What's Inside",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "License Tiers",
+          "level": 3,
+          "line": 37
+        },
+        {
+          "heading": "Tech Stack",
+          "level": 2,
+          "line": 47
+        },
+        {
+          "heading": "Repository Structure",
+          "level": 2,
+          "line": 62
+        },
+        {
+          "heading": "Running Locally",
+          "level": 2,
+          "line": 84
+        },
+        {
+          "heading": "One-command demo (YourBrand + every tenant)",
+          "level": 3,
+          "line": 86
+        },
+        {
+          "heading": "Just YourBrand (default), by hand",
+          "level": 3,
+          "line": 107
+        },
+        {
+          "heading": "Multiple tenants, by hand",
+          "level": 3,
+          "line": 123
+        },
+        {
+          "heading": "Tenant Console & Analytics",
+          "level": 2,
+          "line": 143
+        },
+        {
+          "heading": "Load Testing & Dashboard",
+          "level": 2,
+          "line": 163
+        },
+        {
+          "heading": "Status",
+          "level": 2,
+          "line": 169
+        },
+        {
+          "heading": "Demo Media & License",
+          "level": 2,
+          "line": 175
+        },
+        {
+          "heading": "Attribution",
+          "level": 2,
+          "line": 183
+        },
+        {
+          "heading": "About the Developer",
+          "level": 2,
+          "line": 192
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 17
+      }
+    },
+    {
+      "path": "ShopSession.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 94,
+      "nonEmptyLines": 78,
+      "sections": [
+        {
+          "heading": "ShopSession",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Stand (2026-10-18)",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Was entschieden ist",
+          "level": 2,
+          "line": 36
+        },
+        {
+          "heading": "Arbeitsweise",
+          "level": 2,
+          "line": 48
+        },
+        {
+          "heading": "Testen",
+          "level": 2,
+          "line": 62
+        },
+        {
+          "heading": "Offen",
+          "level": 2,
+          "line": 86
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "docker-compose.loadtest.yml",
+      "language": "yaml",
+      "fileCategory": "infra",
+      "totalLines": 357,
+      "nonEmptyLines": 343,
+      "sections": [
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 31
+        },
+        {
+          "heading": "networks",
+          "level": 1,
+          "line": 351
+        },
+        {
+          "heading": "volumes",
+          "level": 1,
+          "line": 355
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "docker-compose.tenant.yml",
+      "language": "yaml",
+      "fileCategory": "infra",
+      "totalLines": 115,
+      "nonEmptyLines": 107,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 14
+        },
+        {
+          "heading": "x-backend-env",
+          "level": 1,
+          "line": 16
+        },
+        {
+          "heading": "x-backend",
+          "level": 1,
+          "line": 41
+        },
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 51
+        },
+        {
+          "heading": "networks",
+          "level": 1,
+          "line": 112
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "fileCategory": "infra",
+      "totalLines": 213,
+      "nonEmptyLines": 202,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 10
+        },
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 12
+        },
+        {
+          "heading": "volumes",
+          "level": 1,
+          "line": 203
+        },
+        {
+          "heading": "networks",
+          "level": 1,
+          "line": 208
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "nextStep.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 133,
+      "nonEmptyLines": 114,
+      "sections": [
+        {
+          "heading": "Shop-Modul — Stand und nächste Schritte",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Worum es geht",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Was gemacht ist",
+          "level": 2,
+          "line": 31
+        },
+        {
+          "heading": "Testen",
+          "level": 2,
+          "line": 62
+        },
+        {
+          "heading": "Schon getestet",
+          "level": 3,
+          "line": 64
+        },
+        {
+          "heading": "Selbst testen (im echten Stack)",
+          "level": 3,
+          "line": 72
+        },
+        {
+          "heading": "Noch zu testen (mit den nächsten Schritten)",
+          "level": 3,
+          "line": 90
+        },
+        {
+          "heading": "Nächste Schritte",
+          "level": 2,
+          "line": 99
+        },
+        {
+          "heading": "Offen / nicht gebaut",
+          "level": 2,
+          "line": 126
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    }
+  ]
+}

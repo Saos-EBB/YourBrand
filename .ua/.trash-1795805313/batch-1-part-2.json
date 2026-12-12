@@ -1,0 +1,740 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/core/admin/dto/add-profanity-word.dto.ts",
+   "type": "file",
+   "name": "add-profanity-word.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/add-profanity-word.dto.ts",
+   "summary": "DTO mit Validierung für das Hinzufügen eines Wortes zur Profanity-Liste.",
+   "tags": [
+    "dto",
+    "validierung",
+    "profanity"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/add-profanity-word.dto.ts:AddProfanityWordDto",
+   "type": "class",
+   "name": "AddProfanityWordDto",
+   "filePath": "backend/src/modules/core/admin/dto/add-profanity-word.dto.ts",
+   "lineRange": [
+    3,
+    9
+   ],
+   "summary": "Validiertes Eingabeobjekt mit dem neuen Profanity-Wort.",
+   "tags": [
+    "dto",
+    "validierung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dto/admin-create-strike.dto.ts",
+   "type": "file",
+   "name": "admin-create-strike.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/admin-create-strike.dto.ts",
+   "summary": "DTO für das manuelle Anlegen eines Strikes durch einen Admin, basierend auf den Strike-Typen des Moderationsmoduls.",
+   "tags": [
+    "dto",
+    "validierung",
+    "moderation",
+    "strike"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/admin-create-strike.dto.ts:AdminCreateStrikeDto",
+   "type": "class",
+   "name": "AdminCreateStrikeDto",
+   "filePath": "backend/src/modules/core/admin/dto/admin-create-strike.dto.ts",
+   "lineRange": [
+    5,
+    21
+   ],
+   "summary": "Validiertes Eingabeobjekt mit Benutzer-ID, Strike-Typ und Begründung.",
+   "tags": [
+    "dto",
+    "strike",
+    "validierung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dto/admin-dashboard-stats.dto.ts",
+   "type": "file",
+   "name": "admin-dashboard-stats.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/admin-dashboard-stats.dto.ts",
+   "summary": "Typdefinition der Dashboard-Kennzahlen (Benutzer, Abos, Umsatz, Nachrichten, Kontaktanfragen, Meldungen, Strikes, Tickets, Medien).",
+   "tags": [
+    "dto",
+    "type-definition",
+    "dashboard",
+    "statistik"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/admin-dashboard-stats.dto.ts:AdminDashboardStatsDto",
+   "type": "class",
+   "name": "AdminDashboardStatsDto",
+   "filePath": "backend/src/modules/core/admin/dto/admin-dashboard-stats.dto.ts",
+   "lineRange": [
+    1,
+    18
+   ],
+   "summary": "Antwortstruktur mit den numerischen Kennzahlen des Admin-Dashboards.",
+   "tags": [
+    "dto",
+    "statistik"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dto/admin-stats.dto.ts",
+   "type": "file",
+   "name": "admin-stats.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/admin-stats.dto.ts",
+   "summary": "Kleines Antwort-DTO für Admin-Statistiken.",
+   "tags": [
+    "dto",
+    "type-definition",
+    "statistik"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/admin-stats.dto.ts:AdminStatsDto",
+   "type": "class",
+   "name": "AdminStatsDto",
+   "filePath": "backend/src/modules/core/admin/dto/admin-stats.dto.ts",
+   "lineRange": [
+    1,
+    6
+   ],
+   "summary": "Antwortstruktur mit Admin-bezogenen Zählwerten.",
+   "tags": [
+    "dto",
+    "statistik"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dto/ban-user.dto.ts",
+   "type": "file",
+   "name": "ban-user.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/ban-user.dto.ts",
+   "summary": "DTO mit Validierung für das Sperren eines Benutzers inklusive Grund und Dauer.",
+   "tags": [
+    "dto",
+    "validierung",
+    "bann"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/ban-user.dto.ts:BanUserDto",
+   "type": "class",
+   "name": "BanUserDto",
+   "filePath": "backend/src/modules/core/admin/dto/ban-user.dto.ts",
+   "lineRange": [
+    5,
+    17
+   ],
+   "summary": "Validiertes Eingabeobjekt für Bann-Grund und Bann-Dauer.",
+   "tags": [
+    "dto",
+    "bann"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dto/create-admin-user.dto.ts",
+   "type": "file",
+   "name": "create-admin-user.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/create-admin-user.dto.ts",
+   "summary": "DTO mit Validierung für das Anlegen eines neuen Admin-Benutzers.",
+   "tags": [
+    "dto",
+    "validierung",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/create-admin-user.dto.ts:CreateAdminUserDto",
+   "type": "class",
+   "name": "CreateAdminUserDto",
+   "filePath": "backend/src/modules/core/admin/dto/create-admin-user.dto.ts",
+   "lineRange": [
+    3,
+    14
+   ],
+   "summary": "Validiertes Eingabeobjekt mit E-Mail und Passwort des neuen Admins.",
+   "tags": [
+    "dto",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dto/set-vulnerable-flag.dto.ts",
+   "type": "file",
+   "name": "set-vulnerable-flag.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/set-vulnerable-flag.dto.ts",
+   "summary": "DTO zum Setzen bzw. Entfernen des Schutzbedürftigkeits-Flags eines Benutzers.",
+   "tags": [
+    "dto",
+    "validierung",
+    "schutz"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/set-vulnerable-flag.dto.ts:SetVulnerableFlagDto",
+   "type": "class",
+   "name": "SetVulnerableFlagDto",
+   "filePath": "backend/src/modules/core/admin/dto/set-vulnerable-flag.dto.ts",
+   "lineRange": [
+    3,
+    6
+   ],
+   "summary": "Eingabeobjekt mit booleschem Vulnerable-Flag.",
+   "tags": [
+    "dto",
+    "schutz"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dto/update-report.dto.ts",
+   "type": "file",
+   "name": "update-report.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/update-report.dto.ts",
+   "summary": "DTO zum Aktualisieren einer Meldung auf 'reviewed' oder 'closed' mit optionaler Notiz.",
+   "tags": [
+    "dto",
+    "validierung",
+    "meldung",
+    "moderation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/update-report.dto.ts:UpdateReportDto",
+   "type": "class",
+   "name": "UpdateReportDto",
+   "filePath": "backend/src/modules/core/admin/dto/update-report.dto.ts",
+   "lineRange": [
+    8,
+    16
+   ],
+   "summary": "Validiertes Eingabeobjekt mit Report-Status und optionaler Notiz (max. 2000 Zeichen).",
+   "tags": [
+    "dto",
+    "meldung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dto/update-setting.dto.ts",
+   "type": "file",
+   "name": "update-setting.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/update-setting.dto.ts",
+   "summary": "DTO zum Ändern eines Systemeinstellungswerts.",
+   "tags": [
+    "dto",
+    "validierung",
+    "einstellungen"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/update-setting.dto.ts:UpdateSettingDto",
+   "type": "class",
+   "name": "UpdateSettingDto",
+   "filePath": "backend/src/modules/core/admin/dto/update-setting.dto.ts",
+   "lineRange": [
+    3,
+    8
+   ],
+   "summary": "Eingabeobjekt mit dem neuen Einstellungswert.",
+   "tags": [
+    "dto",
+    "einstellungen"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dto/update-user-email.dto.ts",
+   "type": "file",
+   "name": "update-user-email.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/update-user-email.dto.ts",
+   "summary": "DTO zum Ändern der E-Mail-Adresse eines Benutzers durch den Admin.",
+   "tags": [
+    "dto",
+    "validierung",
+    "benutzerverwaltung"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/update-user-email.dto.ts:UpdateUserEmailDto",
+   "type": "class",
+   "name": "UpdateUserEmailDto",
+   "filePath": "backend/src/modules/core/admin/dto/update-user-email.dto.ts",
+   "lineRange": [
+    3,
+    6
+   ],
+   "summary": "Validiertes Eingabeobjekt mit der neuen E-Mail-Adresse.",
+   "tags": [
+    "dto",
+    "email"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dto/update-user-role.dto.ts",
+   "type": "file",
+   "name": "update-user-role.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/update-user-role.dto.ts",
+   "summary": "DTO zum Zuweisen der Rolle 'user' oder 'admin'; 'owner' ist bewusst ausgeschlossen.",
+   "tags": [
+    "dto",
+    "validierung",
+    "rollen"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/update-user-role.dto.ts:UpdateUserRoleDto",
+   "type": "class",
+   "name": "UpdateUserRoleDto",
+   "filePath": "backend/src/modules/core/admin/dto/update-user-role.dto.ts",
+   "lineRange": [
+    12,
+    15
+   ],
+   "summary": "Eingabeobjekt mit einer zuweisbaren Rolle aus dem Enum AssignableRole.",
+   "tags": [
+    "dto",
+    "rollen"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/admin/dto/user-dashboard-stats.dto.ts",
+   "type": "file",
+   "name": "user-dashboard-stats.dto.ts",
+   "filePath": "backend/src/modules/core/admin/dto/user-dashboard-stats.dto.ts",
+   "summary": "Antwort-DTO für benutzerbezogene Dashboard-Statistiken.",
+   "tags": [
+    "dto",
+    "type-definition",
+    "statistik"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/admin/dto/user-dashboard-stats.dto.ts:UserDashboardStatsDto",
+   "type": "class",
+   "name": "UserDashboardStatsDto",
+   "filePath": "backend/src/modules/core/admin/dto/user-dashboard-stats.dto.ts",
+   "lineRange": [
+    1,
+    5
+   ],
+   "summary": "Antwortstruktur mit Benutzer-Kennzahlen für das Dashboard.",
+   "tags": [
+    "dto",
+    "statistik"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/gdpr/gdpr-export.processor.ts",
+   "type": "file",
+   "name": "gdpr-export.processor.ts",
+   "filePath": "backend/src/modules/core/gdpr/gdpr-export.processor.ts",
+   "summary": "BullMQ-Worker, der für einen Benutzer alle personenbezogenen Daten aus der Datenbank sammelt, als PDF aufbereitet und per Mail zum DSGVO-Export bereitstellt.",
+   "tags": [
+    "worker",
+    "queue",
+    "dsgvo",
+    "pdf",
+    "export"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/core/gdpr/gdpr-export.processor.ts:GdprExportProcessor",
+   "type": "class",
+   "name": "GdprExportProcessor",
+   "filePath": "backend/src/modules/core/gdpr/gdpr-export.processor.ts",
+   "lineRange": [
+    21,
+    455
+   ],
+   "summary": "WorkerHost für die DSGVO-Export-Queue: lädt Benutzer-, Profil-, Zahlungs-, Nachrichten- und Moderationsdaten parallel und erzeugt per buildPdf das Export-Dokument.",
+   "tags": [
+    "worker",
+    "dsgvo",
+    "pdf",
+    "bullmq"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "type": "file",
+   "name": "media-upload.entity.ts",
+   "filePath": "backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "summary": "TypeORM-Entity für die Tabelle media_uploads mit Dateityp, Kontext (Profil, Chat, Org) und Moderationsstatus.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "medien"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/media/entities/media-upload.entity.ts:MediaUpload",
+   "type": "class",
+   "name": "MediaUpload",
+   "filePath": "backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "lineRange": [
+    21,
+    75
+   ],
+   "summary": "Entity eines hochgeladenen Medienobjekts mit Besitzer, Speicherort, Typ, Kontext und Moderationsstatus.",
+   "tags": [
+    "data-model",
+    "entity",
+    "medien"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/media/media.controller.ts",
+   "type": "file",
+   "name": "media.controller.ts",
+   "filePath": "backend/src/modules/core/media/media.controller.ts",
+   "summary": "REST-Controller für Medien: Upload von Profilfotos (Multer, MIME- und Größenprüfung) und Ausliefern gespeicherter Dateien aus dem Object Storage.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "medien",
+    "upload"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/media/media.controller.ts:MediaController",
+   "type": "class",
+   "name": "MediaController",
+   "filePath": "backend/src/modules/core/media/media.controller.ts",
+   "lineRange": [
+    46,
+    114
+   ],
+   "summary": "Controller mit Endpunkten zum Profilfoto-Upload und zum Streamen von Dateien, delegiert an MediaService.",
+   "tags": [
+    "api-handler",
+    "upload",
+    "storage"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/core/admin/dto/add-profanity-word.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/add-profanity-word.dto.ts:AddProfanityWordDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/add-profanity-word.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/add-profanity-word.dto.ts:AddProfanityWordDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/admin-create-strike.dto.ts",
+   "target": "file:backend/src/modules/core/moderation/dto/create-strike.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/admin-create-strike.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/admin-create-strike.dto.ts:AdminCreateStrikeDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/admin-create-strike.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/admin-create-strike.dto.ts:AdminCreateStrikeDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/admin-dashboard-stats.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/admin-dashboard-stats.dto.ts:AdminDashboardStatsDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/admin-dashboard-stats.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/admin-dashboard-stats.dto.ts:AdminDashboardStatsDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/admin-stats.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/admin-stats.dto.ts:AdminStatsDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/admin-stats.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/admin-stats.dto.ts:AdminStatsDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/ban-user.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/ban-user.dto.ts:BanUserDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/ban-user.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/ban-user.dto.ts:BanUserDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/create-admin-user.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/create-admin-user.dto.ts:CreateAdminUserDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/create-admin-user.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/create-admin-user.dto.ts:CreateAdminUserDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/set-vulnerable-flag.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/set-vulnerable-flag.dto.ts:SetVulnerableFlagDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/set-vulnerable-flag.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/set-vulnerable-flag.dto.ts:SetVulnerableFlagDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/update-report.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/update-report.dto.ts:UpdateReportDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/update-report.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/update-report.dto.ts:UpdateReportDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/update-setting.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/update-setting.dto.ts:UpdateSettingDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/update-setting.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/update-setting.dto.ts:UpdateSettingDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/update-user-email.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/update-user-email.dto.ts:UpdateUserEmailDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/update-user-email.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/update-user-email.dto.ts:UpdateUserEmailDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/update-user-role.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/update-user-role.dto.ts:UpdateUserRoleDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/update-user-role.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/update-user-role.dto.ts:UpdateUserRoleDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/user-dashboard-stats.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/user-dashboard-stats.dto.ts:UserDashboardStatsDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/admin/dto/user-dashboard-stats.dto.ts",
+   "target": "class:backend/src/modules/core/admin/dto/user-dashboard-stats.dto.ts:UserDashboardStatsDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr-export.processor.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr-export.processor.ts",
+   "target": "file:backend/src/common/mail/mail.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr-export.processor.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr-export.processor.ts",
+   "target": "class:backend/src/modules/core/gdpr/gdpr-export.processor.ts:GdprExportProcessor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/gdpr/gdpr-export.processor.ts",
+   "target": "class:backend/src/modules/core/gdpr/gdpr-export.processor.ts:GdprExportProcessor",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/gdpr/gdpr-export.processor.ts:GdprExportProcessor",
+   "target": "class:backend/src/common/mail/mail.service.ts:MailService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "target": "class:backend/src/modules/core/media/entities/media-upload.entity.ts:MediaUpload",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "target": "class:backend/src/modules/core/media/entities/media-upload.entity.ts:MediaUpload",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.controller.ts",
+   "target": "file:backend/src/common/guards/optional-jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.controller.ts",
+   "target": "file:backend/src/common/route-class/route-class.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.controller.ts",
+   "target": "file:backend/src/common/storage/object-storage.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.controller.ts",
+   "target": "file:backend/src/modules/core/media/media.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.controller.ts",
+   "target": "class:backend/src/modules/core/media/media.controller.ts:MediaController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/media/media.controller.ts",
+   "target": "class:backend/src/modules/core/media/media.controller.ts:MediaController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/media/media.controller.ts:MediaController",
+   "target": "class:backend/src/modules/core/media/media.service.ts:MediaService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

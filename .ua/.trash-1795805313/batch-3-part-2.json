@@ -1,0 +1,1251 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/components/HiddenInitializer.tsx",
+   "type": "file",
+   "name": "HiddenInitializer.tsx",
+   "filePath": "frontend/components/HiddenInitializer.tsx",
+   "summary": "Kleiner Initialisierer, der den useHiddenZone-Hook nur aktiviert, wenn das Hidden-Modul für den Mandanten freigeschaltet ist.",
+   "tags": [
+    "initializer",
+    "hidden-zone",
+    "feature-flag",
+    "component"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/HiddenInitializer.tsx:HiddenInitializer",
+   "type": "function",
+   "name": "HiddenInitializer",
+   "filePath": "frontend/components/HiddenInitializer.tsx",
+   "lineRange": [
+    13,
+    15
+   ],
+   "summary": "Aktiviert Hidden-Zone-Effekte nur bei freigeschaltetem Modul.",
+   "tags": [
+    "component",
+    "exported",
+    "initializer"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/LegalPageNotice.tsx",
+   "type": "file",
+   "name": "LegalPageNotice.tsx",
+   "filePath": "frontend/components/LegalPageNotice.tsx",
+   "summary": "Stellt wiederverwendbare Demo- und Disclaimer-Hinweise für die Rechtsseiten (AGB, Datenschutz, Impressum) bereit.",
+   "tags": [
+    "component",
+    "legal",
+    "demo",
+    "shared-ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/LegalPageNotice.tsx:LegalPageDemoNotice",
+   "type": "function",
+   "name": "LegalPageDemoNotice",
+   "filePath": "frontend/components/LegalPageNotice.tsx",
+   "lineRange": [
+    3,
+    13
+   ],
+   "summary": "Hinweisbox, dass es sich um eine Demo-Instanz handelt.",
+   "tags": [
+    "component",
+    "exported",
+    "legal"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/LegalPageNotice.tsx:LegalPageDisclaimer",
+   "type": "function",
+   "name": "LegalPageDisclaimer",
+   "filePath": "frontend/components/LegalPageNotice.tsx",
+   "lineRange": [
+    15,
+    22
+   ],
+   "summary": "Disclaimer-Box für Rechtstexte ohne Gewähr.",
+   "tags": [
+    "component",
+    "exported",
+    "legal"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/RaygunButton.tsx",
+   "type": "file",
+   "name": "RaygunButton.tsx",
+   "filePath": "frontend/components/RaygunButton.tsx",
+   "summary": "Easter-Egg-Button mit Canvas-Strahlanimation, CSS-Pulseffekt und Web-Audio-Sound, der Icons \"abschießt\".",
+   "tags": [
+    "component",
+    "easter-egg",
+    "animation",
+    "canvas",
+    "web-audio"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/RaygunButton.tsx:RaygunButton",
+   "type": "function",
+   "name": "RaygunButton",
+   "filePath": "frontend/components/RaygunButton.tsx",
+   "lineRange": [
+    18,
+    322
+   ],
+   "summary": "Button mit Canvas-Strahl, Ladeanimation und Web-Audio-Schuss-Sound.",
+   "tags": [
+    "component",
+    "exported",
+    "easter-egg"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/TenantProvider.tsx",
+   "type": "file",
+   "name": "TenantProvider.tsx",
+   "filePath": "frontend/components/TenantProvider.tsx",
+   "summary": "Zentraler Mandanten-Kontext: stellt Tenant-Daten, Modul-Freischaltungen sowie BrandName/BrandLogo bereit und synchronisiert Sprache und Hidden-Status.",
+   "tags": [
+    "provider",
+    "white-label",
+    "context",
+    "feature-flag",
+    "hook"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/TenantProvider.tsx:TenantProvider",
+   "type": "function",
+   "name": "TenantProvider",
+   "filePath": "frontend/components/TenantProvider.tsx",
+   "lineRange": [
+    12,
+    29
+   ],
+   "summary": "Context-Provider für Mandantendaten; synchronisiert Sprache und Hidden-Status.",
+   "tags": [
+    "component",
+    "exported",
+    "white-label"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "function",
+   "name": "useTenant",
+   "filePath": "frontend/components/TenantProvider.tsx",
+   "lineRange": [
+    31,
+    33
+   ],
+   "summary": "Hook für den Zugriff auf den aktuellen Mandanten.",
+   "tags": [
+    "hook",
+    "exported",
+    "white-label"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/TenantProvider.tsx:useModuleEnabled",
+   "type": "function",
+   "name": "useModuleEnabled",
+   "filePath": "frontend/components/TenantProvider.tsx",
+   "lineRange": [
+    35,
+    37
+   ],
+   "summary": "Hook, der prüft, ob ein Feature-Modul für den Mandanten aktiv ist.",
+   "tags": [
+    "hook",
+    "exported",
+    "white-label"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/TenantProvider.tsx:BrandName",
+   "type": "function",
+   "name": "BrandName",
+   "filePath": "frontend/components/TenantProvider.tsx",
+   "lineRange": [
+    40,
+    42
+   ],
+   "summary": "Rendert den Markennamen des Mandanten.",
+   "tags": [
+    "component",
+    "exported",
+    "white-label"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/TenantProvider.tsx:BrandLogo",
+   "type": "function",
+   "name": "BrandLogo",
+   "filePath": "frontend/components/TenantProvider.tsx",
+   "lineRange": [
+    45,
+    50
+   ],
+   "summary": "Rendert das Logo des Mandanten.",
+   "tags": [
+    "component",
+    "exported",
+    "white-label"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/ThemeInitializer.tsx",
+   "type": "file",
+   "name": "ThemeInitializer.tsx",
+   "filePath": "frontend/components/ThemeInitializer.tsx",
+   "summary": "Initialisierer, der das Farbschema aus dem Theme-Store und den Mandantenvorgaben auf das Dokument anwendet.",
+   "tags": [
+    "initializer",
+    "theming",
+    "component",
+    "white-label"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/ThemeInitializer.tsx:ThemeInitializer",
+   "type": "function",
+   "name": "ThemeInitializer",
+   "filePath": "frontend/components/ThemeInitializer.tsx",
+   "lineRange": [
+    7,
+    21
+   ],
+   "summary": "Wendet das gespeicherte bzw. vorgegebene Farbschema auf das Dokument an.",
+   "tags": [
+    "component",
+    "exported",
+    "initializer"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/admin/BeefTab.tsx",
+   "type": "file",
+   "name": "BeefTab.tsx",
+   "filePath": "frontend/components/admin/BeefTab.tsx",
+   "summary": "Admin-Tab zur Moderation ausstehender Beefs: lädt offene Herausforderungen, zeigt Passagen und erlaubt Freigabe oder Ablehnung.",
+   "tags": [
+    "component",
+    "admin",
+    "moderation",
+    "beef",
+    "api-client"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/admin/BeefTab.tsx:BeefTab",
+   "type": "function",
+   "name": "BeefTab",
+   "filePath": "frontend/components/admin/BeefTab.tsx",
+   "lineRange": [
+    30,
+    153
+   ],
+   "summary": "Lädt ausstehende Beefs und bietet Freigabe/Ablehnung an.",
+   "tags": [
+    "component",
+    "exported",
+    "admin"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/analytics/AnalyticsSection.tsx",
+   "type": "file",
+   "name": "AnalyticsSection.tsx",
+   "filePath": "frontend/components/analytics/AnalyticsSection.tsx",
+   "summary": "Analytics-Dashboard-Bereich, der Kennzahlen vom Backend lädt und mit Diagrammen, Kacheln und Funnel darstellt, inklusive Lade- und Leerzustand.",
+   "tags": [
+    "component",
+    "analytics",
+    "dashboard",
+    "api-client"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/analytics/AnalyticsSection.tsx:AnalyticsSection",
+   "type": "function",
+   "name": "AnalyticsSection",
+   "filePath": "frontend/components/analytics/AnalyticsSection.tsx",
+   "lineRange": [
+    39,
+    276
+   ],
+   "summary": "Lädt Analytics-Daten und rendert Kennzahlen und Diagramme.",
+   "tags": [
+    "component",
+    "exported",
+    "analytics"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/analytics/AnalyticsSection.tsx:AnalyticsSkeleton",
+   "type": "function",
+   "name": "AnalyticsSkeleton",
+   "filePath": "frontend/components/analytics/AnalyticsSection.tsx",
+   "lineRange": [
+    282,
+    292
+   ],
+   "summary": "Platzhalter-Skelett während des Ladens.",
+   "tags": [
+    "component",
+    "internal",
+    "analytics"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/analytics/charts.tsx",
+   "type": "file",
+   "name": "charts.tsx",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "summary": "Eigene SVG-Diagrammbibliothek mit Flächen-, Säulen-, Funnel-, Heatmap-, Balken- und Split-Charts, Tooltips, Achsen und Formatierungshelfern.",
+   "tags": [
+    "component",
+    "charts",
+    "data-visualization",
+    "utility",
+    "svg"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:fmtNum",
+   "type": "function",
+   "name": "fmtNum",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    19,
+    23
+   ],
+   "summary": "Formatiert Zahlen kompakt für Diagramme.",
+   "tags": [
+    "utility",
+    "exported",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:fmtEur",
+   "type": "function",
+   "name": "fmtEur",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    25,
+    30
+   ],
+   "summary": "Formatiert Beträge als Euro.",
+   "tags": [
+    "utility",
+    "exported",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:useWidth",
+   "type": "function",
+   "name": "useWidth",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    45,
+    55
+   ],
+   "summary": "Hook, der die Containerbreite per ResizeObserver misst.",
+   "tags": [
+    "hook",
+    "internal",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:Tooltip",
+   "type": "function",
+   "name": "Tooltip",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    62,
+    87
+   ],
+   "summary": "Positionierter Tooltip für Diagrammwerte.",
+   "tags": [
+    "component",
+    "internal",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:ChartCard",
+   "type": "function",
+   "name": "ChartCard",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    93,
+    129
+   ],
+   "summary": "Karte als Rahmen für ein Diagramm mit Titel und optionaler Datentabelle.",
+   "tags": [
+    "component",
+    "exported",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:DataTable",
+   "type": "function",
+   "name": "DataTable",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    131,
+    154
+   ],
+   "summary": "Barrierefreie Tabellenansicht der Diagrammdaten.",
+   "tags": [
+    "component",
+    "internal",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:Legend",
+   "type": "function",
+   "name": "Legend",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    158,
+    170
+   ],
+   "summary": "Legende für Diagrammserien.",
+   "tags": [
+    "component",
+    "exported",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:StatTile",
+   "type": "function",
+   "name": "StatTile",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    174,
+    213
+   ],
+   "summary": "Kennzahl-Kachel mit Wert, Veränderung und Sparkline.",
+   "tags": [
+    "component",
+    "exported",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:Sparkline",
+   "type": "function",
+   "name": "Sparkline",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    215,
+    228
+   ],
+   "summary": "Kleine Verlaufslinie für Kennzahl-Kacheln.",
+   "tags": [
+    "component",
+    "internal",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:Axes",
+   "type": "function",
+   "name": "Axes",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    240,
+    260
+   ],
+   "summary": "Zeichnet X/Y-Achsen und Gitterlinien.",
+   "tags": [
+    "component",
+    "internal",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:AreaChart",
+   "type": "function",
+   "name": "AreaChart",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    264,
+    319
+   ],
+   "summary": "SVG-Flächendiagramm für Zeitreihen.",
+   "tags": [
+    "component",
+    "exported",
+    "charts"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:ColumnChart",
+   "type": "function",
+   "name": "ColumnChart",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    325,
+    390
+   ],
+   "summary": "SVG-Säulendiagramm.",
+   "tags": [
+    "component",
+    "exported",
+    "charts"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:Funnel",
+   "type": "function",
+   "name": "Funnel",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    394,
+    432
+   ],
+   "summary": "Funnel-Diagramm für Konversionsstufen.",
+   "tags": [
+    "component",
+    "exported",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:Heatmap",
+   "type": "function",
+   "name": "Heatmap",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    436,
+    499
+   ],
+   "summary": "Heatmap für Aktivität nach Wochentag und Stunde.",
+   "tags": [
+    "component",
+    "exported",
+    "charts"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:BarList",
+   "type": "function",
+   "name": "BarList",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    503,
+    518
+   ],
+   "summary": "Horizontale Balkenliste für Rankings.",
+   "tags": [
+    "component",
+    "exported",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/analytics/charts.tsx:SplitBar",
+   "type": "function",
+   "name": "SplitBar",
+   "filePath": "frontend/components/analytics/charts.tsx",
+   "lineRange": [
+    522,
+    555
+   ],
+   "summary": "Gestapelter Anteilsbalken für Aufteilungen.",
+   "tags": [
+    "component",
+    "exported",
+    "charts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/assist/HelpButton.tsx",
+   "type": "file",
+   "name": "HelpButton.tsx",
+   "filePath": "frontend/components/assist/HelpButton.tsx",
+   "summary": "Immer sichtbarer Hilfe-Button für Assistenz-Mandanten, der Blockieren/Melden in Alltagssprache erklärt und den Support-Kontakt öffnet.",
+   "tags": [
+    "component",
+    "accessibility",
+    "assist",
+    "support"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/assist/HelpButton.tsx:HelpButton",
+   "type": "function",
+   "name": "HelpButton",
+   "filePath": "frontend/components/assist/HelpButton.tsx",
+   "lineRange": [
+    12,
+    88
+   ],
+   "summary": "Hilfe-Button mit Erklärungen und Support-Kontaktmodal.",
+   "tags": [
+    "component",
+    "exported",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/assist/QuickReplies.tsx",
+   "type": "file",
+   "name": "QuickReplies.tsx",
+   "filePath": "frontend/components/assist/QuickReplies.tsx",
+   "summary": "Leiste mit vorformulierten Schnellantworten für Assistenz-Mandanten zur vereinfachten Texteingabe.",
+   "tags": [
+    "component",
+    "accessibility",
+    "assist",
+    "chat"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/assist/QuickReplies.tsx:QuickReplies",
+   "type": "function",
+   "name": "QuickReplies",
+   "filePath": "frontend/components/assist/QuickReplies.tsx",
+   "lineRange": [
+    8,
+    28
+   ],
+   "summary": "Zeigt vorgefertigte Antwortbausteine zum Einfügen.",
+   "tags": [
+    "component",
+    "exported",
+    "accessibility"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/components/HiddenInitializer.tsx",
+   "target": "function:frontend/components/HiddenInitializer.tsx:HiddenInitializer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/HiddenInitializer.tsx",
+   "target": "function:frontend/components/HiddenInitializer.tsx:HiddenInitializer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/HiddenInitializer.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/HiddenInitializer.tsx",
+   "target": "file:frontend/hooks/useHiddenZone.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/LegalPageNotice.tsx",
+   "target": "function:frontend/components/LegalPageNotice.tsx:LegalPageDemoNotice",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/LegalPageNotice.tsx",
+   "target": "function:frontend/components/LegalPageNotice.tsx:LegalPageDemoNotice",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/LegalPageNotice.tsx",
+   "target": "function:frontend/components/LegalPageNotice.tsx:LegalPageDisclaimer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/LegalPageNotice.tsx",
+   "target": "function:frontend/components/LegalPageNotice.tsx:LegalPageDisclaimer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/LegalPageNotice.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/RaygunButton.tsx",
+   "target": "function:frontend/components/RaygunButton.tsx:RaygunButton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/RaygunButton.tsx",
+   "target": "function:frontend/components/RaygunButton.tsx:RaygunButton",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "function:frontend/components/TenantProvider.tsx:TenantProvider",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "function:frontend/components/TenantProvider.tsx:TenantProvider",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "function:frontend/components/TenantProvider.tsx:useModuleEnabled",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "function:frontend/components/TenantProvider.tsx:useModuleEnabled",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "function:frontend/components/TenantProvider.tsx:BrandName",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "function:frontend/components/TenantProvider.tsx:BrandName",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "function:frontend/components/TenantProvider.tsx:BrandLogo",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "function:frontend/components/TenantProvider.tsx:BrandLogo",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "file:frontend/lib/store/languageStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/TenantProvider.tsx",
+   "target": "file:frontend/lib/tenant/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/ThemeInitializer.tsx",
+   "target": "function:frontend/components/ThemeInitializer.tsx:ThemeInitializer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ThemeInitializer.tsx",
+   "target": "function:frontend/components/ThemeInitializer.tsx:ThemeInitializer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ThemeInitializer.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/ThemeInitializer.tsx",
+   "target": "file:frontend/lib/store/themeStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/admin/BeefTab.tsx",
+   "target": "function:frontend/components/admin/BeefTab.tsx:BeefTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/admin/BeefTab.tsx",
+   "target": "function:frontend/components/admin/BeefTab.tsx:BeefTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/admin/BeefTab.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/admin/BeefTab.tsx:BeefTab",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/AnalyticsSection.tsx",
+   "target": "function:frontend/components/analytics/AnalyticsSection.tsx:AnalyticsSection",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/AnalyticsSection.tsx",
+   "target": "function:frontend/components/analytics/AnalyticsSection.tsx:AnalyticsSection",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/AnalyticsSection.tsx",
+   "target": "function:frontend/components/analytics/AnalyticsSection.tsx:AnalyticsSkeleton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/AnalyticsSection.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/analytics/AnalyticsSection.tsx",
+   "target": "file:frontend/components/analytics/charts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/analytics/AnalyticsSection.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/analytics/AnalyticsSection.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/analytics/AnalyticsSection.tsx:AnalyticsSection",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:fmtNum",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:fmtNum",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:fmtEur",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:fmtEur",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:useWidth",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:Tooltip",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:ChartCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:ChartCard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:DataTable",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:Legend",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:Legend",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:StatTile",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:StatTile",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:Sparkline",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:Axes",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:AreaChart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:AreaChart",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:ColumnChart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:ColumnChart",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:Funnel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:Funnel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:Heatmap",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:Heatmap",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:BarList",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:BarList",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:SplitBar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/analytics/charts.tsx",
+   "target": "function:frontend/components/analytics/charts.tsx:SplitBar",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/assist/HelpButton.tsx",
+   "target": "function:frontend/components/assist/HelpButton.tsx:HelpButton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/assist/HelpButton.tsx",
+   "target": "function:frontend/components/assist/HelpButton.tsx:HelpButton",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/assist/HelpButton.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/assist/HelpButton.tsx",
+   "target": "file:frontend/components/ui/ContactSupportModal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/assist/HelpButton.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/assist/QuickReplies.tsx",
+   "target": "function:frontend/components/assist/QuickReplies.tsx:QuickReplies",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/assist/QuickReplies.tsx",
+   "target": "function:frontend/components/assist/QuickReplies.tsx:QuickReplies",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/assist/QuickReplies.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/assist/QuickReplies.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/HiddenInitializer.tsx:HiddenInitializer",
+   "target": "function:frontend/components/TenantProvider.tsx:useModuleEnabled",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/assist/HelpButton.tsx:HelpButton",
+   "target": "function:frontend/components/ui/ContactSupportModal.tsx:ContactSupportModal",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/analytics/AnalyticsSection.tsx:AnalyticsSection",
+   "target": "function:frontend/components/analytics/charts.tsx:ChartCard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/analytics/AnalyticsSection.tsx:AnalyticsSection",
+   "target": "function:frontend/components/analytics/charts.tsx:StatTile",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/analytics/AnalyticsSection.tsx:AnalyticsSection",
+   "target": "function:frontend/components/analytics/charts.tsx:AreaChart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/analytics/AnalyticsSection.tsx:AnalyticsSection",
+   "target": "function:frontend/components/analytics/charts.tsx:Funnel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

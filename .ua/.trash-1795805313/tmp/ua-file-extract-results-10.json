@@ -1,0 +1,3317 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 28,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 28,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 28,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 46,
+      "nonEmptyLines": 40,
+      "functions": [
+        {
+          "name": "getPool",
+          "startLine": 7,
+          "endLine": 29,
+          "params": []
+        },
+        {
+          "name": "needsRehash",
+          "startLine": 35,
+          "endLine": 38,
+          "params": [
+            "hash"
+          ]
+        },
+        {
+          "name": "hashPassword",
+          "startLine": 40,
+          "endLine": 42,
+          "params": [
+            "password",
+            "rounds"
+          ]
+        },
+        {
+          "name": "comparePassword",
+          "startLine": 44,
+          "endLine": 46,
+          "params": [
+            "password",
+            "encrypted"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BCRYPT_ROUNDS",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "needsRehash",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "hashPassword",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "comparePassword",
+          "line": 44,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getPool",
+          "callee": "__filename.endsWith",
+          "lineNumber": 16
+        },
+        {
+          "caller": "getPool",
+          "callee": "parseInt",
+          "lineNumber": 20
+        },
+        {
+          "caller": "getPool",
+          "callee": "os.availableParallelism",
+          "lineNumber": 20
+        },
+        {
+          "caller": "getPool",
+          "callee": "path.join",
+          "lineNumber": 24
+        },
+        {
+          "caller": "needsRehash",
+          "callee": "Number",
+          "lineNumber": 36
+        },
+        {
+          "caller": "needsRehash",
+          "callee": "/^\\$2[aby]\\$(\\d{2})\\$/.exec",
+          "lineNumber": 36
+        },
+        {
+          "caller": "hashPassword",
+          "callee": "getPool().run",
+          "lineNumber": 41
+        },
+        {
+          "caller": "hashPassword",
+          "callee": "getPool",
+          "lineNumber": 41
+        },
+        {
+          "caller": "comparePassword",
+          "callee": "getPool().run",
+          "lineNumber": 45
+        },
+        {
+          "caller": "comparePassword",
+          "callee": "getPool",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/common/database/rls.helper.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 42,
+      "functions": [
+        {
+          "name": "withRls",
+          "startLine": 23,
+          "endLine": 43,
+          "params": [
+            "dataSource",
+            "userId",
+            "fn"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "withRls",
+          "line": 23,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "withRls",
+          "callee": "dataSource.createQueryRunner",
+          "lineNumber": 28
+        },
+        {
+          "caller": "withRls",
+          "callee": "qr.connect",
+          "lineNumber": 29
+        },
+        {
+          "caller": "withRls",
+          "callee": "qr.startTransaction",
+          "lineNumber": 30
+        },
+        {
+          "caller": "withRls",
+          "callee": "qr.query",
+          "lineNumber": 33
+        },
+        {
+          "caller": "withRls",
+          "callee": "fn",
+          "lineNumber": 34
+        },
+        {
+          "caller": "withRls",
+          "callee": "qr.commitTransaction",
+          "lineNumber": 35
+        },
+        {
+          "caller": "withRls",
+          "callee": "qr.rollbackTransaction",
+          "lineNumber": 38
+        },
+        {
+          "caller": "withRls",
+          "callee": "qr.release",
+          "lineNumber": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/common/loadtest/loadtest-key.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 11,
+      "classes": [
+        {
+          "name": "LoadtestKeyGuard",
+          "startLine": 7,
+          "endLine": 12,
+          "methods": [
+            "canActivate"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "LoadtestKeyGuard",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "canActivate",
+          "callee": "isLoadtestRequest",
+          "lineNumber": 9
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp().getRequest",
+          "lineNumber": 9
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp",
+          "lineNumber": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/common/loadtest/loadtest-key.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 27,
+      "functions": [
+        {
+          "name": "loadtestEnabled",
+          "startLine": 17,
+          "endLine": 19,
+          "params": []
+        },
+        {
+          "name": "isLoadtestRequest",
+          "startLine": 21,
+          "endLine": 28,
+          "params": [
+            "req"
+          ]
+        },
+        {
+          "name": "loadtestTokenTtlSeconds",
+          "startLine": 30,
+          "endLine": 33,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "LOADTEST_HEADER",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "loadtestEnabled",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "isLoadtestRequest",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "loadtestTokenTtlSeconds",
+          "line": 30,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isLoadtestRequest",
+          "callee": "loadtestEnabled",
+          "lineNumber": 22
+        },
+        {
+          "caller": "isLoadtestRequest",
+          "callee": "Buffer.from",
+          "lineNumber": 25
+        },
+        {
+          "caller": "isLoadtestRequest",
+          "callee": "Buffer.from",
+          "lineNumber": 26
+        },
+        {
+          "caller": "isLoadtestRequest",
+          "callee": "timingSafeEqual",
+          "lineNumber": 27
+        },
+        {
+          "caller": "loadtestTokenTtlSeconds",
+          "callee": "Number",
+          "lineNumber": 31
+        },
+        {
+          "caller": "loadtestTokenTtlSeconds",
+          "callee": "Number.isFinite",
+          "lineNumber": 32
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/common/route-class/route-class.decorator.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "RouteClass",
+          "startLine": 9,
+          "endLine": 9,
+          "params": [
+            "name"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ROUTE_CLASS",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "RouteClass",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RouteClass",
+          "callee": "SetMetadata",
+          "lineNumber": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/common/route-class/route-class.gate.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 29,
+      "classes": [
+        {
+          "name": "RouteClassGate",
+          "startLine": 15,
+          "endLine": 34,
+          "methods": [
+            "constructor",
+            "intercept"
+          ],
+          "properties": [
+            "inFlight"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RouteClassGate",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "intercept",
+          "callee": "this.reflector.getAllAndOverride",
+          "lineNumber": 21
+        },
+        {
+          "caller": "intercept",
+          "callee": "context.getHandler",
+          "lineNumber": 22
+        },
+        {
+          "caller": "intercept",
+          "callee": "context.getClass",
+          "lineNumber": 23
+        },
+        {
+          "caller": "intercept",
+          "callee": "next.handle",
+          "lineNumber": 25
+        },
+        {
+          "caller": "intercept",
+          "callee": "context.switchToHttp().getResponse().set",
+          "lineNumber": 28
+        },
+        {
+          "caller": "intercept",
+          "callee": "context.switchToHttp().getResponse",
+          "lineNumber": 28
+        },
+        {
+          "caller": "intercept",
+          "callee": "context.switchToHttp",
+          "lineNumber": 28
+        },
+        {
+          "caller": "intercept",
+          "callee": "next.handle().pipe",
+          "lineNumber": 32
+        },
+        {
+          "caller": "intercept",
+          "callee": "next.handle",
+          "lineNumber": 32
+        },
+        {
+          "caller": "intercept",
+          "callee": "finalize",
+          "lineNumber": 32
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/auth.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 151,
+      "nonEmptyLines": 133,
+      "classes": [
+        {
+          "name": "AuthController",
+          "startLine": 41,
+          "endLine": 151,
+          "methods": [
+            "constructor",
+            "register",
+            "login",
+            "refresh",
+            "logout",
+            "me",
+            "verifyEmail",
+            "forgotPassword",
+            "resetPassword",
+            "getAgbVersions",
+            "createConsents",
+            "changePassword",
+            "changeEmail",
+            "deleteAccount"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuthController",
+          "line": 40,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "register",
+          "callee": "Body",
+          "lineNumber": 46
+        },
+        {
+          "caller": "register",
+          "callee": "this.authService.register",
+          "lineNumber": 47
+        },
+        {
+          "caller": "login",
+          "callee": "Body",
+          "lineNumber": 57
+        },
+        {
+          "caller": "login",
+          "callee": "Req",
+          "lineNumber": 57
+        },
+        {
+          "caller": "login",
+          "callee": "Res",
+          "lineNumber": 57
+        },
+        {
+          "caller": "login",
+          "callee": "this.authService.login",
+          "lineNumber": 58
+        },
+        {
+          "caller": "login",
+          "callee": "isLoadtestRequest",
+          "lineNumber": 58
+        },
+        {
+          "caller": "login",
+          "callee": "res.cookie",
+          "lineNumber": 59
+        },
+        {
+          "caller": "refresh",
+          "callee": "Req",
+          "lineNumber": 65
+        },
+        {
+          "caller": "refresh",
+          "callee": "Res",
+          "lineNumber": 65
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.authService.refresh",
+          "lineNumber": 69
+        },
+        {
+          "caller": "refresh",
+          "callee": "res.cookie",
+          "lineNumber": 70
+        },
+        {
+          "caller": "refresh",
+          "callee": "res.clearCookie",
+          "lineNumber": 73
+        },
+        {
+          "caller": "logout",
+          "callee": "Req",
+          "lineNumber": 80
+        },
+        {
+          "caller": "logout",
+          "callee": "Res",
+          "lineNumber": 80
+        },
+        {
+          "caller": "logout",
+          "callee": "this.authService.logout",
+          "lineNumber": 82
+        },
+        {
+          "caller": "logout",
+          "callee": "res.clearCookie",
+          "lineNumber": 83
+        },
+        {
+          "caller": "me",
+          "callee": "Request",
+          "lineNumber": 89
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "Query",
+          "lineNumber": 94
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "this.authService.verifyEmail",
+          "lineNumber": 96
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "Body",
+          "lineNumber": 102
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "this.authService.forgotPassword",
+          "lineNumber": 103
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "Body",
+          "lineNumber": 110
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "this.authService.resetPassword",
+          "lineNumber": 111
+        },
+        {
+          "caller": "getAgbVersions",
+          "callee": "this.authService.getAgbVersions",
+          "lineNumber": 116
+        },
+        {
+          "caller": "createConsents",
+          "callee": "Req",
+          "lineNumber": 122
+        },
+        {
+          "caller": "createConsents",
+          "callee": "Body",
+          "lineNumber": 122
+        },
+        {
+          "caller": "createConsents",
+          "callee": "this.authService.createConsents",
+          "lineNumber": 124
+        },
+        {
+          "caller": "changePassword",
+          "callee": "Request",
+          "lineNumber": 131
+        },
+        {
+          "caller": "changePassword",
+          "callee": "Body",
+          "lineNumber": 131
+        },
+        {
+          "caller": "changePassword",
+          "callee": "this.authService.changePassword",
+          "lineNumber": 132
+        },
+        {
+          "caller": "changeEmail",
+          "callee": "Request",
+          "lineNumber": 138
+        },
+        {
+          "caller": "changeEmail",
+          "callee": "Body",
+          "lineNumber": 138
+        },
+        {
+          "caller": "changeEmail",
+          "callee": "this.authService.changeEmail",
+          "lineNumber": 139
+        },
+        {
+          "caller": "deleteAccount",
+          "callee": "Req",
+          "lineNumber": 145
+        },
+        {
+          "caller": "deleteAccount",
+          "callee": "Res",
+          "lineNumber": 145
+        },
+        {
+          "caller": "deleteAccount",
+          "callee": "this.authService.deleteAccount",
+          "lineNumber": 146
+        },
+        {
+          "caller": "deleteAccount",
+          "callee": "res.clearCookie",
+          "lineNumber": 147
+        }
+      ],
+      "metrics": {
+        "importCount": 11,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/auth.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 22,
+      "classes": [
+        {
+          "name": "AuthModule",
+          "startLine": 23,
+          "endLine": 23,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuthModule",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/auth.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 402,
+      "nonEmptyLines": 326,
+      "classes": [
+        {
+          "name": "AuthService",
+          "startLine": 20,
+          "endLine": 402,
+          "methods": [
+            "constructor",
+            "generateNickname",
+            "hashEmail",
+            "hashToken",
+            "generateRefreshToken",
+            "generatePublicId",
+            "register",
+            "login",
+            "refresh",
+            "logout",
+            "sendVerificationEmail",
+            "verifyEmail",
+            "forgotPassword",
+            "resetPassword",
+            "getAgbVersions",
+            "deleteAccount",
+            "changePassword",
+            "changeEmail",
+            "createConsents"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuthService",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 22
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 24
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 26
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 28
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 30
+        },
+        {
+          "caller": "generateNickname",
+          "callee": "email.split",
+          "lineNumber": 37
+        },
+        {
+          "caller": "generateNickname",
+          "callee": "local.replace",
+          "lineNumber": 38
+        },
+        {
+          "caller": "generateNickname",
+          "callee": "stripped.slice",
+          "lineNumber": 39
+        },
+        {
+          "caller": "generateNickname",
+          "callee": "Math.floor(1000 + Math.random() * 9000).toString",
+          "lineNumber": 40
+        },
+        {
+          "caller": "generateNickname",
+          "callee": "Math.floor",
+          "lineNumber": 40
+        },
+        {
+          "caller": "generateNickname",
+          "callee": "Math.random",
+          "lineNumber": 40
+        },
+        {
+          "caller": "generateNickname",
+          "callee": "(truncated + digits).toLowerCase",
+          "lineNumber": 41
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "crypto\n            .createHash('sha256')\n            .update(email.toLowerCase().trim() + salt)\n            .digest",
+          "lineNumber": 47
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "crypto\n            .createHash('sha256')\n            .update",
+          "lineNumber": 47
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "crypto\n            .createHash",
+          "lineNumber": 47
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "email.toLowerCase().trim",
+          "lineNumber": 49
+        },
+        {
+          "caller": "hashEmail",
+          "callee": "email.toLowerCase",
+          "lineNumber": 49
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash('sha256').update(token).digest",
+          "lineNumber": 54
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash('sha256').update",
+          "lineNumber": 54
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash",
+          "lineNumber": 54
+        },
+        {
+          "caller": "generateRefreshToken",
+          "callee": "crypto.randomBytes(64).toString",
+          "lineNumber": 58
+        },
+        {
+          "caller": "generateRefreshToken",
+          "callee": "crypto.randomBytes",
+          "lineNumber": 58
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Array.from({ length: 4 }, () => charset[Math.floor(Math.random() * 36)]).join",
+          "lineNumber": 64
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Array.from",
+          "lineNumber": 64
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Math.floor",
+          "lineNumber": 64
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "Math.random",
+          "lineNumber": 64
+        },
+        {
+          "caller": "generatePublicId",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 65
+        },
+        {
+          "caller": "register",
+          "callee": "this.hashEmail",
+          "lineNumber": 72
+        },
+        {
+          "caller": "register",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 74
+        },
+        {
+          "caller": "register",
+          "callee": "hashPassword",
+          "lineNumber": 79
+        },
+        {
+          "caller": "register",
+          "callee": "this.userRepository.create",
+          "lineNumber": 81
+        },
+        {
+          "caller": "register",
+          "callee": "encryptField",
+          "lineNumber": 84
+        },
+        {
+          "caller": "register",
+          "callee": "this.generatePublicId",
+          "lineNumber": 85
+        },
+        {
+          "caller": "register",
+          "callee": "this.userRepository.save",
+          "lineNumber": 88
+        },
+        {
+          "caller": "register",
+          "callee": "['development', 'dev', 'local'].includes",
+          "lineNumber": 90
+        },
+        {
+          "caller": "register",
+          "callee": "this.userRepository.save",
+          "lineNumber": 93
+        },
+        {
+          "caller": "register",
+          "callee": "this.profileRepository.create",
+          "lineNumber": 96
+        },
+        {
+          "caller": "register",
+          "callee": "this.generateNickname",
+          "lineNumber": 98
+        },
+        {
+          "caller": "register",
+          "callee": "this.profileRepository.save",
+          "lineNumber": 104
+        },
+        {
+          "caller": "register",
+          "callee": "this.sendVerificationEmail",
+          "lineNumber": 106
+        },
+        {
+          "caller": "login",
+          "callee": "dto.identifier.includes",
+          "lineNumber": 114
+        },
+        {
+          "caller": "login",
+          "callee": "this.hashEmail",
+          "lineNumber": 115
+        },
+        {
+          "caller": "login",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 116
+        },
+        {
+          "caller": "login",
+          "callee": "this.profileRepository.findOne",
+          "lineNumber": 120
+        },
+        {
+          "caller": "login",
+          "callee": "ILike",
+          "lineNumber": 121
+        },
+        {
+          "caller": "login",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 124
+        },
+        {
+          "caller": "login",
+          "callee": "Date.now",
+          "lineNumber": 131
+        },
+        {
+          "caller": "login",
+          "callee": "user.deleted_at.getTime",
+          "lineNumber": 131
+        },
+        {
+          "caller": "login",
+          "callee": "comparePassword",
+          "lineNumber": 137
+        },
+        {
+          "caller": "login",
+          "callee": "needsRehash",
+          "lineNumber": 141
+        },
+        {
+          "caller": "login",
+          "callee": "hashPassword",
+          "lineNumber": 142
+        },
+        {
+          "caller": "login",
+          "callee": "this.userRepository.save",
+          "lineNumber": 158
+        },
+        {
+          "caller": "login",
+          "callee": "user.ban_expires_at.toISOString",
+          "lineNumber": 160
+        },
+        {
+          "caller": "login",
+          "callee": "this.jwtService.sign",
+          "lineNumber": 166
+        },
+        {
+          "caller": "login",
+          "callee": "loadtestTokenTtlSeconds",
+          "lineNumber": 166
+        },
+        {
+          "caller": "login",
+          "callee": "this.generateRefreshToken",
+          "lineNumber": 168
+        },
+        {
+          "caller": "login",
+          "callee": "this.hashToken",
+          "lineNumber": 169
+        },
+        {
+          "caller": "login",
+          "callee": "this.refreshTokenRepository.create",
+          "lineNumber": 171
+        },
+        {
+          "caller": "login",
+          "callee": "Date.now",
+          "lineNumber": 174
+        },
+        {
+          "caller": "login",
+          "callee": "this.userRepository.save",
+          "lineNumber": 178
+        },
+        {
+          "caller": "login",
+          "callee": "this.profileRepository.update",
+          "lineNumber": 180
+        },
+        {
+          "caller": "login",
+          "callee": "this.refreshTokenRepository.save",
+          "lineNumber": 182
+        },
+        {
+          "caller": "login",
+          "callee": "this.agbVersionRepository.find",
+          "lineNumber": 184
+        },
+        {
+          "caller": "login",
+          "callee": "this.consentLogRepository.find",
+          "lineNumber": 185
+        },
+        {
+          "caller": "login",
+          "callee": "acceptedLogs.map",
+          "lineNumber": 188
+        },
+        {
+          "caller": "login",
+          "callee": "currentVersions.some",
+          "lineNumber": 189
+        },
+        {
+          "caller": "login",
+          "callee": "acceptedVersionIds.has",
+          "lineNumber": 189
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.hashToken",
+          "lineNumber": 195
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.refreshTokenRepository.findOne",
+          "lineNumber": 197
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 204
+        },
+        {
+          "caller": "refresh",
+          "callee": "IsNull",
+          "lineNumber": 204
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.refreshTokenRepository.update",
+          "lineNumber": 212
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.generateRefreshToken",
+          "lineNumber": 214
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.hashToken",
+          "lineNumber": 215
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.refreshTokenRepository.create",
+          "lineNumber": 216
+        },
+        {
+          "caller": "refresh",
+          "callee": "Date.now",
+          "lineNumber": 219
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.refreshTokenRepository.save",
+          "lineNumber": 221
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.jwtService.sign",
+          "lineNumber": 224
+        },
+        {
+          "caller": "logout",
+          "callee": "this.hashToken",
+          "lineNumber": 230
+        },
+        {
+          "caller": "logout",
+          "callee": "this.refreshTokenRepository.update",
+          "lineNumber": 232
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 241
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "decryptField",
+          "lineNumber": 243
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "crypto.randomBytes(32).toString",
+          "lineNumber": 245
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "crypto.randomBytes",
+          "lineNumber": 245
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "this.hashToken",
+          "lineNumber": 246
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "this.userRepository.update",
+          "lineNumber": 248
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "Date.now",
+          "lineNumber": 250
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "this.mailService.sendVerificationEmail",
+          "lineNumber": 253
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "this.hashToken",
+          "lineNumber": 258
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 260
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "MoreThan",
+          "lineNumber": 263
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "IsNull",
+          "lineNumber": 264
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "this.userRepository.save",
+          "lineNumber": 274
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "this.hashEmail",
+          "lineNumber": 280
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 281
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "IsNull",
+          "lineNumber": 282
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "crypto.randomBytes(32).toString",
+          "lineNumber": 287
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "crypto.randomBytes",
+          "lineNumber": 287
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "this.hashToken",
+          "lineNumber": 288
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "this.userRepository.update",
+          "lineNumber": 290
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "Date.now",
+          "lineNumber": 292
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "decryptField",
+          "lineNumber": 295
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "this.mailService.sendPasswordResetEmail",
+          "lineNumber": 297
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "this.hashToken",
+          "lineNumber": 304
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 306
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "MoreThan",
+          "lineNumber": 309
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "hashPassword",
+          "lineNumber": 315
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "this.userRepository.save",
+          "lineNumber": 318
+        },
+        {
+          "caller": "getAgbVersions",
+          "callee": "this.agbVersionRepository.find",
+          "lineNumber": 324
+        },
+        {
+          "caller": "deleteAccount",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 328
+        },
+        {
+          "caller": "deleteAccount",
+          "callee": "this.refreshTokenRepository.update",
+          "lineNumber": 332
+        },
+        {
+          "caller": "deleteAccount",
+          "callee": "this.userRepository.save",
+          "lineNumber": 336
+        },
+        {
+          "caller": "changePassword",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 341
+        },
+        {
+          "caller": "changePassword",
+          "callee": "comparePassword",
+          "lineNumber": 344
+        },
+        {
+          "caller": "changePassword",
+          "callee": "comparePassword",
+          "lineNumber": 347
+        },
+        {
+          "caller": "changePassword",
+          "callee": "hashPassword",
+          "lineNumber": 350
+        },
+        {
+          "caller": "changePassword",
+          "callee": "this.userRepository.save",
+          "lineNumber": 351
+        },
+        {
+          "caller": "changeEmail",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 357
+        },
+        {
+          "caller": "changeEmail",
+          "callee": "comparePassword",
+          "lineNumber": 360
+        },
+        {
+          "caller": "changeEmail",
+          "callee": "this.hashEmail",
+          "lineNumber": 363
+        },
+        {
+          "caller": "changeEmail",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 364
+        },
+        {
+          "caller": "changeEmail",
+          "callee": "encryptField",
+          "lineNumber": 368
+        },
+        {
+          "caller": "changeEmail",
+          "callee": "this.userRepository.save",
+          "lineNumber": 370
+        },
+        {
+          "caller": "createConsents",
+          "callee": "crypto.createHash('sha256').update(ip).digest",
+          "lineNumber": 380
+        },
+        {
+          "caller": "createConsents",
+          "callee": "crypto.createHash('sha256').update",
+          "lineNumber": 380
+        },
+        {
+          "caller": "createConsents",
+          "callee": "crypto.createHash",
+          "lineNumber": 380
+        },
+        {
+          "caller": "createConsents",
+          "callee": "consents.map",
+          "lineNumber": 383
+        },
+        {
+          "caller": "createConsents",
+          "callee": "this.consentLogRepository.create",
+          "lineNumber": 384
+        },
+        {
+          "caller": "createConsents",
+          "callee": "this.consentLogRepository.upsert",
+          "lineNumber": 395
+        }
+      ],
+      "metrics": {
+        "importCount": 12,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/dto/change-email.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "ChangeEmailDto",
+          "startLine": 3,
+          "endLine": 9,
+          "methods": [],
+          "properties": [
+            "current_password",
+            "new_email"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ChangeEmailDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/dto/change-password.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "classes": [
+        {
+          "name": "ChangePasswordDto",
+          "startLine": 3,
+          "endLine": 10,
+          "methods": [],
+          "properties": [
+            "current_password",
+            "new_password"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ChangePasswordDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/dto/consent.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 15,
+      "classes": [
+        {
+          "name": "ConsentItemDto",
+          "startLine": 4,
+          "endLine": 10,
+          "methods": [],
+          "properties": [
+            "agb_version_id",
+            "accepted"
+          ]
+        },
+        {
+          "name": "ConsentDto",
+          "startLine": 12,
+          "endLine": 18,
+          "methods": [],
+          "properties": [
+            "consents"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConsentItemDto",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "ConsentDto",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/dto/forgot-password.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "classes": [
+        {
+          "name": "ForgotPasswordDto",
+          "startLine": 3,
+          "endLine": 6,
+          "methods": [],
+          "properties": [
+            "email"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ForgotPasswordDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/dto/login.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "LoginDto",
+          "startLine": 3,
+          "endLine": 9,
+          "methods": [],
+          "properties": [
+            "identifier",
+            "password"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "LoginDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/dto/register.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 13,
+      "classes": [
+        {
+          "name": "RegisterDto",
+          "startLine": 3,
+          "endLine": 15,
+          "methods": [],
+          "properties": [
+            "email",
+            "password"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RegisterDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/dto/reset-password.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 14,
+      "classes": [
+        {
+          "name": "ResetPasswordDto",
+          "startLine": 3,
+          "endLine": 16,
+          "methods": [],
+          "properties": [
+            "token",
+            "password"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ResetPasswordDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 22,
+      "classes": [
+        {
+          "name": "RefreshToken",
+          "startLine": 5,
+          "endLine": 30,
+          "methods": [],
+          "properties": [
+            "id",
+            "user",
+            "user_id",
+            "token_hash",
+            "device_info",
+            "is_revoked",
+            "expires_at",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RefreshToken",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/entities/user.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 91,
+      "nonEmptyLines": 64,
+      "classes": [
+        {
+          "name": "User",
+          "startLine": 14,
+          "endLine": 91,
+          "methods": [],
+          "properties": [
+            "id",
+            "email_search_hash",
+            "password_hash",
+            "google_id_hash",
+            "role",
+            "is_verified",
+            "is_banned",
+            "ban_reason",
+            "ban_expires_at",
+            "vulnerable_flag",
+            "enhanced_protection",
+            "created_at",
+            "last_login",
+            "deleted_at",
+            "pseudonymized_at",
+            "email_verified_at",
+            "email_verification_token",
+            "email_verification_expires_at",
+            "password_reset_token",
+            "password_reset_expires_at",
+            "email",
+            "last_gdpr_export_at",
+            "public_id",
+            "exile_until",
+            "chicken_count"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "User",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/auth/seeds/agb.seed.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 47,
+      "nonEmptyLines": 44,
+      "classes": [
+        {
+          "name": "AgbSeedService",
+          "startLine": 8,
+          "endLine": 47,
+          "methods": [
+            "constructor",
+            "onApplicationBootstrap"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AgbSeedService",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 10
+        },
+        {
+          "caller": "onApplicationBootstrap",
+          "callee": "this.agbVersionRepo.findOne",
+          "lineNumber": 15
+        },
+        {
+          "caller": "onApplicationBootstrap",
+          "callee": "this.agbVersionRepo.save",
+          "lineNumber": 19
+        },
+        {
+          "caller": "onApplicationBootstrap",
+          "callee": "this.agbVersionRepo.findOne",
+          "lineNumber": 31
+        },
+        {
+          "caller": "onApplicationBootstrap",
+          "callee": "this.agbVersionRepo.save",
+          "lineNumber": 35
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/chat/chat.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 101,
+      "nonEmptyLines": 88,
+      "classes": [
+        {
+          "name": "ChatController",
+          "startLine": 25,
+          "endLine": 101,
+          "methods": [
+            "constructor",
+            "sendContactRequest",
+            "getIncomingRequests",
+            "getOutgoingRequests",
+            "acceptRequest",
+            "declineRequest",
+            "getConversations",
+            "getConversationPartners",
+            "getConversation",
+            "getMessages",
+            "sendMessage",
+            "deleteConversation",
+            "disconnectUser",
+            "deleteMessage"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ChatController",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "sendContactRequest",
+          "callee": "Request",
+          "lineNumber": 30
+        },
+        {
+          "caller": "sendContactRequest",
+          "callee": "Body",
+          "lineNumber": 30
+        },
+        {
+          "caller": "sendContactRequest",
+          "callee": "this.chatService.sendContactRequest",
+          "lineNumber": 31
+        },
+        {
+          "caller": "getIncomingRequests",
+          "callee": "Request",
+          "lineNumber": 34
+        },
+        {
+          "caller": "getIncomingRequests",
+          "callee": "this.chatService.getIncomingRequests",
+          "lineNumber": 35
+        },
+        {
+          "caller": "getOutgoingRequests",
+          "callee": "Request",
+          "lineNumber": 39
+        },
+        {
+          "caller": "getOutgoingRequests",
+          "callee": "this.chatService.getOutgoingRequests",
+          "lineNumber": 40
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "Request",
+          "lineNumber": 44
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "Param",
+          "lineNumber": 44
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "this.chatService.acceptRequest",
+          "lineNumber": 45
+        },
+        {
+          "caller": "declineRequest",
+          "callee": "Request",
+          "lineNumber": 49
+        },
+        {
+          "caller": "declineRequest",
+          "callee": "Param",
+          "lineNumber": 49
+        },
+        {
+          "caller": "declineRequest",
+          "callee": "this.chatService.declineRequest",
+          "lineNumber": 50
+        },
+        {
+          "caller": "getConversations",
+          "callee": "Request",
+          "lineNumber": 54
+        },
+        {
+          "caller": "getConversations",
+          "callee": "this.chatService.getConversations",
+          "lineNumber": 55
+        },
+        {
+          "caller": "getConversationPartners",
+          "callee": "Request",
+          "lineNumber": 59
+        },
+        {
+          "caller": "getConversationPartners",
+          "callee": "this.chatService.getConversationPartners",
+          "lineNumber": 60
+        },
+        {
+          "caller": "getConversation",
+          "callee": "Request",
+          "lineNumber": 64
+        },
+        {
+          "caller": "getConversation",
+          "callee": "Param",
+          "lineNumber": 64
+        },
+        {
+          "caller": "getConversation",
+          "callee": "this.chatService.getConversation",
+          "lineNumber": 65
+        },
+        {
+          "caller": "getMessages",
+          "callee": "Request",
+          "lineNumber": 70
+        },
+        {
+          "caller": "getMessages",
+          "callee": "Param",
+          "lineNumber": 71
+        },
+        {
+          "caller": "getMessages",
+          "callee": "Query",
+          "lineNumber": 72
+        },
+        {
+          "caller": "getMessages",
+          "callee": "this.chatService.getMessages",
+          "lineNumber": 75
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "Request",
+          "lineNumber": 80
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "Param",
+          "lineNumber": 81
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "Body",
+          "lineNumber": 82
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "this.chatService.sendMessage",
+          "lineNumber": 84
+        },
+        {
+          "caller": "deleteConversation",
+          "callee": "Request",
+          "lineNumber": 88
+        },
+        {
+          "caller": "deleteConversation",
+          "callee": "Param",
+          "lineNumber": 88
+        },
+        {
+          "caller": "deleteConversation",
+          "callee": "this.chatService.deleteConversation",
+          "lineNumber": 89
+        },
+        {
+          "caller": "disconnectUser",
+          "callee": "Request",
+          "lineNumber": 93
+        },
+        {
+          "caller": "disconnectUser",
+          "callee": "Param",
+          "lineNumber": 93
+        },
+        {
+          "caller": "disconnectUser",
+          "callee": "this.chatService.disconnectUser",
+          "lineNumber": 94
+        },
+        {
+          "caller": "deleteMessage",
+          "callee": "Request",
+          "lineNumber": 98
+        },
+        {
+          "caller": "deleteMessage",
+          "callee": "Param",
+          "lineNumber": 98
+        },
+        {
+          "caller": "deleteMessage",
+          "callee": "this.chatService.deleteMessage",
+          "lineNumber": 99
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/chat/chat.gateway.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 258,
+      "nonEmptyLines": 220,
+      "classes": [
+        {
+          "name": "ChatGateway",
+          "startLine": 30,
+          "endLine": 258,
+          "methods": [
+            "constructor",
+            "extractUserId",
+            "handleConnection",
+            "emitToUser",
+            "handleNotificationCreated",
+            "handleContactRequestCreated",
+            "handleContactRequestAccepted",
+            "handleUserBanned",
+            "handleUserUnbanned",
+            "handleTicketNew",
+            "handleShopAlert",
+            "handleMediaPendingReview",
+            "handleJoinConversation",
+            "handleSendMessage",
+            "handleTyping",
+            "handleReadMessages"
+          ],
+          "properties": [
+            "server"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ChatGateway",
+          "line": 23,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 36
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 38
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 40
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 42
+        },
+        {
+          "caller": "extractUserId",
+          "callee": "this.jwtService.verify",
+          "lineNumber": 50
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "this.extractUserId",
+          "lineNumber": 58
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "client.disconnect",
+          "lineNumber": 60
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "this.dataSource.query",
+          "lineNumber": 64
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "client.disconnect",
+          "lineNumber": 69
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "this.jwtService.verify",
+          "lineNumber": 76
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "client.join",
+          "lineNumber": 77
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "this.conversationRepo.find",
+          "lineNumber": 80
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "IsNull",
+          "lineNumber": 82
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "IsNull",
+          "lineNumber": 83
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "client.join",
+          "lineNumber": 89
+        },
+        {
+          "caller": "handleConnection",
+          "callee": "client.join",
+          "lineNumber": 92
+        },
+        {
+          "caller": "emitToUser",
+          "callee": "this.server.to(`user:${userId}`).emit",
+          "lineNumber": 96
+        },
+        {
+          "caller": "emitToUser",
+          "callee": "this.server.to",
+          "lineNumber": 96
+        },
+        {
+          "caller": "handleNotificationCreated",
+          "callee": "this.emitToUser",
+          "lineNumber": 101
+        },
+        {
+          "caller": "handleContactRequestCreated",
+          "callee": "this.emitToUser",
+          "lineNumber": 106
+        },
+        {
+          "caller": "handleContactRequestAccepted",
+          "callee": "this.emitToUser",
+          "lineNumber": 114
+        },
+        {
+          "caller": "handleUserBanned",
+          "callee": "this.emitToUser",
+          "lineNumber": 122
+        },
+        {
+          "caller": "handleUserUnbanned",
+          "callee": "this.emitToUser",
+          "lineNumber": 127
+        },
+        {
+          "caller": "handleTicketNew",
+          "callee": "this.server.to('admin').emit",
+          "lineNumber": 132
+        },
+        {
+          "caller": "handleTicketNew",
+          "callee": "this.server.to",
+          "lineNumber": 132
+        },
+        {
+          "caller": "handleShopAlert",
+          "callee": "this.server.to('admin').emit",
+          "lineNumber": 137
+        },
+        {
+          "caller": "handleShopAlert",
+          "callee": "this.server.to",
+          "lineNumber": 137
+        },
+        {
+          "caller": "handleMediaPendingReview",
+          "callee": "this.server.to('admin').emit",
+          "lineNumber": 142
+        },
+        {
+          "caller": "handleMediaPendingReview",
+          "callee": "this.server.to",
+          "lineNumber": 142
+        },
+        {
+          "caller": "handleJoinConversation",
+          "callee": "ConnectedSocket",
+          "lineNumber": 152
+        },
+        {
+          "caller": "handleJoinConversation",
+          "callee": "MessageBody",
+          "lineNumber": 153
+        },
+        {
+          "caller": "handleJoinConversation",
+          "callee": "conversationId.replace(/^\"|\"$/g, '').trim",
+          "lineNumber": 155
+        },
+        {
+          "caller": "handleJoinConversation",
+          "callee": "conversationId.replace",
+          "lineNumber": 155
+        },
+        {
+          "caller": "handleJoinConversation",
+          "callee": "this.extractUserId",
+          "lineNumber": 156
+        },
+        {
+          "caller": "handleJoinConversation",
+          "callee": "isModuleEnabled",
+          "lineNumber": 159
+        },
+        {
+          "caller": "handleJoinConversation",
+          "callee": "this.conversationRepo.findOne",
+          "lineNumber": 161
+        },
+        {
+          "caller": "handleJoinConversation",
+          "callee": "IsNull",
+          "lineNumber": 163
+        },
+        {
+          "caller": "handleJoinConversation",
+          "callee": "IsNull",
+          "lineNumber": 164
+        },
+        {
+          "caller": "handleJoinConversation",
+          "callee": "client.join",
+          "lineNumber": 169
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "ConnectedSocket",
+          "lineNumber": 174
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "MessageBody",
+          "lineNumber": 175
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "this.extractUserId",
+          "lineNumber": 177
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "isModuleEnabled",
+          "lineNumber": 178
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "this.conversationRepo.findOne",
+          "lineNumber": 180
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "IsNull",
+          "lineNumber": 182
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "IsNull",
+          "lineNumber": 183
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "this.messageRepo.save",
+          "lineNumber": 189
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "this.messageRepo.create",
+          "lineNumber": 190
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "this.profanityService.check",
+          "lineNumber": 198
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "this.profanityService.flagUser(userId, '', 'chat').catch",
+          "lineNumber": 199
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "this.profanityService.flagUser",
+          "lineNumber": 199
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "this.profileRepo.findOne",
+          "lineNumber": 202
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "this.server.to(data.conversationId).emit",
+          "lineNumber": 207
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "this.server.to",
+          "lineNumber": 207
+        },
+        {
+          "caller": "handleTyping",
+          "callee": "ConnectedSocket",
+          "lineNumber": 215
+        },
+        {
+          "caller": "handleTyping",
+          "callee": "MessageBody",
+          "lineNumber": 216
+        },
+        {
+          "caller": "handleTyping",
+          "callee": "this.extractUserId",
+          "lineNumber": 218
+        },
+        {
+          "caller": "handleTyping",
+          "callee": "isModuleEnabled",
+          "lineNumber": 219
+        },
+        {
+          "caller": "handleTyping",
+          "callee": "this.conversationRepo.findOne",
+          "lineNumber": 221
+        },
+        {
+          "caller": "handleTyping",
+          "callee": "IsNull",
+          "lineNumber": 223
+        },
+        {
+          "caller": "handleTyping",
+          "callee": "IsNull",
+          "lineNumber": 224
+        },
+        {
+          "caller": "handleTyping",
+          "callee": "client.to(conversationId).emit",
+          "lineNumber": 230
+        },
+        {
+          "caller": "handleTyping",
+          "callee": "client.to",
+          "lineNumber": 230
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "ConnectedSocket",
+          "lineNumber": 235
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "MessageBody",
+          "lineNumber": 236
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "conversationId.replace(/^\"|\"$/g, '').trim",
+          "lineNumber": 238
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "conversationId.replace",
+          "lineNumber": 238
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "this.extractUserId",
+          "lineNumber": 239
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "isModuleEnabled",
+          "lineNumber": 240
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "this.conversationRepo.findOne",
+          "lineNumber": 242
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "IsNull",
+          "lineNumber": 244
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "IsNull",
+          "lineNumber": 245
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "this.messageRepo.update",
+          "lineNumber": 251
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "Not",
+          "lineNumber": 252
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "IsNull",
+          "lineNumber": 252
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "this.server.to(conversationId).emit",
+          "lineNumber": 256
+        },
+        {
+          "caller": "handleReadMessages",
+          "callee": "this.server.to",
+          "lineNumber": 256
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/chat/chat.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 26,
+      "classes": [
+        {
+          "name": "ChatModule",
+          "startLine": 27,
+          "endLine": 27,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ChatModule",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 13,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/chat/chat.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 463,
+      "nonEmptyLines": 397,
+      "functions": [
+        {
+          "name": "encodeMessageCursor",
+          "startLine": 27,
+          "endLine": 29,
+          "params": [
+            "t",
+            "id"
+          ]
+        },
+        {
+          "name": "decodeMessageCursor",
+          "startLine": 31,
+          "endLine": 37,
+          "params": [
+            "cursor"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ChatService",
+          "startLine": 40,
+          "endLine": 463,
+          "methods": [
+            "constructor",
+            "sendContactRequest",
+            "getIncomingRequests",
+            "getOutgoingRequests",
+            "acceptRequest",
+            "declineRequest",
+            "getConversationPartners",
+            "getConversations",
+            "deleteConversation",
+            "getConversation",
+            "getMessages",
+            "sendMessage",
+            "deleteMessage",
+            "disconnectUser",
+            "verifyConversationAccess"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ChatService",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "encodeMessageCursor",
+          "callee": "Buffer.from(JSON.stringify([t, id])).toString",
+          "lineNumber": 28
+        },
+        {
+          "caller": "encodeMessageCursor",
+          "callee": "Buffer.from",
+          "lineNumber": 28
+        },
+        {
+          "caller": "encodeMessageCursor",
+          "callee": "JSON.stringify",
+          "lineNumber": 28
+        },
+        {
+          "caller": "decodeMessageCursor",
+          "callee": "JSON.parse",
+          "lineNumber": 33
+        },
+        {
+          "caller": "decodeMessageCursor",
+          "callee": "Buffer.from(cursor, 'base64url').toString",
+          "lineNumber": 33
+        },
+        {
+          "caller": "decodeMessageCursor",
+          "callee": "Buffer.from",
+          "lineNumber": 33
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 42
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 44
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 46
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 49
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 51
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 53
+        },
+        {
+          "caller": "sendContactRequest",
+          "callee": "Promise.all",
+          "lineNumber": 66
+        },
+        {
+          "caller": "sendContactRequest",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 67
+        },
+        {
+          "caller": "sendContactRequest",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 68
+        },
+        {
+          "caller": "sendContactRequest",
+          "callee": "IsNull",
+          "lineNumber": 68
+        },
+        {
+          "caller": "sendContactRequest",
+          "callee": "this.contactRequestRepository.findOne",
+          "lineNumber": 75
+        },
+        {
+          "caller": "sendContactRequest",
+          "callee": "this.contactRequestRepository.create",
+          "lineNumber": 80
+        },
+        {
+          "caller": "sendContactRequest",
+          "callee": "this.contactRequestRepository.save",
+          "lineNumber": 86
+        },
+        {
+          "caller": "sendContactRequest",
+          "callee": "this.typedEventBus.emit",
+          "lineNumber": 87
+        },
+        {
+          "caller": "getIncomingRequests",
+          "callee": "this.contactRequestRepository.find",
+          "lineNumber": 97
+        },
+        {
+          "caller": "getIncomingRequests",
+          "callee": "isModuleEnabled",
+          "lineNumber": 101
+        },
+        {
+          "caller": "getIncomingRequests",
+          "callee": "this.contactRequestRepository.manager.query",
+          "lineNumber": 103
+        },
+        {
+          "caller": "getIncomingRequests",
+          "callee": "held.map",
+          "lineNumber": 107
+        },
+        {
+          "caller": "getIncomingRequests",
+          "callee": "requests.map",
+          "lineNumber": 108
+        },
+        {
+          "caller": "getIncomingRequests",
+          "callee": "heldIds.has",
+          "lineNumber": 108
+        },
+        {
+          "caller": "getOutgoingRequests",
+          "callee": "this.contactRequestRepository.find",
+          "lineNumber": 112
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "this.contactRequestRepository.findOne",
+          "lineNumber": 119
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "isModuleEnabled",
+          "lineNumber": 133
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "this.contactRequestRepository.manager.query",
+          "lineNumber": 134
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "Array.isArray",
+          "lineNumber": 145
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 147
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "this.contactRequestRepository.manager.query",
+          "lineNumber": 150
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "this.contactRequestRepository.save",
+          "lineNumber": 159
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "this.conversationsService.getOrCreate",
+          "lineNumber": 161
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "this.profileRepository.findOne",
+          "lineNumber": 167
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 172
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "this.notificationsService.createNotification(\n            request.sender_id,\n            'match',\n            'notifications.request_accepted',\n            'Kontaktanfrage angenommen',\n            savedConversation.id,\n            { nickname: acceptorProfile?.nickname ?? '' },\n        ).catch",
+          "lineNumber": 178
+        },
+        {
+          "caller": "acceptRequest",
+          "callee": "this.notificationsService.createNotification",
+          "lineNumber": 178
+        },
+        {
+          "caller": "declineRequest",
+          "callee": "this.contactRequestRepository.findOne",
+          "lineNumber": 191
+        },
+        {
+          "caller": "declineRequest",
+          "callee": "this.contactRequestRepository.update",
+          "lineNumber": 201
+        },
+        {
+          "caller": "getConversationPartners",
+          "callee": "this.conversationRepository.manager.query",
+          "lineNumber": 206
+        },
+        {
+          "caller": "getConversations",
+          "callee": "this.conversationRepository.find",
+          "lineNumber": 224
+        },
+        {
+          "caller": "getConversations",
+          "callee": "IsNull",
+          "lineNumber": 226
+        },
+        {
+          "caller": "getConversations",
+          "callee": "IsNull",
+          "lineNumber": 227
+        },
+        {
+          "caller": "getConversations",
+          "callee": "conversations.map",
+          "lineNumber": 234
+        },
+        {
+          "caller": "getConversations",
+          "callee": "conversations.map",
+          "lineNumber": 236
+        },
+        {
+          "caller": "getConversations",
+          "callee": "Promise.all",
+          "lineNumber": 238
+        },
+        {
+          "caller": "getConversations",
+          "callee": "this.conversationRepository.manager.query",
+          "lineNumber": 241
+        },
+        {
+          "caller": "getConversations",
+          "callee": "this.profileRepository\n                .createQueryBuilder('p')\n                .select(['p.user_id', 'p.last_active_at', 'p.status_visible', 'p.status_message'])\n                .where('p.user_id IN (:...partnerUserIds)', { partnerUserIds })\n                .getMany",
+          "lineNumber": 258
+        },
+        {
+          "caller": "getConversations",
+          "callee": "this.profileRepository\n                .createQueryBuilder('p')\n                .select(['p.user_id', 'p.last_active_at', 'p.status_visible', 'p.status_message'])\n                .where",
+          "lineNumber": 258
+        },
+        {
+          "caller": "getConversations",
+          "callee": "this.profileRepository\n                .createQueryBuilder('p')\n                .select",
+          "lineNumber": 258
+        },
+        {
+          "caller": "getConversations",
+          "callee": "this.profileRepository\n                .createQueryBuilder",
+          "lineNumber": 258
+        },
+        {
+          "caller": "getConversations",
+          "callee": "latestMessages.map",
+          "lineNumber": 265
+        },
+        {
+          "caller": "getConversations",
+          "callee": "partnerProfiles.map",
+          "lineNumber": 266
+        },
+        {
+          "caller": "getConversations",
+          "callee": "Date.now",
+          "lineNumber": 267
+        },
+        {
+          "caller": "getConversations",
+          "callee": "conversations.map(conv => {\n            const latest = latestByConversation.get(conv.id);\n            const partnerUserId = conv.user_a_id === userId ? conv.user_b_id : conv.user_a_id;\n            const partner = profileByUserId.get(partnerUserId);\n            const is_online = !!partner?.status_visible && partner.last_active_at !== null && partner.last_active_at > onlineThreshold;\n\n            return {\n                ...conv,\n                last_message_content: latest && !latest.is_deleted ? latest.content : null,\n                last_message_sender_id: latest?.sender_id ?? null,\n                last_message_at: latest?.sent_at ?? null,\n                read_at: latest?.read_at ?? null,\n                partner_last_active_at: partner?.last_active_at ?? null,\n                partner_status_visible: partner?.status_visible ?? null,\n                partner_status_message: partner?.status_message ?? null,\n                partner_is_online: is_online,\n            };\n        }).sort",
+          "lineNumber": 269
+        },
+        {
+          "caller": "getConversations",
+          "callee": "conversations.map",
+          "lineNumber": 269
+        },
+        {
+          "caller": "getConversations",
+          "callee": "latestByConversation.get",
+          "lineNumber": 270
+        },
+        {
+          "caller": "getConversations",
+          "callee": "profileByUserId.get",
+          "lineNumber": 272
+        },
+        {
+          "caller": "getConversations",
+          "callee": "new Date(a.last_message_at).getTime",
+          "lineNumber": 287
+        },
+        {
+          "caller": "getConversations",
+          "callee": "new Date(b.last_message_at).getTime",
+          "lineNumber": 288
+        },
+        {
+          "caller": "deleteConversation",
+          "callee": "this.verifyConversationAccess",
+          "lineNumber": 294
+        },
+        {
+          "caller": "deleteConversation",
+          "callee": "this.conversationRepository.save",
+          "lineNumber": 307
+        },
+        {
+          "caller": "getConversation",
+          "callee": "this.conversationRepository.findOne",
+          "lineNumber": 312
+        },
+        {
+          "caller": "getConversation",
+          "callee": "Promise.all",
+          "lineNumber": 323
+        },
+        {
+          "caller": "getConversation",
+          "callee": "this.blockRepository.findOne",
+          "lineNumber": 324
+        },
+        {
+          "caller": "getConversation",
+          "callee": "this.blockRepository.findOne",
+          "lineNumber": 325
+        },
+        {
+          "caller": "getMessages",
+          "callee": "this.messageRepository\n            .createQueryBuilder('msg')\n            .addSelect('msg.sent_at::text', 'cursor_ts')\n            .where",
+          "lineNumber": 339
+        },
+        {
+          "caller": "getMessages",
+          "callee": "this.messageRepository\n            .createQueryBuilder('msg')\n            .addSelect",
+          "lineNumber": 339
+        },
+        {
+          "caller": "getMessages",
+          "callee": "this.messageRepository\n            .createQueryBuilder",
+          "lineNumber": 339
+        },
+        {
+          "caller": "getMessages",
+          "callee": "decodeMessageCursor",
+          "lineNumber": 344
+        },
+        {
+          "caller": "getMessages",
+          "callee": "qb.andWhere",
+          "lineNumber": 345
+        },
+        {
+          "caller": "getMessages",
+          "callee": "qb.orderBy('msg.sent_at', 'DESC').addOrderBy('msg.id', 'DESC').limit",
+          "lineNumber": 350
+        },
+        {
+          "caller": "getMessages",
+          "callee": "qb.orderBy('msg.sent_at', 'DESC').addOrderBy",
+          "lineNumber": 350
+        },
+        {
+          "caller": "getMessages",
+          "callee": "qb.orderBy",
+          "lineNumber": 350
+        },
+        {
+          "caller": "getMessages",
+          "callee": "Promise.all",
+          "lineNumber": 354
+        },
+        {
+          "caller": "getMessages",
+          "callee": "this.verifyConversationAccess",
+          "lineNumber": 355
+        },
+        {
+          "caller": "getMessages",
+          "callee": "qb.getRawAndEntities",
+          "lineNumber": 356
+        },
+        {
+          "caller": "getMessages",
+          "callee": "entities.slice",
+          "lineNumber": 359
+        },
+        {
+          "caller": "getMessages",
+          "callee": "encodeMessageCursor",
+          "lineNumber": 362
+        },
+        {
+          "caller": "getMessages",
+          "callee": "this.messageRepository.update",
+          "lineNumber": 367
+        },
+        {
+          "caller": "getMessages",
+          "callee": "Not",
+          "lineNumber": 368
+        },
+        {
+          "caller": "getMessages",
+          "callee": "IsNull",
+          "lineNumber": 368
+        },
+        {
+          "caller": "getMessages",
+          "callee": "newestFirst.reverse().map",
+          "lineNumber": 375
+        },
+        {
+          "caller": "getMessages",
+          "callee": "newestFirst.reverse",
+          "lineNumber": 375
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "this.verifyConversationAccess",
+          "lineNumber": 383
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "this.messageRepository.create",
+          "lineNumber": 385
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "this.messageRepository.save",
+          "lineNumber": 392
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "this.profanityService.check",
+          "lineNumber": 394
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "this.profanityService.flagUser(userId, '', 'chat').catch",
+          "lineNumber": 395
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "this.profanityService.flagUser",
+          "lineNumber": 395
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "this.notificationsService.notifyNewMessage(recipientId, conversationId).catch",
+          "lineNumber": 399
+        },
+        {
+          "caller": "sendMessage",
+          "callee": "this.notificationsService.notifyNewMessage",
+          "lineNumber": 399
+        },
+        {
+          "caller": "deleteMessage",
+          "callee": "this.messageRepository.findOne",
+          "lineNumber": 405
+        },
+        {
+          "caller": "deleteMessage",
+          "callee": "this.messageRepository.update",
+          "lineNumber": 412
+        },
+        {
+          "caller": "disconnectUser",
+          "callee": "this.conversationRepository.findOne",
+          "lineNumber": 421
+        },
+        {
+          "caller": "disconnectUser",
+          "callee": "this.conversationRepository.save",
+          "lineNumber": 434
+        },
+        {
+          "caller": "disconnectUser",
+          "callee": "this.contactRequestRepository.findOne",
+          "lineNumber": 436
+        },
+        {
+          "caller": "disconnectUser",
+          "callee": "this.conversationRepository.save",
+          "lineNumber": 445
+        },
+        {
+          "caller": "disconnectUser",
+          "callee": "this.contactRequestRepository.save",
+          "lineNumber": 446
+        },
+        {
+          "caller": "verifyConversationAccess",
+          "callee": "this.conversationRepository.findOne",
+          "lineNumber": 453
+        }
+      ],
+      "metrics": {
+        "importCount": 13,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/chat/conversations.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 49,
+      "nonEmptyLines": 45,
+      "classes": [
+        {
+          "name": "ConversationsService",
+          "startLine": 7,
+          "endLine": 49,
+          "methods": [
+            "constructor",
+            "getOrCreate"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConversationsService",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 9
+        },
+        {
+          "caller": "getOrCreate",
+          "callee": "this.conversationRepo\n            .createQueryBuilder('c')\n            .where(\n                '(c.user_a_id = :a AND c.user_b_id = :b) OR (c.user_a_id = :b AND c.user_b_id = :a)',\n                { a: userIdA, b: userIdB },\n            )\n            .getOne",
+          "lineNumber": 23
+        },
+        {
+          "caller": "getOrCreate",
+          "callee": "this.conversationRepo\n            .createQueryBuilder('c')\n            .where",
+          "lineNumber": 23
+        },
+        {
+          "caller": "getOrCreate",
+          "callee": "this.conversationRepo\n            .createQueryBuilder",
+          "lineNumber": 23
+        },
+        {
+          "caller": "getOrCreate",
+          "callee": "this.conversationRepo.save",
+          "lineNumber": 39
+        },
+        {
+          "caller": "getOrCreate",
+          "callee": "this.conversationRepo.create",
+          "lineNumber": 42
+        },
+        {
+          "caller": "getOrCreate",
+          "callee": "this.conversationRepo.save",
+          "lineNumber": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/chat/dto/send-contact-request.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 9,
+      "classes": [
+        {
+          "name": "SendContactRequestDto",
+          "startLine": 3,
+          "endLine": 11,
+          "methods": [],
+          "properties": [
+            "receiver_id",
+            "message_preview"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SendContactRequestDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/chat/dto/send-message.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 11,
+      "classes": [
+        {
+          "name": "SendMessageDto",
+          "startLine": 4,
+          "endLine": 13,
+          "methods": [],
+          "properties": [
+            "content",
+            "type"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SendMessageDto",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/chat/entities/contact-request.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 29,
+      "classes": [
+        {
+          "name": "ContactRequest",
+          "startLine": 12,
+          "endLine": 38,
+          "methods": [],
+          "properties": [
+            "id",
+            "sender_id",
+            "sender",
+            "receiver_id",
+            "receiver",
+            "message_preview",
+            "status",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ContactRequest",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/chat/entities/conversation.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 46,
+      "classes": [
+        {
+          "name": "Conversation",
+          "startLine": 12,
+          "endLine": 63,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_a_id",
+            "user_a",
+            "user_b_id",
+            "user_b",
+            "contact_request_id",
+            "contact_request",
+            "status",
+            "images_enabled",
+            "audio_enabled",
+            "video_enabled",
+            "last_message_at",
+            "created_at",
+            "deleted_at_a",
+            "deleted_at_b",
+            "purged_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Conversation",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,1508 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/components/shop/ProductCard.tsx",
+   "type": "file",
+   "name": "ProductCard.tsx",
+   "filePath": "frontend/components/shop/ProductCard.tsx",
+   "summary": "Produktdarstellungs-Komponenten: Produktkachel, Sterne-Bewertung, Produktkarte und Lade-Skeleton.",
+   "tags": [
+    "component",
+    "shop",
+    "product",
+    "ui"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/ProductCard.tsx:ProductTile",
+   "type": "function",
+   "name": "ProductTile",
+   "filePath": "frontend/components/shop/ProductCard.tsx",
+   "lineRange": [
+    25,
+    38
+   ],
+   "summary": "Produktbild bzw. Platzhalter-Kachel.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/ProductCard.tsx:Stars",
+   "type": "function",
+   "name": "Stars",
+   "filePath": "frontend/components/shop/ProductCard.tsx",
+   "lineRange": [
+    40,
+    56
+   ],
+   "summary": "Rendert eine Sterne-Bewertung.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/ProductCard.tsx:Rating",
+   "type": "function",
+   "name": "Rating",
+   "filePath": "frontend/components/shop/ProductCard.tsx",
+   "lineRange": [
+    58,
+    68
+   ],
+   "summary": "Zeigt Durchschnittsbewertung und Anzahl.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/ProductCard.tsx:fulfillmentLabel",
+   "type": "function",
+   "name": "fulfillmentLabel",
+   "filePath": "frontend/components/shop/ProductCard.tsx",
+   "lineRange": [
+    70,
+    72
+   ],
+   "summary": "Liefert das Label einer Lieferart.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/ProductCard.tsx:ProductCard",
+   "type": "function",
+   "name": "ProductCard",
+   "filePath": "frontend/components/shop/ProductCard.tsx",
+   "lineRange": [
+    74,
+    106
+   ],
+   "summary": "Produktkarte mit Bild, Titel, Preis und Bewertung.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/ProductCard.tsx:ProductCardSkeleton",
+   "type": "function",
+   "name": "ProductCardSkeleton",
+   "filePath": "frontend/components/shop/ProductCard.tsx",
+   "lineRange": [
+    108,
+    117
+   ],
+   "summary": "Lade-Platzhalter einer Produktkarte.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "type": "file",
+   "name": "AdminShopShell.tsx",
+   "filePath": "frontend/components/shop/admin/AdminShopShell.tsx",
+   "summary": "Layout-Hülle der Shop-Administration mit Navigation zwischen Bestellungen, Produkten und Fällen sowie Rechteprüfung.",
+   "tags": [
+    "component",
+    "admin",
+    "shop",
+    "layout"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/AdminShopShell.tsx:AdminShopShell",
+   "type": "function",
+   "name": "AdminShopShell",
+   "filePath": "frontend/components/shop/admin/AdminShopShell.tsx",
+   "lineRange": [
+    21,
+    75
+   ],
+   "summary": "Admin-Layout mit Tab-Navigation und Rechteprüfung.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/shop/admin/CaseSheet.tsx",
+   "type": "file",
+   "name": "CaseSheet.tsx",
+   "filePath": "frontend/components/shop/admin/CaseSheet.tsx",
+   "summary": "Seitliches Detail-Sheet für einen Shop-Fall mit Verlauf, Antwort und Statusänderung durch den Admin.",
+   "tags": [
+    "component",
+    "admin",
+    "shop",
+    "case-management"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/CaseSheet.tsx:CaseSheet",
+   "type": "function",
+   "name": "CaseSheet",
+   "filePath": "frontend/components/shop/admin/CaseSheet.tsx",
+   "lineRange": [
+    16,
+    150
+   ],
+   "summary": "Detail-Sheet eines Falls mit Antwort und Statusänderung.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/shop/admin/CodesDialog.tsx",
+   "type": "file",
+   "name": "CodesDialog.tsx",
+   "filePath": "frontend/components/shop/admin/CodesDialog.tsx",
+   "summary": "Dialog zur Verwaltung von Einlösecodes eines digitalen Produkts (anzeigen, hinzufügen).",
+   "tags": [
+    "component",
+    "admin",
+    "shop",
+    "dialog",
+    "digital-codes"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/CodesDialog.tsx:CodesDialog",
+   "type": "function",
+   "name": "CodesDialog",
+   "filePath": "frontend/components/shop/admin/CodesDialog.tsx",
+   "lineRange": [
+    14,
+    89
+   ],
+   "summary": "Dialog zum Anzeigen und Hinzufügen von Einlösecodes.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/shop/admin/ImportDialog.tsx",
+   "type": "file",
+   "name": "ImportDialog.tsx",
+   "filePath": "frontend/components/shop/admin/ImportDialog.tsx",
+   "summary": "Dialog für den CSV-Import von Produkten mit Vorlagen-Download und Ergebnisanzeige.",
+   "tags": [
+    "component",
+    "admin",
+    "shop",
+    "import",
+    "dialog"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/ImportDialog.tsx:ImportDialog",
+   "type": "function",
+   "name": "ImportDialog",
+   "filePath": "frontend/components/shop/admin/ImportDialog.tsx",
+   "lineRange": [
+    34,
+    161
+   ],
+   "summary": "Upload und Auswertung eines Produkt-CSV-Imports.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "type": "file",
+   "name": "OrderSheet.tsx",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "summary": "Umfangreiches Admin-Detail-Sheet einer Bestellung: Status, Käufer, Lieferung, Positionen, Timeline, Fortschritt, Fälle, Erstattung, Käufersperre und Rechnungen.",
+   "tags": [
+    "component",
+    "admin",
+    "shop",
+    "orders",
+    "refund"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:StatusBadge",
+   "type": "function",
+   "name": "StatusBadge",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    59,
+    65
+   ],
+   "summary": "Badge für den Bestellstatus.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:ReasonChips",
+   "type": "function",
+   "name": "ReasonChips",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    67,
+    77
+   ],
+   "summary": "Auswahl-Chips für Begründungen.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:OrderSheet",
+   "type": "function",
+   "name": "OrderSheet",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    81,
+    216
+   ],
+   "summary": "Lädt eine Bestellung und rendert alle Admin-Detailbereiche.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:Status",
+   "type": "function",
+   "name": "Status",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    227,
+    269
+   ],
+   "summary": "Bereich mit Status und Halte-/Problemgründen der Bestellung.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:Buyer",
+   "type": "function",
+   "name": "Buyer",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    280,
+    316
+   ],
+   "summary": "Bereich mit Käuferdaten.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:Delivery",
+   "type": "function",
+   "name": "Delivery",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    318,
+    330
+   ],
+   "summary": "Bereich mit Lieferart und Adresse.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:Items",
+   "type": "function",
+   "name": "Items",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    332,
+    362
+   ],
+   "summary": "Liste der Bestellpositionen mit Summen.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:eventDetail",
+   "type": "function",
+   "name": "eventDetail",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    364,
+    394
+   ],
+   "summary": "Formatiert ein Timeline-Ereignis als Text.",
+   "tags": [
+    "utility",
+    "shop",
+    "intern"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:Timeline",
+   "type": "function",
+   "name": "Timeline",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    396,
+    417
+   ],
+   "summary": "Chronologischer Ereignisverlauf der Bestellung.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:ProgressFooter",
+   "type": "function",
+   "name": "ProgressFooter",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    420,
+    465
+   ],
+   "summary": "Aktionen zum Weiterschalten des Bestellfortschritts.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:Cases",
+   "type": "function",
+   "name": "Cases",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    468,
+    529
+   ],
+   "summary": "Bereich mit den zur Bestellung gehörenden Fällen.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:RefundFooter",
+   "type": "function",
+   "name": "RefundFooter",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    532,
+    609
+   ],
+   "summary": "Aktionen für (Teil-)Erstattungen.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:BlockBuyer",
+   "type": "function",
+   "name": "BlockBuyer",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    612,
+    679
+   ],
+   "summary": "Aktion zum Sperren eines Käufers.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/OrderSheet.tsx:Invoices",
+   "type": "function",
+   "name": "Invoices",
+   "filePath": "frontend/components/shop/admin/OrderSheet.tsx",
+   "lineRange": [
+    682,
+    744
+   ],
+   "summary": "Liste und Download von Rechnungen.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/shop/admin/ProductEditor.tsx",
+   "type": "file",
+   "name": "ProductEditor.tsx",
+   "filePath": "frontend/components/shop/admin/ProductEditor.tsx",
+   "summary": "Formular-Sheet zum Anlegen und Bearbeiten von Shop-Produkten inkl. Preis-, MwSt- und Lieferart-Feldern mit Vorschau.",
+   "tags": [
+    "component",
+    "admin",
+    "shop",
+    "form",
+    "product-management"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/ProductEditor.tsx:ProductEditor",
+   "type": "function",
+   "name": "ProductEditor",
+   "filePath": "frontend/components/shop/admin/ProductEditor.tsx",
+   "lineRange": [
+    18,
+    209
+   ],
+   "summary": "Formular zum Anlegen/Bearbeiten eines Produkts.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/shop/admin/Sheet.tsx",
+   "type": "file",
+   "name": "Sheet.tsx",
+   "filePath": "frontend/components/shop/admin/Sheet.tsx",
+   "summary": "Generische Slide-over-Sheet-Komponente plus gemeinsame Tailwind-Klassen für Admin-Formulare und Buttons.",
+   "tags": [
+    "component",
+    "admin",
+    "ui",
+    "layout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/Sheet.tsx:Sheet",
+   "type": "function",
+   "name": "Sheet",
+   "filePath": "frontend/components/shop/admin/Sheet.tsx",
+   "lineRange": [
+    8,
+    47
+   ],
+   "summary": "Generisches Slide-over-Panel.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/shop/admin/time.ts",
+   "type": "file",
+   "name": "time.ts",
+   "filePath": "frontend/components/shop/admin/time.ts",
+   "summary": "Zeit-Helfer für die Shop-Administration: tickender Now-Hook, Restzeit-Berechnung und Datum-/Zeit-Formatierung.",
+   "tags": [
+    "utility",
+    "hook",
+    "time",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/time.ts:useNow",
+   "type": "function",
+   "name": "useNow",
+   "filePath": "frontend/components/shop/admin/time.ts",
+   "lineRange": [
+    6,
+    13
+   ],
+   "summary": "Hook, der die aktuelle Zeit periodisch aktualisiert.",
+   "tags": [
+    "hook",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/time.ts:timeLeft",
+   "type": "function",
+   "name": "timeLeft",
+   "filePath": "frontend/components/shop/admin/time.ts",
+   "lineRange": [
+    16,
+    23
+   ],
+   "summary": "Berechnet die Restzeit bis zu einer Frist.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/admin/time.ts:formatDateTime",
+   "type": "function",
+   "name": "formatDateTime",
+   "filePath": "frontend/components/shop/admin/time.ts",
+   "lineRange": [
+    26,
+    28
+   ],
+   "summary": "Formatiert Datum und Uhrzeit.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/lib/shop.ts",
+   "type": "file",
+   "name": "shop.ts",
+   "filePath": "frontend/lib/shop.ts",
+   "summary": "Zentrales Shop-Modul im Frontend: Typen, Konstanten und Label-Maps für Produkte, Bestellungen, Lieferarten, Fälle sowie Preis-/MwSt-Helfer.",
+   "tags": [
+    "type-definition",
+    "utility",
+    "shop",
+    "constants",
+    "formatting"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/lib/shop.ts:formatPrice",
+   "type": "function",
+   "name": "formatPrice",
+   "filePath": "frontend/lib/shop.ts",
+   "lineRange": [
+    44,
+    47
+   ],
+   "summary": "Formatiert Cent-Beträge als Währung.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/shop.ts:formatDate",
+   "type": "function",
+   "name": "formatDate",
+   "filePath": "frontend/lib/shop.ts",
+   "lineRange": [
+    49,
+    52
+   ],
+   "summary": "Formatiert ein Datum.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/shop.ts:categoryLabel",
+   "type": "function",
+   "name": "categoryLabel",
+   "filePath": "frontend/lib/shop.ts",
+   "lineRange": [
+    55,
+    57
+   ],
+   "summary": "Liefert das Label einer Kategorie.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/shop.ts:cartGroup",
+   "type": "function",
+   "name": "cartGroup",
+   "filePath": "frontend/lib/shop.ts",
+   "lineRange": [
+    63,
+    65
+   ],
+   "summary": "Ordnet eine Lieferart einer Warenkorbgruppe zu.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/shop.ts:defaultVat",
+   "type": "function",
+   "name": "defaultVat",
+   "filePath": "frontend/lib/shop.ts",
+   "lineRange": [
+    95,
+    97
+   ],
+   "summary": "Standard-MwSt-Satz je Kategorie.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/shop.ts:euroToCents",
+   "type": "function",
+   "name": "euroToCents",
+   "filePath": "frontend/lib/shop.ts",
+   "lineRange": [
+    100,
+    104
+   ],
+   "summary": "Wandelt Euro-Eingabe in Cent.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/shop.ts:centsToEuroInput",
+   "type": "function",
+   "name": "centsToEuroInput",
+   "filePath": "frontend/lib/shop.ts",
+   "lineRange": [
+    105,
+    107
+   ],
+   "summary": "Wandelt Cent in Euro-Eingabestring.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/shop.ts:orderNumber",
+   "type": "function",
+   "name": "orderNumber",
+   "filePath": "frontend/lib/shop.ts",
+   "lineRange": [
+    213,
+    215
+   ],
+   "summary": "Erzeugt eine lesbare Bestellnummer.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/lib/store/shopCartStore.ts",
+   "type": "file",
+   "name": "shopCartStore.ts",
+   "filePath": "frontend/lib/store/shopCartStore.ts",
+   "summary": "Persistenter Zustand-Store (zustand) für den Warenkorb, an den eingeloggten Nutzer gebunden, mit einer Liefergruppe pro Bestellung.",
+   "tags": [
+    "store",
+    "state-management",
+    "shop",
+    "cart",
+    "hook"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/lib/store/shopCartStore.ts:useCartItems",
+   "type": "function",
+   "name": "useCartItems",
+   "filePath": "frontend/lib/store/shopCartStore.ts",
+   "lineRange": [
+    63,
+    68
+   ],
+   "summary": "Hook, der nur die Positionen des aktuellen Nutzers liefert.",
+   "tags": [
+    "hook",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/lib/store/shopCartStore.ts:cartConflict",
+   "type": "function",
+   "name": "cartConflict",
+   "filePath": "frontend/lib/store/shopCartStore.ts",
+   "lineRange": [
+    72,
+    75
+   ],
+   "summary": "Prüft, ob ein Produkt eine andere Liefergruppe als der Korb hat.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:ProductTile",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:ProductTile",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:Stars",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:Stars",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:Rating",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:Rating",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:fulfillmentLabel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:fulfillmentLabel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:ProductCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:ProductCard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:ProductCardSkeleton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "function:frontend/components/shop/ProductCard.tsx:ProductCardSkeleton",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/ProductCard.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "target": "function:frontend/components/shop/admin/AdminShopShell.tsx:AdminShopShell",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "target": "function:frontend/components/shop/admin/AdminShopShell.tsx:AdminShopShell",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "target": "file:frontend/components/shop/Cart.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/CaseSheet.tsx",
+   "target": "function:frontend/components/shop/admin/CaseSheet.tsx:CaseSheet",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/CaseSheet.tsx",
+   "target": "function:frontend/components/shop/admin/CaseSheet.tsx:CaseSheet",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/admin/CaseSheet.tsx",
+   "target": "file:frontend/components/shop/admin/Sheet.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/CaseSheet.tsx",
+   "target": "file:frontend/components/shop/admin/time.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/CaseSheet.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/CaseSheet.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/CodesDialog.tsx",
+   "target": "function:frontend/components/shop/admin/CodesDialog.tsx:CodesDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/CodesDialog.tsx",
+   "target": "function:frontend/components/shop/admin/CodesDialog.tsx:CodesDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/admin/CodesDialog.tsx",
+   "target": "file:frontend/components/shop/admin/Sheet.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/CodesDialog.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/CodesDialog.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/ImportDialog.tsx",
+   "target": "function:frontend/components/shop/admin/ImportDialog.tsx:ImportDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/ImportDialog.tsx",
+   "target": "function:frontend/components/shop/admin/ImportDialog.tsx:ImportDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/admin/ImportDialog.tsx",
+   "target": "file:frontend/components/shop/admin/Sheet.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/ImportDialog.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:StatusBadge",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:StatusBadge",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:ReasonChips",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:ReasonChips",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:OrderSheet",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:OrderSheet",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:Status",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:Buyer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:Delivery",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:Items",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:eventDetail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:Timeline",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:ProgressFooter",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:Cases",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:RefundFooter",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:BlockBuyer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:Invoices",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "file:frontend/components/shop/admin/Sheet.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "file:frontend/components/shop/admin/time.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/ProductEditor.tsx",
+   "target": "function:frontend/components/shop/admin/ProductEditor.tsx:ProductEditor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/ProductEditor.tsx",
+   "target": "function:frontend/components/shop/admin/ProductEditor.tsx:ProductEditor",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/admin/ProductEditor.tsx",
+   "target": "file:frontend/components/shop/ProductCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/ProductEditor.tsx",
+   "target": "file:frontend/components/shop/admin/Sheet.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/ProductEditor.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/ProductEditor.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/ProductEditor.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/admin/Sheet.tsx",
+   "target": "function:frontend/components/shop/admin/Sheet.tsx:Sheet",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/Sheet.tsx",
+   "target": "function:frontend/components/shop/admin/Sheet.tsx:Sheet",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/admin/time.ts",
+   "target": "function:frontend/components/shop/admin/time.ts:useNow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/time.ts",
+   "target": "function:frontend/components/shop/admin/time.ts:useNow",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/admin/time.ts",
+   "target": "function:frontend/components/shop/admin/time.ts:timeLeft",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/time.ts",
+   "target": "function:frontend/components/shop/admin/time.ts:timeLeft",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/admin/time.ts",
+   "target": "function:frontend/components/shop/admin/time.ts:formatDateTime",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/admin/time.ts",
+   "target": "function:frontend/components/shop/admin/time.ts:formatDateTime",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:formatPrice",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:formatPrice",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:formatDate",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:formatDate",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:categoryLabel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:categoryLabel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:cartGroup",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:cartGroup",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:defaultVat",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:defaultVat",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:euroToCents",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:euroToCents",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:centsToEuroInput",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:centsToEuroInput",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:orderNumber",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/shop.ts",
+   "target": "function:frontend/lib/shop.ts:orderNumber",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/store/shopCartStore.ts",
+   "target": "function:frontend/lib/store/shopCartStore.ts:useCartItems",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/store/shopCartStore.ts",
+   "target": "function:frontend/lib/store/shopCartStore.ts:useCartItems",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/store/shopCartStore.ts",
+   "target": "function:frontend/lib/store/shopCartStore.ts:cartConflict",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/lib/store/shopCartStore.ts",
+   "target": "function:frontend/lib/store/shopCartStore.ts:cartConflict",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/lib/store/shopCartStore.ts",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/lib/store/shopCartStore.ts",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/shop/admin/OrderSheet.tsx:OrderSheet",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/admin/CaseSheet.tsx:CaseSheet",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

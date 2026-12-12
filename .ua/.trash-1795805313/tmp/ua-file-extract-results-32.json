@@ -1,0 +1,83 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 2,
+  "filesSkipped": [
+    "backend/src/database/seeds/cities.csv"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 2,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/database/seeds/demo-relations.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 2122,
+      "nonEmptyLines": 1995,
+      "sections": [
+        {
+          "heading": "beefs",
+          "level": 1,
+          "line": 34
+        },
+        {
+          "heading": "contact_requests",
+          "level": 1,
+          "line": 214
+        },
+        {
+          "heading": "conversations",
+          "level": 1,
+          "line": 603
+        },
+        {
+          "heading": "blocks",
+          "level": 1,
+          "line": 1523
+        },
+        {
+          "heading": "beef_interactions",
+          "level": 1,
+          "line": 1553
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "backend/src/database/seeds/demo-users.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 1106,
+      "nonEmptyLines": 1055,
+      "sections": [
+        {
+          "heading": "users",
+          "level": 1,
+          "line": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    }
+  ]
+}

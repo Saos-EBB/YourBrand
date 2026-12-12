@@ -1,0 +1,976 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/core/chat/entities/message.entity.ts",
+   "type": "file",
+   "name": "message.entity.ts",
+   "filePath": "backend/src/modules/core/chat/entities/message.entity.ts",
+   "summary": "TypeORM-Entity für Chat-Nachrichten mit Relationen zu Konversation und Absender (User).",
+   "tags": [
+    "data-model",
+    "entity",
+    "chat",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/chat/entities/message.entity.ts:Message",
+   "type": "class",
+   "name": "Message",
+   "filePath": "backend/src/modules/core/chat/entities/message.entity.ts",
+   "lineRange": [
+    12,
+    62
+   ],
+   "summary": "Entity-Klasse einer Chat-Nachricht.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/matching/deck-cache.ts",
+   "type": "file",
+   "name": "deck-cache.ts",
+   "filePath": "backend/src/modules/core/matching/deck-cache.ts",
+   "summary": "Redis-Cache-Helfer für die Discover-Rangliste: definiert Pool-Größe, TTL, Schlüsselformat und das Verwerfen des Decks pro Nutzer (fail-open).",
+   "tags": [
+    "utility",
+    "cache",
+    "redis",
+    "matching"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/matching/deck-cache.ts:deckKey",
+   "type": "function",
+   "name": "deckKey",
+   "filePath": "backend/src/modules/core/matching/deck-cache.ts",
+   "lineRange": [
+    12,
+    12
+   ],
+   "summary": "Erzeugt den Redis-Schlüssel deck:<userId> für das gecachte Deck.",
+   "tags": [
+    "utility",
+    "cache",
+    "redis"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/modules/core/matching/deck-cache.ts:dropDeck",
+   "type": "function",
+   "name": "dropDeck",
+   "filePath": "backend/src/modules/core/matching/deck-cache.ts",
+   "lineRange": [
+    14,
+    17
+   ],
+   "summary": "Löscht den gecachten Deck-Eintrag eines Nutzers fail-open, falls Redis verfügbar ist.",
+   "tags": [
+    "utility",
+    "cache",
+    "redis"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/matching/discover.controller.ts",
+   "type": "file",
+   "name": "discover.controller.ts",
+   "filePath": "backend/src/modules/core/matching/discover.controller.ts",
+   "summary": "REST-Controller unter /discover für Deck-Abruf, Match-Liste, Swipes und das Zurücksetzen von Swipes; JWT-geschützt und an das Matching-Modul gebunden.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "matching",
+    "rest"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/matching/discover.controller.ts:DiscoverController",
+   "type": "class",
+   "name": "DiscoverController",
+   "filePath": "backend/src/modules/core/matching/discover.controller.ts",
+   "lineRange": [
+    12,
+    43
+   ],
+   "summary": "Controller mit Endpunkten für Deck, Matches, Swipe und Swipe-Reset.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "nestjs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/matching/dto/swipe.dto.ts",
+   "type": "file",
+   "name": "swipe.dto.ts",
+   "filePath": "backend/src/modules/core/matching/dto/swipe.dto.ts",
+   "summary": "Validierungs-DTO für einen Swipe mit Ziel-Nutzer-ID und Swipe-Aktion.",
+   "tags": [
+    "dto",
+    "validation",
+    "matching"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/matching/dto/swipe.dto.ts:SwipeDto",
+   "type": "class",
+   "name": "SwipeDto",
+   "filePath": "backend/src/modules/core/matching/dto/swipe.dto.ts",
+   "lineRange": [
+    4,
+    10
+   ],
+   "summary": "DTO mit target_user_id und action für einen Swipe.",
+   "tags": [
+    "dto",
+    "validation",
+    "class-validator"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/matching/entities/match.entity.ts",
+   "type": "file",
+   "name": "match.entity.ts",
+   "filePath": "backend/src/modules/core/matching/entities/match.entity.ts",
+   "summary": "TypeORM-Entity für gegenseitige Matches zweier Nutzer inklusive verknüpfter Konversation.",
+   "tags": [
+    "data-model",
+    "entity",
+    "matching",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/matching/entities/match.entity.ts:Match",
+   "type": "class",
+   "name": "Match",
+   "filePath": "backend/src/modules/core/matching/entities/match.entity.ts",
+   "lineRange": [
+    6,
+    33
+   ],
+   "summary": "Entity eines gegenseitigen Matches mit Konversationsbezug.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/matching/entities/swipe.entity.ts",
+   "type": "file",
+   "name": "swipe.entity.ts",
+   "filePath": "backend/src/modules/core/matching/entities/swipe.entity.ts",
+   "summary": "TypeORM-Entity für Swipe-Entscheidungen (Like/Pass) zwischen Nutzern samt SwipeAction-Enum.",
+   "tags": [
+    "data-model",
+    "entity",
+    "matching",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/matching/entities/swipe.entity.ts:Swipe",
+   "type": "class",
+   "name": "Swipe",
+   "filePath": "backend/src/modules/core/matching/entities/swipe.entity.ts",
+   "lineRange": [
+    10,
+    33
+   ],
+   "summary": "Entity einer Swipe-Entscheidung zwischen zwei Nutzern.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/matching/matching.module.ts",
+   "type": "file",
+   "name": "matching.module.ts",
+   "filePath": "backend/src/modules/core/matching/matching.module.ts",
+   "summary": "NestJS-Modul, das Discover-Controller, Matching- und Swipe-Service sowie die benötigten Entities und das Chat-Modul verdrahtet.",
+   "tags": [
+    "module",
+    "nestjs",
+    "matching",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/matching/matching.module.ts:MatchingModule",
+   "type": "class",
+   "name": "MatchingModule",
+   "filePath": "backend/src/modules/core/matching/matching.module.ts",
+   "lineRange": [
+    21,
+    21
+   ],
+   "summary": "NestJS-Moduldefinition des Matching-Features.",
+   "tags": [
+    "module",
+    "nestjs",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/matching/matching.service.ts",
+   "type": "file",
+   "name": "matching.service.ts",
+   "filePath": "backend/src/modules/core/matching/matching.service.ts",
+   "summary": "Kern-Service für das Matching: berechnet per Roh-SQL eine nach Distanz und Interessen gewichtete Kandidaten-Rangliste, cacht sie in Redis und liefert Deck sowie Match-Liste.",
+   "tags": [
+    "service",
+    "matching",
+    "ranking",
+    "redis",
+    "sql"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Nutzt rohe SQL-Queries über die TypeORM-DataSource statt Repository-Methoden, um geografische Distanz und Scores effizient in PostgreSQL zu berechnen."
+  },
+  {
+   "id": "class:backend/src/modules/core/matching/matching.service.ts:MatchingService",
+   "type": "class",
+   "name": "MatchingService",
+   "filePath": "backend/src/modules/core/matching/matching.service.ts",
+   "lineRange": [
+    36,
+    335
+   ],
+   "summary": "Baut und cacht das Discover-Deck, prüft Kandidaten-Eligibility, rankt mit/ohne Standort und lädt Matches samt Interessen.",
+   "tags": [
+    "service",
+    "business-logic",
+    "nestjs"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "type": "file",
+   "name": "swipe.service.ts",
+   "filePath": "backend/src/modules/core/matching/swipe.service.ts",
+   "summary": "Service für Swipe-Logik: speichert Swipes per Upsert, erzwingt planabhängige Swipe-Limits, erkennt gegenseitige Likes und legt Match plus Konversation an.",
+   "tags": [
+    "service",
+    "matching",
+    "swipe",
+    "business-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/matching/swipe.service.ts:SwipeService",
+   "type": "class",
+   "name": "SwipeService",
+   "filePath": "backend/src/modules/core/matching/swipe.service.ts",
+   "lineRange": [
+    24,
+    148
+   ],
+   "summary": "Verarbeitet Swipes, setzt Swipes zurück, erzwingt Tageslimits und erzeugt bei gegenseitigem Like Match und Konversation.",
+   "tags": [
+    "service",
+    "business-logic",
+    "nestjs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/dto/search-profile.dto.ts",
+   "type": "file",
+   "name": "search-profile.dto.ts",
+   "filePath": "backend/src/modules/core/profile/dto/search-profile.dto.ts",
+   "summary": "Query-DTO für die Profilsuche mit Filtern (Alter, Geschlecht, Ort, Interessen) und Cursor-Pagination.",
+   "tags": [
+    "dto",
+    "validation",
+    "search",
+    "profile"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/dto/search-profile.dto.ts:SearchProfileDto",
+   "type": "class",
+   "name": "SearchProfileDto",
+   "filePath": "backend/src/modules/core/profile/dto/search-profile.dto.ts",
+   "lineRange": [
+    5,
+    73
+   ],
+   "summary": "Query-DTO mit Suchfiltern und Cursor.",
+   "tags": [
+    "dto",
+    "validation",
+    "class-validator"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts",
+   "type": "file",
+   "name": "submit-sensitive-data.dto.ts",
+   "filePath": "backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts",
+   "summary": "DTO für das Einreichen sensibler Profildaten (DSGVO Art. 9) nach erteilter Einwilligung.",
+   "tags": [
+    "dto",
+    "validation",
+    "dsgvo",
+    "profile"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts:SubmitSensitiveDataDto",
+   "type": "class",
+   "name": "SubmitSensitiveDataDto",
+   "filePath": "backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts",
+   "lineRange": [
+    3,
+    12
+   ],
+   "summary": "DTO für sensible Profildaten.",
+   "tags": [
+    "dto",
+    "validation",
+    "class-validator"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/dto/update-profile.dto.ts",
+   "type": "file",
+   "name": "update-profile.dto.ts",
+   "filePath": "backend/src/modules/core/profile/dto/update-profile.dto.ts",
+   "summary": "Umfangreiches DTO für Profil-Updates inklusive Barrierefreiheits-, Sichtbarkeits- und Statusfeldern mit class-validator-Regeln.",
+   "tags": [
+    "dto",
+    "validation",
+    "profile",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/dto/update-profile.dto.ts:UpdateProfileDto",
+   "type": "class",
+   "name": "UpdateProfileDto",
+   "filePath": "backend/src/modules/core/profile/dto/update-profile.dto.ts",
+   "lineRange": [
+    18,
+    121
+   ],
+   "summary": "DTO mit optionalen, validierten Profilfeldern.",
+   "tags": [
+    "dto",
+    "validation",
+    "class-validator"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/entities/agb-version.entity.ts",
+   "type": "file",
+   "name": "agb-version.entity.ts",
+   "filePath": "backend/src/modules/core/profile/entities/agb-version.entity.ts",
+   "summary": "TypeORM-Entity für versionierte AGB-/Datenschutztexte, auf die Einwilligungen verweisen.",
+   "tags": [
+    "data-model",
+    "entity",
+    "legal",
+    "dsgvo"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/entities/agb-version.entity.ts:AgbVersion",
+   "type": "class",
+   "name": "AgbVersion",
+   "filePath": "backend/src/modules/core/profile/entities/agb-version.entity.ts",
+   "lineRange": [
+    10,
+    37
+   ],
+   "summary": "Entity einer AGB-/Datenschutz-Version.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/profile/entities/block.entity.ts",
+   "type": "file",
+   "name": "block.entity.ts",
+   "filePath": "backend/src/modules/core/profile/entities/block.entity.ts",
+   "summary": "TypeORM-Entity für Blockierungen zwischen Nutzern (Blocker/Blockierter).",
+   "tags": [
+    "data-model",
+    "entity",
+    "safety",
+    "profile"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/profile/entities/block.entity.ts:Block",
+   "type": "class",
+   "name": "Block",
+   "filePath": "backend/src/modules/core/profile/entities/block.entity.ts",
+   "lineRange": [
+    6,
+    26
+   ],
+   "summary": "Entity einer Nutzer-Blockierung.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/core/chat/entities/message.entity.ts",
+   "target": "class:backend/src/modules/core/chat/entities/message.entity.ts:Message",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/entities/message.entity.ts",
+   "target": "class:backend/src/modules/core/chat/entities/message.entity.ts:Message",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/entities/message.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/chat/entities/message.entity.ts",
+   "target": "file:backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/deck-cache.ts",
+   "target": "function:backend/src/modules/core/matching/deck-cache.ts:deckKey",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/deck-cache.ts",
+   "target": "function:backend/src/modules/core/matching/deck-cache.ts:deckKey",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/deck-cache.ts",
+   "target": "function:backend/src/modules/core/matching/deck-cache.ts:dropDeck",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/deck-cache.ts",
+   "target": "function:backend/src/modules/core/matching/deck-cache.ts:dropDeck",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/deck-cache.ts",
+   "target": "file:backend/src/common/redis/redis-fail-open.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/discover.controller.ts",
+   "target": "class:backend/src/modules/core/matching/discover.controller.ts:DiscoverController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/discover.controller.ts",
+   "target": "class:backend/src/modules/core/matching/discover.controller.ts:DiscoverController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/discover.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/discover.controller.ts",
+   "target": "file:backend/src/common/route-class/route-class.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/discover.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/discover.controller.ts",
+   "target": "file:backend/src/modules/core/matching/dto/swipe.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/discover.controller.ts",
+   "target": "file:backend/src/modules/core/matching/matching.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/discover.controller.ts",
+   "target": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/dto/swipe.dto.ts",
+   "target": "class:backend/src/modules/core/matching/dto/swipe.dto.ts:SwipeDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/dto/swipe.dto.ts",
+   "target": "class:backend/src/modules/core/matching/dto/swipe.dto.ts:SwipeDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/dto/swipe.dto.ts",
+   "target": "file:backend/src/modules/core/matching/entities/swipe.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/entities/match.entity.ts",
+   "target": "class:backend/src/modules/core/matching/entities/match.entity.ts:Match",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/entities/match.entity.ts",
+   "target": "class:backend/src/modules/core/matching/entities/match.entity.ts:Match",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/entities/match.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/entities/match.entity.ts",
+   "target": "file:backend/src/modules/core/chat/entities/conversation.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/entities/swipe.entity.ts",
+   "target": "class:backend/src/modules/core/matching/entities/swipe.entity.ts:Swipe",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/entities/swipe.entity.ts",
+   "target": "class:backend/src/modules/core/matching/entities/swipe.entity.ts:Swipe",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/entities/swipe.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.module.ts",
+   "target": "class:backend/src/modules/core/matching/matching.module.ts:MatchingModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.module.ts",
+   "target": "class:backend/src/modules/core/matching/matching.module.ts:MatchingModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.module.ts",
+   "target": "file:backend/src/modules/core/chat/chat.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.module.ts",
+   "target": "file:backend/src/modules/core/matching/discover.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.module.ts",
+   "target": "file:backend/src/modules/core/matching/entities/match.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.module.ts",
+   "target": "file:backend/src/modules/core/matching/entities/swipe.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.module.ts",
+   "target": "file:backend/src/modules/core/matching/matching.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.module.ts",
+   "target": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.module.ts",
+   "target": "file:backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.service.ts",
+   "target": "class:backend/src/modules/core/matching/matching.service.ts:MatchingService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.service.ts",
+   "target": "class:backend/src/modules/core/matching/matching.service.ts:MatchingService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.service.ts",
+   "target": "file:backend/src/common/redis/redis-fail-open.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.service.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/matching.service.ts",
+   "target": "file:backend/src/modules/core/matching/deck-cache.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "target": "class:backend/src/modules/core/matching/swipe.service.ts:SwipeService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "target": "class:backend/src/modules/core/matching/swipe.service.ts:SwipeService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "target": "file:backend/src/modules/core/chat/conversations.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "target": "file:backend/src/modules/core/matching/deck-cache.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "target": "file:backend/src/modules/core/matching/dto/swipe.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "target": "file:backend/src/modules/core/matching/entities/match.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "target": "file:backend/src/modules/core/matching/entities/swipe.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "target": "file:backend/src/modules/core/payment/entities/subscription.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/matching/swipe.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/dto/search-profile.dto.ts",
+   "target": "class:backend/src/modules/core/profile/dto/search-profile.dto.ts:SearchProfileDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/dto/search-profile.dto.ts",
+   "target": "class:backend/src/modules/core/profile/dto/search-profile.dto.ts:SearchProfileDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/dto/search-profile.dto.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts",
+   "target": "class:backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts:SubmitSensitiveDataDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts",
+   "target": "class:backend/src/modules/core/profile/dto/submit-sensitive-data.dto.ts:SubmitSensitiveDataDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/dto/update-profile.dto.ts",
+   "target": "class:backend/src/modules/core/profile/dto/update-profile.dto.ts:UpdateProfileDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/dto/update-profile.dto.ts",
+   "target": "class:backend/src/modules/core/profile/dto/update-profile.dto.ts:UpdateProfileDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/dto/update-profile.dto.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/agb-version.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/agb-version.entity.ts:AgbVersion",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/agb-version.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/agb-version.entity.ts:AgbVersion",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/block.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/block.entity.ts:Block",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/block.entity.ts",
+   "target": "class:backend/src/modules/core/profile/entities/block.entity.ts:Block",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/profile/entities/block.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "class:backend/src/modules/core/matching/discover.controller.ts:DiscoverController",
+   "target": "class:backend/src/modules/core/matching/matching.service.ts:MatchingService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/matching/discover.controller.ts:DiscoverController",
+   "target": "class:backend/src/modules/core/matching/swipe.service.ts:SwipeService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/matching/matching.service.ts:MatchingService",
+   "target": "function:backend/src/common/redis/redis-fail-open.ts:redisOr",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/modules/core/matching/deck-cache.ts:dropDeck",
+   "target": "function:backend/src/common/redis/redis-fail-open.ts:redisOr",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/modules/core/matching/deck-cache.ts:dropDeck",
+   "target": "function:backend/src/modules/core/matching/deck-cache.ts:deckKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/matching/matching.service.ts:MatchingService",
+   "target": "function:backend/src/modules/core/matching/deck-cache.ts:deckKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/matching/swipe.service.ts:SwipeService",
+   "target": "function:backend/src/modules/core/matching/deck-cache.ts:dropDeck",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/matching/swipe.service.ts:SwipeService",
+   "target": "class:backend/src/modules/core/chat/conversations.service.ts:ConversationsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

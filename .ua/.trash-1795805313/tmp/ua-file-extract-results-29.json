@@ -1,0 +1,562 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 20,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 20,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 20
+    }
+  },
+  "results": [
+    {
+      "path": "backend/migrations/_archive/022_hidden_beef_feature.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 101,
+      "nonEmptyLines": 92,
+      "definitions": [
+        {
+          "name": "beefs",
+          "kind": "table",
+          "fields": [
+            "id",
+            "initiator_id",
+            "target_id",
+            "tldr",
+            "chat_passage",
+            "status",
+            "admin_approved",
+            "winner_id",
+            "ends_at",
+            "created_at"
+          ],
+          "startLine": 10,
+          "endLine": 25
+        },
+        {
+          "name": "beef_votes",
+          "kind": "table",
+          "fields": [
+            "id",
+            "beef_id",
+            "voter_id",
+            "side",
+            "coins_wagered",
+            "created_at"
+          ],
+          "startLine": 28,
+          "endLine": 40
+        },
+        {
+          "name": "beef_comments",
+          "kind": "table",
+          "fields": [
+            "id",
+            "beef_id",
+            "user_id",
+            "content",
+            "created_at"
+          ],
+          "startLine": 43,
+          "endLine": 51
+        },
+        {
+          "name": "coin_transactions",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "amount",
+            "type",
+            "beef_id",
+            "created_at"
+          ],
+          "startLine": 54,
+          "endLine": 65
+        },
+        {
+          "name": "user_coin_balance",
+          "kind": "table",
+          "fields": [
+            "user_id",
+            "balance"
+          ],
+          "startLine": 68,
+          "endLine": 72
+        },
+        {
+          "name": "teeth",
+          "kind": "table",
+          "fields": [
+            "id",
+            "owner_id",
+            "from_user_id",
+            "beef_id",
+            "converted_to_chain",
+            "created_at"
+          ],
+          "startLine": 75,
+          "endLine": 82
+        },
+        {
+          "name": "tooth_chains",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "created_at"
+          ],
+          "startLine": 85,
+          "endLine": 89
+        },
+        {
+          "name": "badges",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "beef_id",
+            "type",
+            "expires_at",
+            "created_at"
+          ],
+          "startLine": 92,
+          "endLine": 101
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 8
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/023_user_exile.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "definitions": [
+        {
+          "name": "idx_users_exile_until",
+          "kind": "index",
+          "fields": [],
+          "startLine": 8,
+          "endLine": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/024_coin_starting_bonus_type.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 10,
+      "nonEmptyLines": 9,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/025_beef_duration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/026_notification_beef_types.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/027_coin_idempotency_key.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "definitions": [
+        {
+          "name": "uq_coin_transactions_idempotency_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 7,
+          "endLine": 7
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/028_notification_content_vars.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/029_beef_game_system.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 29,
+      "nonEmptyLines": 24,
+      "definitions": [
+        {
+          "name": "beef_games",
+          "kind": "table",
+          "fields": [
+            "id",
+            "beef_id",
+            "game_type",
+            "state",
+            "move_deadline_at",
+            "initiator_ready",
+            "target_ready",
+            "winner_id",
+            "created_at",
+            "updated_at"
+          ],
+          "startLine": 16,
+          "endLine": 27
+        },
+        {
+          "name": "beef_games_beef_id_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 29,
+          "endLine": 29
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 2
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/030_beef_pot_coins.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/031_agb_consent_tables.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 70,
+      "nonEmptyLines": 62,
+      "definitions": [
+        {
+          "name": "agb_versions",
+          "kind": "table",
+          "fields": [
+            "id",
+            "version",
+            "type",
+            "content_normal",
+            "content_simple",
+            "content_url",
+            "valid_from",
+            "valid_until",
+            "is_current"
+          ],
+          "startLine": 25,
+          "endLine": 39
+        },
+        {
+          "name": "consent_logs",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "agb_version_id",
+            "accepted",
+            "accepted_at",
+            "ip_hash",
+            "tp_hash",
+            "withdrawn_at",
+            "withdraw_reason"
+          ],
+          "startLine": 55,
+          "endLine": 68
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 2
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/032_users_verification_reset_tokens.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 7,
+      "nonEmptyLines": 7,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/033_conversations_deleted_at_per_user.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 16,
+      "nonEmptyLines": 12,
+      "definitions": [
+        {
+          "name": "idx_conv_deleted_a",
+          "kind": "index",
+          "fields": [],
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "idx_conv_deleted_b",
+          "kind": "index",
+          "fields": [],
+          "startLine": 16,
+          "endLine": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 2
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/034_coin_tx_spent_beef_types.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 9,
+      "nonEmptyLines": 9,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/035_beef_status_game_states.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 6,
+      "nonEmptyLines": 6,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/036_beef_comment_window.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/037_matching_feature.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 39,
+      "nonEmptyLines": 33,
+      "definitions": [
+        {
+          "name": "swipes",
+          "kind": "table",
+          "fields": [
+            "id",
+            "swiper_id",
+            "swiped_id",
+            "action",
+            "swiped_at"
+          ],
+          "startLine": 13,
+          "endLine": 20
+        },
+        {
+          "name": "matches",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_a_id",
+            "user_b_id",
+            "conversation_id",
+            "created_at"
+          ],
+          "startLine": 29,
+          "endLine": 36
+        },
+        {
+          "name": "idx_swipes_swiper_at",
+          "kind": "index",
+          "fields": [],
+          "startLine": 23,
+          "endLine": 23
+        },
+        {
+          "name": "idx_swipes_swiped_action",
+          "kind": "index",
+          "fields": [],
+          "startLine": 25,
+          "endLine": 25
+        },
+        {
+          "name": "idx_matches_user_a",
+          "kind": "index",
+          "fields": [],
+          "startLine": 38,
+          "endLine": 38
+        },
+        {
+          "name": "idx_matches_user_b",
+          "kind": "index",
+          "fields": [],
+          "startLine": 39,
+          "endLine": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 6
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/038_conversations_optional_contact_request.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 4,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/039_publish_all_onboarded_users.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/040_expand_interests_catalog.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 90,
+      "nonEmptyLines": 89,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/migrations/_archive/041_fix_interest_encoding.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 44,
+      "nonEmptyLines": 31,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    }
+  ]
+}

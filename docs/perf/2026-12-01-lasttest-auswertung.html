@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lasttest-Auswertung 2026-12-01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Lagebericht eines Grafik-Desks, nüchtern, Ergebnis zuerst.
+   IDEA: Messprotokoll einer Nacht – die Kurve, an der der Stack bricht.
+   PICTURE: Antwortzeit über gleichzeitige User, vorher und nachher, mit Bestanden-Grenze.
+   COLOUR and TYPE: Night desk – Pflaume-Schwarz, Weiß, Rosé für nachher, Dämmerviolett für vorher; Inter Tight 300 groß + Inter.
+   LAYOUT: Kennzahlen oben, Kurve füllt die Breite, danach Tabellen, Ursachen, Laien-Teil. */
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#f6f1f7;--mute:#b9a9c4;--line:#3a2a42;--card:#22152a;--rose:#ff8fa3;--dusk:#8f7aa8;--ok:#9fd8b0;--bad:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;text-wrap:balance;line-height:1.05;margin:0 0 .5em}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px)}
+h2{font-weight:600;font-size:clamp(24px,3vw,32px);margin-top:.2em}
+h3{font-weight:600;font-size:19px;margin-top:1.4em}
+p{max-width:70ch}
+.sub{color:var(--mute);margin:0 0 24px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;border-bottom:1px solid var(--line);padding:0 max(5vw,16px);background:var(--bg)}
+nav a{color:var(--mute);text-decoration:none;padding:12px 10px;display:inline-block;min-height:44px}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin:8px 0 28px}
+.kpi{background:var(--card);border-radius:10px;padding:16px 18px}
+.kpi b{display:block;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:clamp(30px,4vw,44px);line-height:1.1;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:14px}
+.rose{color:var(--rose)}.dusk{color:var(--dusk)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tabs button{font:inherit;font-size:15px;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:22px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--mute);font-size:14px;margin-top:8px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 6px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hit td{background:#2c1b35}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:28px}
+.note{color:var(--mute);font-size:14px}
+code{font-size:.9em;background:#2a1b31;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+ul{padding-left:1.2em;max-width:72ch}li{margin:.3em 0}
+.lay{background:#f6f1f7;color:#1a0f1f}
+.lay .sub,.lay .note{color:#5b4a66}.lay th{color:#5b4a66}.lay th,.lay td{border-color:#ddd0e3}.lay tr.hit td{background:#efe3f2}
+.lay code{background:#eadcee}
+.big{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:clamp(28px,4vw,40px)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+@media(prefers-reduced-motion:no-preference){.ln{stroke-dasharray:3000;stroke-dashoffset:3000;animation:d 1.2s ease-out forwards}@keyframes d{to{stroke-dashoffset:0}}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+  <h1>Von 7.000 auf <span class="rose">22.500</span> gleichzeitige User auf einem Laptop</h1>
+  <p class="sub">Lasttest in der Nacht auf den 1. Dezember 2026, 03:04–05:36 Uhr · Branch <code>perf/scale-10k</code> gegen <code>d5c628f</code> · Ryzen 7 PRO 5850U, 30 GB RAM</p>
+  <div class="kpis">
+    <div class="kpi"><b class="dusk">7.000</b><span>vorher bestanden · bricht bei 8.000</span></div>
+    <div class="kpi"><b class="rose">22.500</b><span>nachher bestanden · bricht bei 25.000</span></div>
+    <div class="kpi"><b>20 ms</b><span>API p95 beim Ziel 10.000 User, 0 % Fehler</span></div>
+    <div class="kpi"><b>3,9 → 1,8</b><span>Requests pro User und Minute</span></div>
+  </div>
+</div></header>
+
+<nav class="scroll" aria-label="Abschnitte">
+  <a href="#kurve">Kurve</a><a href="#stufen">Alle Stufen</a><a href="#ursachen">Ursachen</a><a href="#stabil">Dauer &amp; Reconnect</a><a href="#aenderungen">Änderungen</a><a href="#grenzen">Einschränkungen</a><a href="#nacht">Ablauf der Nacht</a><a href="#laien">Für Nicht-Techniker</a>
+</nav>
+
+<section class="band" id="kurve"><div class="wrap">
+  <h2>Vorher bricht bei 8.000 schlagartig, nachher erst bei 25.000</h2>
+  <div class="tabs" role="group" aria-label="Messgröße">
+    <button data-m="api" aria-pressed="true">API p95</button>
+    <button data-m="sio" aria-pressed="false">Socket-Connect p95</button>
+    <button data-m="err" aria-pressed="false">API-Fehler</button>
+  </div>
+  <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Messgröße über gleichzeitige User, vorher und nachher"></svg></div>
+  <div class="legend"><span><i style="background:var(--dusk)"></i>vorher (Profil „heute“)</span><span><i style="background:var(--rose)"></i>nachher (Profil „neu“)</span><span><i style="background:transparent;border-top:2px dashed var(--mute);height:0"></i>Grenze für „bestanden“</span><span>● bestanden · ✕ durchgefallen</span></div>
+  <p class="note">Millisekunden logarithmisch. Bestanden heißt: API-Fehler unter 1 % und p95 unter 500 ms, Socket-Connect-Fehler unter 1 % und p95 unter 2 s. Jede Stufe: Hochfahren mit ~80 neuen Usern/s (mind. 2 min), 3 min halten. 80 % der User haben nur den Tab offen, 20 % sind aktiv.</p>
+</div></section>
+
+<section class="band" id="stufen" style="padding-top:0"><div class="wrap">
+  <h2>Alle Stufen</h2>
+  <div class="grid2">
+    <div><h3 class="dusk">Vorher · <code>d5c628f</code></h3><div class="scroll"><table id="tVor"></table></div></div>
+    <div><h3 class="rose">Nachher · <code>perf/scale-10k</code></h3><div class="scroll"><table id="tNach"></table></div></div>
+  </div>
+  <p class="note">Spalten: Requests pro Sekunde, API p95, API-Fehlerquote, Socket-Connect p95, Socket-Fehlerquote, gezählte Socket-Verbindungen (inkl. Neuladen nach Sessionende), Systemlast max. bei 16 Threads, CPU-Temperatur max. Zusätzlich lief vor dem Vergleich ein Smoke-Test mit 1.000 Usern: bestanden, p95 15 ms.</p>
+</div></section>
+
+<section class="band" id="ursachen" style="padding-top:0"><div class="wrap grid2">
+  <div>
+    <h2>Vorher: zwei Konfigurationsgrenzen, nicht die CPU</h2>
+    <ul>
+      <li><b>nginx <code>worker_connections</code> 1024:</b> Das Log zeigt 4.893-mal <code>worker_connections are not enough</code>. Jeder WebSocket belegt zwei Verbindungen.</li>
+      <li><b>Sticky per <code>hash $remote_addr</code>:</b> Eine Quell-IP, also landeten alle Sockets auf einer einzigen Instanz – ausgerechnet der dev-Instanz (1,1 GB RAM statt ~110 MB). Echte User hinter Mobilfunk-CGNAT oder Firmen-NAT wirken genauso.</li>
+      <li>Bei 7.000 Usern lagen die Backends bei 13–27 % CPU, die DB bei 45 %. Die Maschine hatte noch Luft.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Nachher: der Laptop ist als Ganzes voll</h2>
+    <ul>
+      <li>Systemlast ~41 bei 16 Threads bei 25.000 Usern; kein einzelner Dienst klemmt.</li>
+      <li>Sockets verteilen sich per <code>least_conn</code> gleichmäßig: 380–610 MB je Instanz.</li>
+    </ul>
+    <table class="stack" style="max-width:420px"><thead><tr><th>Dienst bei 20.000 Usern</th><th class="n">CPU im Schnitt</th></tr></thead><tbody id="tCpu"></tbody></table>
+    <p class="note">Die Datenbank ist der größte Einzelverbraucher und damit der nächste Ansatzpunkt.</p>
+  </div>
+</div></section>
+
+<section class="band" id="stabil" style="padding-top:0"><div class="wrap grid2">
+  <div><h2>Dauertest: 18.000 User, 15 Minuten</h2>
+  <p><span class="pass">Bestanden.</span> 489 req/s, API p95 10 ms, 0 % Fehler, 35.230 Socket-Verbindungen, keine verloren. Backend-Speicher in der Haltephase 285 → 300 MiB (+5 %), DB und Redis konstant: kein Hinweis auf ein Leck. Max. 80 °C.</p></div>
+  <div><h2>Reconnect: eine von 5 Instanzen neu gestartet</h2>
+  <p><span class="pass">Bestanden.</span> 5.000 User; nach 3 min wird <code>replica-5</code> neu gestartet (11 s). Genau 1.000 Sockets getrennt, alle wieder verbunden, 0 Connect-Fehler, Socket-Connect p95 1,3 s, API-Fehler 0,37 % (Requests, die im Moment des Stopps auf der Instanz lagen). Der echte Client wartet 2–30 s mit Zufall, das wäre sanfter als k6.</p></div>
+</div></section>
+
+<section class="band" id="aenderungen" style="padding-top:0"><div class="wrap">
+  <h2>Was den Unterschied gemacht hat</h2>
+  <table class="stack"><thead><tr><th>Commit</th><th>Änderung</th><th>Wirkung im Test</th></tr></thead><tbody id="tCommits"></tbody></table>
+  <p class="note">Nicht getrennt gemessen: wie viel die Client-Fixes und wie viel die Server-Fixes jeweils beitragen. Das trennt <code>WITH_NEU_POLLS=1 ./compare.sh</code>.</p>
+  <h3>Bewusst nicht gebaut</h3>
+  <ul>
+    <li>Cache für Bann und Rolle im JwtGuard – ein Bann würde bis zu 5 s verzögert wirken.</li>
+    <li>Medien über nginx oder CDN statt durch Node.</li>
+    <li>Rate-Limit vom Nest-Throttler nach nginx <code>limit_req</code> verschieben.</li>
+    <li>Fastify statt Express.</li>
+  </ul>
+  <p class="note">Folge der WebSocket-only-Umstellung: kein Polling-Fallback mehr für Netze, die WebSockets blocken.</p>
+</div></section>
+
+<section class="band" id="grenzen" style="padding-top:0"><div class="wrap grid2">
+  <div><h2>Was die Zahlen nicht abdecken</h2>
+  <ul>
+    <li><b>Generator auf demselben Laptop:</b> k6 belegte bis 2,6 Kerne und 10,5 GB RAM. Echte Werte eher etwas höher.</li>
+    <li><b>Kein Rate-Limit:</b> Loadtest-Key, Throttling aus – ein Redis-EVAL pro Request fehlt.</li>
+    <li><b>Keine Medien, kein Next.js/SSR</b> im Loadtest-Stack.</li>
+    <li><b>Nutzerverhalten angenommen:</b> 80/20-Mischung, 5–20 min Session, 3–15 s Denkzeit.</li>
+    <li><b>Begleitlast:</b> zweite Claude-Session „newShit“ (~2,5 % CPU) und Browser (~½ Kern).</li>
+    <li><b>Laptop-CPU:</b> max. 82 °C, Takt unter Last 2,0–2,4 GHz, kein thermischer Abbruch.</li>
+  </ul></div>
+  <div><h2>Nächste Hebel</h2>
+  <ol>
+    <li><b>Postgres</b> (107 % CPU bei 20.000): Abfragen von Deck, Konversationen und <code>send_message</code> profilieren.</li>
+    <li><b>Medien</b> über nginx/CDN ausliefern.</li>
+    <li><b>Throttler</b> nach nginx verschieben.</li>
+    <li><b>Für 50.000:</b> Server mit mehr Kernen, Postgres auf eigener Maschine. Die Instanzen sind zustandslos, kein Umbau nötig.</li>
+  </ol></div>
+</div></section>
+
+<section class="band" id="nacht" style="padding-top:0"><div class="wrap">
+  <h2>Ablauf der Nacht</h2>
+  <table class="stack"><thead><tr><th>Uhrzeit</th><th>Ereignis</th></tr></thead><tbody id="tNacht"></tbody></table>
+</div></section>
+
+<section class="band lay" id="laien"><div class="wrap">
+  <h2>Für Nicht-Techniker</h2>
+  <p class="sub">Wie viele Leute können die App gleichzeitig benutzen, wenn alles auf diesem einen Laptop läuft?</p>
+  <p class="big">Vorher etwa 7.000, jetzt etwa 22.000.</p>
+  <p>Das Ziel waren 10.000 – erreicht, mit viel Reserve. Der Traum von 50.000 geht auf diesem Laptop nicht. Bei 10.000 Leuten gleichzeitig hat eine Plattform typischerweise 70.000–100.000 Nutzer am Tag, weil nie alle zur selben Zeit online sind.</p>
+  <h3>Warum vorher bei 7.000 Schluss war</h3>
+  <p>Wie bei einer Telefonzentrale mit zu wenig Leitungen: Der Rechner hatte noch Kraft, aber der „Türsteher“, der alle Verbindungen annimmt, hatte eine zu niedrige Obergrenze. Außerdem schickte er alle Leute, die über denselben Internetanschluss kamen, an denselben Schalter. Im Handynetz oder großen Firmennetz kommen tausende Menschen über denselben Anschluss – ein echtes Problem, nicht nur eins vom Test.</p>
+  <h3>Was geändert wurde</h3>
+  <ul>
+    <li><b>Leise statt dauernd nachfragen:</b> Jeder offene Tab hat vorher alle 30 Sekunden „Bist du noch da?“ gefragt und alle 2 Minuten „Ich bin online“ gemeldet. Jetzt reicht die eine Leitung, die für den Chat ohnehin offen ist. Jeder Nutzer macht nur noch halb so viel Arbeit.</li>
+    <li><b>Mehr Leitungen, gerecht verteilt:</b> Der Türsteher nimmt viel mehr Verbindungen an und verteilt sie gleichmäßig.</li>
+    <li><b>Versteckter Chat-Fehler behoben:</b> Nach 15 Minuten kamen Live-Nachrichten nicht mehr an, bis man neu lud.</li>
+  </ul>
+  <h3>Ist es stabil?</h3>
+  <p>18.000 Leute eine Viertelstunde lang ohne Fehler und ohne volllaufenden Speicher. Fällt einer von fünf Servern kurz aus, sind die Betroffenen nach etwa 11 Sekunden automatisch wieder da.</p>
+  <h3>Warum nicht 50.000</h3>
+  <p>Bei rund 25.000 Leuten ist der Laptop voll. Für mehr braucht es einen richtigen Server und die Datenbank auf einem eigenen Rechner – die App muss dafür nicht umgebaut werden. Härter ist die Internetleitung: Profilbilder für zehntausende Leute schafft kein Heimanschluss, dafür braucht es einen spezialisierten Dienst (CDN).</p>
+  <p class="note">Gemessen mit simulierten Nutzern, ohne Bilder, auf demselben Laptop wie die App. Echte Werte dürften eher etwas besser sein; wie sich echte Nutzer verhalten, zeigt erst echter Betrieb.</p>
+</div></section>
+
+<footer class="band note" style="padding-top:20px"><div class="wrap">Quelle: <code>backend/scripts/loadtest/k6/k6-logs/compare-20261201-032959</code> und <code>docs/perf/2026-12-01-lasttest-gleichzeitige-user.md</code>.</div></footer>
+
+<script>{
+const V=[[2000,1,131,16,0,22,0,2016,16.42,79],[4000,1,261,14,0,25,0,4042,18.58,78],[6000,1,398,14,0,30,0,6057,19.47,81],[7000,1,456,14,0,41,0,7059,21.28,82],[8000,0,536,10004,16.72,4354,9.75,9802,24.57,81]];
+const N=[[5000,1,150,15,0,11,0,5047,13.67,80],[10000,1,300,20,0,15,0,10137,22.39,79],[15000,1,410,18,0,13,0,15532,20.4,81],[20000,1,512,36,0,17,0,21293,25.82,77],[22500,1,569,147,0.09,1090,0,24341,36.24,78],[25000,0,595,506,1.17,14215,0,27410,41.35,77]];
+const fmt=(x,d=0)=>x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const best={vor:7000,nach:22500};
+const tbl=(id,rows,b)=>{document.getElementById(id).innerHTML='<thead><tr><th class="n">User</th><th></th><th class="n">req/s</th><th class="n">API p95</th><th class="n">Fehler</th><th class="n">Socket p95</th><th class="n">Socket-Fehler</th><th class="n">Sockets</th><th class="n">Last</th><th class="n">°C</th></tr></thead><tbody>'+rows.map(r=>`<tr class="${r[0]===b?'hit':''}"><td class="n"><b>${fmt(r[0])}</b></td><td class="${r[1]?'pass':'fail'}">${r[1]?'bestanden':'durchgefallen'}</td><td class="n">${r[2]}</td><td class="n">${fmt(r[3])} ms</td><td class="n">${fmt(r[4],r[4]%1?2:0)} %</td><td class="n">${fmt(r[5])} ms</td><td class="n">${fmt(r[6],r[6]%1?2:0)} %</td><td class="n">${fmt(r[7])}</td><td class="n">${fmt(r[8],1)}</td><td class="n">${r[9]}</td></tr>`).join('')+'</tbody>'};
+tbl('tVor',V,best.vor);tbl('tNach',N,best.nach);
+document.getElementById('tCpu').innerHTML=[['Datenbank','107 %'],['Backends','je 30–39 %'],['k6 (Generator)','87 %, max. 2,6 Kerne'],['nginx','25 %'],['heavy-Instanzen','je 22 %']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');
+document.getElementById('tCommits').innerHTML=[
+['341e569','Chat-Gateway: userId beim Handshake, Events prüfen das Token nicht erneut','Bugfix: Events wurden 15 min nach Login still verworfen; in kurzen Stufen nicht messbar'],
+['8606879','Client nur WebSocket, Reconnect 2–30 s mit Zufall','Kein Polling-Handshake, kein Sticky nötig'],
+['2e378be','/health nur bei Fehlern statt alle 30 s','Hauptanteil der halbierten Last pro User'],
+['ccd7c82','last-active: Pipeline, LRU, atomarer Flush','Weniger Redis-Roundtrips, Race behoben'],
+['7bd48a4','Online-Status über den Socket statt Heartbeat alle 2 min','Zweiter Teil der halbierten Last'],
+['d5eb14d','/tenant beim SSR 60 s im Prozess gecacht','Nicht gemessen (kein Next.js im Stack)'],
+['1a0742e','Nur prod-Instanzen bedienen Requests, Worker auf prod','Dev-Instanz raus aus dem LB'],
+['37eb9bb','nginx: 2 × 65.535 Verbindungen, gzip; Sockets per least_conn','Entscheidend: behebt den Bruch bei 8.000'],
+['60610e1','Postgres shared_buffers 4 GB, Redis maxmemory, Log-Rotation','Nicht einzeln gemessen'],
+['d57b7e8 · e12a7c2','k6-Szenario, Sweetspot-Suche, Vergleichsskript; Doku','Werkzeug und Bericht']
+].map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+document.getElementById('tNacht').innerHTML=[
+['02:59','Warten, bis die zweite Session „newShit“ ruhig ist'],
+['03:04','Smoke-Test 1.000 User: bestanden (p95 15 ms, alle 1.000 Sockets verbunden)'],
+['03:09','Vergleich gestartet – Vorher-Stack startet nicht: im Worktree fehlte backend/.env'],
+['03:30','.env-Dateien nachkopiert, Vergleich neu gestartet (kostet nur Zeit, Ergebnisse unberührt)'],
+['03:32–04:08','Vorher: 2.000 / 4.000 / 6.000 bestanden, 8.000 durchgefallen, 7.000 bestanden'],
+['04:11–05:05','Nachher: 5.000 bis 20.000 bestanden, 25.000 durchgefallen, 22.500 bestanden'],
+['05:06–05:27','Dauertest 18.000 User, 15 min: bestanden'],
+['05:27–05:36','Reconnect-Test 5.000 User mit Neustart einer Instanz: bestanden'],
+['danach','Stack gestoppt (Volumes bleiben), Vorher-Worktree gelöscht, nichts gepusht']
+].map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+const M={api:{i:3,log:true,lim:500,u:'ms',lab:'500 ms'},sio:{i:5,log:true,lim:2000,u:'ms',lab:'2 s'},err:{i:4,log:false,lim:1,u:'%',lab:'1 %'}};
+let cur='api';const s=document.getElementById('chart');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,m=M[cur],sm=W<520;
+ const L=sm?44:64,R=16,T=16,B=40,pw=W-L-R,ph=H-T-B;
+ const x=u=>L+u/26000*pw;
+ const lo=1,hi=cur==='err'?18:20000;
+ const y=v=>m.log?T+ph-(Math.log10(Math.max(v,lo))-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))*ph:T+ph-v/hi*ph;
+ let g='';
+ const yt=m.log?[1,10,100,1000,10000]:[0,5,10,15];
+ yt.forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#3a2a42"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end" fill="#b9a9c4" font-size="12">${t>=1000?fmt(t/1000)+(m.u==='ms'?' s':'k'):t}${t<1000&&m.u==='ms'?' ms':m.u==='%'?' %':''}</text>`});
+ (sm?[0,10000,20000]:[0,5000,10000,15000,20000,25000]).forEach(t=>{g+=`<text x="${x(t)}" y="${H-14}" text-anchor="middle" fill="#b9a9c4" font-size="12">${fmt(t)}</text>`});
+ g+=`<text x="${W-R}" y="${H-1}" text-anchor="end" fill="#b9a9c4" font-size="12">gleichzeitige User</text>`;
+ g+=`<line x1="${L}" x2="${W-R}" y1="${y(m.lim)}" y2="${y(m.lim)}" stroke="#b9a9c4" stroke-dasharray="5 5"/><text x="${L+6}" y="${y(m.lim)-6}" fill="#b9a9c4" font-size="12">Grenze ${m.lab}</text>`;
+ [[V,'#8f7aa8'],[N,'#ff8fa3']].forEach(([d,c])=>{const pts=[...d].sort((a,b)=>a[0]-b[0]);
+  g+=`<polyline class="ln" fill="none" stroke="${c}" stroke-width="2.5" points="${pts.map(r=>x(r[0])+','+y(r[m.i])).join(' ')}"/>`;
+  pts.forEach(r=>{const px=x(r[0]),py=y(r[m.i]);g+=r[1]?`<circle cx="${px}" cy="${py}" r="5" fill="${c}"/>`:`<path d="M${px-6} ${py-6}L${px+6} ${py+6}M${px+6} ${py-6}L${px-6} ${py+6}" stroke="${c}" stroke-width="3"/>`;
+   if(!r[1]||r[0]===7000||r[0]===22500){const v=r[m.i];g+=`<text x="${px+(r[0]>23000?-10:10)}" y="${py+(r[1]?18:-10)}" text-anchor="${r[0]>23000?'end':'start'}" fill="${c}" font-size="13" font-weight="600">${fmt(v,v%1?2:0)} ${m.u}</text>`}})});
+ s.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(s);
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.m;document.querySelectorAll('.tabs button').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()}));
+}</script>
+</body>
+</html>

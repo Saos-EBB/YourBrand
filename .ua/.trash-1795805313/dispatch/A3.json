@@ -1,0 +1,1035 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 3,
+   "files": [
+    {
+     "path": "frontend/app/(public)/agb/page.tsx",
+     "language": "typescript",
+     "sizeLines": 96,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(public)/b2b/page.tsx",
+     "language": "typescript",
+     "sizeLines": 598,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(public)/datenschutz/page.tsx",
+     "language": "typescript",
+     "sizeLines": 147,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(public)/impressum/page.tsx",
+     "language": "typescript",
+     "sizeLines": 70,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/(public)/layout.tsx",
+     "language": "typescript",
+     "sizeLines": 19,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/app/layout.tsx",
+     "language": "typescript",
+     "sizeLines": 82,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/AuthProvider.tsx",
+     "language": "typescript",
+     "sizeLines": 21,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/DemoBanner.tsx",
+     "language": "typescript",
+     "sizeLines": 68,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/DevColorPalette.tsx",
+     "language": "typescript",
+     "sizeLines": 483,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/HiddenEntryOverlay.tsx",
+     "language": "typescript",
+     "sizeLines": 244,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/HiddenInitializer.tsx",
+     "language": "typescript",
+     "sizeLines": 15,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/LegalPageNotice.tsx",
+     "language": "typescript",
+     "sizeLines": 22,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/RaygunButton.tsx",
+     "language": "typescript",
+     "sizeLines": 322,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/TenantProvider.tsx",
+     "language": "typescript",
+     "sizeLines": 50,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/ThemeInitializer.tsx",
+     "language": "typescript",
+     "sizeLines": 21,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/admin/BeefTab.tsx",
+     "language": "typescript",
+     "sizeLines": 153,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/analytics/AnalyticsSection.tsx",
+     "language": "typescript",
+     "sizeLines": 292,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/analytics/charts.tsx",
+     "language": "typescript",
+     "sizeLines": 555,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/assist/HelpButton.tsx",
+     "language": "typescript",
+     "sizeLines": 88,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/assist/QuickReplies.tsx",
+     "language": "typescript",
+     "sizeLines": 28,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/assist/ReadAloud.tsx",
+     "language": "typescript",
+     "sizeLines": 55,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/beef/DevQuickFight.tsx",
+     "language": "typescript",
+     "sizeLines": 87,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/beef/GameOverlay.tsx",
+     "language": "typescript",
+     "sizeLines": 438,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/beef/WinnerScreen.tsx",
+     "language": "typescript",
+     "sizeLines": 182,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/beef/games/MastermindGame.tsx",
+     "language": "typescript",
+     "sizeLines": 458,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/beef/games/ReactionGame.tsx",
+     "language": "typescript",
+     "sizeLines": 206,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/beef/games/RpsGame.tsx",
+     "language": "typescript",
+     "sizeLines": 246,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/beef/games/TicTacToeGame.tsx",
+     "language": "typescript",
+     "sizeLines": 286,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/board/BoardNote.tsx",
+     "language": "typescript",
+     "sizeLines": 75,
+     "fileCategory": "code"
+    },
+    {
+     "path": "frontend/components/board/PublicBoardPreview.tsx",
+     "language": "typescript",
+     "sizeLines": 37,
+     "fileCategory": "code"
+    }
+   ],
+   "batchImportData": {
+    "frontend/app/(public)/agb/page.tsx": [
+     "frontend/components/LegalPageNotice.tsx",
+     "frontend/components/TenantProvider.tsx"
+    ],
+    "frontend/app/(public)/b2b/page.tsx": [
+     "frontend/lib/i18n/index.ts",
+     "frontend/lib/store/languageStore.ts",
+     "frontend/lib/store/themeStore.ts"
+    ],
+    "frontend/app/(public)/datenschutz/page.tsx": [
+     "frontend/components/LegalPageNotice.tsx",
+     "frontend/components/TenantProvider.tsx"
+    ],
+    "frontend/app/(public)/impressum/page.tsx": [
+     "frontend/components/LegalPageNotice.tsx",
+     "frontend/components/RaygunButton.tsx",
+     "frontend/components/TenantProvider.tsx"
+    ],
+    "frontend/app/(public)/layout.tsx": [
+     "frontend/components/TenantProvider.tsx"
+    ],
+    "frontend/app/layout.tsx": [
+     "frontend/app/globals.css",
+     "frontend/components/BackendHealthGate.tsx",
+     "frontend/components/DemoBanner.tsx",
+     "frontend/components/HiddenInitializer.tsx",
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/ThemeInitializer.tsx",
+     "frontend/lib/tenant/server.ts",
+     "frontend/lib/tenant/types.ts"
+    ],
+    "frontend/components/AuthProvider.tsx": [
+     "frontend/components/ui/BanScreen.tsx",
+     "frontend/hooks/useBootstrap.ts",
+     "frontend/hooks/useHeartbeat.ts",
+     "frontend/hooks/useSocketBus.ts",
+     "frontend/lib/store/authStore.ts"
+    ],
+    "frontend/components/DemoBanner.tsx": [],
+    "frontend/components/DevColorPalette.tsx": [],
+    "frontend/components/HiddenEntryOverlay.tsx": [
+     "frontend/hooks/useHiddenZone.ts",
+     "frontend/lib/physics/letterPhysics.ts",
+     "frontend/lib/store/hiddenStore.ts",
+     "frontend/lib/store/languageStore.ts"
+    ],
+    "frontend/components/HiddenInitializer.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/hooks/useHiddenZone.ts"
+    ],
+    "frontend/components/LegalPageNotice.tsx": [
+     "frontend/components/TenantProvider.tsx"
+    ],
+    "frontend/components/RaygunButton.tsx": [],
+    "frontend/components/TenantProvider.tsx": [
+     "frontend/lib/store/hiddenStore.ts",
+     "frontend/lib/store/languageStore.ts",
+     "frontend/lib/tenant/types.ts"
+    ],
+    "frontend/components/ThemeInitializer.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/lib/store/themeStore.ts"
+    ],
+    "frontend/components/admin/BeefTab.tsx": [
+     "frontend/lib/api.ts"
+    ],
+    "frontend/components/analytics/AnalyticsSection.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/analytics/charts.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/components/analytics/charts.tsx": [],
+    "frontend/components/assist/HelpButton.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/ui/ContactSupportModal.tsx",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/components/assist/QuickReplies.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/components/assist/ReadAloud.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/components/beef/DevQuickFight.tsx": [
+     "frontend/lib/api.ts"
+    ],
+    "frontend/components/beef/GameOverlay.tsx": [
+     "frontend/components/beef/WinnerScreen.tsx",
+     "frontend/components/beef/games/MastermindGame.tsx",
+     "frontend/components/beef/games/ReactionGame.tsx",
+     "frontend/components/beef/games/RpsGame.tsx",
+     "frontend/components/beef/games/TicTacToeGame.tsx",
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/components/beef/WinnerScreen.tsx": [
+     "frontend/lib/hooks/useCountdown.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/components/beef/games/MastermindGame.tsx": [
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/components/beef/games/ReactionGame.tsx": [
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/components/beef/games/RpsGame.tsx": [
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/components/beef/games/TicTacToeGame.tsx": [
+     "frontend/lib/api.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/components/board/BoardNote.tsx": [
+     "frontend/lib/board.ts",
+     "frontend/lib/i18n/index.ts"
+    ],
+    "frontend/components/board/PublicBoardPreview.tsx": [
+     "frontend/components/TenantProvider.tsx",
+     "frontend/components/board/BoardNote.tsx",
+     "frontend/lib/board.ts",
+     "frontend/lib/i18n/index.ts"
+    ]
+   },
+   "neighborMap": {
+    "frontend/app/(public)/b2b/page.tsx": [
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/languageStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useLanguageStore"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/themeStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useThemeStore"
+      ]
+     }
+    ],
+    "frontend/app/layout.tsx": [
+     {
+      "path": "frontend/app/globals.css",
+      "batchIndex": 38,
+      "symbols": []
+     },
+     {
+      "path": "frontend/components/BackendHealthGate.tsx",
+      "batchIndex": 19,
+      "symbols": [
+       "BackendHealthGate"
+      ]
+     },
+     {
+      "path": "frontend/lib/tenant/server.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "getTenant"
+      ]
+     },
+     {
+      "path": "frontend/lib/tenant/types.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "DEFAULT_LAYOUT",
+       "FALLBACK_TENANT",
+       "ROUTE_MODULES",
+       "moduleForPath",
+       "isRouteEnabled",
+       "themeTokensCss",
+       "hasTenantColors",
+       "navLabel"
+      ]
+     }
+    ],
+    "frontend/components/AuthProvider.tsx": [
+     {
+      "path": "frontend/components/ui/BanScreen.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "BanScreen"
+      ]
+     },
+     {
+      "path": "frontend/hooks/useBootstrap.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "useBootstrap"
+      ]
+     },
+     {
+      "path": "frontend/hooks/useHeartbeat.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "useHeartbeat"
+      ]
+     },
+     {
+      "path": "frontend/hooks/useSocketBus.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "useSocketBus"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/authStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useAuthStore",
+       "selectUserRole",
+       "selectUserId"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/layout.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "AppLayout"
+      ]
+     }
+    ],
+    "frontend/components/DevColorPalette.tsx": [
+     {
+      "path": "frontend/components/nav/DesktopSidebar.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "DesktopSidebar"
+      ]
+     }
+    ],
+    "frontend/components/HiddenEntryOverlay.tsx": [
+     {
+      "path": "frontend/hooks/useHiddenZone.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "playHiddenAudio",
+       "stopHiddenAudio",
+       "MASTER_KEY",
+       "useHiddenZone"
+      ]
+     },
+     {
+      "path": "frontend/lib/physics/letterPhysics.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "initLogoLetters",
+       "startShaking",
+       "triggerBreak",
+       "spawnTextLetters",
+       "triggerExplosion",
+       "cleanup",
+       "runLogoBreak"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/hiddenStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useHiddenStore"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/languageStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useLanguageStore"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/layout.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "AppLayout"
+      ]
+     }
+    ],
+    "frontend/components/HiddenInitializer.tsx": [
+     {
+      "path": "frontend/hooks/useHiddenZone.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "playHiddenAudio",
+       "stopHiddenAudio",
+       "MASTER_KEY",
+       "useHiddenZone"
+      ]
+     }
+    ],
+    "frontend/components/TenantProvider.tsx": [
+     {
+      "path": "frontend/lib/store/hiddenStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useHiddenStore"
+      ]
+     },
+     {
+      "path": "frontend/lib/store/languageStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useLanguageStore"
+      ]
+     },
+     {
+      "path": "frontend/lib/tenant/types.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "DEFAULT_LAYOUT",
+       "FALLBACK_TENANT",
+       "ROUTE_MODULES",
+       "moduleForPath",
+       "isRouteEnabled",
+       "themeTokensCss",
+       "hasTenantColors",
+       "navLabel"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/admin/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "AdminPage"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/care/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "CarePage"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/chat/[id]/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "ConversationPage"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/dashboard/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "DashboardPage"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/layout.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "AppLayout"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/profile/[nickname]/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "PublicProfilePage"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/settings/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "SettingsPage"
+      ]
+     },
+     {
+      "path": "frontend/app/(auth)/layout.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "AuthLayout"
+      ]
+     },
+     {
+      "path": "frontend/app/(onboarding)/layout.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "OnboardingLayout"
+      ]
+     },
+     {
+      "path": "frontend/app/(onboarding)/onboarding/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "OnboardingPage"
+      ]
+     },
+     {
+      "path": "frontend/components/dashboard/DepartureBoard.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "DepartureBoard"
+      ]
+     },
+     {
+      "path": "frontend/components/dashboard/TenantHighlights.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "TenantHighlights"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/AdminBadge.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "AdminBadge"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/BottomNav.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "BottomNav"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/DesktopSidebar.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "DesktopSidebar"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/HiddenShortcut.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "HiddenLogoButton",
+       "HiddenZoneControls"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/NotificationBell.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "NotificationBell"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/TopNav.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "TopNav"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/navItems.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "useNavItems"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/useNavLabel.ts",
+      "batchIndex": 4,
+      "symbols": [
+       "useNavLabel"
+      ]
+     },
+     {
+      "path": "frontend/components/shop/admin/AdminShopShell.tsx",
+      "batchIndex": 13,
+      "symbols": [
+       "AdminShopShell"
+      ]
+     },
+     {
+      "path": "frontend/components/tenant/KiezBar.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "KiezBar"
+      ]
+     },
+     {
+      "path": "frontend/hooks/useUnreadMessageCount.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useUnreadMessageCount"
+      ]
+     }
+    ],
+    "frontend/components/ThemeInitializer.tsx": [
+     {
+      "path": "frontend/lib/store/themeStore.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useThemeStore"
+      ]
+     }
+    ],
+    "frontend/components/admin/BeefTab.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     }
+    ],
+    "frontend/components/analytics/AnalyticsSection.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/dashboard/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "DashboardPage"
+      ]
+     }
+    ],
+    "frontend/components/assist/HelpButton.tsx": [
+     {
+      "path": "frontend/components/ui/ContactSupportModal.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "ContactSupportModal"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/DesktopSidebar.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "DesktopSidebar"
+      ]
+     },
+     {
+      "path": "frontend/components/nav/TopNav.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "TopNav"
+      ]
+     }
+    ],
+    "frontend/components/assist/QuickReplies.tsx": [
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/chat/[id]/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "ConversationPage"
+      ]
+     }
+    ],
+    "frontend/components/assist/ReadAloud.tsx": [
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/care/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "CarePage"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/chat/[id]/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "ConversationPage"
+      ]
+     },
+     {
+      "path": "frontend/components/dashboard/TenantHighlights.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "TenantHighlights"
+      ]
+     }
+    ],
+    "frontend/components/beef/DevQuickFight.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/beef/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "BeefPage"
+      ]
+     }
+    ],
+    "frontend/components/beef/GameOverlay.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/beef/[id]/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "LiveBeefPage"
+      ]
+     }
+    ],
+    "frontend/components/beef/WinnerScreen.tsx": [
+     {
+      "path": "frontend/lib/hooks/useCountdown.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "useCountdown"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/components/beef/games/MastermindGame.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/components/beef/games/ReactionGame.tsx": [
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/components/beef/games/RpsGame.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/components/beef/games/TicTacToeGame.tsx": [
+     {
+      "path": "frontend/lib/api.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "normalise",
+       "fetchApi",
+       "fetchMediaObjectUrl",
+       "downloadApiFile"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     }
+    ],
+    "frontend/components/board/BoardNote.tsx": [
+     {
+      "path": "frontend/lib/board.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "BOARD_KINDS",
+       "BOARD_VISIBILITIES",
+       "BOARD_RANGES",
+       "daysLeft"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/board/[id]/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "BoardPostPage"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/board/new/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "NewBoardPostPage"
+      ]
+     },
+     {
+      "path": "frontend/app/(app)/board/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "BoardPage"
+      ]
+     },
+     {
+      "path": "frontend/components/dashboard/TenantHighlights.tsx",
+      "batchIndex": 4,
+      "symbols": [
+       "TenantHighlights"
+      ]
+     }
+    ],
+    "frontend/components/board/PublicBoardPreview.tsx": [
+     {
+      "path": "frontend/lib/board.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "BOARD_KINDS",
+       "BOARD_VISIBILITIES",
+       "BOARD_RANGES",
+       "daysLeft"
+      ]
+     },
+     {
+      "path": "frontend/lib/i18n/index.ts",
+      "batchIndex": 5,
+      "symbols": [
+       "TranslationKeys",
+       "Locale",
+       "useTranslation"
+      ]
+     },
+     {
+      "path": "frontend/app/(auth)/login/page.tsx",
+      "batchIndex": 2,
+      "symbols": [
+       "LoginPage"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "nodes": [
+  {
+   "id": "document:backend/scripts/loadtest/README.md",
+   "type": "document",
+   "name": "README.md",
+   "filePath": "backend/scripts/loadtest/README.md",
+   "summary": "Anleitung zu den drei Loadtest-Modi (Login-Kapazität, Random-Actions, Endpoint-Rate) und ihren Skripten.",
+   "tags": [
+    "dokumentation",
+    "lasttest",
+    "skripte"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/actions.sh",
+   "type": "file",
+   "name": "actions.sh",
+   "filePath": "backend/scripts/loadtest/actions.sh",
+   "summary": "Gemeinsam gesourcte Endpoint-Aktionen für Mode 2 und 3 (Requests, Upload, Admin-Pending) als Single Source of Truth.",
+   "tags": [
+    "loadtest",
+    "shell",
+    "bibliothek",
+    "http"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/endpoint-rate.sh",
+   "type": "file",
+   "name": "endpoint-rate.sh",
+   "filePath": "backend/scripts/loadtest/endpoint-rate.sh",
+   "summary": "Mode 3: gestufte Ratenrampe gegen eine wählbare Teilmenge der Endpoint-Aktionen mit CSV-Aggregation.",
+   "tags": [
+    "loadtest",
+    "shell",
+    "ratenrampe",
+    "benchmark"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/generate-users-csv.sh",
+   "type": "file",
+   "name": "generate-users-csv.sh",
+   "filePath": "backend/scripts/loadtest/generate-users-csv.sh",
+   "summary": "Erzeugt users.csv (email,password) für den Loadtest aus deterministischen Fake-Usern, nicht aus der Demo.",
+   "tags": [
+    "loadtest",
+    "shell",
+    "testdaten"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/loadtest.sh",
+   "type": "file",
+   "name": "loadtest.sh",
+   "filePath": "backend/scripts/loadtest/loadtest.sh",
+   "summary": "Mode 2: simuliert User mit zufälligen Aktionen aus einer flachen Endpoint-Liste und zufälligen Pausen.",
+   "tags": [
+    "loadtest",
+    "shell",
+    "simulation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/login-capacity.sh",
+   "type": "file",
+   "name": "login-capacity.sh",
+   "filePath": "backend/scripts/loadtest/login-capacity.sh",
+   "summary": "Mode 1: misst per gestufter Rampe, wie viele POST /auth/login pro Sekunde das Backend verkraftet.",
+   "tags": [
+    "loadtest",
+    "shell",
+    "login",
+    "kapazitaet"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/prefetch-tokens.sh",
+   "type": "file",
+   "name": "prefetch-tokens.sh",
+   "filePath": "backend/scripts/loadtest/prefetch-tokens.sh",
+   "summary": "Mode 2 Teil A: loggt jeden User aus users.csv einmalig ein (gedrosselt in Batches) und schreibt tokens.csv.",
+   "tags": [
+    "loadtest",
+    "shell",
+    "auth",
+    "tokens"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/scripts/loadtest/run-loadtest.sh",
+   "type": "file",
+   "name": "run-loadtest.sh",
+   "filePath": "backend/scripts/loadtest/run-loadtest.sh",
+   "summary": "Wrapper für die komplette Mode-2-Kette: Health-Check, Seed-Prüfung, CSV, Token-Prefetch, Loadtest und Summary.",
+   "tags": [
+    "loadtest",
+    "shell",
+    "orchestrierung",
+    "einstiegspunkt"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/scripts/loadtest/actions.sh:do_request",
+   "type": "function",
+   "name": "do_request",
+   "filePath": "backend/scripts/loadtest/actions.sh",
+   "summary": "Führt einen HTTP-Request gegen das Backend aus und wertet Status und Latenz aus.",
+   "tags": [
+    "loadtest",
+    "shell",
+    "hilfsfunktion"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    92,
+    118
+   ]
+  },
+  {
+   "id": "function:backend/scripts/loadtest/actions.sh:action_admin_pending",
+   "type": "function",
+   "name": "action_admin_pending",
+   "filePath": "backend/scripts/loadtest/actions.sh",
+   "summary": "Aktion: ruft die Admin-Moderations-Warteschlange (pending Medien) ab.",
+   "tags": [
+    "loadtest",
+    "shell",
+    "hilfsfunktion"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    238,
+    259
+   ]
+  },
+  {
+   "id": "function:backend/scripts/loadtest/login-capacity.sh:attempt_login",
+   "type": "function",
+   "name": "attempt_login",
+   "filePath": "backend/scripts/loadtest/login-capacity.sh",
+   "summary": "Versucht einen einzelnen Login und protokolliert Ergebnis und Latenz.",
+   "tags": [
+    "loadtest",
+    "shell",
+    "hilfsfunktion"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    66,
+    87
+   ]
+  },
+  {
+   "id": "function:backend/scripts/loadtest/prefetch-tokens.sh:login_with_retry",
+   "type": "function",
+   "name": "login_with_retry",
+   "filePath": "backend/scripts/loadtest/prefetch-tokens.sh",
+   "summary": "Loggt einen User mit Wiederholungen bei Fehlern ein und liefert das Token.",
+   "tags": [
+    "loadtest",
+    "shell",
+    "hilfsfunktion"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    69,
+    89
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/scripts/loadtest/actions.sh",
+   "target": "function:backend/scripts/loadtest/actions.sh:do_request",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/actions.sh",
+   "target": "function:backend/scripts/loadtest/actions.sh:action_admin_pending",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/login-capacity.sh",
+   "target": "function:backend/scripts/loadtest/login-capacity.sh:attempt_login",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/prefetch-tokens.sh",
+   "target": "function:backend/scripts/loadtest/prefetch-tokens.sh:login_with_retry",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/scripts/loadtest/endpoint-rate.sh",
+   "target": "file:backend/scripts/loadtest/actions.sh",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:backend/scripts/loadtest/loadtest.sh",
+   "target": "file:backend/scripts/loadtest/actions.sh",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:backend/scripts/loadtest/run-loadtest.sh",
+   "target": "file:backend/scripts/loadtest/generate-users-csv.sh",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:backend/scripts/loadtest/run-loadtest.sh",
+   "target": "file:backend/scripts/loadtest/prefetch-tokens.sh",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:backend/scripts/loadtest/run-loadtest.sh",
+   "target": "file:backend/scripts/loadtest/loadtest.sh",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "document:backend/scripts/loadtest/README.md",
+   "target": "file:backend/scripts/loadtest/actions.sh",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:backend/scripts/loadtest/README.md",
+   "target": "file:backend/scripts/loadtest/endpoint-rate.sh",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:backend/scripts/loadtest/README.md",
+   "target": "file:backend/scripts/loadtest/generate-users-csv.sh",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:backend/scripts/loadtest/README.md",
+   "target": "file:backend/scripts/loadtest/loadtest.sh",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:backend/scripts/loadtest/README.md",
+   "target": "file:backend/scripts/loadtest/login-capacity.sh",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:backend/scripts/loadtest/README.md",
+   "target": "file:backend/scripts/loadtest/prefetch-tokens.sh",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:backend/scripts/loadtest/README.md",
+   "target": "file:backend/scripts/loadtest/run-loadtest.sh",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

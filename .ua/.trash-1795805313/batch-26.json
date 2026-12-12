@@ -1,0 +1,44 @@
+{
+ "nodes": [
+  {
+   "id": "document:backend/docs/agents/domain.md",
+   "type": "document",
+   "name": "domain.md",
+   "filePath": "backend/docs/agents/domain.md",
+   "summary": "Beschreibt, wie Engineering-Skills die Domänen-Doku (Glossar, ADRs) dieses Repos beim Erkunden nutzen sollen.",
+   "tags": [
+    "dokumentation",
+    "agenten",
+    "konfiguration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "document:backend/docs/agents/issue-tracker.md",
+   "type": "document",
+   "name": "issue-tracker.md",
+   "filePath": "backend/docs/agents/issue-tracker.md",
+   "summary": "Legt fest, wo und wie Issues für dieses Repo verwaltet werden, damit Agenten-Skills sie finden.",
+   "tags": [
+    "dokumentation",
+    "agenten",
+    "konfiguration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "document:backend/docs/agents/triage-labels.md",
+   "type": "document",
+   "name": "triage-labels.md",
+   "filePath": "backend/docs/agents/triage-labels.md",
+   "summary": "Listet die Triage-Labels und ihre Bedeutung für Agenten-Skills.",
+   "tags": [
+    "dokumentation",
+    "agenten",
+    "konfiguration"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": []
+}

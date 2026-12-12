@@ -1,0 +1,331 @@
+{
+ "projectRoot": "/home/silence/YourBrand",
+ "project": "YourBrand",
+ "totalBatches": 39,
+ "batches": [
+  {
+   "batchIndex": 26,
+   "files": [
+    {
+     "path": "backend/docs/agents/domain.md",
+     "language": "markdown",
+     "sizeLines": 36,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "backend/docs/agents/issue-tracker.md",
+     "language": "markdown",
+     "sizeLines": 19,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "backend/docs/agents/triage-labels.md",
+     "language": "markdown",
+     "sizeLines": 15,
+     "fileCategory": "docs"
+    }
+   ],
+   "batchImportData": {
+    "backend/docs/agents/domain.md": [],
+    "backend/docs/agents/issue-tracker.md": [],
+    "backend/docs/agents/triage-labels.md": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 27,
+   "files": [
+    {
+     "path": "backend/docs/architecture.md",
+     "language": "markdown",
+     "sizeLines": 392,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "backend/docs/audit.html",
+     "language": "html",
+     "sizeLines": 389,
+     "fileCategory": "markup"
+    },
+    {
+     "path": "backend/docs/build-log.md",
+     "language": "markdown",
+     "sizeLines": 1555,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "backend/docs/errors.md",
+     "language": "markdown",
+     "sizeLines": 58,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "backend/docs/shop.md",
+     "language": "markdown",
+     "sizeLines": 143,
+     "fileCategory": "docs"
+    }
+   ],
+   "batchImportData": {
+    "backend/docs/architecture.md": [],
+    "backend/docs/audit.html": [],
+    "backend/docs/build-log.md": [],
+    "backend/docs/errors.md": [],
+    "backend/docs/shop.md": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 31,
+   "files": [
+    {
+     "path": "backend/scripts/loadtest/README.md",
+     "language": "markdown",
+     "sizeLines": 73,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "backend/scripts/loadtest/actions.sh",
+     "language": "shell",
+     "sizeLines": 274,
+     "fileCategory": "script"
+    },
+    {
+     "path": "backend/scripts/loadtest/endpoint-rate.sh",
+     "language": "shell",
+     "sizeLines": 289,
+     "fileCategory": "script"
+    },
+    {
+     "path": "backend/scripts/loadtest/generate-users-csv.sh",
+     "language": "shell",
+     "sizeLines": 27,
+     "fileCategory": "script"
+    },
+    {
+     "path": "backend/scripts/loadtest/loadtest.sh",
+     "language": "shell",
+     "sizeLines": 215,
+     "fileCategory": "script"
+    },
+    {
+     "path": "backend/scripts/loadtest/login-capacity.sh",
+     "language": "shell",
+     "sizeLines": 181,
+     "fileCategory": "script"
+    },
+    {
+     "path": "backend/scripts/loadtest/prefetch-tokens.sh",
+     "language": "shell",
+     "sizeLines": 134,
+     "fileCategory": "script"
+    },
+    {
+     "path": "backend/scripts/loadtest/run-loadtest.sh",
+     "language": "shell",
+     "sizeLines": 128,
+     "fileCategory": "script"
+    }
+   ],
+   "batchImportData": {
+    "backend/scripts/loadtest/README.md": [],
+    "backend/scripts/loadtest/actions.sh": [],
+    "backend/scripts/loadtest/endpoint-rate.sh": [],
+    "backend/scripts/loadtest/generate-users-csv.sh": [],
+    "backend/scripts/loadtest/loadtest.sh": [],
+    "backend/scripts/loadtest/login-capacity.sh": [],
+    "backend/scripts/loadtest/prefetch-tokens.sh": [],
+    "backend/scripts/loadtest/run-loadtest.sh": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 32,
+   "files": [
+    {
+     "path": "backend/src/database/seeds/cities.csv",
+     "language": "csv",
+     "sizeLines": 14055,
+     "fileCategory": "data"
+    },
+    {
+     "path": "backend/src/database/seeds/demo-relations.yaml",
+     "language": "yaml",
+     "sizeLines": 2122,
+     "fileCategory": "config"
+    },
+    {
+     "path": "backend/src/database/seeds/demo-users.yaml",
+     "language": "yaml",
+     "sizeLines": 1106,
+     "fileCategory": "config"
+    }
+   ],
+   "batchImportData": {
+    "backend/src/database/seeds/cities.csv": [],
+    "backend/src/database/seeds/demo-relations.yaml": [],
+    "backend/src/database/seeds/demo-users.yaml": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 33,
+   "files": [
+    {
+     "path": "docs/console-uebergabe.md",
+     "language": "markdown",
+     "sizeLines": 87,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "docs/demo-cli.txt",
+     "language": "txt",
+     "sizeLines": 64,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "docs/findings.md",
+     "language": "markdown",
+     "sizeLines": 124,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "docs/multitenant.md",
+     "language": "markdown",
+     "sizeLines": 137,
+     "fileCategory": "docs"
+    }
+   ],
+   "batchImportData": {
+    "docs/console-uebergabe.md": [],
+    "docs/demo-cli.txt": [],
+    "docs/findings.md": [],
+    "docs/multitenant.md": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 34,
+   "files": [
+    {
+     "path": "frontend/.env.example",
+     "language": "config",
+     "sizeLines": 16,
+     "fileCategory": "config"
+    },
+    {
+     "path": "frontend/README.md",
+     "language": "markdown",
+     "sizeLines": 1134,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "frontend/package.json",
+     "language": "json",
+     "sizeLines": 33,
+     "fileCategory": "config"
+    },
+    {
+     "path": "frontend/tsconfig.json",
+     "language": "json",
+     "sizeLines": 34,
+     "fileCategory": "config"
+    }
+   ],
+   "batchImportData": {
+    "frontend/.env.example": [],
+    "frontend/README.md": [],
+    "frontend/package.json": [],
+    "frontend/tsconfig.json": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 35,
+   "files": [
+    {
+     "path": "frontend/docs/agents/domain.md",
+     "language": "markdown",
+     "sizeLines": 36,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "frontend/docs/agents/issue-tracker.md",
+     "language": "markdown",
+     "sizeLines": 19,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "frontend/docs/agents/triage-labels.md",
+     "language": "markdown",
+     "sizeLines": 15,
+     "fileCategory": "docs"
+    }
+   ],
+   "batchImportData": {
+    "frontend/docs/agents/domain.md": [],
+    "frontend/docs/agents/issue-tracker.md": [],
+    "frontend/docs/agents/triage-labels.md": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 36,
+   "files": [
+    {
+     "path": "scripts/shop_demo.sh",
+     "language": "shell",
+     "sizeLines": 201,
+     "fileCategory": "script"
+    },
+    {
+     "path": "scripts/shop_test.sh",
+     "language": "shell",
+     "sizeLines": 26,
+     "fileCategory": "script"
+    },
+    {
+     "path": "scripts/tenant.sh",
+     "language": "shell",
+     "sizeLines": 197,
+     "fileCategory": "script"
+    }
+   ],
+   "batchImportData": {
+    "scripts/shop_demo.sh": [],
+    "scripts/shop_test.sh": [],
+    "scripts/tenant.sh": []
+   },
+   "neighborMap": {}
+  },
+  {
+   "batchIndex": 37,
+   "files": [
+    {
+     "path": "showcase/README.md",
+     "language": "markdown",
+     "sizeLines": 39,
+     "fileCategory": "docs"
+    },
+    {
+     "path": "showcase/package.json",
+     "language": "json",
+     "sizeLines": 12,
+     "fileCategory": "config"
+    },
+    {
+     "path": "showcase/personas.json",
+     "language": "json",
+     "sizeLines": 8,
+     "fileCategory": "config"
+    }
+   ],
+   "batchImportData": {
+    "showcase/README.md": [],
+    "showcase/package.json": [],
+    "showcase/personas.json": []
+   },
+   "neighborMap": {}
+  }
+ ]
+}

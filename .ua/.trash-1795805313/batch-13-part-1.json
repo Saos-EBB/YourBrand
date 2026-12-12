@@ -1,0 +1,1593 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/app/(app)/admin/shop/cases/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/admin/shop/cases/page.tsx",
+   "summary": "Admin-Seite für Shop-Fälle (Reklamationen/Meldungen): listet offene Fälle mit Restzeit und öffnet sie im CaseSheet.",
+   "tags": [
+    "page",
+    "admin",
+    "shop",
+    "component",
+    "case-management"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/admin/shop/cases/page.tsx:AdminShopCasesPage",
+   "type": "function",
+   "name": "AdminShopCasesPage",
+   "filePath": "frontend/app/(app)/admin/shop/cases/page.tsx",
+   "lineRange": [
+    18,
+    20
+   ],
+   "summary": "Seiten-Einstieg, rendert die Fallliste in der Admin-Shell.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/admin/shop/cases/page.tsx:Cases",
+   "type": "function",
+   "name": "Cases",
+   "filePath": "frontend/app/(app)/admin/shop/cases/page.tsx",
+   "lineRange": [
+    22,
+    114
+   ],
+   "summary": "Lädt die Fallliste und öffnet den gewählten Fall im CaseSheet.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/admin/shop/cases/page.tsx:CaseRow",
+   "type": "function",
+   "name": "CaseRow",
+   "filePath": "frontend/app/(app)/admin/shop/cases/page.tsx",
+   "lineRange": [
+    116,
+    143
+   ],
+   "summary": "Tabellenzeile eines Shop-Falls mit Art, Grund und Restzeit.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/admin/shop/page.tsx",
+   "summary": "Admin-Übersicht der Shop-Bestellungen mit Filterung, Statusanzeige und Detailansicht über das OrderSheet.",
+   "tags": [
+    "page",
+    "admin",
+    "shop",
+    "orders",
+    "component"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/admin/shop/page.tsx:AdminShopOrdersPage",
+   "type": "function",
+   "name": "AdminShopOrdersPage",
+   "filePath": "frontend/app/(app)/admin/shop/page.tsx",
+   "lineRange": [
+    20,
+    22
+   ],
+   "summary": "Seiten-Einstieg, rendert die Bestellliste in der Admin-Shell.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/admin/shop/page.tsx:Orders",
+   "type": "function",
+   "name": "Orders",
+   "filePath": "frontend/app/(app)/admin/shop/page.tsx",
+   "lineRange": [
+    24,
+    152
+   ],
+   "summary": "Lädt und filtert Bestellungen und öffnet das OrderSheet zur ausgewählten Bestellung.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/admin/shop/page.tsx:OrderRow",
+   "type": "function",
+   "name": "OrderRow",
+   "filePath": "frontend/app/(app)/admin/shop/page.tsx",
+   "lineRange": [
+    154,
+    190
+   ],
+   "summary": "Tabellenzeile einer Bestellung mit Nummer, Status und Betrag.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/admin/shop/products/page.tsx",
+   "summary": "Admin-Seite zur Produktverwaltung: Produktliste mit Bearbeiten, CSV-Import und Verwaltung digitaler Codes.",
+   "tags": [
+    "page",
+    "admin",
+    "shop",
+    "product-management",
+    "component"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/admin/shop/products/page.tsx:AdminShopProductsPage",
+   "type": "function",
+   "name": "AdminShopProductsPage",
+   "filePath": "frontend/app/(app)/admin/shop/products/page.tsx",
+   "lineRange": [
+    18,
+    20
+   ],
+   "summary": "Seiten-Einstieg, rendert die Produktverwaltung in der Admin-Shell.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/admin/shop/products/page.tsx:Products",
+   "type": "function",
+   "name": "Products",
+   "filePath": "frontend/app/(app)/admin/shop/products/page.tsx",
+   "lineRange": [
+    22,
+    163
+   ],
+   "summary": "Lädt Produkte und steuert Editor-, Import- und Codes-Dialoge.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/admin/shop/products/page.tsx:Row",
+   "type": "function",
+   "name": "Row",
+   "filePath": "frontend/app/(app)/admin/shop/products/page.tsx",
+   "lineRange": [
+    165,
+    207
+   ],
+   "summary": "Tabellenzeile eines Produkts mit Aktionen.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/shop/[id]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/shop/[id]/page.tsx",
+   "summary": "Produktdetailseite des Shops mit Lieferhinweis, Warenkorb-Button sowie Bewertungsliste und Bewertungsformular.",
+   "tags": [
+    "page",
+    "shop",
+    "product-detail",
+    "reviews",
+    "component"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/[id]/page.tsx:ShopProductPage",
+   "type": "function",
+   "name": "ShopProductPage",
+   "filePath": "frontend/app/(app)/shop/[id]/page.tsx",
+   "lineRange": [
+    23,
+    83
+   ],
+   "summary": "Lädt ein Produkt per ID und zeigt Details, Preis und Warenkorb-Aktion.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/[id]/page.tsx:DeliveryHint",
+   "type": "function",
+   "name": "DeliveryHint",
+   "filePath": "frontend/app/(app)/shop/[id]/page.tsx",
+   "lineRange": [
+    85,
+    98
+   ],
+   "summary": "Zeigt einen Hinweis zur Lieferart des Produkts.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/[id]/page.tsx:Reviews",
+   "type": "function",
+   "name": "Reviews",
+   "filePath": "frontend/app/(app)/shop/[id]/page.tsx",
+   "lineRange": [
+    100,
+    159
+   ],
+   "summary": "Lädt und listet Produktbewertungen.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/[id]/page.tsx:ReviewForm",
+   "type": "function",
+   "name": "ReviewForm",
+   "filePath": "frontend/app/(app)/shop/[id]/page.tsx",
+   "lineRange": [
+    161,
+    226
+   ],
+   "summary": "Formular zum Abgeben einer Produktbewertung mit Sternen und Text.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/shop/cart/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/shop/cart/page.tsx",
+   "summary": "Warenkorbseite: zeigt Positionen aus dem Cart-Store mit Mengenänderung, Summe und Weiterleitung zum Checkout.",
+   "tags": [
+    "page",
+    "shop",
+    "cart",
+    "component"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/cart/page.tsx:ShopCartPage",
+   "type": "function",
+   "name": "ShopCartPage",
+   "filePath": "frontend/app/(app)/shop/cart/page.tsx",
+   "lineRange": [
+    13,
+    97
+   ],
+   "summary": "Rendert den Warenkorb mit Mengenänderung und Gesamtsumme.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/shop/checkout/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/shop/checkout/page.tsx",
+   "summary": "Checkout-Seite mit Wahl der Lieferart, Wunschtermin und eingebettetem Stripe-Checkout (lazy geladen).",
+   "tags": [
+    "page",
+    "shop",
+    "checkout",
+    "payment",
+    "stripe"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/checkout/page.tsx:ShopCheckoutPage",
+   "type": "function",
+   "name": "ShopCheckoutPage",
+   "filePath": "frontend/app/(app)/shop/checkout/page.tsx",
+   "lineRange": [
+    44,
+    250
+   ],
+   "summary": "Steuert den Checkout: Lieferart, Termin, Bestellanlage und eingebettetes Stripe-Formular.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/app/(app)/shop/orders/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/shop/orders/page.tsx",
+   "summary": "Seite 'Meine Bestellungen': listet die Bestellungen des Nutzers mit Käufer-Status und Fortschritt.",
+   "tags": [
+    "page",
+    "shop",
+    "orders",
+    "component"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/orders/page.tsx:MyOrdersPage",
+   "type": "function",
+   "name": "MyOrdersPage",
+   "filePath": "frontend/app/(app)/shop/orders/page.tsx",
+   "lineRange": [
+    12,
+    87
+   ],
+   "summary": "Lädt und listet die eigenen Bestellungen mit Status.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/shop/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/shop/page.tsx",
+   "summary": "Shop-Startseite mit Produktraster, Sortierung, Kategorie-/Lieferart-Filtern, Preisspanne und Paginierung.",
+   "tags": [
+    "page",
+    "shop",
+    "catalog",
+    "filter",
+    "entry-point"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/page.tsx:ShopPage",
+   "type": "function",
+   "name": "ShopPage",
+   "filePath": "frontend/app/(app)/shop/page.tsx",
+   "lineRange": [
+    18,
+    24
+   ],
+   "summary": "Seiten-Einstieg des Shops.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/page.tsx:Shop",
+   "type": "function",
+   "name": "Shop",
+   "filePath": "frontend/app/(app)/shop/page.tsx",
+   "lineRange": [
+    26,
+    214
+   ],
+   "summary": "Hauptlogik der Shop-Übersicht: Laden, Filtern, Sortieren und Paginieren der Produkte.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/page.tsx:Chip",
+   "type": "function",
+   "name": "Chip",
+   "filePath": "frontend/app/(app)/shop/page.tsx",
+   "lineRange": [
+    222,
+    234
+   ],
+   "summary": "Filter-Chip zum Umschalten einer Auswahl.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/page.tsx:Filters",
+   "type": "function",
+   "name": "Filters",
+   "filePath": "frontend/app/(app)/shop/page.tsx",
+   "lineRange": [
+    236,
+    314
+   ],
+   "summary": "Filterleiste für Kategorien, Lieferarten und Preis.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/page.tsx:PriceRange",
+   "type": "function",
+   "name": "PriceRange",
+   "filePath": "frontend/app/(app)/shop/page.tsx",
+   "lineRange": [
+    326,
+    365
+   ],
+   "summary": "Eingabe für eine Preisspanne in Euro.",
+   "tags": [
+    "component",
+    "shop",
+    "intern"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(app)/shop/redeem/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(app)/shop/redeem/page.tsx",
+   "summary": "Seite zum Einlösen eines Gutschein-/Produktcodes mit Statusmeldung.",
+   "tags": [
+    "page",
+    "shop",
+    "redeem",
+    "component"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(app)/shop/redeem/page.tsx:RedeemPage",
+   "type": "function",
+   "name": "RedeemPage",
+   "filePath": "frontend/app/(app)/shop/redeem/page.tsx",
+   "lineRange": [
+    11,
+    65
+   ],
+   "summary": "Formular zum Einlösen eines Codes mit Ergebnismeldung.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/shop/Cart.tsx",
+   "type": "file",
+   "name": "Cart.tsx",
+   "filePath": "frontend/components/shop/Cart.tsx",
+   "summary": "Wiederverwendbare Warenkorb-UI-Bausteine: Warenkorb-Button mit Zähler, Mengen-Stepper und 'In den Warenkorb'-Aktion inkl. Liefergruppen-Konfliktprüfung.",
+   "tags": [
+    "component",
+    "shop",
+    "cart",
+    "hook"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/Cart.tsx:groupLabel",
+   "type": "function",
+   "name": "groupLabel",
+   "filePath": "frontend/components/shop/Cart.tsx",
+   "lineRange": [
+    12,
+    14
+   ],
+   "summary": "Liefert das Label einer Warenkorb-Liefergruppe.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/Cart.tsx:useHydrated",
+   "type": "function",
+   "name": "useHydrated",
+   "filePath": "frontend/components/shop/Cart.tsx",
+   "lineRange": [
+    18,
+    22
+   ],
+   "summary": "Hook, der erst nach Client-Hydration true liefert (für persistierten Store).",
+   "tags": [
+    "hook",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/Cart.tsx:CartButton",
+   "type": "function",
+   "name": "CartButton",
+   "filePath": "frontend/components/shop/Cart.tsx",
+   "lineRange": [
+    24,
+    44
+   ],
+   "summary": "Warenkorb-Button mit Artikelanzahl.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/Cart.tsx:QuantityStepper",
+   "type": "function",
+   "name": "QuantityStepper",
+   "filePath": "frontend/components/shop/Cart.tsx",
+   "lineRange": [
+    46,
+    59
+   ],
+   "summary": "Plus/Minus-Steuerung für Mengen.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/Cart.tsx:AddToCart",
+   "type": "function",
+   "name": "AddToCart",
+   "filePath": "frontend/components/shop/Cart.tsx",
+   "lineRange": [
+    61,
+    108
+   ],
+   "summary": "Fügt ein Produkt in den Warenkorb ein und fragt bei Liefergruppen-Konflikt nach.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/shop/OrderStatus.tsx",
+   "type": "file",
+   "name": "OrderStatus.tsx",
+   "filePath": "frontend/components/shop/OrderStatus.tsx",
+   "summary": "Hilfsfunktionen und Komponenten zur Darstellung des Bestellstatus aus Käufersicht (Status-Badge, Fortschrittsanzeige, Bestellungen-Button, Einlöse-Meldungen).",
+   "tags": [
+    "component",
+    "shop",
+    "orders",
+    "status",
+    "utility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/shop/OrderStatus.tsx:progressLabel",
+   "type": "function",
+   "name": "progressLabel",
+   "filePath": "frontend/components/shop/OrderStatus.tsx",
+   "lineRange": [
+    11,
+    17
+   ],
+   "summary": "Ermittelt das Label eines Fortschrittsschritts.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/OrderStatus.tsx:buyerStatus",
+   "type": "function",
+   "name": "buyerStatus",
+   "filePath": "frontend/components/shop/OrderStatus.tsx",
+   "lineRange": [
+    20,
+    37
+   ],
+   "summary": "Leitet aus Bestellstatus und Fortschritt den Käufer-Status samt Ton ab.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/OrderStatus.tsx:ProgressTracker",
+   "type": "function",
+   "name": "ProgressTracker",
+   "filePath": "frontend/components/shop/OrderStatus.tsx",
+   "lineRange": [
+    46,
+    66
+   ],
+   "summary": "Visualisiert den Bestellfortschritt als Schrittfolge.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/OrderStatus.tsx:OrdersButton",
+   "type": "function",
+   "name": "OrdersButton",
+   "filePath": "frontend/components/shop/OrderStatus.tsx",
+   "lineRange": [
+    68,
+    77
+   ],
+   "summary": "Link-Button zu den eigenen Bestellungen.",
+   "tags": [
+    "component",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/shop/OrderStatus.tsx:redeemMessage",
+   "type": "function",
+   "name": "redeemMessage",
+   "filePath": "frontend/components/shop/OrderStatus.tsx",
+   "lineRange": [
+    79,
+    83
+   ],
+   "summary": "Übersetzt das Ergebnis einer Code-Einlösung in eine Meldung.",
+   "tags": [
+    "utility",
+    "shop",
+    "exported"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/app/(app)/admin/shop/cases/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/cases/page.tsx:AdminShopCasesPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/cases/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/cases/page.tsx:AdminShopCasesPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/cases/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/cases/page.tsx:Cases",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/cases/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/cases/page.tsx:CaseRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/cases/page.tsx",
+   "target": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/cases/page.tsx",
+   "target": "file:frontend/components/shop/admin/CaseSheet.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/cases/page.tsx",
+   "target": "file:frontend/components/shop/admin/time.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/cases/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/cases/page.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/cases/page.tsx",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/page.tsx:AdminShopOrdersPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/page.tsx:AdminShopOrdersPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/page.tsx:Orders",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/page.tsx:OrderRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "target": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "target": "file:frontend/components/shop/admin/OrderSheet.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "target": "file:frontend/components/shop/admin/Sheet.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "target": "file:frontend/components/shop/admin/time.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/page.tsx",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/products/page.tsx:AdminShopProductsPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/products/page.tsx:AdminShopProductsPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/products/page.tsx:Products",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "function:frontend/app/(app)/admin/shop/products/page.tsx:Row",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "file:frontend/components/shop/ProductCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "file:frontend/components/shop/admin/AdminShopShell.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "file:frontend/components/shop/admin/CodesDialog.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "file:frontend/components/shop/admin/ImportDialog.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "file:frontend/components/shop/admin/ProductEditor.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "file:frontend/components/shop/admin/Sheet.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/admin/shop/products/page.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/shop/[id]/page.tsx:ShopProductPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/shop/[id]/page.tsx:ShopProductPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/shop/[id]/page.tsx:DeliveryHint",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/shop/[id]/page.tsx:Reviews",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/[id]/page.tsx",
+   "target": "function:frontend/app/(app)/shop/[id]/page.tsx:ReviewForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/[id]/page.tsx",
+   "target": "file:frontend/components/shop/Cart.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/[id]/page.tsx",
+   "target": "file:frontend/components/shop/ProductCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/[id]/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/[id]/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/[id]/page.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/cart/page.tsx",
+   "target": "function:frontend/app/(app)/shop/cart/page.tsx:ShopCartPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/cart/page.tsx",
+   "target": "function:frontend/app/(app)/shop/cart/page.tsx:ShopCartPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/cart/page.tsx",
+   "target": "file:frontend/components/shop/Cart.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/cart/page.tsx",
+   "target": "file:frontend/components/shop/ProductCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/cart/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/cart/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/cart/page.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/cart/page.tsx",
+   "target": "file:frontend/lib/store/shopCartStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/checkout/page.tsx",
+   "target": "function:frontend/app/(app)/shop/checkout/page.tsx:ShopCheckoutPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/checkout/page.tsx",
+   "target": "function:frontend/app/(app)/shop/checkout/page.tsx:ShopCheckoutPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/checkout/page.tsx",
+   "target": "file:frontend/components/shop/Cart.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/checkout/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/checkout/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/checkout/page.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/checkout/page.tsx",
+   "target": "file:frontend/lib/store/shopCartStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/page.tsx",
+   "target": "function:frontend/app/(app)/shop/orders/page.tsx:MyOrdersPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/page.tsx",
+   "target": "function:frontend/app/(app)/shop/orders/page.tsx:MyOrdersPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/page.tsx",
+   "target": "file:frontend/components/shop/OrderStatus.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/page.tsx",
+   "target": "file:frontend/components/shop/ProductCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/orders/page.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "function:frontend/app/(app)/shop/page.tsx:ShopPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "function:frontend/app/(app)/shop/page.tsx:ShopPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "function:frontend/app/(app)/shop/page.tsx:Shop",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "function:frontend/app/(app)/shop/page.tsx:Chip",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "function:frontend/app/(app)/shop/page.tsx:Filters",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "function:frontend/app/(app)/shop/page.tsx:PriceRange",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "file:frontend/components/nav/useNavLabel.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "file:frontend/components/shop/Cart.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "file:frontend/components/shop/OrderStatus.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "file:frontend/components/shop/ProductCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/page.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/redeem/page.tsx",
+   "target": "function:frontend/app/(app)/shop/redeem/page.tsx:RedeemPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/redeem/page.tsx",
+   "target": "function:frontend/app/(app)/shop/redeem/page.tsx:RedeemPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/redeem/page.tsx",
+   "target": "file:frontend/components/shop/OrderStatus.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/redeem/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/redeem/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(app)/shop/redeem/page.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "function:frontend/components/shop/Cart.tsx:groupLabel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "function:frontend/components/shop/Cart.tsx:groupLabel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "function:frontend/components/shop/Cart.tsx:useHydrated",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "function:frontend/components/shop/Cart.tsx:useHydrated",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "function:frontend/components/shop/Cart.tsx:CartButton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "function:frontend/components/shop/Cart.tsx:CartButton",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "function:frontend/components/shop/Cart.tsx:QuantityStepper",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "function:frontend/components/shop/Cart.tsx:QuantityStepper",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "function:frontend/components/shop/Cart.tsx:AddToCart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "function:frontend/components/shop/Cart.tsx:AddToCart",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/Cart.tsx",
+   "target": "file:frontend/lib/store/shopCartStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:progressLabel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:progressLabel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:buyerStatus",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:buyerStatus",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:ProgressTracker",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:ProgressTracker",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:OrdersButton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:OrdersButton",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:redeemMessage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:redeemMessage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/shop/OrderStatus.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/checkout/page.tsx:ShopCheckoutPage",
+   "target": "function:frontend/components/shop/Cart.tsx:useHydrated",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/checkout/page.tsx:ShopCheckoutPage",
+   "target": "function:frontend/lib/store/shopCartStore.ts:useCartItems",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/checkout/page.tsx:ShopCheckoutPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/page.tsx:Shop",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/page.tsx:ShopPage",
+   "target": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/[id]/page.tsx:ShopProductPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/orders/page.tsx:MyOrdersPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/redeem/page.tsx:RedeemPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/redeem/page.tsx:RedeemPage",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:redeemMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/shop/orders/page.tsx:MyOrdersPage",
+   "target": "function:frontend/components/shop/OrderStatus.tsx:buyerStatus",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/admin/shop/cases/page.tsx:Cases",
+   "target": "function:frontend/components/shop/admin/CaseSheet.tsx:CaseSheet",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/admin/shop/page.tsx:Orders",
+   "target": "function:frontend/components/shop/admin/OrderSheet.tsx:OrderSheet",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/admin/shop/products/page.tsx:Products",
+   "target": "function:frontend/components/shop/admin/ProductEditor.tsx:ProductEditor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/admin/shop/products/page.tsx:Products",
+   "target": "function:frontend/components/shop/admin/ImportDialog.tsx:ImportDialog",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(app)/admin/shop/products/page.tsx:Products",
+   "target": "function:frontend/components/shop/admin/CodesDialog.tsx:CodesDialog",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/shop/Cart.tsx:AddToCart",
+   "target": "function:frontend/lib/store/shopCartStore.ts:cartConflict",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

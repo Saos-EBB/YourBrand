@@ -1,0 +1,41 @@
+{
+ "nodes": [
+  {
+   "id": "service:backend/Dockerfile",
+   "type": "service",
+   "name": "Dockerfile",
+   "filePath": "backend/Dockerfile",
+   "summary": "Multi-Stage-Dockerfile für das NestJS-Backend mit build-, prod- und dev-Stage auf node:20-alpine.",
+   "tags": [
+    "containerization",
+    "infrastructure",
+    "backend",
+    "multi-stage"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Drei Stages trennen Build, schlankes Produktions-Image und Dev-Image."
+  },
+  {
+   "id": "config:backend/.dockerignore",
+   "type": "config",
+   "name": ".dockerignore",
+   "filePath": "backend/.dockerignore",
+   "summary": "Schließt node_modules, dist und .git vom Docker-Build-Kontext aus, damit Image klein bleibt und native Bindings (bcrypt) frisch gebaut werden.",
+   "tags": [
+    "configuration",
+    "docker",
+    "build-system"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "config:backend/.dockerignore",
+   "target": "service:backend/Dockerfile",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

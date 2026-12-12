@@ -1,0 +1,1491 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/common/redis/fail-open-throttler-storage.ts",
+   "type": "file",
+   "name": "fail-open-throttler-storage.ts",
+   "filePath": "backend/src/common/redis/fail-open-throttler-storage.ts",
+   "summary": "Throttler-Storage-Wrapper, der bei Redis-Ausfall das Rate-Limit nicht blockiert, sondern Requests durchlässt (fail-open).",
+   "tags": [
+    "rate-limiting",
+    "redis",
+    "resilience",
+    "adapter"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/redis/fail-open-throttler-storage.ts:FailOpenThrottlerStorage",
+   "type": "class",
+   "name": "FailOpenThrottlerStorage",
+   "filePath": "backend/src/common/redis/fail-open-throttler-storage.ts",
+   "lineRange": [
+    10,
+    25
+   ],
+   "summary": "Umhüllt den Throttler-Storage und erlaubt Requests, wenn Redis nicht erreichbar ist.",
+   "tags": [
+    "rate-limiting",
+    "resilience",
+    "adapter"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/redis/redis-fail-open.ts",
+   "type": "file",
+   "name": "redis-fail-open.ts",
+   "filePath": "backend/src/common/redis/redis-fail-open.ts",
+   "summary": "Generischer Helfer redisOr(): führt eine Redis-Operation aus und liefert bei Fehler einen Fallback-Wert.",
+   "tags": [
+    "utility",
+    "redis",
+    "resilience",
+    "error-handling"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/redis/redis-fail-open.ts:redisOr",
+   "type": "function",
+   "name": "redisOr",
+   "filePath": "backend/src/common/redis/redis-fail-open.ts",
+   "lineRange": [
+    7,
+    15
+   ],
+   "summary": "Führt eine Redis-Operation aus und gibt bei Fehler den Fallback zurück.",
+   "tags": [
+    "utility",
+    "resilience",
+    "redis"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "file",
+   "name": "redis.constants.ts",
+   "filePath": "backend/src/common/redis/redis.constants.ts",
+   "summary": "Definiert das DI-Token REDIS_CLIENT für den gemeinsamen ioredis-Client.",
+   "tags": [
+    "constants",
+    "dependency-injection",
+    "redis"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/redis/redis.module.ts",
+   "type": "file",
+   "name": "redis.module.ts",
+   "filePath": "backend/src/common/redis/redis.module.ts",
+   "summary": "Globales Modul, das den ioredis-Client mit Mandanten-Prefix, BanListService und CronLockService bereitstellt und die Verbindung beim Shutdown schließt.",
+   "tags": [
+    "nestjs-module",
+    "redis",
+    "dependency-injection",
+    "multi-tenant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/redis/redis.module.ts:RedisModule",
+   "type": "class",
+   "name": "RedisModule",
+   "filePath": "backend/src/common/redis/redis.module.ts",
+   "lineRange": [
+    34,
+    40
+   ],
+   "summary": "Stellt den Redis-Client per Factory bereit und beendet ihn in onModuleDestroy.",
+   "tags": [
+    "nestjs-module",
+    "redis",
+    "lifecycle"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/storage/object-storage.helper.ts",
+   "type": "file",
+   "name": "object-storage.helper.ts",
+   "filePath": "backend/src/common/storage/object-storage.helper.ts",
+   "summary": "S3/MinIO-Hilfsmodul mit gecachtem Client und mandantenspezifischem Bucket: Upload, Download, Streaming, Löschen sowie Umrechnung zwischen öffentlicher URL und Objekt-Key.",
+   "tags": [
+    "utility",
+    "object-storage",
+    "s3",
+    "media",
+    "multi-tenant"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/common/storage/object-storage.helper.ts:getClient",
+   "type": "function",
+   "name": "getClient",
+   "filePath": "backend/src/common/storage/object-storage.helper.ts",
+   "lineRange": [
+    7,
+    23
+   ],
+   "summary": "Erzeugt lazy und cached den S3-Client aus den Umgebungsvariablen.",
+   "tags": [
+    "factory",
+    "s3",
+    "singleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/storage/object-storage.helper.ts:uploadObject",
+   "type": "function",
+   "name": "uploadObject",
+   "filePath": "backend/src/common/storage/object-storage.helper.ts",
+   "lineRange": [
+    36,
+    44
+   ],
+   "summary": "Lädt einen Buffer unter einem Key in den Mandanten-Bucket hoch.",
+   "tags": [
+    "object-storage",
+    "upload",
+    "s3"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/storage/object-storage.helper.ts:downloadObject",
+   "type": "function",
+   "name": "downloadObject",
+   "filePath": "backend/src/common/storage/object-storage.helper.ts",
+   "lineRange": [
+    47,
+    54
+   ],
+   "summary": "Lädt ein Objekt aus dem Bucket als Buffer herunter.",
+   "tags": [
+    "object-storage",
+    "download",
+    "s3"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/storage/object-storage.helper.ts:streamObject",
+   "type": "function",
+   "name": "streamObject",
+   "filePath": "backend/src/common/storage/object-storage.helper.ts",
+   "lineRange": [
+    57,
+    63
+   ],
+   "summary": "Liefert ein Objekt als lesbaren Stream inklusive Metadaten.",
+   "tags": [
+    "object-storage",
+    "streaming",
+    "s3"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/storage/object-storage.helper.ts:deleteObject",
+   "type": "function",
+   "name": "deleteObject",
+   "filePath": "backend/src/common/storage/object-storage.helper.ts",
+   "lineRange": [
+    66,
+    71
+   ],
+   "summary": "Löscht ein Objekt aus dem Bucket.",
+   "tags": [
+    "object-storage",
+    "delete",
+    "s3"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/storage/object-storage.helper.ts:publicUrlForKey",
+   "type": "function",
+   "name": "publicUrlForKey",
+   "filePath": "backend/src/common/storage/object-storage.helper.ts",
+   "lineRange": [
+    74,
+    76
+   ],
+   "summary": "Baut die öffentliche URL zu einem Objekt-Key.",
+   "tags": [
+    "utility",
+    "url",
+    "object-storage"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/storage/object-storage.helper.ts:keyFromPublicUrl",
+   "type": "function",
+   "name": "keyFromPublicUrl",
+   "filePath": "backend/src/common/storage/object-storage.helper.ts",
+   "lineRange": [
+    79,
+    82
+   ],
+   "summary": "Leitet aus einer öffentlichen URL den Objekt-Key ab.",
+   "tags": [
+    "utility",
+    "url",
+    "object-storage"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/storage/object-storage.helper.ts:guessContentType",
+   "type": "function",
+   "name": "guessContentType",
+   "filePath": "backend/src/common/storage/object-storage.helper.ts",
+   "lineRange": [
+    97,
+    100
+   ],
+   "summary": "Bestimmt den MIME-Typ anhand der Dateiendung.",
+   "tags": [
+    "utility",
+    "mime-type",
+    "media"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/tenant/feature.guard.ts",
+   "type": "file",
+   "name": "feature.guard.ts",
+   "filePath": "backend/src/common/tenant/feature.guard.ts",
+   "summary": "Globaler Guard, der Routen mit @RequiresModule sperrt, wenn das zugehörige Modul für den Mandanten deaktiviert ist.",
+   "tags": [
+    "guard",
+    "feature-flag",
+    "multi-tenant",
+    "authorization"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/tenant/feature.guard.ts:FeatureGuard",
+   "type": "class",
+   "name": "FeatureGuard",
+   "filePath": "backend/src/common/tenant/feature.guard.ts",
+   "lineRange": [
+    12,
+    26
+   ],
+   "summary": "Liest die @RequiresModule-Metadaten und verweigert Zugriff auf deaktivierte Module.",
+   "tags": [
+    "guard",
+    "feature-flag",
+    "multi-tenant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "file",
+   "name": "tenant-config.loader.ts",
+   "filePath": "backend/src/common/tenant/tenant-config.loader.ts",
+   "summary": "Lädt und validiert tenants/<slug>/tenant.json gegen das Schema (Slug, Locale, Theme-Tokens, Layout-Labels), löst Layout-Defaults auf und bietet Modul-Check sowie die öffentliche Config-Ansicht.",
+   "tags": [
+    "configuration",
+    "validation",
+    "multi-tenant",
+    "loader",
+    "white-label"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Sammelt alle class-validator-Fehler rekursiv und wirft sie gebündelt, statt beim ersten Fehler abzubrechen."
+  },
+  {
+   "id": "function:backend/src/common/tenant/tenant-config.loader.ts:tenantDir",
+   "type": "function",
+   "name": "tenantDir",
+   "filePath": "backend/src/common/tenant/tenant-config.loader.ts",
+   "lineRange": [
+    18,
+    20
+   ],
+   "summary": "Liefert das Basisverzeichnis der Mandanten-Konfigurationen.",
+   "tags": [
+    "utility",
+    "path",
+    "multi-tenant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/tenant/tenant-config.loader.ts:tenantSlug",
+   "type": "function",
+   "name": "tenantSlug",
+   "filePath": "backend/src/common/tenant/tenant-config.loader.ts",
+   "lineRange": [
+    22,
+    24
+   ],
+   "summary": "Liefert den aktiven Mandanten-Slug aus der Umgebung.",
+   "tags": [
+    "utility",
+    "multi-tenant",
+    "configuration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/tenant/tenant-config.loader.ts:parseTenantConfig",
+   "type": "function",
+   "name": "parseTenantConfig",
+   "filePath": "backend/src/common/tenant/tenant-config.loader.ts",
+   "lineRange": [
+    36,
+    109
+   ],
+   "summary": "Validiert rohe tenant.json-Daten gegen das Schema plus Zusatzregeln und wirft alle Fehler gesammelt.",
+   "tags": [
+    "validation",
+    "parser",
+    "multi-tenant"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:backend/src/common/tenant/tenant-config.loader.ts:labelErrors",
+   "type": "function",
+   "name": "labelErrors",
+   "filePath": "backend/src/common/tenant/tenant-config.loader.ts",
+   "lineRange": [
+    114,
+    136
+   ],
+   "summary": "Prüft die Layout-Labels auf gültige Navigations-Keys und Werte.",
+   "tags": [
+    "validation",
+    "layout",
+    "white-label"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/tenant/tenant-config.loader.ts:resolveLayout",
+   "type": "function",
+   "name": "resolveLayout",
+   "filePath": "backend/src/common/tenant/tenant-config.loader.ts",
+   "lineRange": [
+    138,
+    147
+   ],
+   "summary": "Ergänzt das Layout der Mandanten-Config um Standardwerte.",
+   "tags": [
+    "configuration",
+    "layout",
+    "defaults"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/tenant/tenant-config.loader.ts:loadTenantConfig",
+   "type": "function",
+   "name": "loadTenantConfig",
+   "filePath": "backend/src/common/tenant/tenant-config.loader.ts",
+   "lineRange": [
+    153,
+    168
+   ],
+   "summary": "Liest tenant.json des aktiven Mandanten von der Platte und parst sie.",
+   "tags": [
+    "loader",
+    "configuration",
+    "multi-tenant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/tenant/tenant-config.loader.ts:isModuleEnabled",
+   "type": "function",
+   "name": "isModuleEnabled",
+   "filePath": "backend/src/common/tenant/tenant-config.loader.ts",
+   "lineRange": [
+    170,
+    172
+   ],
+   "summary": "Prüft, ob ein Modul in der Mandanten-Config aktiviert ist.",
+   "tags": [
+    "feature-flag",
+    "multi-tenant",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/tenant/tenant-config.loader.ts:toPublicTenantConfig",
+   "type": "function",
+   "name": "toPublicTenantConfig",
+   "filePath": "backend/src/common/tenant/tenant-config.loader.ts",
+   "lineRange": [
+    174,
+    179
+   ],
+   "summary": "Reduziert die Mandanten-Config auf die öffentlich auslieferbaren Felder.",
+   "tags": [
+    "serialization",
+    "white-label",
+    "multi-tenant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/tenant/tenant-config.schema.ts",
+   "type": "file",
+   "name": "tenant-config.schema.ts",
+   "filePath": "backend/src/common/tenant/tenant-config.schema.ts",
+   "summary": "class-validator-Schema der Mandanten-Konfiguration mit verschachtelten Klassen für Brand, Layout, Theme, Locale, Module und Rechtliches.",
+   "tags": [
+    "schema-definition",
+    "validation",
+    "data-model",
+    "multi-tenant"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Verschachtelte DTO-Klassen mit @ValidateNested/@Type für class-transformer."
+  },
+  {
+   "id": "class:backend/src/common/tenant/tenant-config.schema.ts:LayoutSchema",
+   "type": "class",
+   "name": "LayoutSchema",
+   "filePath": "backend/src/common/tenant/tenant-config.schema.ts",
+   "lineRange": [
+    29,
+    48
+   ],
+   "summary": "Schema für Layout-Optionen wie Navigation, Schrift, Radius und Labels.",
+   "tags": [
+    "schema-definition",
+    "validation",
+    "layout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/tenant/tenant-config.schema.ts:TenantConfigSchema",
+   "type": "class",
+   "name": "TenantConfigSchema",
+   "filePath": "backend/src/common/tenant/tenant-config.schema.ts",
+   "lineRange": [
+    107,
+    135
+   ],
+   "summary": "Wurzelschema der Mandanten-Config mit Slug, Tarif und verschachtelten Teilschemata.",
+   "tags": [
+    "schema-definition",
+    "validation",
+    "data-model"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "file",
+   "name": "tenant-infra.helper.ts",
+   "filePath": "backend/src/common/tenant/tenant-infra.helper.ts",
+   "summary": "Leitet aus dem Mandanten-Slug die isolierten Infrastruktur-Namen ab (Datenbank, Bucket, Redis- und BullMQ-Prefix) für Silo-Mandantentrennung.",
+   "tags": [
+    "utility",
+    "multi-tenant",
+    "infrastructure",
+    "isolation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/tenant/tenant-infra.helper.ts:tenantInfra",
+   "type": "function",
+   "name": "tenantInfra",
+   "filePath": "backend/src/common/tenant/tenant-infra.helper.ts",
+   "lineRange": [
+    21,
+    30
+   ],
+   "summary": "Berechnet DB-Name, Bucket sowie Redis- und Queue-Prefix aus dem Slug (Legacy-Ausnahme für default).",
+   "tags": [
+    "multi-tenant",
+    "infrastructure",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/tenant/tenant-infra.helper.ts:describeTenantInfra",
+   "type": "function",
+   "name": "describeTenantInfra",
+   "filePath": "backend/src/common/tenant/tenant-infra.helper.ts",
+   "lineRange": [
+    32,
+    35
+   ],
+   "summary": "Erzeugt eine lesbare Log-Zeile mit den Infrastruktur-Namen des Mandanten.",
+   "tags": [
+    "logging",
+    "multi-tenant",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/tenant/tenant-secrets.ts",
+   "type": "file",
+   "name": "tenant-secrets.ts",
+   "filePath": "backend/src/common/tenant/tenant-secrets.ts",
+   "summary": "Prüft Pflicht-Secrets eines Mandanten (JWT_SECRET, EMAIL_SALT, APP_ENCRYPTION_KEY) auf Vorhandensein und Format und liefert Fehlermeldungen.",
+   "tags": [
+    "validation",
+    "security",
+    "multi-tenant",
+    "secrets"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/tenant/tenant-secrets.ts:tenantSecretErrors",
+   "type": "function",
+   "name": "tenantSecretErrors",
+   "filePath": "backend/src/common/tenant/tenant-secrets.ts",
+   "lineRange": [
+    5,
+    18
+   ],
+   "summary": "Validiert Länge bzw. Hex-Format der Pflicht-Secrets und gibt Fehlertexte zurück.",
+   "tags": [
+    "validation",
+    "security",
+    "secrets"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/tenant/tenant.controller.ts",
+   "type": "file",
+   "name": "tenant.controller.ts",
+   "filePath": "backend/src/common/tenant/tenant.controller.ts",
+   "summary": "Öffentlicher Controller für GET /tenant (Branding, Theme, Module) und die Auslieferung von Logo/Favicon des Mandanten mit restriktiver CSP.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "white-label",
+    "multi-tenant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/tenant/tenant.controller.ts:TenantController",
+   "type": "class",
+   "name": "TenantController",
+   "filePath": "backend/src/common/tenant/tenant.controller.ts",
+   "lineRange": [
+    18,
+    43
+   ],
+   "summary": "Liefert die öffentliche Mandanten-Config und ausschließlich die konfigurierten Logo-/Favicon-Dateien.",
+   "tags": [
+    "controller",
+    "api-handler",
+    "white-label"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/tenant/tenant.module.ts",
+   "type": "file",
+   "name": "tenant.module.ts",
+   "filePath": "backend/src/common/tenant/tenant.module.ts",
+   "summary": "Globales Modul, das die geladene Mandanten-Config als TENANT_CONFIG bereitstellt und den TenantController registriert.",
+   "tags": [
+    "nestjs-module",
+    "multi-tenant",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/tenant/tenant.module.ts:TenantModule",
+   "type": "class",
+   "name": "TenantModule",
+   "filePath": "backend/src/common/tenant/tenant.module.ts",
+   "lineRange": [
+    15,
+    15
+   ],
+   "summary": "Registriert TENANT_CONFIG per loadTenantConfig-Factory und den TenantController.",
+   "tags": [
+    "nestjs-module",
+    "multi-tenant",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/tenant/tenant.types.ts",
+   "type": "file",
+   "name": "tenant.types.ts",
+   "filePath": "backend/src/common/tenant/tenant.types.ts",
+   "summary": "Typen und Konstanten des Mandantenmodells: verfügbare Module, Tarife mit Modulzuordnung, Layout-Optionen, Locales und das DI-Token TENANT_CONFIG.",
+   "tags": [
+    "type-definition",
+    "constants",
+    "multi-tenant",
+    "white-label"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/console/server.ts",
+   "type": "file",
+   "name": "server.ts",
+   "filePath": "backend/src/console/server.ts",
+   "summary": "Lokale Mandanten-Console als nackter Node-HTTP-Server auf 127.0.0.1:3099: listet Mandanten und Stack-Status, validiert und speichert tenant.json (inkl. git-Commit), lädt Logos hoch, startet Container neu und liefert Statistiken, Analytics und Snapshots.",
+   "tags": [
+    "entry-point",
+    "admin-console",
+    "multi-tenant",
+    "http-server",
+    "devops"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Bewusst ohne Framework: manuelles Routing über URL-Regex, execFile für git/docker und eigene pg-Verbindungen pro Mandanten-DB."
+  },
+  {
+   "id": "function:backend/src/console/server.ts:stackInfo",
+   "type": "function",
+   "name": "stackInfo",
+   "filePath": "backend/src/console/server.ts",
+   "lineRange": [
+    38,
+    54
+   ],
+   "summary": "Liefert Compose-Projekt, Ports und Restart-Ziele des Stacks eines Mandanten.",
+   "tags": [
+    "devops",
+    "docker",
+    "multi-tenant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/console/server.ts:listTenants",
+   "type": "function",
+   "name": "listTenants",
+   "filePath": "backend/src/console/server.ts",
+   "lineRange": [
+    72,
+    86
+   ],
+   "summary": "Sammelt alle Mandanten mit Config, Validierungsstatus und Laufzustand ihrer Container.",
+   "tags": [
+    "multi-tenant",
+    "admin-console",
+    "aggregation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/console/server.ts:withTenantDb",
+   "type": "function",
+   "name": "withTenantDb",
+   "filePath": "backend/src/console/server.ts",
+   "lineRange": [
+    90,
+    107
+   ],
+   "summary": "Öffnet eine pg-Verbindung zur Mandanten-DB, führt einen Callback aus und schließt sie wieder.",
+   "tags": [
+    "database",
+    "postgres",
+    "multi-tenant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/console/server.ts:diffConfig",
+   "type": "function",
+   "name": "diffConfig",
+   "filePath": "backend/src/console/server.ts",
+   "lineRange": [
+    156,
+    169
+   ],
+   "summary": "Vergleicht aktuelle und neue Mandanten-Config feldweise für die Vorschau.",
+   "tags": [
+    "diff",
+    "configuration",
+    "admin-console"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/console/server.ts:saveLogo",
+   "type": "function",
+   "name": "saveLogo",
+   "filePath": "backend/src/console/server.ts",
+   "lineRange": [
+    220,
+    248
+   ],
+   "summary": "Prüft ein hochgeladenes Logo (inkl. SVG-Sicherheitscheck), normalisiert es mit sharp und speichert es im Mandantenordner.",
+   "tags": [
+    "upload",
+    "image-processing",
+    "security"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/console/server.ts:readRaw",
+   "type": "function",
+   "name": "readRaw",
+   "filePath": "backend/src/console/server.ts",
+   "lineRange": [
+    250,
+    262
+   ],
+   "summary": "Liest den Request-Body als Buffer mit Größenlimit.",
+   "tags": [
+    "http",
+    "utility",
+    "request-parsing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/console/server.ts:readBody",
+   "type": "function",
+   "name": "readBody",
+   "filePath": "backend/src/console/server.ts",
+   "lineRange": [
+    264,
+    277
+   ],
+   "summary": "Liest und parst den JSON-Body eines Requests.",
+   "tags": [
+    "http",
+    "json",
+    "request-parsing"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/common/redis/fail-open-throttler-storage.ts",
+   "target": "file:backend/src/common/redis/redis-fail-open.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/redis/fail-open-throttler-storage.ts",
+   "target": "class:backend/src/common/redis/fail-open-throttler-storage.ts:FailOpenThrottlerStorage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/redis/fail-open-throttler-storage.ts",
+   "target": "class:backend/src/common/redis/fail-open-throttler-storage.ts:FailOpenThrottlerStorage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/redis/redis-fail-open.ts",
+   "target": "function:backend/src/common/redis/redis-fail-open.ts:redisOr",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/redis/redis-fail-open.ts",
+   "target": "function:backend/src/common/redis/redis-fail-open.ts:redisOr",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/redis/redis.module.ts",
+   "target": "file:backend/src/common/redis/ban-list.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/redis/redis.module.ts",
+   "target": "file:backend/src/common/redis/cron-lock.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/redis/redis.module.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/redis/redis.module.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/redis/redis.module.ts",
+   "target": "class:backend/src/common/redis/redis.module.ts:RedisModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/redis/redis.module.ts",
+   "target": "class:backend/src/common/redis/redis.module.ts:RedisModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:getClient",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:uploadObject",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:uploadObject",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:downloadObject",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:downloadObject",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:streamObject",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:streamObject",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:deleteObject",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:deleteObject",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:publicUrlForKey",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:publicUrlForKey",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:keyFromPublicUrl",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:keyFromPublicUrl",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:guessContentType",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/storage/object-storage.helper.ts",
+   "target": "function:backend/src/common/storage/object-storage.helper.ts:guessContentType",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/feature.guard.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/feature.guard.ts",
+   "target": "file:backend/src/common/tenant/tenant.types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/feature.guard.ts",
+   "target": "class:backend/src/common/tenant/feature.guard.ts:FeatureGuard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/feature.guard.ts",
+   "target": "class:backend/src/common/tenant/feature.guard.ts:FeatureGuard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.schema.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "file:backend/src/common/tenant/tenant.types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:tenantDir",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:tenantDir",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:tenantSlug",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:tenantSlug",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:parseTenantConfig",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:parseTenantConfig",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:labelErrors",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:resolveLayout",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:loadTenantConfig",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:loadTenantConfig",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:isModuleEnabled",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:isModuleEnabled",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:toPublicTenantConfig",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:toPublicTenantConfig",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.schema.ts",
+   "target": "file:backend/src/common/tenant/tenant.types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.schema.ts",
+   "target": "class:backend/src/common/tenant/tenant-config.schema.ts:LayoutSchema",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.schema.ts",
+   "target": "class:backend/src/common/tenant/tenant-config.schema.ts:TenantConfigSchema",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-config.schema.ts",
+   "target": "class:backend/src/common/tenant/tenant-config.schema.ts:TenantConfigSchema",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "target": "function:backend/src/common/tenant/tenant-infra.helper.ts:tenantInfra",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "target": "function:backend/src/common/tenant/tenant-infra.helper.ts:tenantInfra",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "target": "function:backend/src/common/tenant/tenant-infra.helper.ts:describeTenantInfra",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "target": "function:backend/src/common/tenant/tenant-infra.helper.ts:describeTenantInfra",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-secrets.ts",
+   "target": "function:backend/src/common/tenant/tenant-secrets.ts:tenantSecretErrors",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant-secrets.ts",
+   "target": "function:backend/src/common/tenant/tenant-secrets.ts:tenantSecretErrors",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant.controller.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant.controller.ts",
+   "target": "file:backend/src/common/tenant/tenant.types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant.controller.ts",
+   "target": "class:backend/src/common/tenant/tenant.controller.ts:TenantController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant.controller.ts",
+   "target": "class:backend/src/common/tenant/tenant.controller.ts:TenantController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant.module.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant.module.ts",
+   "target": "file:backend/src/common/tenant/tenant.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant.module.ts",
+   "target": "file:backend/src/common/tenant/tenant.types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant.module.ts",
+   "target": "class:backend/src/common/tenant/tenant.module.ts:TenantModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/tenant.module.ts",
+   "target": "class:backend/src/common/tenant/tenant.module.ts:TenantModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "file:backend/src/common/tenant/tenant-config.loader.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "file:backend/src/common/tenant/tenant.types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "file:backend/src/modules/core/admin/dashboard-analytics.query.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "file:backend/src/modules/core/admin/dashboard-stats.query.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/console/server.ts:stackInfo",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/console/server.ts:listTenants",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/console/server.ts:withTenantDb",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/console/server.ts:diffConfig",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/console/server.ts:saveLogo",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/console/server.ts:readRaw",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/console/server.ts:readBody",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "class:backend/src/common/redis/fail-open-throttler-storage.ts:FailOpenThrottlerStorage",
+   "target": "function:backend/src/common/redis/redis-fail-open.ts:redisOr",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/common/tenant/tenant-infra.helper.ts:tenantInfra",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:tenantSlug",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/common/tenant/tenant-infra.helper.ts:describeTenantInfra",
+   "target": "function:backend/src/common/tenant/tenant-infra.helper.ts:tenantInfra",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/redis/redis.module.ts:RedisModule",
+   "target": "function:backend/src/common/tenant/tenant-infra.helper.ts:tenantInfra",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/common/storage/object-storage.helper.ts:getClient",
+   "target": "function:backend/src/common/tenant/tenant-infra.helper.ts:tenantInfra",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/tenant/tenant.controller.ts:TenantController",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:toPublicTenantConfig",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/tenant/tenant.controller.ts:TenantController",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:tenantDir",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/tenant/tenant.module.ts:TenantModule",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:loadTenantConfig",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/common/tenant/tenant-config.loader.ts:loadTenantConfig",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:parseTenantConfig",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/common/tenant/tenant-config.loader.ts:parseTenantConfig",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:labelErrors",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/common/tenant/tenant-config.loader.ts:parseTenantConfig",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:resolveLayout",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/console/server.ts:listTenants",
+   "target": "function:backend/src/common/tenant/tenant-config.loader.ts:parseTenantConfig",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/console/server.ts:withTenantDb",
+   "target": "function:backend/src/common/tenant/tenant-infra.helper.ts:tenantInfra",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/modules/core/admin/dashboard-stats.query.ts:collectDashboardStats",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/modules/core/admin/dashboard-analytics.query.ts:collectDashboardAnalytics",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/modules/core/admin/dashboard-analytics.query.ts:parseAnalyticsRange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/console/server.ts:saveLogo",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/console/server.ts:diffConfig",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/console/server.ts",
+   "target": "function:backend/src/console/server.ts:readBody",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/console/server.ts:readBody",
+   "target": "function:backend/src/console/server.ts:readRaw",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:backend/src/common/tenant/tenant-config.loader.ts:parseTenantConfig",
+   "target": "class:backend/src/common/tenant/tenant-config.schema.ts:TenantConfigSchema",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:backend/src/common/tenant/tenant-config.schema.ts:TenantConfigSchema",
+   "target": "class:backend/src/common/tenant/tenant-config.schema.ts:LayoutSchema",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

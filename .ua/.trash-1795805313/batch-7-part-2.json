@@ -1,0 +1,914 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/modules/core/moderation/profanity.wordlist.ts",
+   "type": "file",
+   "name": "profanity.wordlist.ts",
+   "filePath": "backend/src/modules/core/moderation/profanity.wordlist.ts",
+   "summary": "Statische Liste zusätzlicher (v. a. deutscher) Schimpfwörter, die beim Start in den Profanity-Filter geladen wird.",
+   "tags": [
+    "constants",
+    "moderation",
+    "content-filter"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/notifications/dto/update-notification-settings.dto.ts",
+   "type": "file",
+   "name": "update-notification-settings.dto.ts",
+   "filePath": "backend/src/modules/core/notifications/dto/update-notification-settings.dto.ts",
+   "summary": "DTO mit optionalen Booleans zum Ändern der Benachrichtigungseinstellungen eines Nutzers.",
+   "tags": [
+    "dto",
+    "validation",
+    "notifications"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/notifications/dto/update-notification-settings.dto.ts:UpdateNotificationSettingsDto",
+   "type": "class",
+   "name": "UpdateNotificationSettingsDto",
+   "filePath": "backend/src/modules/core/notifications/dto/update-notification-settings.dto.ts",
+   "lineRange": [
+    3,
+    27
+   ],
+   "summary": "Validiertes Eingabeobjekt für Benachrichtigungseinstellungen.",
+   "tags": [
+    "dto",
+    "validation",
+    "notifications"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/notifications/entities/notification-settings.entity.ts",
+   "type": "file",
+   "name": "notification-settings.entity.ts",
+   "filePath": "backend/src/modules/core/notifications/entities/notification-settings.entity.ts",
+   "summary": "TypeORM-Entity der Benachrichtigungseinstellungen pro Nutzer (Opt-in je Benachrichtigungstyp).",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "notifications"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/notifications/entities/notification-settings.entity.ts:NotificationSettings",
+   "type": "class",
+   "name": "NotificationSettings",
+   "filePath": "backend/src/modules/core/notifications/entities/notification-settings.entity.ts",
+   "lineRange": [
+    5,
+    36
+   ],
+   "summary": "TypeORM-Entity für Nutzer-Benachrichtigungseinstellungen.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "notifications"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/notifications/entities/notification.entity.ts",
+   "type": "file",
+   "name": "notification.entity.ts",
+   "filePath": "backend/src/modules/core/notifications/entities/notification.entity.ts",
+   "summary": "TypeORM-Entity für einzelne In-App-Benachrichtigungen mit Typ, Payload und Gelesen-Status.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "notifications"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/notifications/entities/notification.entity.ts:Notification",
+   "type": "class",
+   "name": "Notification",
+   "filePath": "backend/src/modules/core/notifications/entities/notification.entity.ts",
+   "lineRange": [
+    12,
+    39
+   ],
+   "summary": "TypeORM-Entity der Tabelle notifications.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "notifications"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/notifications/notifications.controller.ts",
+   "type": "file",
+   "name": "notifications.controller.ts",
+   "filePath": "backend/src/modules/core/notifications/notifications.controller.ts",
+   "summary": "JWT-geschützter REST-Controller zum Abrufen, Lesen-Markieren und Löschen von Benachrichtigungen sowie zum Verwalten der Einstellungen.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "notifications",
+    "rest-api"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/notifications/notifications.controller.ts:NotificationsController",
+   "type": "class",
+   "name": "NotificationsController",
+   "filePath": "backend/src/modules/core/notifications/notifications.controller.ts",
+   "lineRange": [
+    8,
+    41
+   ],
+   "summary": "REST-Endpunkte für Benachrichtigungen und deren Einstellungen.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "notifications",
+    "rest-api"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "type": "file",
+   "name": "notifications.module.ts",
+   "filePath": "backend/src/modules/core/notifications/notifications.module.ts",
+   "summary": "NestJS-Modul für Benachrichtigungen: registriert Entities, Controller und exportiert den NotificationsService.",
+   "tags": [
+    "nestjs-module",
+    "notifications",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/notifications/notifications.module.ts:NotificationsModule",
+   "type": "class",
+   "name": "NotificationsModule",
+   "filePath": "backend/src/modules/core/notifications/notifications.module.ts",
+   "lineRange": [
+    17,
+    17
+   ],
+   "summary": "Bündelt die Benachrichtigungs-Funktionalität als NestJS-Modul.",
+   "tags": [
+    "nestjs-module",
+    "notifications",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "file",
+   "name": "notifications.service.ts",
+   "filePath": "backend/src/modules/core/notifications/notifications.service.ts",
+   "summary": "Service für In-App-Benachrichtigungen: domänenspezifische Notify-Methoden (Beefs, Nachrichten, Banns), Cursor-Pagination, Lesestatus und Einstellungsverwaltung.",
+   "tags": [
+    "service",
+    "notifications",
+    "pagination",
+    "business-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/notifications/notifications.service.ts:NotificationsService",
+   "type": "class",
+   "name": "NotificationsService",
+   "filePath": "backend/src/modules/core/notifications/notifications.service.ts",
+   "lineRange": [
+    20,
+    179
+   ],
+   "summary": "Erzeugt und verwaltet Benachrichtigungen unter Beachtung der Nutzereinstellungen.",
+   "tags": [
+    "service",
+    "notifications",
+    "pagination",
+    "business-logic"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/system-settings/dto/update-prices.dto.ts",
+   "type": "file",
+   "name": "update-prices.dto.ts",
+   "filePath": "backend/src/modules/core/system-settings/dto/update-prices.dto.ts",
+   "summary": "DTO zum Aktualisieren der systemweiten Preiswerte mit Zahlenvalidierung.",
+   "tags": [
+    "dto",
+    "validation",
+    "system-settings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/system-settings/dto/update-prices.dto.ts:UpdatePricesDto",
+   "type": "class",
+   "name": "UpdatePricesDto",
+   "filePath": "backend/src/modules/core/system-settings/dto/update-prices.dto.ts",
+   "lineRange": [
+    6,
+    18
+   ],
+   "summary": "Validiertes Eingabeobjekt für Preisänderungen.",
+   "tags": [
+    "dto",
+    "validation",
+    "system-settings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/system-settings/entities/system-setting.entity.ts",
+   "type": "file",
+   "name": "system-setting.entity.ts",
+   "filePath": "backend/src/modules/core/system-settings/entities/system-setting.entity.ts",
+   "summary": "TypeORM-Entity für systemweite Key-Value-Einstellungen.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "system-settings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/system-settings/entities/system-setting.entity.ts:SystemSetting",
+   "type": "class",
+   "name": "SystemSetting",
+   "filePath": "backend/src/modules/core/system-settings/entities/system-setting.entity.ts",
+   "lineRange": [
+    4,
+    16
+   ],
+   "summary": "Key-Value-Entity für Systemeinstellungen.",
+   "tags": [
+    "data-model",
+    "entity",
+    "typeorm",
+    "system-settings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/system-settings/system-settings.controller.ts",
+   "type": "file",
+   "name": "system-settings.controller.ts",
+   "filePath": "backend/src/modules/core/system-settings/system-settings.controller.ts",
+   "summary": "REST-Controller zum Lesen und (nur für Owner) Ändern der Preis-Einstellungen.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "system-settings",
+    "rest-api"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/system-settings/system-settings.controller.ts:SystemSettingsController",
+   "type": "class",
+   "name": "SystemSettingsController",
+   "filePath": "backend/src/modules/core/system-settings/system-settings.controller.ts",
+   "lineRange": [
+    8,
+    35
+   ],
+   "summary": "Endpunkte für Preis-Einstellungen mit Owner-Guard.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "system-settings",
+    "rest-api"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/system-settings/system-settings.module.ts",
+   "type": "file",
+   "name": "system-settings.module.ts",
+   "filePath": "backend/src/modules/core/system-settings/system-settings.module.ts",
+   "summary": "NestJS-Modul für Systemeinstellungen: registriert Entity, Controller und exportiert den SystemSettingsService.",
+   "tags": [
+    "nestjs-module",
+    "system-settings",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/system-settings/system-settings.module.ts:SystemSettingsModule",
+   "type": "class",
+   "name": "SystemSettingsModule",
+   "filePath": "backend/src/modules/core/system-settings/system-settings.module.ts",
+   "lineRange": [
+    17,
+    17
+   ],
+   "summary": "Bündelt Systemeinstellungen als NestJS-Modul.",
+   "tags": [
+    "nestjs-module",
+    "system-settings",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "file",
+   "name": "system-settings.service.ts",
+   "filePath": "backend/src/modules/core/system-settings/system-settings.service.ts",
+   "summary": "Service für Key-Value-Systemeinstellungen mit Redis-Cache (60 s TTL, Miss-Sentinel) und Fail-Open-Fallback auf die Datenbank.",
+   "tags": [
+    "service",
+    "caching",
+    "redis",
+    "configuration"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Ein Miss-Sentinel im Cache verhindert wiederholte DB-Abfragen für nie gesetzte Schlüssel."
+  },
+  {
+   "id": "class:backend/src/modules/core/system-settings/system-settings.service.ts:SystemSettingsService",
+   "type": "class",
+   "name": "SystemSettingsService",
+   "filePath": "backend/src/modules/core/system-settings/system-settings.service.ts",
+   "lineRange": [
+    16,
+    65
+   ],
+   "summary": "Liest Einstellungen typisiert mit Redis-Cache und Fallback-Werten.",
+   "tags": [
+    "service",
+    "caching",
+    "redis",
+    "configuration"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/worker.module.ts",
+   "type": "file",
+   "name": "worker.module.ts",
+   "filePath": "backend/src/worker.module.ts",
+   "summary": "Root-Modul des separaten Worker-Prozesses: konfiguriert DB, Redis, Mail und Queues und registriert alle BullMQ-Processors (Media, Auto-Suspend, Media-Ticket, DSGVO-Export, Shop-Rechnung).",
+   "tags": [
+    "nestjs-module",
+    "worker",
+    "queue",
+    "background-job",
+    "composition-root"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/worker.module.ts:WorkerModule",
+   "type": "class",
+   "name": "WorkerModule",
+   "filePath": "backend/src/worker.module.ts",
+   "lineRange": [
+    94,
+    94
+   ],
+   "summary": "Root-Modul für den Hintergrund-Worker.",
+   "tags": [
+    "nestjs-module",
+    "worker",
+    "queue",
+    "background-job"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/worker.ts",
+   "type": "file",
+   "name": "worker.ts",
+   "filePath": "backend/src/worker.ts",
+   "summary": "Einstiegspunkt des Hintergrund-Workers: startet einen NestJS-Application-Context ohne HTTP-Server und loggt die Tenant-Infrastruktur.",
+   "tags": [
+    "entry-point",
+    "worker",
+    "bootstrap"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/modules/core/notifications/dto/update-notification-settings.dto.ts",
+   "target": "class:backend/src/modules/core/notifications/dto/update-notification-settings.dto.ts:UpdateNotificationSettingsDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/dto/update-notification-settings.dto.ts",
+   "target": "class:backend/src/modules/core/notifications/dto/update-notification-settings.dto.ts:UpdateNotificationSettingsDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/entities/notification-settings.entity.ts",
+   "target": "class:backend/src/modules/core/notifications/entities/notification-settings.entity.ts:NotificationSettings",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/entities/notification-settings.entity.ts",
+   "target": "class:backend/src/modules/core/notifications/entities/notification-settings.entity.ts:NotificationSettings",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/entities/notification-settings.entity.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/entities/notification.entity.ts",
+   "target": "class:backend/src/modules/core/notifications/entities/notification.entity.ts:Notification",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/entities/notification.entity.ts",
+   "target": "class:backend/src/modules/core/notifications/entities/notification.entity.ts:Notification",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.controller.ts",
+   "target": "class:backend/src/modules/core/notifications/notifications.controller.ts:NotificationsController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.controller.ts",
+   "target": "class:backend/src/modules/core/notifications/notifications.controller.ts:NotificationsController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.controller.ts",
+   "target": "file:backend/src/modules/core/notifications/dto/update-notification-settings.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.controller.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "target": "class:backend/src/modules/core/notifications/notifications.module.ts:NotificationsModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "target": "class:backend/src/modules/core/notifications/notifications.module.ts:NotificationsModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "target": "file:backend/src/modules/core/notifications/entities/notification-settings.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "target": "file:backend/src/modules/core/notifications/entities/notification.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "target": "class:backend/src/modules/core/notifications/notifications.service.ts:NotificationsService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "target": "class:backend/src/modules/core/notifications/notifications.service.ts:NotificationsService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "target": "file:backend/src/modules/core/notifications/dto/update-notification-settings.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "target": "file:backend/src/modules/core/notifications/entities/notification-settings.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "target": "file:backend/src/modules/core/notifications/entities/notification.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/dto/update-prices.dto.ts",
+   "target": "class:backend/src/modules/core/system-settings/dto/update-prices.dto.ts:UpdatePricesDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/dto/update-prices.dto.ts",
+   "target": "class:backend/src/modules/core/system-settings/dto/update-prices.dto.ts:UpdatePricesDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/entities/system-setting.entity.ts",
+   "target": "class:backend/src/modules/core/system-settings/entities/system-setting.entity.ts:SystemSetting",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/entities/system-setting.entity.ts",
+   "target": "class:backend/src/modules/core/system-settings/entities/system-setting.entity.ts:SystemSetting",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.controller.ts",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.controller.ts:SystemSettingsController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.controller.ts",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.controller.ts:SystemSettingsController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.controller.ts",
+   "target": "file:backend/src/common/guards/owner.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.controller.ts",
+   "target": "file:backend/src/modules/core/system-settings/dto/update-prices.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.controller.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.module.ts",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.module.ts:SystemSettingsModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.module.ts",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.module.ts:SystemSettingsModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.module.ts",
+   "target": "file:backend/src/common/guards/owner.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.module.ts",
+   "target": "file:backend/src/modules/core/system-settings/entities/system-setting.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.module.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.module.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.service.ts:SystemSettingsService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.service.ts:SystemSettingsService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "target": "file:backend/src/common/redis/redis-fail-open.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "target": "file:backend/src/modules/core/system-settings/entities/system-setting.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "class:backend/src/worker.module.ts:WorkerModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "class:backend/src/worker.module.ts:WorkerModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/common/mail/mail.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/common/queue/queue.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/common/queue/queue.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/common/redis/redis.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/config/app.config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/config/database.config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/gdpr/gdpr-export.processor.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/media/entities/media-upload.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/media/media.processor.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/moderation/auto-suspend.processor.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/moderation/entities/strike.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/moderation/media-ticket.processor.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/notifications/entities/notification-settings.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/notifications/entities/notification.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/shop/shop-invoice.processor.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/system-settings/entities/system-setting.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.module.ts",
+   "target": "file:backend/src/modules/core/system-settings/system-settings.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.ts",
+   "target": "file:backend/src/common/tenant/tenant-infra.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/worker.ts",
+   "target": "file:backend/src/worker.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "class:backend/src/modules/core/notifications/notifications.controller.ts:NotificationsController",
+   "target": "class:backend/src/modules/core/notifications/notifications.service.ts:NotificationsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/system-settings/system-settings.controller.ts:SystemSettingsController",
+   "target": "class:backend/src/modules/core/system-settings/system-settings.service.ts:SystemSettingsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/worker.ts",
+   "target": "file:backend/src/worker.module.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

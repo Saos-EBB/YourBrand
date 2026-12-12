@@ -1,0 +1,18 @@
+{
+ "nodes": [
+  {
+   "id": "service:frontend/Dockerfile",
+   "type": "service",
+   "name": "Dockerfile",
+   "filePath": "frontend/Dockerfile",
+   "summary": "Einfaches Dockerfile für das Next.js-Frontend: npm install und Dev-Server auf Port 3001.",
+   "tags": [
+    "containerization",
+    "frontend",
+    "development"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": []
+}

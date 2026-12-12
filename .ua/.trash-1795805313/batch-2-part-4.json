@@ -1,0 +1,662 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/app/(auth)/register/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(auth)/register/page.tsx",
+   "summary": "Registrierungsformular für neue Nutzerkonten.",
+   "tags": [
+    "seite",
+    "auth",
+    "registrierung",
+    "formular"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(auth)/register/page.tsx:RegisterPage",
+   "type": "function",
+   "name": "RegisterPage",
+   "filePath": "frontend/app/(auth)/register/page.tsx",
+   "lineRange": [
+    8,
+    127
+   ],
+   "summary": "Registrierungsformular mit Validierung und API-Aufruf.",
+   "tags": [
+    "komponente",
+    "auth",
+    "registrierung"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(auth)/reset-password/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(auth)/reset-password/page.tsx",
+   "summary": "Seite zum Setzen eines neuen Passworts anhand eines Tokens aus der URL, in Suspense eingebettet.",
+   "tags": [
+    "seite",
+    "auth",
+    "passwort",
+    "formular"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(auth)/reset-password/page.tsx:ResetPasswordContent",
+   "type": "function",
+   "name": "ResetPasswordContent",
+   "filePath": "frontend/app/(auth)/reset-password/page.tsx",
+   "lineRange": [
+    16,
+    114
+   ],
+   "summary": "Formularlogik zum Setzen eines neuen Passworts per Token.",
+   "tags": [
+    "komponente",
+    "auth",
+    "passwort"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(auth)/reset-password/page.tsx:ResetPasswordPage",
+   "type": "function",
+   "name": "ResetPasswordPage",
+   "filePath": "frontend/app/(auth)/reset-password/page.tsx",
+   "lineRange": [
+    116,
+    134
+   ],
+   "summary": "Suspense-Wrapper um das Reset-Formular.",
+   "tags": [
+    "komponente",
+    "seite",
+    "suspense"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/app/(auth)/setup/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(auth)/setup/page.tsx",
+   "summary": "Ersteinrichtungsseite: prüft den Setup-Status und legt beim ersten Start den Owner-Account an.",
+   "tags": [
+    "seite",
+    "setup",
+    "auth",
+    "ersteinrichtung"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(auth)/setup/page.tsx:SetupPage",
+   "type": "function",
+   "name": "SetupPage",
+   "filePath": "frontend/app/(auth)/setup/page.tsx",
+   "lineRange": [
+    9,
+    161
+   ],
+   "summary": "Prüft /setup/status und legt den Owner-Account an.",
+   "tags": [
+    "komponente",
+    "setup",
+    "formular"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/app/(auth)/verify/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(auth)/verify/page.tsx",
+   "summary": "E-Mail-Verifizierungsseite, die den Token aus der URL an die API sendet und das Ergebnis anzeigt.",
+   "tags": [
+    "seite",
+    "auth",
+    "verifizierung"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(auth)/verify/page.tsx:VerifyingFallback",
+   "type": "function",
+   "name": "VerifyingFallback",
+   "filePath": "frontend/app/(auth)/verify/page.tsx",
+   "lineRange": [
+    11,
+    21
+   ],
+   "summary": "Ladeanzeige während der Verifizierung.",
+   "tags": [
+    "komponente",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(auth)/verify/page.tsx:VerifyContent",
+   "type": "function",
+   "name": "VerifyContent",
+   "filePath": "frontend/app/(auth)/verify/page.tsx",
+   "lineRange": [
+    28,
+    96
+   ],
+   "summary": "Sendet den Verifizierungstoken und zeigt Erfolg oder Fehler.",
+   "tags": [
+    "komponente",
+    "auth",
+    "verifizierung"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(auth)/verify/page.tsx:VerifyPage",
+   "type": "function",
+   "name": "VerifyPage",
+   "filePath": "frontend/app/(auth)/verify/page.tsx",
+   "lineRange": [
+    98,
+    104
+   ],
+   "summary": "Suspense-Wrapper der Verifizierungsseite.",
+   "tags": [
+    "komponente",
+    "seite",
+    "suspense"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/app/(onboarding)/layout.tsx",
+   "type": "file",
+   "name": "layout.tsx",
+   "filePath": "frontend/app/(onboarding)/layout.tsx",
+   "summary": "Minimales Layout der Onboarding-Route mit Mandanten-Kontext.",
+   "tags": [
+    "layout",
+    "onboarding"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(onboarding)/layout.tsx:OnboardingLayout",
+   "type": "function",
+   "name": "OnboardingLayout",
+   "filePath": "frontend/app/(onboarding)/layout.tsx",
+   "lineRange": [
+    3,
+    14
+   ],
+   "summary": "Schlankes Layout der Onboarding-Route.",
+   "tags": [
+    "layout",
+    "komponente"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "frontend/app/(onboarding)/onboarding/page.tsx",
+   "summary": "Mehrstufiger Onboarding-Wizard (Willkommen, Profildaten, Foto, Interessen, Abschluss) mit Nickname- und Altersprüfung (18+) und anschließender Profilveröffentlichung.",
+   "tags": [
+    "seite",
+    "onboarding",
+    "wizard",
+    "validierung",
+    "formular"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(onboarding)/onboarding/page.tsx:validateNickname",
+   "type": "function",
+   "name": "validateNickname",
+   "filePath": "frontend/app/(onboarding)/onboarding/page.tsx",
+   "lineRange": [
+    39,
+    48
+   ],
+   "summary": "Prüft Länge und erlaubte Zeichen eines Nicknames.",
+   "tags": [
+    "validierung",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(onboarding)/onboarding/page.tsx:ProgressBar",
+   "type": "function",
+   "name": "ProgressBar",
+   "filePath": "frontend/app/(onboarding)/onboarding/page.tsx",
+   "lineRange": [
+    62,
+    82
+   ],
+   "summary": "Fortschrittsbalken des Onboarding-Wizards.",
+   "tags": [
+    "komponente",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepWelcome",
+   "type": "function",
+   "name": "StepWelcome",
+   "filePath": "frontend/app/(onboarding)/onboarding/page.tsx",
+   "lineRange": [
+    86,
+    108
+   ],
+   "summary": "Willkommensschritt des Onboardings.",
+   "tags": [
+    "komponente",
+    "onboarding"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepProfileInfo",
+   "type": "function",
+   "name": "StepProfileInfo",
+   "filePath": "frontend/app/(onboarding)/onboarding/page.tsx",
+   "lineRange": [
+    112,
+    333
+   ],
+   "summary": "Schritt für Nickname, Geburtsdatum, Geschlecht und Stadt mit Validierung.",
+   "tags": [
+    "komponente",
+    "onboarding",
+    "formular"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepPhoto",
+   "type": "function",
+   "name": "StepPhoto",
+   "filePath": "frontend/app/(onboarding)/onboarding/page.tsx",
+   "lineRange": [
+    337,
+    429
+   ],
+   "summary": "Schritt zum Hochladen eines Profilfotos.",
+   "tags": [
+    "komponente",
+    "onboarding",
+    "medien-upload"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepInterests",
+   "type": "function",
+   "name": "StepInterests",
+   "filePath": "frontend/app/(onboarding)/onboarding/page.tsx",
+   "lineRange": [
+    433,
+    507
+   ],
+   "summary": "Schritt zur Auswahl von Interessen.",
+   "tags": [
+    "komponente",
+    "onboarding"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepDone",
+   "type": "function",
+   "name": "StepDone",
+   "filePath": "frontend/app/(onboarding)/onboarding/page.tsx",
+   "lineRange": [
+    511,
+    640
+   ],
+   "summary": "Abschlussschritt: speichert Profil und Interessen, erneuert das Token und veröffentlicht das Profil.",
+   "tags": [
+    "komponente",
+    "onboarding",
+    "api-aufruf"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/app/(onboarding)/onboarding/page.tsx:OnboardingPage",
+   "type": "function",
+   "name": "OnboardingPage",
+   "filePath": "frontend/app/(onboarding)/onboarding/page.tsx",
+   "lineRange": [
+    644,
+    752
+   ],
+   "summary": "Steuert den Wizard-Zustand und lädt die verfügbaren Interessen.",
+   "tags": [
+    "komponente",
+    "onboarding",
+    "wizard"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/app/(auth)/register/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/register/page.tsx",
+   "target": "function:frontend/app/(auth)/register/page.tsx:RegisterPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(auth)/register/page.tsx",
+   "target": "function:frontend/app/(auth)/register/page.tsx:RegisterPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(auth)/reset-password/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/reset-password/page.tsx",
+   "target": "function:frontend/app/(auth)/reset-password/page.tsx:ResetPasswordContent",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(auth)/reset-password/page.tsx",
+   "target": "function:frontend/app/(auth)/reset-password/page.tsx:ResetPasswordPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(auth)/reset-password/page.tsx",
+   "target": "function:frontend/app/(auth)/reset-password/page.tsx:ResetPasswordPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(auth)/setup/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/setup/page.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/setup/page.tsx",
+   "target": "function:frontend/app/(auth)/setup/page.tsx:SetupPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(auth)/setup/page.tsx",
+   "target": "function:frontend/app/(auth)/setup/page.tsx:SetupPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(auth)/setup/page.tsx:SetupPage",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(auth)/setup/page.tsx:SetupPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(auth)/verify/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(auth)/verify/page.tsx",
+   "target": "function:frontend/app/(auth)/verify/page.tsx:VerifyingFallback",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(auth)/verify/page.tsx",
+   "target": "function:frontend/app/(auth)/verify/page.tsx:VerifyContent",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(auth)/verify/page.tsx:VerifyContent",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(auth)/verify/page.tsx",
+   "target": "function:frontend/app/(auth)/verify/page.tsx:VerifyPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(auth)/verify/page.tsx",
+   "target": "function:frontend/app/(auth)/verify/page.tsx:VerifyPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/layout.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/layout.tsx",
+   "target": "function:frontend/app/(onboarding)/layout.tsx:OnboardingLayout",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/layout.tsx",
+   "target": "function:frontend/app/(onboarding)/layout.tsx:OnboardingLayout",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "file:frontend/components/ui/CityAutocomplete.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "file:frontend/hooks/useTranslation.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "function:frontend/app/(onboarding)/onboarding/page.tsx:validateNickname",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "function:frontend/app/(onboarding)/onboarding/page.tsx:ProgressBar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepWelcome",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepWelcome",
+   "target": "function:frontend/hooks/useTranslation.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepWelcome",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepProfileInfo",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepProfileInfo",
+   "target": "function:frontend/hooks/useTranslation.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepPhoto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepPhoto",
+   "target": "function:frontend/hooks/useTranslation.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepInterests",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepInterests",
+   "target": "function:frontend/hooks/useTranslation.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepDone",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:frontend/app/(onboarding)/onboarding/page.tsx:StepDone",
+   "target": "function:frontend/hooks/useTranslation.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "function:frontend/app/(onboarding)/onboarding/page.tsx:OnboardingPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/app/(onboarding)/onboarding/page.tsx",
+   "target": "function:frontend/app/(onboarding)/onboarding/page.tsx:OnboardingPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(onboarding)/onboarding/page.tsx:OnboardingPage",
+   "target": "function:frontend/hooks/useTranslation.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/app/(onboarding)/onboarding/page.tsx:OnboardingPage",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

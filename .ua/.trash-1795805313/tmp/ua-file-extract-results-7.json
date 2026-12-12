@@ -1,0 +1,2300 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 29,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 29,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 29,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/modules/core/media/media.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 31,
+      "classes": [
+        {
+          "name": "MediaModule",
+          "startLine": 32,
+          "endLine": 32,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MediaModule",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/media/media.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 91,
+      "nonEmptyLines": 81,
+      "classes": [
+        {
+          "name": "MediaProcessor",
+          "startLine": 22,
+          "endLine": 91,
+          "methods": [
+            "constructor",
+            "buildWatermarkSvg",
+            "process"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MediaProcessor",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 24
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 26
+        },
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 30
+        },
+        {
+          "caller": "buildWatermarkSvg",
+          "callee": "Buffer.from",
+          "lineNumber": 55
+        },
+        {
+          "caller": "process",
+          "callee": "downloadObject",
+          "lineNumber": 61
+        },
+        {
+          "caller": "process",
+          "callee": "sharp(rawBuf)\n            .resize(800, 800, { fit: 'inside', withoutEnlargement: true })\n            .webp({ quality: 80 })\n            .toBuffer",
+          "lineNumber": 63
+        },
+        {
+          "caller": "process",
+          "callee": "sharp(rawBuf)\n            .resize(800, 800, { fit: 'inside', withoutEnlargement: true })\n            .webp",
+          "lineNumber": 63
+        },
+        {
+          "caller": "process",
+          "callee": "sharp(rawBuf)\n            .resize",
+          "lineNumber": 63
+        },
+        {
+          "caller": "process",
+          "callee": "sharp",
+          "lineNumber": 63
+        },
+        {
+          "caller": "process",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 68
+        },
+        {
+          "caller": "process",
+          "callee": "this.systemSettingsService.getString",
+          "lineNumber": 73
+        },
+        {
+          "caller": "process",
+          "callee": "sharp(resizedBuf).metadata",
+          "lineNumber": 75
+        },
+        {
+          "caller": "process",
+          "callee": "sharp",
+          "lineNumber": 75
+        },
+        {
+          "caller": "process",
+          "callee": "this.buildWatermarkSvg",
+          "lineNumber": 76
+        },
+        {
+          "caller": "process",
+          "callee": "sharp(resizedBuf)\n                .composite([{ input: watermarkSvg, top: 0, left: 0 }])\n                .toBuffer",
+          "lineNumber": 77
+        },
+        {
+          "caller": "process",
+          "callee": "sharp(resizedBuf)\n                .composite",
+          "lineNumber": 77
+        },
+        {
+          "caller": "process",
+          "callee": "sharp",
+          "lineNumber": 77
+        },
+        {
+          "caller": "process",
+          "callee": "uploadObject",
+          "lineNumber": 85
+        },
+        {
+          "caller": "process",
+          "callee": "this.mediaRepository.update",
+          "lineNumber": 87
+        },
+        {
+          "caller": "process",
+          "callee": "Math.ceil",
+          "lineNumber": 88
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/media/media.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 118,
+      "nonEmptyLines": 101,
+      "classes": [
+        {
+          "name": "MediaService",
+          "startLine": 15,
+          "endLine": 118,
+          "methods": [
+            "constructor",
+            "validateMagicBytes",
+            "fileAccess",
+            "uploadProfilePhoto"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MAX_SIZE_BYTES",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "MediaService",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 17
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 19
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectQueue",
+          "lineNumber": 22
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectQueue",
+          "lineNumber": 24
+        },
+        {
+          "caller": "fileAccess",
+          "callee": "await this.mediaRepository.query",
+          "lineNumber": 52
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "this.validateMagicBytes",
+          "lineNumber": 74
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "Date.now",
+          "lineNumber": 78
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "uploadObject",
+          "lineNumber": 80
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "this.mediaRepository.create",
+          "lineNumber": 82
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "Math.ceil",
+          "lineNumber": 89
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "this.mediaRepository.save",
+          "lineNumber": 94
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "this.profileRepository.update",
+          "lineNumber": 96
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "this.mediaTicketQueue.add",
+          "lineNumber": 98
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 103
+        },
+        {
+          "caller": "uploadProfilePhoto",
+          "callee": "this.mediaQueue.add",
+          "lineNumber": 110
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/auto-suspend.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 114,
+      "nonEmptyLines": 101,
+      "classes": [
+        {
+          "name": "AutoSuspendProcessor",
+          "startLine": 31,
+          "endLine": 114,
+          "methods": [
+            "constructor",
+            "process"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AutoSuspendProcessor",
+          "line": 30,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 35
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 37
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 39
+        },
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 47
+        },
+        {
+          "caller": "process",
+          "callee": "this.systemSettingsService.getNumber",
+          "lineNumber": 53
+        },
+        {
+          "caller": "process",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 55
+        },
+        {
+          "caller": "process",
+          "callee": "parseInt",
+          "lineNumber": 64
+        },
+        {
+          "caller": "process",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 66
+        },
+        {
+          "caller": "process",
+          "callee": "this.userRepository.save",
+          "lineNumber": 73
+        },
+        {
+          "caller": "process",
+          "callee": "this.banList.ban",
+          "lineNumber": 74
+        },
+        {
+          "caller": "process",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 75
+        },
+        {
+          "caller": "process",
+          "callee": "this.strikeRepository.findOne",
+          "lineNumber": 81
+        },
+        {
+          "caller": "process",
+          "callee": "this.strikeRepository.create",
+          "lineNumber": 85
+        },
+        {
+          "caller": "process",
+          "callee": "this.strikeRepository.save",
+          "lineNumber": 93
+        },
+        {
+          "caller": "process",
+          "callee": "this.notificationsService.notifyBanPermanent",
+          "lineNumber": 100
+        },
+        {
+          "caller": "process",
+          "callee": "this.logger.error",
+          "lineNumber": 102
+        },
+        {
+          "caller": "process",
+          "callee": "decryptEmail",
+          "lineNumber": 105
+        },
+        {
+          "caller": "process",
+          "callee": "this.mailService.sendAutoSuspendEmail",
+          "lineNumber": 108
+        },
+        {
+          "caller": "process",
+          "callee": "this.logger.error",
+          "lineNumber": 110
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/dto/create-report.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 15,
+      "classes": [
+        {
+          "name": "CreateReportDto",
+          "startLine": 4,
+          "endLine": 19,
+          "methods": [],
+          "properties": [
+            "reported_user_id",
+            "reason",
+            "message_id",
+            "description"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateReportDto",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/dto/create-review.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 17,
+      "classes": [
+        {
+          "name": "CreateReviewDto",
+          "startLine": 14,
+          "endLine": 21,
+          "methods": [],
+          "properties": [
+            "status",
+            "intent_category"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateReviewDto",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/dto/create-strike.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 23,
+      "classes": [
+        {
+          "name": "CreateStrikeDto",
+          "startLine": 10,
+          "endLine": 29,
+          "methods": [],
+          "properties": [
+            "user_id",
+            "report_id",
+            "type",
+            "reason",
+            "expires_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateStrikeDto",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/dto/reject-media.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "classes": [
+        {
+          "name": "RejectMediaDto",
+          "startLine": 3,
+          "endLine": 7,
+          "methods": [],
+          "properties": [
+            "reason"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RejectMediaDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/entities/report.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 60,
+      "nonEmptyLines": 44,
+      "classes": [
+        {
+          "name": "Report",
+          "startLine": 13,
+          "endLine": 60,
+          "methods": [],
+          "properties": [
+            "id",
+            "reporter_id",
+            "reporter",
+            "reported_user_id",
+            "reported_user",
+            "message_id",
+            "reason",
+            "description",
+            "status",
+            "intent_category",
+            "reviewed_by",
+            "created_at",
+            "reviewed_at",
+            "note",
+            "deleted_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Report",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/entities/strike.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 28,
+      "classes": [
+        {
+          "name": "Strike",
+          "startLine": 5,
+          "endLine": 39,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "user",
+            "report_id",
+            "issued_by",
+            "type",
+            "reason",
+            "expires_at",
+            "ban_lifted_at",
+            "lifted_by_job",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Strike",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/media-ticket.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 32,
+      "classes": [
+        {
+          "name": "MediaTicketProcessor",
+          "startLine": 18,
+          "endLine": 36,
+          "methods": [
+            "constructor",
+            "process"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MediaTicketProcessor",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 20
+        },
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 24
+        },
+        {
+          "caller": "process",
+          "callee": "this.dataSource.query",
+          "lineNumber": 30
+        },
+        {
+          "caller": "process",
+          "callee": "JSON.stringify",
+          "lineNumber": 32
+        },
+        {
+          "caller": "process",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/moderation.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 93,
+      "nonEmptyLines": 82,
+      "classes": [
+        {
+          "name": "ModerationController",
+          "startLine": 13,
+          "endLine": 93,
+          "methods": [
+            "constructor",
+            "getWordlist",
+            "createReport",
+            "getReports",
+            "getReport",
+            "createStrike",
+            "getStrikes",
+            "reviewReport",
+            "getMediaQueue",
+            "approveMedia",
+            "rejectMedia"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ModerationController",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getWordlist",
+          "callee": "this.profanityService.getFullWordList",
+          "lineNumber": 21
+        },
+        {
+          "caller": "createReport",
+          "callee": "Request",
+          "lineNumber": 26
+        },
+        {
+          "caller": "createReport",
+          "callee": "Body",
+          "lineNumber": 26
+        },
+        {
+          "caller": "createReport",
+          "callee": "this.moderationService.createReport",
+          "lineNumber": 27
+        },
+        {
+          "caller": "getReports",
+          "callee": "this.moderationService.getReports",
+          "lineNumber": 34
+        },
+        {
+          "caller": "getReport",
+          "callee": "Param",
+          "lineNumber": 40
+        },
+        {
+          "caller": "getReport",
+          "callee": "this.moderationService.getReport",
+          "lineNumber": 41
+        },
+        {
+          "caller": "createStrike",
+          "callee": "Request",
+          "lineNumber": 47
+        },
+        {
+          "caller": "createStrike",
+          "callee": "Body",
+          "lineNumber": 47
+        },
+        {
+          "caller": "createStrike",
+          "callee": "this.moderationService.createStrike",
+          "lineNumber": 48
+        },
+        {
+          "caller": "getStrikes",
+          "callee": "this.moderationService.getStrikes",
+          "lineNumber": 55
+        },
+        {
+          "caller": "reviewReport",
+          "callee": "Request",
+          "lineNumber": 62
+        },
+        {
+          "caller": "reviewReport",
+          "callee": "Param",
+          "lineNumber": 63
+        },
+        {
+          "caller": "reviewReport",
+          "callee": "Body",
+          "lineNumber": 64
+        },
+        {
+          "caller": "reviewReport",
+          "callee": "this.moderationService.reviewReport",
+          "lineNumber": 66
+        },
+        {
+          "caller": "getMediaQueue",
+          "callee": "this.moderationService.getMediaQueue",
+          "lineNumber": 73
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "Request",
+          "lineNumber": 79
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "Param",
+          "lineNumber": 79
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "this.moderationService.approveMedia",
+          "lineNumber": 80
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "Request",
+          "lineNumber": 87
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "Param",
+          "lineNumber": 88
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "Body",
+          "lineNumber": 89
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.moderationService.rejectMedia",
+          "lineNumber": 91
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/moderation.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 29,
+      "classes": [
+        {
+          "name": "ModerationModule",
+          "startLine": 30,
+          "endLine": 30,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ModerationModule",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 12,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/moderation.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 209,
+      "nonEmptyLines": 179,
+      "classes": [
+        {
+          "name": "ModerationService",
+          "startLine": 20,
+          "endLine": 209,
+          "methods": [
+            "constructor",
+            "createReport",
+            "getReports",
+            "getReport",
+            "getStrikes",
+            "createStrike",
+            "reviewReport",
+            "getMediaQueue",
+            "approveMedia",
+            "rejectMedia"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ModerationService",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 22
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 24
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 26
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 28
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 30
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 32
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectQueue",
+          "lineNumber": 36
+        },
+        {
+          "caller": "createReport",
+          "callee": "this.reportRepository.create",
+          "lineNumber": 46
+        },
+        {
+          "caller": "createReport",
+          "callee": "this.reportRepository.save",
+          "lineNumber": 58
+        },
+        {
+          "caller": "createReport",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 60
+        },
+        {
+          "caller": "createReport",
+          "callee": "this.autoSuspendQueue.add",
+          "lineNumber": 62
+        },
+        {
+          "caller": "getReports",
+          "callee": "this.reportRepository.find",
+          "lineNumber": 75
+        },
+        {
+          "caller": "getReport",
+          "callee": "this.reportRepository.findOne",
+          "lineNumber": 81
+        },
+        {
+          "caller": "getStrikes",
+          "callee": "this.strikeRepository.find",
+          "lineNumber": 88
+        },
+        {
+          "caller": "createStrike",
+          "callee": "this.userRepository.findOne",
+          "lineNumber": 94
+        },
+        {
+          "caller": "createStrike",
+          "callee": "this.reportRepository.findOne",
+          "lineNumber": 97
+        },
+        {
+          "caller": "createStrike",
+          "callee": "this.strikeRepository.create",
+          "lineNumber": 107
+        },
+        {
+          "caller": "createStrike",
+          "callee": "this.strikeRepository.save",
+          "lineNumber": 115
+        },
+        {
+          "caller": "createStrike",
+          "callee": "this.userRepository.save",
+          "lineNumber": 121
+        },
+        {
+          "caller": "createStrike",
+          "callee": "this.banList.ban",
+          "lineNumber": 122
+        },
+        {
+          "caller": "reviewReport",
+          "callee": "this.reportRepository.findOne",
+          "lineNumber": 129
+        },
+        {
+          "caller": "reviewReport",
+          "callee": "this.reportRepository.save",
+          "lineNumber": 138
+        },
+        {
+          "caller": "getMediaQueue",
+          "callee": "this.dataSource.query",
+          "lineNumber": 142
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "this.mediaUploadRepository.findOne",
+          "lineNumber": 152
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "this.mediaUploadRepository.update",
+          "lineNumber": 155
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "this.dataSource.query",
+          "lineNumber": 161
+        },
+        {
+          "caller": "approveMedia",
+          "callee": "this.notificationsService.createNotification",
+          "lineNumber": 166
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.mediaUploadRepository.findOne",
+          "lineNumber": 179
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.mediaUploadRepository.update",
+          "lineNumber": 182
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.dataSource.query",
+          "lineNumber": 188
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.notificationsService.createNotification",
+          "lineNumber": 193
+        },
+        {
+          "caller": "rejectMedia",
+          "callee": "this.profileRepository.update",
+          "lineNumber": 204
+        }
+      ],
+      "metrics": {
+        "importCount": 11,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/profanity.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 124,
+      "nonEmptyLines": 109,
+      "classes": [
+        {
+          "name": "ProfanityService",
+          "startLine": 9,
+          "endLine": 124,
+          "methods": [
+            "constructor",
+            "onModuleInit",
+            "normalize",
+            "check",
+            "blur",
+            "getFullWordList",
+            "flagUser",
+            "createNicknameTicket",
+            "getCustomWords",
+            "addCustomWord",
+            "removeCustomWord"
+          ],
+          "properties": [
+            "logger",
+            "customWords"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProfanityService",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 14
+        },
+        {
+          "caller": "constructor",
+          "callee": "leoProfanity.add",
+          "lineNumber": 18
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 25
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "rows.map",
+          "lineNumber": 28
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "leoProfanity.add",
+          "lineNumber": 30
+        },
+        {
+          "caller": "normalize",
+          "callee": "text.replace",
+          "lineNumber": 44
+        },
+        {
+          "caller": "normalize",
+          "callee": "s.replace",
+          "lineNumber": 46
+        },
+        {
+          "caller": "normalize",
+          "callee": "m.replace",
+          "lineNumber": 46
+        },
+        {
+          "caller": "check",
+          "callee": "leoProfanity.check",
+          "lineNumber": 51
+        },
+        {
+          "caller": "check",
+          "callee": "leoProfanity.check",
+          "lineNumber": 51
+        },
+        {
+          "caller": "check",
+          "callee": "this.normalize",
+          "lineNumber": 51
+        },
+        {
+          "caller": "blur",
+          "callee": "leoProfanity.clean",
+          "lineNumber": 55
+        },
+        {
+          "caller": "getFullWordList",
+          "callee": "this.customWords.filter",
+          "lineNumber": 60
+        },
+        {
+          "caller": "getFullWordList",
+          "callee": "PROFANITY_WORDLIST.includes",
+          "lineNumber": 60
+        },
+        {
+          "caller": "flagUser",
+          "callee": "this.dataSource.query",
+          "lineNumber": 65
+        },
+        {
+          "caller": "flagUser",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 70
+        },
+        {
+          "caller": "flagUser",
+          "callee": "parseInt",
+          "lineNumber": 75
+        },
+        {
+          "caller": "flagUser",
+          "callee": "this.logger.warn",
+          "lineNumber": 76
+        },
+        {
+          "caller": "createNicknameTicket",
+          "callee": "this.dataSource.query",
+          "lineNumber": 81
+        },
+        {
+          "caller": "createNicknameTicket",
+          "callee": "JSON.stringify",
+          "lineNumber": 83
+        },
+        {
+          "caller": "createNicknameTicket",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 85
+        },
+        {
+          "caller": "getCustomWords",
+          "callee": "this.dataSource.query",
+          "lineNumber": 91
+        },
+        {
+          "caller": "addCustomWord",
+          "callee": "word.toLowerCase().trim",
+          "lineNumber": 97
+        },
+        {
+          "caller": "addCustomWord",
+          "callee": "word.toLowerCase",
+          "lineNumber": 97
+        },
+        {
+          "caller": "addCustomWord",
+          "callee": "PROFANITY_WORDLIST.includes",
+          "lineNumber": 98
+        },
+        {
+          "caller": "addCustomWord",
+          "callee": "this.dataSource.query",
+          "lineNumber": 101
+        },
+        {
+          "caller": "addCustomWord",
+          "callee": "this.customWords.includes",
+          "lineNumber": 105
+        },
+        {
+          "caller": "addCustomWord",
+          "callee": "this.customWords.push",
+          "lineNumber": 106
+        },
+        {
+          "caller": "addCustomWord",
+          "callee": "leoProfanity.add",
+          "lineNumber": 107
+        },
+        {
+          "caller": "removeCustomWord",
+          "callee": "word.toLowerCase().trim",
+          "lineNumber": 112
+        },
+        {
+          "caller": "removeCustomWord",
+          "callee": "word.toLowerCase",
+          "lineNumber": 112
+        },
+        {
+          "caller": "removeCustomWord",
+          "callee": "PROFANITY_WORDLIST.includes",
+          "lineNumber": 113
+        },
+        {
+          "caller": "removeCustomWord",
+          "callee": "this.dataSource.query",
+          "lineNumber": 116
+        },
+        {
+          "caller": "removeCustomWord",
+          "callee": "this.customWords.filter",
+          "lineNumber": 121
+        },
+        {
+          "caller": "removeCustomWord",
+          "callee": "leoProfanity.remove",
+          "lineNumber": 122
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/moderation/profanity.wordlist.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 27,
+      "exports": [
+        {
+          "name": "PROFANITY_WORDLIST",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/modules/core/notifications/dto/update-notification-settings.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 21,
+      "classes": [
+        {
+          "name": "UpdateNotificationSettingsDto",
+          "startLine": 3,
+          "endLine": 27,
+          "methods": [],
+          "properties": [
+            "email_messages",
+            "email_matches",
+            "email_system",
+            "push_messages",
+            "push_matches",
+            "push_system"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UpdateNotificationSettingsDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/notifications/entities/notification-settings.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 26,
+      "classes": [
+        {
+          "name": "NotificationSettings",
+          "startLine": 5,
+          "endLine": 36,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "user",
+            "email_messages",
+            "email_matches",
+            "email_system",
+            "push_messages",
+            "push_matches",
+            "push_system",
+            "updated_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationSettings",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/notifications/entities/notification.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 29,
+      "classes": [
+        {
+          "name": "Notification",
+          "startLine": 12,
+          "endLine": 39,
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "type",
+            "content",
+            "title",
+            "related_id",
+            "content_vars",
+            "is_read",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Notification",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/notifications/notifications.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 34,
+      "classes": [
+        {
+          "name": "NotificationsController",
+          "startLine": 8,
+          "endLine": 41,
+          "methods": [
+            "constructor",
+            "getNotifications",
+            "markAllAsRead",
+            "markAsRead",
+            "deleteNotification",
+            "getSettings",
+            "updateSettings"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationsController",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getNotifications",
+          "callee": "Request",
+          "lineNumber": 12
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "Query",
+          "lineNumber": 12
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "this.notificationsService.getNotifications",
+          "lineNumber": 13
+        },
+        {
+          "caller": "markAllAsRead",
+          "callee": "Request",
+          "lineNumber": 17
+        },
+        {
+          "caller": "markAllAsRead",
+          "callee": "this.notificationsService.markAllAsRead",
+          "lineNumber": 18
+        },
+        {
+          "caller": "markAsRead",
+          "callee": "Request",
+          "lineNumber": 22
+        },
+        {
+          "caller": "markAsRead",
+          "callee": "Param",
+          "lineNumber": 22
+        },
+        {
+          "caller": "markAsRead",
+          "callee": "this.notificationsService.markAsRead",
+          "lineNumber": 23
+        },
+        {
+          "caller": "deleteNotification",
+          "callee": "Request",
+          "lineNumber": 28
+        },
+        {
+          "caller": "deleteNotification",
+          "callee": "Param",
+          "lineNumber": 28
+        },
+        {
+          "caller": "deleteNotification",
+          "callee": "this.notificationsService.deleteNotification",
+          "lineNumber": 29
+        },
+        {
+          "caller": "getSettings",
+          "callee": "Request",
+          "lineNumber": 33
+        },
+        {
+          "caller": "getSettings",
+          "callee": "this.notificationsService.getSettings",
+          "lineNumber": 34
+        },
+        {
+          "caller": "updateSettings",
+          "callee": "Request",
+          "lineNumber": 38
+        },
+        {
+          "caller": "updateSettings",
+          "callee": "Body",
+          "lineNumber": 38
+        },
+        {
+          "caller": "updateSettings",
+          "callee": "this.notificationsService.updateSettings",
+          "lineNumber": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/notifications/notifications.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 16,
+      "classes": [
+        {
+          "name": "NotificationsModule",
+          "startLine": 17,
+          "endLine": 17,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationsModule",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/notifications/notifications.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 179,
+      "nonEmptyLines": 153,
+      "functions": [
+        {
+          "name": "decodeNotificationCursor",
+          "startLine": 11,
+          "endLine": 17,
+          "params": [
+            "cursor"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotificationsService",
+          "startLine": 20,
+          "endLine": 179,
+          "methods": [
+            "constructor",
+            "notifyBeefRequest",
+            "notifyBeefAccepted",
+            "notifyBeefWon",
+            "notifyBeefLost",
+            "notifyNewMessage",
+            "notifyBanTemp",
+            "notifyBanPermanent",
+            "notifyBanRevoked",
+            "createNotification",
+            "getNotifications",
+            "markAsRead",
+            "markAllAsRead",
+            "deleteNotification",
+            "ensureSettings",
+            "getSettings",
+            "updateSettings"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationsService",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "decodeNotificationCursor",
+          "callee": "JSON.parse",
+          "lineNumber": 13
+        },
+        {
+          "caller": "decodeNotificationCursor",
+          "callee": "Buffer.from(cursor, 'base64url').toString",
+          "lineNumber": 13
+        },
+        {
+          "caller": "decodeNotificationCursor",
+          "callee": "Buffer.from",
+          "lineNumber": 13
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 22
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 24
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectDataSource",
+          "lineNumber": 27
+        },
+        {
+          "caller": "notifyBeefRequest",
+          "callee": "this.createNotification",
+          "lineNumber": 32
+        },
+        {
+          "caller": "notifyBeefAccepted",
+          "callee": "this.createNotification",
+          "lineNumber": 36
+        },
+        {
+          "caller": "notifyBeefWon",
+          "callee": "this.createNotification",
+          "lineNumber": 40
+        },
+        {
+          "caller": "notifyBeefLost",
+          "callee": "this.createNotification",
+          "lineNumber": 44
+        },
+        {
+          "caller": "notifyNewMessage",
+          "callee": "this.createNotification",
+          "lineNumber": 54
+        },
+        {
+          "caller": "notifyBanTemp",
+          "callee": "this.createNotification",
+          "lineNumber": 58
+        },
+        {
+          "caller": "notifyBanTemp",
+          "callee": "expiresAt.toISOString",
+          "lineNumber": 58
+        },
+        {
+          "caller": "notifyBanPermanent",
+          "callee": "this.createNotification",
+          "lineNumber": 62
+        },
+        {
+          "caller": "notifyBanRevoked",
+          "callee": "this.createNotification",
+          "lineNumber": 66
+        },
+        {
+          "caller": "createNotification",
+          "callee": "await this.dataSource.query",
+          "lineNumber": 77
+        },
+        {
+          "caller": "createNotification",
+          "callee": "this.notificationRepository.create",
+          "lineNumber": 83
+        },
+        {
+          "caller": "createNotification",
+          "callee": "this.notificationRepository.save",
+          "lineNumber": 91
+        },
+        {
+          "caller": "createNotification",
+          "callee": "this.eventEmitter.emit",
+          "lineNumber": 92
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "this.notificationRepository\n            .createQueryBuilder('n')\n            .addSelect('n.created_at::text', 'cursor_ts')\n            .where",
+          "lineNumber": 98
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "this.notificationRepository\n            .createQueryBuilder('n')\n            .addSelect",
+          "lineNumber": 98
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "this.notificationRepository\n            .createQueryBuilder",
+          "lineNumber": 98
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "decodeNotificationCursor",
+          "lineNumber": 103
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "qb.andWhere",
+          "lineNumber": 104
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "qb.orderBy('n.is_read', 'ASC').addOrderBy('n.created_at', 'DESC').addOrderBy('n.id', 'DESC')\n            .limit",
+          "lineNumber": 109
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "qb.orderBy('n.is_read', 'ASC').addOrderBy('n.created_at', 'DESC').addOrderBy",
+          "lineNumber": 109
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "qb.orderBy('n.is_read', 'ASC').addOrderBy",
+          "lineNumber": 109
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "qb.orderBy",
+          "lineNumber": 109
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "await qb.getRawAndEntities",
+          "lineNumber": 111
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "entities.slice",
+          "lineNumber": 112
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "Buffer.from(JSON.stringify([data[last].is_read, raw[last].cursor_ts, data[last].id])).toString",
+          "lineNumber": 115
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "Buffer.from",
+          "lineNumber": 115
+        },
+        {
+          "caller": "getNotifications",
+          "callee": "JSON.stringify",
+          "lineNumber": 115
+        },
+        {
+          "caller": "markAsRead",
+          "callee": "this.notificationRepository.findOne",
+          "lineNumber": 121
+        },
+        {
+          "caller": "markAsRead",
+          "callee": "this.notificationRepository.save",
+          "lineNumber": 130
+        },
+        {
+          "caller": "markAllAsRead",
+          "callee": "this.notificationRepository.update",
+          "lineNumber": 137
+        },
+        {
+          "caller": "deleteNotification",
+          "callee": "this.notificationRepository.findOne",
+          "lineNumber": 146
+        },
+        {
+          "caller": "deleteNotification",
+          "callee": "this.notificationRepository.remove",
+          "lineNumber": 152
+        },
+        {
+          "caller": "ensureSettings",
+          "callee": "this.settingsRepository\n            .createQueryBuilder()\n            .insert()\n            .into(NotificationSettings)\n            .values({ user_id: userId })\n            .orIgnore()\n            .execute",
+          "lineNumber": 158
+        },
+        {
+          "caller": "ensureSettings",
+          "callee": "this.settingsRepository\n            .createQueryBuilder()\n            .insert()\n            .into(NotificationSettings)\n            .values({ user_id: userId })\n            .orIgnore",
+          "lineNumber": 158
+        },
+        {
+          "caller": "ensureSettings",
+          "callee": "this.settingsRepository\n            .createQueryBuilder()\n            .insert()\n            .into(NotificationSettings)\n            .values",
+          "lineNumber": 158
+        },
+        {
+          "caller": "ensureSettings",
+          "callee": "this.settingsRepository\n            .createQueryBuilder()\n            .insert()\n            .into",
+          "lineNumber": 158
+        },
+        {
+          "caller": "ensureSettings",
+          "callee": "this.settingsRepository\n            .createQueryBuilder()\n            .insert",
+          "lineNumber": 158
+        },
+        {
+          "caller": "ensureSettings",
+          "callee": "this.settingsRepository\n            .createQueryBuilder",
+          "lineNumber": 158
+        },
+        {
+          "caller": "getSettings",
+          "callee": "this.settingsRepository.findOne",
+          "lineNumber": 168
+        },
+        {
+          "caller": "getSettings",
+          "callee": "this.ensureSettings",
+          "lineNumber": 170
+        },
+        {
+          "caller": "getSettings",
+          "callee": "this.settingsRepository.findOneOrFail",
+          "lineNumber": 171
+        },
+        {
+          "caller": "updateSettings",
+          "callee": "this.ensureSettings",
+          "lineNumber": 175
+        },
+        {
+          "caller": "updateSettings",
+          "callee": "this.settingsRepository.update",
+          "lineNumber": 176
+        },
+        {
+          "caller": "updateSettings",
+          "callee": "this.settingsRepository.findOneOrFail",
+          "lineNumber": 177
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/system-settings/dto/update-prices.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 14,
+      "classes": [
+        {
+          "name": "UpdatePricesDto",
+          "startLine": 6,
+          "endLine": 18,
+          "methods": [],
+          "properties": [
+            "monthly",
+            "yearly",
+            "lifetime"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UpdatePricesDto",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/system-settings/entities/system-setting.entity.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 12,
+      "classes": [
+        {
+          "name": "SystemSetting",
+          "startLine": 4,
+          "endLine": 16,
+          "methods": [],
+          "properties": [
+            "key",
+            "value",
+            "updated_at",
+            "updated_by"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SystemSetting",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/system-settings/system-settings.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 32,
+      "classes": [
+        {
+          "name": "SystemSettingsController",
+          "startLine": 8,
+          "endLine": 35,
+          "methods": [
+            "constructor",
+            "getPrices",
+            "updatePrices"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SystemSettingsController",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getPrices",
+          "callee": "Promise.all",
+          "lineNumber": 13
+        },
+        {
+          "caller": "getPrices",
+          "callee": "this.service.getString",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getPrices",
+          "callee": "this.service.getString",
+          "lineNumber": 15
+        },
+        {
+          "caller": "getPrices",
+          "callee": "this.service.getString",
+          "lineNumber": 16
+        },
+        {
+          "caller": "updatePrices",
+          "callee": "Request",
+          "lineNumber": 23
+        },
+        {
+          "caller": "updatePrices",
+          "callee": "Body",
+          "lineNumber": 23
+        },
+        {
+          "caller": "updatePrices",
+          "callee": "this.service.set",
+          "lineNumber": 25
+        },
+        {
+          "caller": "updatePrices",
+          "callee": "this.service.set",
+          "lineNumber": 26
+        },
+        {
+          "caller": "updatePrices",
+          "callee": "this.service.set",
+          "lineNumber": 27
+        },
+        {
+          "caller": "updatePrices",
+          "callee": "Promise.all",
+          "lineNumber": 28
+        },
+        {
+          "caller": "updatePrices",
+          "callee": "this.service.getString",
+          "lineNumber": 29
+        },
+        {
+          "caller": "updatePrices",
+          "callee": "this.service.getString",
+          "lineNumber": 30
+        },
+        {
+          "caller": "updatePrices",
+          "callee": "this.service.getString",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/system-settings/system-settings.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 16,
+      "classes": [
+        {
+          "name": "SystemSettingsModule",
+          "startLine": 17,
+          "endLine": 17,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SystemSettingsModule",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/modules/core/system-settings/system-settings.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 65,
+      "nonEmptyLines": 57,
+      "classes": [
+        {
+          "name": "SystemSettingsService",
+          "startLine": 16,
+          "endLine": 65,
+          "methods": [
+            "constructor",
+            "getCached",
+            "getNumber",
+            "getString",
+            "getAll",
+            "set"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SystemSettingsService",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectRepository",
+          "lineNumber": 18
+        },
+        {
+          "caller": "constructor",
+          "callee": "Inject",
+          "lineNumber": 20
+        },
+        {
+          "caller": "getCached",
+          "callee": "redisOr",
+          "lineNumber": 26
+        },
+        {
+          "caller": "getCached",
+          "callee": "this.redis.get",
+          "lineNumber": 26
+        },
+        {
+          "caller": "getCached",
+          "callee": "this.repo.findOne",
+          "lineNumber": 29
+        },
+        {
+          "caller": "getCached",
+          "callee": "redisOr",
+          "lineNumber": 30
+        },
+        {
+          "caller": "getCached",
+          "callee": "this.redis.set",
+          "lineNumber": 30
+        },
+        {
+          "caller": "getNumber",
+          "callee": "this.getCached",
+          "lineNumber": 35
+        },
+        {
+          "caller": "getNumber",
+          "callee": "parseInt",
+          "lineNumber": 37
+        },
+        {
+          "caller": "getNumber",
+          "callee": "isNaN",
+          "lineNumber": 38
+        },
+        {
+          "caller": "getString",
+          "callee": "this.getCached",
+          "lineNumber": 42
+        },
+        {
+          "caller": "getAll",
+          "callee": "this.repo.find",
+          "lineNumber": 47
+        },
+        {
+          "caller": "set",
+          "callee": "this.repo.findOne",
+          "lineNumber": 51
+        },
+        {
+          "caller": "set",
+          "callee": "this.repo.create",
+          "lineNumber": 57
+        },
+        {
+          "caller": "set",
+          "callee": "this.repo.save",
+          "lineNumber": 59
+        },
+        {
+          "caller": "set",
+          "callee": "this.redis.del",
+          "lineNumber": 62
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/worker.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 94,
+      "nonEmptyLines": 93,
+      "classes": [
+        {
+          "name": "WorkerModule",
+          "startLine": 94,
+          "endLine": 94,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "WorkerModule",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 19,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/worker.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "bootstrap",
+          "startLine": 7,
+          "endLine": 12,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "bootstrap",
+          "callee": "NestFactory.createApplicationContext",
+          "lineNumber": 8
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.enableShutdownHooks",
+          "lineNumber": 9
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "new Logger('Worker').log",
+          "lineNumber": 10
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "new Logger('Tenant').log",
+          "lineNumber": 11
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "describeTenantInfra",
+          "lineNumber": 11
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

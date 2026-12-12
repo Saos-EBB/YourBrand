@@ -1,0 +1,59 @@
+{
+ "nodes": [
+  {
+   "id": "document:showcase/README.md",
+   "type": "document",
+   "name": "README.md",
+   "filePath": "showcase/README.md",
+   "summary": "Erklärt das Showcase: derselbe Ablauf pro Mandant mit Screenshots, Video und Vergleichen.",
+   "tags": [
+    "dokumentation",
+    "showcase",
+    "playwright"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:showcase/package.json",
+   "type": "config",
+   "name": "package.json",
+   "filePath": "showcase/package.json",
+   "summary": "npm-Manifest des Showcase mit Playwright als Dev-Abhängigkeit und Skript showcase.",
+   "tags": [
+    "konfiguration",
+    "npm",
+    "playwright"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:showcase/personas.json",
+   "type": "config",
+   "name": "personas.json",
+   "filePath": "showcase/personas.json",
+   "summary": "Ordnet je Mandant die Login-Persona und den zu öffnenden Chat für den Showcase zu.",
+   "tags": [
+    "konfiguration",
+    "showcase",
+    "personas"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "config:showcase/personas.json",
+   "target": "config:showcase/package.json",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:showcase/README.md",
+   "target": "file:scripts/tenant.sh",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

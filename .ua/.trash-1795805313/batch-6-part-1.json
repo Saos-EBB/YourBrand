@@ -1,0 +1,808 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "file",
+   "name": "jwt.guard.ts",
+   "filePath": "backend/src/common/guards/jwt.guard.ts",
+   "summary": "NestJS-Guard, der das JWT aus dem Request extrahiert, den Nutzerstatus (gecacht über Redis) prüft und die letzte Aktivität des Nutzers aktualisiert.",
+   "tags": [
+    "middleware",
+    "authentifizierung",
+    "guard",
+    "jwt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/guards/jwt.guard.ts:JwtGuard",
+   "type": "class",
+   "name": "JwtGuard",
+   "filePath": "backend/src/common/guards/jwt.guard.ts",
+   "lineRange": [
+    12,
+    45
+   ],
+   "summary": "Guard, der JWT validiert, gesperrte Nutzer abweist und die Nutzer-ID am Request setzt.",
+   "tags": [
+    "middleware",
+    "authentifizierung",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "file",
+   "name": "requires-module.decorator.ts",
+   "filePath": "backend/src/common/tenant/requires-module.decorator.ts",
+   "summary": "Decorator, der Controller oder Routen per Metadaten an ein bestimmtes Mandanten-Modul bindet, damit der FeatureGuard sie pro Mandant an- oder abschalten kann.",
+   "tags": [
+    "decorator",
+    "mandanten",
+    "feature-flag",
+    "metadata"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/tenant/requires-module.decorator.ts:RequiresModule",
+   "type": "function",
+   "name": "RequiresModule",
+   "filePath": "backend/src/common/tenant/requires-module.decorator.ts",
+   "lineRange": [
+    9,
+    9
+   ],
+   "summary": "Setzt die Metadaten REQUIRES_MODULE_KEY mit dem benötigten Mandanten-Modul.",
+   "tags": [
+    "decorator",
+    "mandanten",
+    "function"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/board/board.constants.ts",
+   "type": "file",
+   "name": "board.constants.ts",
+   "filePath": "backend/src/modules/core/board/board.constants.ts",
+   "summary": "Konstanten für das Schwarze Brett: Aushang-Arten, Sichtbarkeitsstufen mit Umkreis in Metern, Filterbereiche der Ansicht und Laufzeit eines Aushangs.",
+   "tags": [
+    "config",
+    "konstanten",
+    "schwarzes-brett"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/board/board.controller.ts",
+   "type": "file",
+   "name": "board.controller.ts",
+   "filePath": "backend/src/modules/core/board/board.controller.ts",
+   "summary": "REST-Controller des Schwarzen Bretts mit öffentlicher Liste, eingeloggter Ansicht, Einwilligung, Erstellen, Abrufen, Löschen und Zettel-Abreißen (Kontaktanfrage).",
+   "tags": [
+    "api-handler",
+    "controller",
+    "schwarzes-brett",
+    "rest"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/board/board.controller.ts:BoardController",
+   "type": "class",
+   "name": "BoardController",
+   "filePath": "backend/src/modules/core/board/board.controller.ts",
+   "lineRange": [
+    20,
+    71
+   ],
+   "summary": "Controller mit den HTTP-Routen des Schwarzen Bretts.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "class"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/board/board.module.ts",
+   "type": "file",
+   "name": "board.module.ts",
+   "filePath": "backend/src/modules/core/board/board.module.ts",
+   "summary": "NestJS-Modul, das Controller und Service des Schwarzen Bretts zusammen mit Moderation und Shared-Modul registriert.",
+   "tags": [
+    "nestjs-module",
+    "schwarzes-brett",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/board/board.module.ts:BoardModule",
+   "type": "class",
+   "name": "BoardModule",
+   "filePath": "backend/src/modules/core/board/board.module.ts",
+   "lineRange": [
+    15,
+    15
+   ],
+   "summary": "Modulklasse des Schwarzen Bretts.",
+   "tags": [
+    "nestjs-module",
+    "schwarzes-brett",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/board/board.service.ts",
+   "type": "file",
+   "name": "board.service.ts",
+   "filePath": "backend/src/modules/core/board/board.service.ts",
+   "summary": "Geschäftslogik des Schwarzen Bretts: umkreisbasierte Sichtbarkeit von Aushängen per SQL, öffentliche Liste ohne Login, Profanity-Prüfung beim Erstellen, Moderationslöschung und Kontaktanfrage per Zettel-Abreißen.",
+   "tags": [
+    "service",
+    "schwarzes-brett",
+    "geolokalisierung",
+    "datenschutz",
+    "sql"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/core/board/board.service.ts:BoardService",
+   "type": "class",
+   "name": "BoardService",
+   "filePath": "backend/src/modules/core/board/board.service.ts",
+   "lineRange": [
+    37,
+    218
+   ],
+   "summary": "Service mit Sichtbarkeits-, Erstell- und Kontaktlogik für Aushänge.",
+   "tags": [
+    "service",
+    "schwarzes-brett",
+    "class"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/board/dto/create-board-post.dto.ts",
+   "type": "file",
+   "name": "create-board-post.dto.ts",
+   "filePath": "backend/src/modules/core/board/dto/create-board-post.dto.ts",
+   "summary": "DTO mit class-validator-Regeln für das Anlegen eines Aushangs (Art, Titel, Text, Sichtbarkeit).",
+   "tags": [
+    "dto",
+    "validation",
+    "schwarzes-brett"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/board/dto/create-board-post.dto.ts:CreateBoardPostDto",
+   "type": "class",
+   "name": "CreateBoardPostDto",
+   "filePath": "backend/src/modules/core/board/dto/create-board-post.dto.ts",
+   "lineRange": [
+    5,
+    25
+   ],
+   "summary": "Validiertes Eingabe-DTO für neue Aushänge.",
+   "tags": [
+    "dto",
+    "validation",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/care/care.controller.ts",
+   "type": "file",
+   "name": "care.controller.ts",
+   "filePath": "backend/src/modules/core/care/care.controller.ts",
+   "summary": "REST-Controller des Betreuungs-Moduls: Helfer annehmen, Rechte ändern oder widerrufen, Betreute einladen, Freigaben entscheiden, Schutz setzen und Chats Betreuter lesen.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "betreuung",
+    "rest"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/care.controller.ts:CareController",
+   "type": "class",
+   "name": "CareController",
+   "filePath": "backend/src/modules/core/care/care.controller.ts",
+   "lineRange": [
+    12,
+    75
+   ],
+   "summary": "Controller mit Routen für Betreute und Betreuer.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "class"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/care/care.dto.ts",
+   "type": "file",
+   "name": "care.dto.ts",
+   "filePath": "backend/src/modules/core/care/care.dto.ts",
+   "summary": "Sammlung validierter DTOs für Betreuung und Organisationen: Einladung, Rechte-Update, Freigabe-Entscheidung, Schutzmodus, Organisation anlegen und Mitglied hinzufügen.",
+   "tags": [
+    "dto",
+    "validation",
+    "betreuung",
+    "organisation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/care.dto.ts:InviteClientDto",
+   "type": "class",
+   "name": "InviteClientDto",
+   "filePath": "backend/src/modules/core/care/care.dto.ts",
+   "lineRange": [
+    3,
+    20
+   ],
+   "summary": "DTO für die Einladung einer zu betreuenden Person inkl. Rechte.",
+   "tags": [
+    "dto",
+    "validation",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/care.dto.ts:UpdateRightsDto",
+   "type": "class",
+   "name": "UpdateRightsDto",
+   "filePath": "backend/src/modules/core/care/care.dto.ts",
+   "lineRange": [
+    22,
+    28
+   ],
+   "summary": "DTO zum Ändern der Betreuungsrechte.",
+   "tags": [
+    "dto",
+    "validation",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/care.dto.ts:DecideDto",
+   "type": "class",
+   "name": "DecideDto",
+   "filePath": "backend/src/modules/core/care/care.dto.ts",
+   "lineRange": [
+    30,
+    33
+   ],
+   "summary": "DTO für die Entscheidung über eine Kontakt-Freigabe.",
+   "tags": [
+    "dto",
+    "validation",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/care.dto.ts:ProtectionDto",
+   "type": "class",
+   "name": "ProtectionDto",
+   "filePath": "backend/src/modules/core/care/care.dto.ts",
+   "lineRange": [
+    35,
+    38
+   ],
+   "summary": "DTO zum Setzen des erweiterten Schutzes.",
+   "tags": [
+    "dto",
+    "validation",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/care.dto.ts:CreateOrgDto",
+   "type": "class",
+   "name": "CreateOrgDto",
+   "filePath": "backend/src/modules/core/care/care.dto.ts",
+   "lineRange": [
+    40,
+    46
+   ],
+   "summary": "DTO zum Anlegen einer Organisation.",
+   "tags": [
+    "dto",
+    "validation",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/care.dto.ts:AddMemberDto",
+   "type": "class",
+   "name": "AddMemberDto",
+   "filePath": "backend/src/modules/core/care/care.dto.ts",
+   "lineRange": [
+    48,
+    54
+   ],
+   "summary": "DTO zum Hinzufügen eines Teammitglieds.",
+   "tags": [
+    "dto",
+    "validation",
+    "class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/care/care.module.ts",
+   "type": "file",
+   "name": "care.module.ts",
+   "filePath": "backend/src/modules/core/care/care.module.ts",
+   "summary": "NestJS-Modul für Betreuung (caretaker), das Chat- und Notifications-Modul einbindet und den CareService exportiert.",
+   "tags": [
+    "nestjs-module",
+    "betreuung",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/care/care.module.ts:CareModule",
+   "type": "class",
+   "name": "CareModule",
+   "filePath": "backend/src/modules/core/care/care.module.ts",
+   "lineRange": [
+    17,
+    17
+   ],
+   "summary": "Modulklasse der Betreuung.",
+   "tags": [
+    "nestjs-module",
+    "betreuung",
+    "class"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/common/guards/jwt.guard.ts",
+   "target": "class:backend/src/common/guards/jwt.guard.ts:JwtGuard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/guards/jwt.guard.ts",
+   "target": "class:backend/src/common/guards/jwt.guard.ts:JwtGuard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/guards/jwt.guard.ts",
+   "target": "file:backend/src/common/guards/jwt-verify.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/guards/jwt.guard.ts",
+   "target": "file:backend/src/common/last-active/last-active.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/guards/jwt.guard.ts",
+   "target": "file:backend/src/common/redis/redis.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "target": "function:backend/src/common/tenant/requires-module.decorator.ts:RequiresModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "target": "function:backend/src/common/tenant/requires-module.decorator.ts:RequiresModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "target": "file:backend/src/common/tenant/tenant.types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.controller.ts",
+   "target": "class:backend/src/modules/core/board/board.controller.ts:BoardController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.controller.ts",
+   "target": "class:backend/src/modules/core/board/board.controller.ts:BoardController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.controller.ts",
+   "target": "file:backend/src/modules/core/board/board.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.controller.ts",
+   "target": "file:backend/src/modules/core/board/board.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.controller.ts",
+   "target": "file:backend/src/modules/core/board/dto/create-board-post.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.module.ts",
+   "target": "class:backend/src/modules/core/board/board.module.ts:BoardModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.module.ts",
+   "target": "class:backend/src/modules/core/board/board.module.ts:BoardModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.module.ts",
+   "target": "file:backend/src/modules/core/board/board.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.module.ts",
+   "target": "file:backend/src/modules/core/board/board.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.module.ts",
+   "target": "file:backend/src/modules/core/moderation/moderation.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.module.ts",
+   "target": "file:backend/src/modules/shared/shared.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.service.ts",
+   "target": "class:backend/src/modules/core/board/board.service.ts:BoardService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.service.ts",
+   "target": "class:backend/src/modules/core/board/board.service.ts:BoardService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.service.ts",
+   "target": "file:backend/src/modules/core/board/board.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.service.ts",
+   "target": "file:backend/src/modules/core/board/dto/create-board-post.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.service.ts",
+   "target": "file:backend/src/modules/core/moderation/profanity.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/board.service.ts",
+   "target": "file:backend/src/modules/shared/events/app-events.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/board/dto/create-board-post.dto.ts",
+   "target": "class:backend/src/modules/core/board/dto/create-board-post.dto.ts:CreateBoardPostDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/board/dto/create-board-post.dto.ts",
+   "target": "class:backend/src/modules/core/board/dto/create-board-post.dto.ts:CreateBoardPostDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/board/dto/create-board-post.dto.ts",
+   "target": "file:backend/src/modules/core/board/board.constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.controller.ts",
+   "target": "class:backend/src/modules/core/care/care.controller.ts:CareController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.controller.ts",
+   "target": "class:backend/src/modules/core/care/care.controller.ts:CareController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.controller.ts",
+   "target": "file:backend/src/common/tenant/requires-module.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.controller.ts",
+   "target": "file:backend/src/modules/core/care/care.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.controller.ts",
+   "target": "file:backend/src/modules/core/care/care.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:InviteClientDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:InviteClientDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:UpdateRightsDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:UpdateRightsDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:DecideDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:DecideDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:ProtectionDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:ProtectionDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:CreateOrgDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:CreateOrgDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:AddMemberDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.dto.ts",
+   "target": "class:backend/src/modules/core/care/care.dto.ts:AddMemberDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.module.ts",
+   "target": "class:backend/src/modules/core/care/care.module.ts:CareModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.module.ts",
+   "target": "class:backend/src/modules/core/care/care.module.ts:CareModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.module.ts",
+   "target": "file:backend/src/modules/core/care/care.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.module.ts",
+   "target": "file:backend/src/modules/core/care/care.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.module.ts",
+   "target": "file:backend/src/modules/core/chat/chat.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/care/care.module.ts",
+   "target": "file:backend/src/modules/core/notifications/notifications.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "class:backend/src/modules/core/board/board.service.ts:BoardService",
+   "target": "class:backend/src/modules/core/moderation/profanity.service.ts:ProfanityService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/board/board.controller.ts:BoardController",
+   "target": "class:backend/src/modules/core/board/board.service.ts:BoardService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/care/care.controller.ts:CareController",
+   "target": "class:backend/src/modules/core/care/care.service.ts:CareService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/guards/jwt.guard.ts:JwtGuard",
+   "target": "class:backend/src/common/last-active/last-active.service.ts:LastActiveService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/guards/jwt.guard.ts:JwtGuard",
+   "target": "function:backend/src/common/guards/jwt-verify.helper.ts:extractToken",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

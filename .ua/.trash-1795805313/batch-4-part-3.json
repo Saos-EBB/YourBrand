@@ -1,0 +1,688 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/components/ui/ReportModal.tsx",
+   "type": "file",
+   "name": "ReportModal.tsx",
+   "filePath": "frontend/components/ui/ReportModal.tsx",
+   "summary": "Modal zum Melden von Nutzern oder Inhalten an die Moderation, löst Nicknames vorher in Nutzer-IDs auf.",
+   "tags": [
+    "component",
+    "modal",
+    "moderation",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/ui/ReportModal.tsx:ReportModal",
+   "type": "function",
+   "name": "ReportModal",
+   "filePath": "frontend/components/ui/ReportModal.tsx",
+   "lineRange": [
+    14,
+    183
+   ],
+   "summary": "Formular-Modal, das eine Meldung an /moderation/reports sendet.",
+   "tags": [
+    "react-component",
+    "modal",
+    "moderation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/ui/StripeCheckoutModal.tsx",
+   "type": "file",
+   "name": "StripeCheckoutModal.tsx",
+   "filePath": "frontend/components/ui/StripeCheckoutModal.tsx",
+   "summary": "Modal mit eingebettetem Stripe-Checkout, das das Client-Secret für ein Abonnement über /payment/subscriptions holt.",
+   "tags": [
+    "component",
+    "modal",
+    "payment",
+    "stripe"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/ui/StripeCheckoutModal.tsx:StripeCheckoutModal",
+   "type": "function",
+   "name": "StripeCheckoutModal",
+   "filePath": "frontend/components/ui/StripeCheckoutModal.tsx",
+   "lineRange": [
+    11,
+    47
+   ],
+   "summary": "Zeigt den eingebetteten Stripe-Checkout für ein Abonnement.",
+   "tags": [
+    "react-component",
+    "modal",
+    "payment"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/ui/ToastNotification.tsx",
+   "type": "file",
+   "name": "ToastNotification.tsx",
+   "filePath": "frontend/components/ui/ToastNotification.tsx",
+   "summary": "Rendert die Toast-Meldungen aus dem Toast-Store als gestapelte, selbst schließende Hinweise.",
+   "tags": [
+    "component",
+    "ui",
+    "notifications",
+    "toast"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/ui/ToastNotification.tsx:ToastItem",
+   "type": "function",
+   "name": "ToastItem",
+   "filePath": "frontend/components/ui/ToastNotification.tsx",
+   "lineRange": [
+    10,
+    50
+   ],
+   "summary": "Einzelner Toast mit Auto-Ausblenden und Schließen-Button.",
+   "tags": [
+    "react-component",
+    "ui",
+    "notifications"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/ui/ToastNotification.tsx:ToastNotification",
+   "type": "function",
+   "name": "ToastNotification",
+   "filePath": "frontend/components/ui/ToastNotification.tsx",
+   "lineRange": [
+    52,
+    67
+   ],
+   "summary": "Container, der alle aktiven Toasts aus dem Store rendert.",
+   "tags": [
+    "react-component",
+    "ui",
+    "notifications"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/config/public.config.ts",
+   "type": "file",
+   "name": "public.config.ts",
+   "filePath": "frontend/config/public.config.ts",
+   "summary": "Öffentliche Frontend-Konfiguration (PUBLIC_CONFIG) mit allgemeinen Kontakt-/Rechtsangaben; Impressum kommt pro Mandant aus tenant.json.",
+   "tags": [
+    "config",
+    "constants",
+    "legal"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/hooks/useBootstrap.ts",
+   "type": "file",
+   "name": "useBootstrap.ts",
+   "filePath": "frontend/hooks/useBootstrap.ts",
+   "summary": "Hook, der beim App-Start das eigene Profil lädt, den Auth-Store befüllt, Barrierefreiheits-Einstellungen anwendet und den Profanity-Filter initialisiert.",
+   "tags": [
+    "hook",
+    "bootstrap",
+    "auth",
+    "initialization"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/hooks/useBootstrap.ts:useBootstrap",
+   "type": "function",
+   "name": "useBootstrap",
+   "filePath": "frontend/hooks/useBootstrap.ts",
+   "lineRange": [
+    10,
+    58
+   ],
+   "summary": "Lädt beim Start das Profil und initialisiert Auth-, Barrierefreiheits- und Filterzustand.",
+   "tags": [
+    "hook",
+    "bootstrap",
+    "auth"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/hooks/useConnectionAction.ts",
+   "type": "file",
+   "name": "useConnectionAction.ts",
+   "filePath": "frontend/hooks/useConnectionAction.ts",
+   "summary": "Hook für Kontaktaktionen zwischen Nutzern: Chat-Anfrage senden, annehmen, ablehnen, Verbindung lösen sowie blockieren und entblocken.",
+   "tags": [
+    "hook",
+    "chat",
+    "connections",
+    "api-client"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/hooks/useConnectionAction.ts:useConnectionAction",
+   "type": "function",
+   "name": "useConnectionAction",
+   "filePath": "frontend/hooks/useConnectionAction.ts",
+   "lineRange": [
+    22,
+    162
+   ],
+   "summary": "Kapselt Verbindungsstatus und API-Aktionen für Chat-Anfragen und Blockierungen.",
+   "tags": [
+    "hook",
+    "chat",
+    "connections"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/hooks/useHeartbeat.ts",
+   "type": "file",
+   "name": "useHeartbeat.ts",
+   "filePath": "frontend/hooks/useHeartbeat.ts",
+   "summary": "Hook, der für angemeldete Nutzer periodisch /profile/me abruft, um die Online-Präsenz aufrechtzuerhalten.",
+   "tags": [
+    "hook",
+    "presence",
+    "heartbeat",
+    "polling"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/hooks/useHeartbeat.ts:useHeartbeat",
+   "type": "function",
+   "name": "useHeartbeat",
+   "filePath": "frontend/hooks/useHeartbeat.ts",
+   "lineRange": [
+    7,
+    17
+   ],
+   "summary": "Startet ein Intervall, das die Präsenz des Nutzers per Profilabruf auffrischt.",
+   "tags": [
+    "hook",
+    "presence",
+    "heartbeat"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/hooks/useHiddenZone.ts",
+   "type": "file",
+   "name": "useHiddenZone.ts",
+   "filePath": "frontend/hooks/useHiddenZone.ts",
+   "summary": "Hook für die Hidden Zone: Audio-Steuerung, Master-Key, Anwenden der Underground-Theme-Klassen und Sperren der Zone beim Logout.",
+   "tags": [
+    "hook",
+    "hidden-zone",
+    "theme",
+    "audio"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/hooks/useHiddenZone.ts:playHiddenAudio",
+   "type": "function",
+   "name": "playHiddenAudio",
+   "filePath": "frontend/hooks/useHiddenZone.ts",
+   "lineRange": [
+    11,
+    21
+   ],
+   "summary": "Startet die Hintergrundmusik der Hidden Zone.",
+   "tags": [
+    "utility",
+    "hidden-zone",
+    "theme"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/hooks/useHiddenZone.ts:stopHiddenAudio",
+   "type": "function",
+   "name": "stopHiddenAudio",
+   "filePath": "frontend/hooks/useHiddenZone.ts",
+   "lineRange": [
+    23,
+    27
+   ],
+   "summary": "Stoppt die Hintergrundmusik der Hidden Zone.",
+   "tags": [
+    "utility",
+    "hidden-zone",
+    "theme"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/hooks/useHiddenZone.ts:useHiddenZone",
+   "type": "function",
+   "name": "useHiddenZone",
+   "filePath": "frontend/hooks/useHiddenZone.ts",
+   "lineRange": [
+    35,
+    108
+   ],
+   "summary": "Synchronisiert Theme-Klassen und Audio mit dem Hidden-Zone-Zustand und sperrt sie beim Logout.",
+   "tags": [
+    "hook",
+    "hidden-zone",
+    "theme"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/hooks/useSocketBus.ts",
+   "type": "file",
+   "name": "useSocketBus.ts",
+   "filePath": "frontend/hooks/useSocketBus.ts",
+   "summary": "Zentraler Socket-Event-Bus: verteilt Echtzeit-Nachrichten, Tippen-Status und Benachrichtigungen an Konversations-, Notification- und Toast-Store.",
+   "tags": [
+    "hook",
+    "realtime",
+    "websocket",
+    "event-handler"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/hooks/useSocketBus.ts:useSocketBus",
+   "type": "function",
+   "name": "useSocketBus",
+   "filePath": "frontend/hooks/useSocketBus.ts",
+   "lineRange": [
+    10,
+    126
+   ],
+   "summary": "Registriert Socket-Listener und leitet Events an die passenden Stores weiter.",
+   "tags": [
+    "hook",
+    "realtime",
+    "websocket"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/hooks/useTranslation.ts",
+   "type": "file",
+   "name": "useTranslation.ts",
+   "filePath": "frontend/hooks/useTranslation.ts",
+   "summary": "Kompatibilitäts-Barrel, das useTranslation und die i18n-Typen aus lib/i18n re-exportiert.",
+   "tags": [
+    "barrel",
+    "i18n",
+    "re-export"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/components/ui/ReportModal.tsx",
+   "target": "function:frontend/components/ui/ReportModal.tsx:ReportModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/ReportModal.tsx",
+   "target": "function:frontend/components/ui/ReportModal.tsx:ReportModal",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/ReportModal.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/ui/ReportModal.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/ui/ReportModal.tsx:ReportModal",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/ui/ReportModal.tsx:ReportModal",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/StripeCheckoutModal.tsx",
+   "target": "function:frontend/components/ui/StripeCheckoutModal.tsx:StripeCheckoutModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/StripeCheckoutModal.tsx",
+   "target": "function:frontend/components/ui/StripeCheckoutModal.tsx:StripeCheckoutModal",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/StripeCheckoutModal.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/ui/StripeCheckoutModal.tsx:StripeCheckoutModal",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/ToastNotification.tsx",
+   "target": "function:frontend/components/ui/ToastNotification.tsx:ToastItem",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/ToastNotification.tsx",
+   "target": "function:frontend/components/ui/ToastNotification.tsx:ToastNotification",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/ui/ToastNotification.tsx",
+   "target": "function:frontend/components/ui/ToastNotification.tsx:ToastNotification",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/ui/ToastNotification.tsx",
+   "target": "file:frontend/lib/store/toastStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/ui/ToastNotification.tsx:ToastItem",
+   "target": "function:frontend/lib/store/toastStore.ts:useToastStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/ui/ToastNotification.tsx:ToastNotification",
+   "target": "function:frontend/lib/store/toastStore.ts:useToastStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useBootstrap.ts",
+   "target": "function:frontend/hooks/useBootstrap.ts:useBootstrap",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/hooks/useBootstrap.ts",
+   "target": "function:frontend/hooks/useBootstrap.ts:useBootstrap",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useBootstrap.ts",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/hooks/useBootstrap.ts",
+   "target": "file:frontend/lib/profanity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/hooks/useBootstrap.ts",
+   "target": "file:frontend/lib/store/accessibilityStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/hooks/useBootstrap.ts",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/hooks/useBootstrap.ts:useBootstrap",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useConnectionAction.ts",
+   "target": "function:frontend/hooks/useConnectionAction.ts:useConnectionAction",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/hooks/useConnectionAction.ts",
+   "target": "function:frontend/hooks/useConnectionAction.ts:useConnectionAction",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useConnectionAction.ts",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/hooks/useConnectionAction.ts:useConnectionAction",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useHeartbeat.ts",
+   "target": "function:frontend/hooks/useHeartbeat.ts:useHeartbeat",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/hooks/useHeartbeat.ts",
+   "target": "function:frontend/hooks/useHeartbeat.ts:useHeartbeat",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useHeartbeat.ts",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/hooks/useHeartbeat.ts",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/hooks/useHeartbeat.ts:useHeartbeat",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useHiddenZone.ts",
+   "target": "function:frontend/hooks/useHiddenZone.ts:playHiddenAudio",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/hooks/useHiddenZone.ts",
+   "target": "function:frontend/hooks/useHiddenZone.ts:playHiddenAudio",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useHiddenZone.ts",
+   "target": "function:frontend/hooks/useHiddenZone.ts:stopHiddenAudio",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/hooks/useHiddenZone.ts",
+   "target": "function:frontend/hooks/useHiddenZone.ts:stopHiddenAudio",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useHiddenZone.ts",
+   "target": "function:frontend/hooks/useHiddenZone.ts:useHiddenZone",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/hooks/useHiddenZone.ts",
+   "target": "function:frontend/hooks/useHiddenZone.ts:useHiddenZone",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useHiddenZone.ts",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/hooks/useHiddenZone.ts",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/hooks/useHiddenZone.ts:useHiddenZone",
+   "target": "function:frontend/hooks/useHiddenZone.ts:stopHiddenAudio",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/hooks/useHiddenZone.ts:useHiddenZone",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/hooks/useHiddenZone.ts:useHiddenZone",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useSocketBus.ts",
+   "target": "function:frontend/hooks/useSocketBus.ts:useSocketBus",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/hooks/useSocketBus.ts",
+   "target": "function:frontend/hooks/useSocketBus.ts:useSocketBus",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/hooks/useSocketBus.ts",
+   "target": "file:frontend/lib/socket.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/hooks/useSocketBus.ts",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/hooks/useSocketBus.ts",
+   "target": "file:frontend/lib/store/conversationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/hooks/useSocketBus.ts",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/hooks/useSocketBus.ts",
+   "target": "file:frontend/lib/store/toastStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/hooks/useSocketBus.ts:useSocketBus",
+   "target": "function:frontend/lib/store/notificationStore.ts:useNotificationStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

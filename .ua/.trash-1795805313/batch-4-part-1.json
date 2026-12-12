@@ -1,0 +1,1266 @@
+{
+ "nodes": [
+  {
+   "id": "file:frontend/components/dashboard/DepartureBoard.tsx",
+   "type": "file",
+   "name": "DepartureBoard.tsx",
+   "filePath": "frontend/components/dashboard/DepartureBoard.tsx",
+   "summary": "Zeigt laufende öffentliche Beefs als U-Bahn-Abfahrtstafel (Linien U1–U4) mit Countdown auf dem Dashboard; nur sichtbar bei geöffneter Hidden Zone.",
+   "tags": [
+    "component",
+    "dashboard",
+    "hidden-zone",
+    "react"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/dashboard/DepartureBoard.tsx:DepartureBoard",
+   "type": "function",
+   "name": "DepartureBoard",
+   "filePath": "frontend/components/dashboard/DepartureBoard.tsx",
+   "lineRange": [
+    30,
+    69
+   ],
+   "summary": "Lädt öffentliche Beefs und rendert sie als Abfahrtstafel mit Linien und Countdown.",
+   "tags": [
+    "react-component",
+    "dashboard",
+    "hidden-zone"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "type": "file",
+   "name": "TenantHighlights.tsx",
+   "filePath": "frontend/components/dashboard/TenantHighlights.tsx",
+   "summary": "Dashboard-Blöcke, die nur bei aktivierten Mandanten-Modulen erscheinen: Aushänge aus der Nähe (Schwarzes Brett) und eine Betreuungsübersicht.",
+   "tags": [
+    "component",
+    "dashboard",
+    "mandanten-module",
+    "react"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/dashboard/TenantHighlights.tsx:TenantHighlights",
+   "type": "function",
+   "name": "TenantHighlights",
+   "filePath": "frontend/components/dashboard/TenantHighlights.tsx",
+   "lineRange": [
+    17,
+    25
+   ],
+   "summary": "Wählt je nach aktiven Mandanten-Modulen die Dashboard-Blöcke Schwarzes Brett und Betreuung aus.",
+   "tags": [
+    "react-component",
+    "dashboard",
+    "mandanten-module"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/dashboard/TenantHighlights.tsx:NearbyBoard",
+   "type": "function",
+   "name": "NearbyBoard",
+   "filePath": "frontend/components/dashboard/TenantHighlights.tsx",
+   "lineRange": [
+    27,
+    55
+   ],
+   "summary": "Lädt Aushänge aus der Nähe und zeigt sie als Notizen mit Vorlese-Funktion.",
+   "tags": [
+    "react-component",
+    "dashboard",
+    "mandanten-module"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/dashboard/TenantHighlights.tsx:CareSummary",
+   "type": "function",
+   "name": "CareSummary",
+   "filePath": "frontend/components/dashboard/TenantHighlights.tsx",
+   "lineRange": [
+    57,
+    105
+   ],
+   "summary": "Lädt Betreuungsdaten und zeigt anstehende Termine und Fristen als Zusammenfassung.",
+   "tags": [
+    "react-component",
+    "dashboard",
+    "mandanten-module"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/nav/AdminBadge.tsx",
+   "type": "file",
+   "name": "AdminBadge.tsx",
+   "filePath": "frontend/components/nav/AdminBadge.tsx",
+   "summary": "Zähler-Badge für Admins, das angehaltene Shop-Bestellungen und offene Fälle lädt und bei Benachrichtigungen neu zählt.",
+   "tags": [
+    "component",
+    "navigation",
+    "admin",
+    "shop"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/nav/AdminBadge.tsx:AdminBadge",
+   "type": "function",
+   "name": "AdminBadge",
+   "filePath": "frontend/components/nav/AdminBadge.tsx",
+   "lineRange": [
+    12,
+    58
+   ],
+   "summary": "Zählt angehaltene Bestellungen und Fälle für Admins und zeigt die Summe als Badge.",
+   "tags": [
+    "react-component",
+    "navigation",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/nav/BottomNav.tsx",
+   "type": "file",
+   "name": "BottomNav.tsx",
+   "filePath": "frontend/components/nav/BottomNav.tsx",
+   "summary": "Mobile Tab-Leiste am unteren Bildschirmrand, die die gemeinsamen Navigationsziele aus useNavItems je nach Mandanten-Layout darstellt.",
+   "tags": [
+    "component",
+    "navigation",
+    "mobile",
+    "react"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/nav/BottomNav.tsx:BottomNav",
+   "type": "function",
+   "name": "BottomNav",
+   "filePath": "frontend/components/nav/BottomNav.tsx",
+   "lineRange": [
+    8,
+    44
+   ],
+   "summary": "Rendert die mobilen Navigations-Tabs mit aktivem Zustand.",
+   "tags": [
+    "react-component",
+    "navigation",
+    "mobile"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "type": "file",
+   "name": "DesktopSidebar.tsx",
+   "filePath": "frontend/components/nav/DesktopSidebar.tsx",
+   "summary": "Desktop-Seitenleiste mit Logo, Navigationseinträgen, Status-Picker, Admin-Badge und Hidden-Zone-Steuerung; entfällt bei Mandanten mit Topbar-Layout.",
+   "tags": [
+    "component",
+    "navigation",
+    "layout",
+    "desktop"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar",
+   "type": "function",
+   "name": "DesktopSidebar",
+   "filePath": "frontend/components/nav/DesktopSidebar.tsx",
+   "lineRange": [
+    25,
+    192
+   ],
+   "summary": "Rendert die Desktop-Seitenleiste mit Navigation, Zählern und Zusatzsteuerungen.",
+   "tags": [
+    "react-component",
+    "navigation",
+    "layout"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/nav/HiddenShortcut.tsx",
+   "type": "file",
+   "name": "HiddenShortcut.tsx",
+   "filePath": "frontend/components/nav/HiddenShortcut.tsx",
+   "summary": "Enthält den Logo-Button mit 13-Klick-Easter-Egg samt Buchstaben-Physik als Einstieg in die Hidden Zone sowie die Zonen-Steuerung (Münzstand, Theme-Umschalter, Shop).",
+   "tags": [
+    "component",
+    "hidden-zone",
+    "easter-egg",
+    "navigation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/nav/HiddenShortcut.tsx:HiddenLogoButton",
+   "type": "function",
+   "name": "HiddenLogoButton",
+   "filePath": "frontend/components/nav/HiddenShortcut.tsx",
+   "lineRange": [
+    14,
+    58
+   ],
+   "summary": "Logo-Button, der nach 13 Klicks mit Physik-Animation den Zugang zur Hidden Zone öffnet.",
+   "tags": [
+    "react-component",
+    "hidden-zone",
+    "easter-egg"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/nav/HiddenShortcut.tsx:HiddenZoneControls",
+   "type": "function",
+   "name": "HiddenZoneControls",
+   "filePath": "frontend/components/nav/HiddenShortcut.tsx",
+   "lineRange": [
+    62,
+    162
+   ],
+   "summary": "Zeigt in der Hidden Zone Münzstand, Theme-Umschalter und Shop-Modal.",
+   "tags": [
+    "react-component",
+    "hidden-zone",
+    "easter-egg"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/nav/NotificationBell.tsx",
+   "type": "file",
+   "name": "NotificationBell.tsx",
+   "filePath": "frontend/components/nav/NotificationBell.tsx",
+   "summary": "Benachrichtigungsglocke mit Dropdown: lädt Benachrichtigungen und Chat-Anfragen, zeigt Ungelesen-Zähler, markiert alles als gelesen und löscht Einträge.",
+   "tags": [
+    "component",
+    "notifications",
+    "navigation",
+    "dropdown"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:frontend/components/nav/NotificationBell.tsx:relativeTime",
+   "type": "function",
+   "name": "relativeTime",
+   "filePath": "frontend/components/nav/NotificationBell.tsx",
+   "lineRange": [
+    42,
+    54
+   ],
+   "summary": "Formatiert einen Zeitstempel als relative Zeitangabe für die Benachrichtigungsliste.",
+   "tags": [
+    "utility",
+    "notifications",
+    "navigation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:frontend/components/nav/NotificationBell.tsx:NotificationBell",
+   "type": "function",
+   "name": "NotificationBell",
+   "filePath": "frontend/components/nav/NotificationBell.tsx",
+   "lineRange": [
+    68,
+    265
+   ],
+   "summary": "Glocke mit Dropdown, die Benachrichtigungen lädt, auflöst, als gelesen markiert und löscht.",
+   "tags": [
+    "react-component",
+    "notifications",
+    "navigation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:frontend/components/nav/StatusPicker.tsx",
+   "type": "file",
+   "name": "StatusPicker.tsx",
+   "filePath": "frontend/components/nav/StatusPicker.tsx",
+   "summary": "Dropdown zum Setzen des eigenen Online-Status und der Sichtbarkeit mit optimistischen Updates gegen /profile/me.",
+   "tags": [
+    "component",
+    "presence",
+    "navigation",
+    "optimistic-update"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/nav/StatusPicker.tsx:StatusPicker",
+   "type": "function",
+   "name": "StatusPicker",
+   "filePath": "frontend/components/nav/StatusPicker.tsx",
+   "lineRange": [
+    11,
+    155
+   ],
+   "summary": "Dropdown für Online-Status und Sichtbarkeit mit optimistischer Aktualisierung.",
+   "tags": [
+    "react-component",
+    "presence",
+    "navigation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/nav/TopNav.tsx",
+   "type": "file",
+   "name": "TopNav.tsx",
+   "filePath": "frontend/components/nav/TopNav.tsx",
+   "summary": "Obere Navigationsleiste mit Glocke, Hilfe, Status und Admin-Badge; dient bei Topbar-Mandanten auch am Desktop als Hauptnavigation.",
+   "tags": [
+    "component",
+    "navigation",
+    "layout",
+    "react"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/nav/TopNav.tsx:TopNav",
+   "type": "function",
+   "name": "TopNav",
+   "filePath": "frontend/components/nav/TopNav.tsx",
+   "lineRange": [
+    16,
+    82
+   ],
+   "summary": "Rendert die obere Navigationsleiste inklusive Glocke, Status und Hilfe.",
+   "tags": [
+    "react-component",
+    "navigation",
+    "layout"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:frontend/components/nav/navItems.ts",
+   "type": "file",
+   "name": "navItems.ts",
+   "filePath": "frontend/components/nav/navItems.ts",
+   "summary": "Zentrale Liste der Navigationsziele für Sidebar, Topbar und mobile Tabs; filtert abgeschaltete Module und Rollen heraus.",
+   "tags": [
+    "hook",
+    "navigation",
+    "configuration",
+    "mandanten-module"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:frontend/components/nav/navItems.ts:useNavItems",
+   "type": "function",
+   "name": "useNavItems",
+   "filePath": "frontend/components/nav/navItems.ts",
+   "lineRange": [
+    24,
+    58
+   ],
+   "summary": "Liefert die gefilterten Navigationseinträge für Haupt- und Mobilnavigation.",
+   "tags": [
+    "hook",
+    "navigation",
+    "configuration"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:frontend/components/dashboard/DepartureBoard.tsx",
+   "target": "function:frontend/components/dashboard/DepartureBoard.tsx:DepartureBoard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/dashboard/DepartureBoard.tsx",
+   "target": "function:frontend/components/dashboard/DepartureBoard.tsx:DepartureBoard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/dashboard/DepartureBoard.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/dashboard/DepartureBoard.tsx",
+   "target": "file:frontend/components/nav/useNavLabel.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/dashboard/DepartureBoard.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/dashboard/DepartureBoard.tsx",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/dashboard/DepartureBoard.tsx:DepartureBoard",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/dashboard/DepartureBoard.tsx:DepartureBoard",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/dashboard/DepartureBoard.tsx:DepartureBoard",
+   "target": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/dashboard/DepartureBoard.tsx:DepartureBoard",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "function:frontend/components/dashboard/TenantHighlights.tsx:TenantHighlights",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "function:frontend/components/dashboard/TenantHighlights.tsx:TenantHighlights",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "function:frontend/components/dashboard/TenantHighlights.tsx:NearbyBoard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "function:frontend/components/dashboard/TenantHighlights.tsx:CareSummary",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "file:frontend/components/assist/ReadAloud.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "file:frontend/components/board/BoardNote.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "file:frontend/components/nav/useNavLabel.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "file:frontend/lib/board.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "file:frontend/lib/care.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/dashboard/TenantHighlights.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/dashboard/TenantHighlights.tsx:CareSummary",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/dashboard/TenantHighlights.tsx:CareSummary",
+   "target": "function:frontend/lib/care.ts:fill",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/dashboard/TenantHighlights.tsx:CareSummary",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/dashboard/TenantHighlights.tsx:NearbyBoard",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/dashboard/TenantHighlights.tsx:NearbyBoard",
+   "target": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/dashboard/TenantHighlights.tsx:NearbyBoard",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/dashboard/TenantHighlights.tsx:TenantHighlights",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/AdminBadge.tsx",
+   "target": "function:frontend/components/nav/AdminBadge.tsx:AdminBadge",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/nav/AdminBadge.tsx",
+   "target": "function:frontend/components/nav/AdminBadge.tsx:AdminBadge",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/AdminBadge.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/AdminBadge.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/AdminBadge.tsx",
+   "target": "file:frontend/lib/shop.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/AdminBadge.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/AdminBadge.tsx",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/nav/AdminBadge.tsx:AdminBadge",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/AdminBadge.tsx:AdminBadge",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/AdminBadge.tsx:AdminBadge",
+   "target": "function:frontend/components/TenantProvider.tsx:useModuleEnabled",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/AdminBadge.tsx:AdminBadge",
+   "target": "function:frontend/lib/store/notificationStore.ts:useNotificationStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/BottomNav.tsx",
+   "target": "function:frontend/components/nav/BottomNav.tsx:BottomNav",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/nav/BottomNav.tsx",
+   "target": "function:frontend/components/nav/BottomNav.tsx:BottomNav",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/BottomNav.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/BottomNav.tsx",
+   "target": "file:frontend/components/nav/navItems.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/nav/BottomNav.tsx:BottomNav",
+   "target": "function:frontend/components/nav/navItems.ts:useNavItems",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/BottomNav.tsx:BottomNav",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "file:frontend/components/DevColorPalette.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "file:frontend/components/assist/HelpButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "file:frontend/components/nav/AdminBadge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "file:frontend/components/nav/HiddenShortcut.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "file:frontend/components/nav/StatusPicker.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "file:frontend/components/nav/navItems.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "file:frontend/components/nav/useNavLabel.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/DesktopSidebar.tsx",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar",
+   "target": "function:frontend/components/nav/navItems.ts:useNavItems",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar",
+   "target": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar",
+   "target": "function:frontend/lib/store/notificationStore.ts:useNotificationStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/DesktopSidebar.tsx:DesktopSidebar",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/HiddenShortcut.tsx",
+   "target": "function:frontend/components/nav/HiddenShortcut.tsx:HiddenLogoButton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/nav/HiddenShortcut.tsx",
+   "target": "function:frontend/components/nav/HiddenShortcut.tsx:HiddenLogoButton",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/HiddenShortcut.tsx",
+   "target": "function:frontend/components/nav/HiddenShortcut.tsx:HiddenZoneControls",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/nav/HiddenShortcut.tsx",
+   "target": "function:frontend/components/nav/HiddenShortcut.tsx:HiddenZoneControls",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/HiddenShortcut.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/HiddenShortcut.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/HiddenShortcut.tsx",
+   "target": "file:frontend/lib/physics/letterPhysics.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/HiddenShortcut.tsx",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/nav/HiddenShortcut.tsx:HiddenLogoButton",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/HiddenShortcut.tsx:HiddenLogoButton",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/HiddenShortcut.tsx:HiddenZoneControls",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/HiddenShortcut.tsx:HiddenZoneControls",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/NotificationBell.tsx",
+   "target": "function:frontend/components/nav/NotificationBell.tsx:relativeTime",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/nav/NotificationBell.tsx",
+   "target": "function:frontend/components/nav/NotificationBell.tsx:NotificationBell",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/nav/NotificationBell.tsx",
+   "target": "function:frontend/components/nav/NotificationBell.tsx:NotificationBell",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/NotificationBell.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/NotificationBell.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/NotificationBell.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/NotificationBell.tsx",
+   "target": "file:frontend/lib/notification-resolver.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/NotificationBell.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/NotificationBell.tsx",
+   "target": "file:frontend/lib/store/notificationStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/nav/NotificationBell.tsx:NotificationBell",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/NotificationBell.tsx:NotificationBell",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/NotificationBell.tsx:NotificationBell",
+   "target": "function:frontend/components/TenantProvider.tsx:useModuleEnabled",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/NotificationBell.tsx:NotificationBell",
+   "target": "function:frontend/lib/store/notificationStore.ts:useNotificationStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/NotificationBell.tsx:NotificationBell",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/StatusPicker.tsx",
+   "target": "function:frontend/components/nav/StatusPicker.tsx:StatusPicker",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/nav/StatusPicker.tsx",
+   "target": "function:frontend/components/nav/StatusPicker.tsx:StatusPicker",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/StatusPicker.tsx",
+   "target": "file:frontend/components/ui/OnlineIndicator.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/StatusPicker.tsx",
+   "target": "file:frontend/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/StatusPicker.tsx",
+   "target": "file:frontend/lib/i18n/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/StatusPicker.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/nav/StatusPicker.tsx:StatusPicker",
+   "target": "function:frontend/lib/api.ts:fetchApi",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/StatusPicker.tsx:StatusPicker",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/StatusPicker.tsx:StatusPicker",
+   "target": "function:frontend/lib/i18n/index.ts:useTranslation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/TopNav.tsx",
+   "target": "function:frontend/components/nav/TopNav.tsx:TopNav",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/nav/TopNav.tsx",
+   "target": "function:frontend/components/nav/TopNav.tsx:TopNav",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/TopNav.tsx",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/TopNav.tsx",
+   "target": "file:frontend/components/assist/HelpButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/TopNav.tsx",
+   "target": "file:frontend/components/nav/AdminBadge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/TopNav.tsx",
+   "target": "file:frontend/components/nav/HiddenShortcut.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/TopNav.tsx",
+   "target": "file:frontend/components/nav/NotificationBell.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/TopNav.tsx",
+   "target": "file:frontend/components/nav/StatusPicker.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/TopNav.tsx",
+   "target": "file:frontend/components/nav/navItems.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/TopNav.tsx",
+   "target": "file:frontend/components/nav/useNavLabel.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/TopNav.tsx",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/nav/TopNav.tsx:TopNav",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/TopNav.tsx:TopNav",
+   "target": "function:frontend/components/nav/navItems.ts:useNavItems",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/TopNav.tsx:TopNav",
+   "target": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/TopNav.tsx:TopNav",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/navItems.ts",
+   "target": "function:frontend/components/nav/navItems.ts:useNavItems",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:frontend/components/nav/navItems.ts",
+   "target": "function:frontend/components/nav/navItems.ts:useNavItems",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:frontend/components/nav/navItems.ts",
+   "target": "file:frontend/components/TenantProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/navItems.ts",
+   "target": "file:frontend/components/nav/useNavLabel.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/navItems.ts",
+   "target": "file:frontend/lib/store/authStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/navItems.ts",
+   "target": "file:frontend/lib/store/hiddenStore.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:frontend/components/nav/navItems.ts",
+   "target": "file:frontend/lib/tenant/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:frontend/components/nav/navItems.ts:useNavItems",
+   "target": "function:frontend/lib/store/authStore.ts:useAuthStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/navItems.ts:useNavItems",
+   "target": "function:frontend/lib/store/hiddenStore.ts:useHiddenStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/navItems.ts:useNavItems",
+   "target": "function:frontend/components/nav/useNavLabel.ts:useNavLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:frontend/components/nav/navItems.ts:useNavItems",
+   "target": "function:frontend/components/TenantProvider.tsx:useTenant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

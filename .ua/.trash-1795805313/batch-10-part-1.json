@@ -1,0 +1,1096 @@
+{
+ "nodes": [
+  {
+   "id": "file:backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "type": "file",
+   "name": "bcrypt-pool.helper.ts",
+   "filePath": "backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "summary": "Lagert bcrypt-Hashing und -Vergleich von Passwörtern in einen Piscina-Worker-Pool aus, damit CPU-lastige Hash-Operationen den Event-Loop nicht blockieren; prüft zudem, ob ein Hash neu berechnet werden muss.",
+   "tags": [
+    "utility",
+    "security",
+    "password-hashing",
+    "worker-pool"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Lazy initialisierter Singleton-Pool; der Worker-Pfad wird je nach ts-node oder kompiliertem JS (.ts/.js) aufgelöst."
+  },
+  {
+   "id": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:getPool",
+   "type": "function",
+   "name": "getPool",
+   "filePath": "backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "lineRange": [
+    7,
+    29
+   ],
+   "summary": "Erzeugt lazy den Piscina-Worker-Pool für bcrypt und gibt ihn zurück.",
+   "tags": [
+    "factory",
+    "singleton",
+    "worker-pool"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:needsRehash",
+   "type": "function",
+   "name": "needsRehash",
+   "filePath": "backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "lineRange": [
+    35,
+    38
+   ],
+   "summary": "Prüft, ob ein bcrypt-Hash mit weniger als der konfigurierten Rundenzahl erzeugt wurde.",
+   "tags": [
+    "utility",
+    "security",
+    "password-hashing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:hashPassword",
+   "type": "function",
+   "name": "hashPassword",
+   "filePath": "backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "lineRange": [
+    40,
+    42
+   ],
+   "summary": "Hasht ein Passwort asynchron im Worker-Pool.",
+   "tags": [
+    "utility",
+    "security",
+    "password-hashing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:comparePassword",
+   "type": "function",
+   "name": "comparePassword",
+   "filePath": "backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "lineRange": [
+    44,
+    46
+   ],
+   "summary": "Vergleicht ein Passwort im Worker-Pool mit einem gespeicherten Hash.",
+   "tags": [
+    "utility",
+    "security",
+    "password-hashing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/database/rls.helper.ts",
+   "type": "file",
+   "name": "rls.helper.ts",
+   "filePath": "backend/src/common/database/rls.helper.ts",
+   "summary": "Führt eine Funktion in einer Transaktion auf einer fest gepinnten QueryRunner-Verbindung aus und setzt dabei per SET LOCAL app.current_user_id für PostgreSQL-Row-Level-Security.",
+   "tags": [
+    "utility",
+    "database",
+    "row-level-security",
+    "transaction"
+   ],
+   "complexity": "simple",
+   "languageNotes": "SET LOCAL ist transaktionsgebunden und wird nach Commit/Rollback automatisch zurückgesetzt."
+  },
+  {
+   "id": "function:backend/src/common/database/rls.helper.ts:withRls",
+   "type": "function",
+   "name": "withRls",
+   "filePath": "backend/src/common/database/rls.helper.ts",
+   "lineRange": [
+    23,
+    43
+   ],
+   "summary": "Öffnet eine Transaktion, setzt den RLS-Benutzerkontext und führt den Callback mit dem EntityManager aus.",
+   "tags": [
+    "utility",
+    "database",
+    "row-level-security"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/loadtest/loadtest-key.guard.ts",
+   "type": "file",
+   "name": "loadtest-key.guard.ts",
+   "filePath": "backend/src/common/loadtest/loadtest-key.guard.ts",
+   "summary": "NestJS-Guard, der Routen nur für Requests mit gültigem Loadtest-Schlüssel freigibt (z. B. den versteckten Test-Kauf-Endpunkt).",
+   "tags": [
+    "middleware",
+    "guard",
+    "loadtest",
+    "security"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/common/loadtest/loadtest-key.guard.ts:LoadtestKeyGuard",
+   "type": "class",
+   "name": "LoadtestKeyGuard",
+   "filePath": "backend/src/common/loadtest/loadtest-key.guard.ts",
+   "lineRange": [
+    7,
+    12
+   ],
+   "summary": "Guard, der nur Loadtest-Requests mit gültigem Schlüssel durchlässt.",
+   "tags": [
+    "guard",
+    "loadtest",
+    "security"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "type": "file",
+   "name": "loadtest-key.ts",
+   "filePath": "backend/src/common/loadtest/loadtest-key.ts",
+   "summary": "Definiert den Loadtest-Handshake: prüft per timingSafeEqual den Header X-Loadtest-Key gegen LOADTEST_KEY und liefert die verlängerte Token-Laufzeit für Lasttests.",
+   "tags": [
+    "utility",
+    "loadtest",
+    "security",
+    "config"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/loadtest/loadtest-key.ts:loadtestEnabled",
+   "type": "function",
+   "name": "loadtestEnabled",
+   "filePath": "backend/src/common/loadtest/loadtest-key.ts",
+   "lineRange": [
+    17,
+    19
+   ],
+   "summary": "Prüft, ob der Loadtest-Modus per Env aktiviert ist und ein ausreichend langer Schlüssel existiert.",
+   "tags": [
+    "utility",
+    "config",
+    "loadtest"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/loadtest/loadtest-key.ts:isLoadtestRequest",
+   "type": "function",
+   "name": "isLoadtestRequest",
+   "filePath": "backend/src/common/loadtest/loadtest-key.ts",
+   "lineRange": [
+    21,
+    28
+   ],
+   "summary": "Vergleicht den Header-Schlüssel zeitkonstant mit LOADTEST_KEY.",
+   "tags": [
+    "utility",
+    "security",
+    "loadtest"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/loadtest/loadtest-key.ts:loadtestTokenTtlSeconds",
+   "type": "function",
+   "name": "loadtestTokenTtlSeconds",
+   "filePath": "backend/src/common/loadtest/loadtest-key.ts",
+   "lineRange": [
+    30,
+    33
+   ],
+   "summary": "Liefert die Access-Token-Laufzeit für Loadtest-Requests (Default 12 h).",
+   "tags": [
+    "utility",
+    "config",
+    "loadtest"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/route-class/route-class.decorator.ts",
+   "type": "file",
+   "name": "route-class.decorator.ts",
+   "filePath": "backend/src/common/route-class/route-class.decorator.ts",
+   "summary": "Decorator, der Routen einer Lastklasse (heavy, auth, upload) zuordnet, um ihnen ein eigenes Kontingent gleichzeitiger Requests zu geben.",
+   "tags": [
+    "decorator",
+    "metadata",
+    "rate-limiting",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:backend/src/common/route-class/route-class.decorator.ts:RouteClass",
+   "type": "function",
+   "name": "RouteClass",
+   "filePath": "backend/src/common/route-class/route-class.decorator.ts",
+   "lineRange": [
+    9,
+    9
+   ],
+   "summary": "Setzt die Routen-Klasse als Metadatum auf einem Handler.",
+   "tags": [
+    "decorator",
+    "metadata"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/common/route-class/route-class.gate.ts",
+   "type": "file",
+   "name": "route-class.gate.ts",
+   "filePath": "backend/src/common/route-class/route-class.gate.ts",
+   "summary": "Globaler Interceptor, der gleichzeitige Requests je Routen-Klasse und Instanz begrenzt und bei Überschreitung sofort mit 503 und Retry-After antwortet (Bulkhead-Muster).",
+   "tags": [
+    "middleware",
+    "interceptor",
+    "rate-limiting",
+    "bulkhead"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Zählt aktive Requests und gibt den Slot per RxJS finalize wieder frei."
+  },
+  {
+   "id": "class:backend/src/common/route-class/route-class.gate.ts:RouteClassGate",
+   "type": "class",
+   "name": "RouteClassGate",
+   "filePath": "backend/src/common/route-class/route-class.gate.ts",
+   "lineRange": [
+    15,
+    34
+   ],
+   "summary": "Interceptor, der aktive Requests je Klasse zählt und bei Limit-Überschreitung 503 wirft.",
+   "tags": [
+    "interceptor",
+    "rate-limiting",
+    "bulkhead"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "type": "file",
+   "name": "auth.controller.ts",
+   "filePath": "backend/src/modules/core/auth/auth.controller.ts",
+   "summary": "REST-Controller für Authentifizierung: Registrierung, Login, Token-Refresh, Logout, E-Mail-Verifizierung, Passwort-Reset, AGB-Einwilligungen sowie Passwort-/E-Mail-Änderung und Kontolöschung.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "authentication",
+    "nestjs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/auth.controller.ts:AuthController",
+   "type": "class",
+   "name": "AuthController",
+   "filePath": "backend/src/modules/core/auth/auth.controller.ts",
+   "lineRange": [
+    41,
+    151
+   ],
+   "summary": "Controller mit allen Auth-Endpunkten, abgesichert durch JwtGuard und Routen-Klasse auth.",
+   "tags": [
+    "controller",
+    "api-handler",
+    "authentication"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/auth.module.ts",
+   "type": "file",
+   "name": "auth.module.ts",
+   "filePath": "backend/src/modules/core/auth/auth.module.ts",
+   "summary": "NestJS-Modul, das Auth-Controller, -Service, AGB-Seed und die TypeORM-Entities für Benutzer, Refresh-Tokens, Profile und Einwilligungen bündelt.",
+   "tags": [
+    "module",
+    "nestjs",
+    "authentication",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/auth.module.ts:AuthModule",
+   "type": "class",
+   "name": "AuthModule",
+   "filePath": "backend/src/modules/core/auth/auth.module.ts",
+   "lineRange": [
+    23,
+    23
+   ],
+   "summary": "Modulklasse für den Auth-Bereich.",
+   "tags": [
+    "module",
+    "nestjs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/auth.service.ts",
+   "type": "file",
+   "name": "auth.service.ts",
+   "filePath": "backend/src/modules/core/auth/auth.service.ts",
+   "summary": "Kernlogik der Authentifizierung: Registrierung mit verschlüsselter E-Mail, Login mit bcrypt-Pool, rotierende Refresh-Tokens, Verifizierungs- und Reset-Mails, DSGVO-Einwilligungen und Kontolöschung.",
+   "tags": [
+    "service",
+    "authentication",
+    "security",
+    "gdpr",
+    "jwt"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/auth.service.ts:AuthService",
+   "type": "class",
+   "name": "AuthService",
+   "filePath": "backend/src/modules/core/auth/auth.service.ts",
+   "lineRange": [
+    20,
+    402
+   ],
+   "summary": "Service mit Registrierung, Login, Token-Rotation, Mail-Flows, Einwilligungen und Kontoverwaltung.",
+   "tags": [
+    "service",
+    "authentication",
+    "security"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/dto/change-email.dto.ts",
+   "type": "file",
+   "name": "change-email.dto.ts",
+   "filePath": "backend/src/modules/core/auth/dto/change-email.dto.ts",
+   "summary": "DTO mit Validierung für die Änderung der E-Mail-Adresse eines Benutzers.",
+   "tags": [
+    "dto",
+    "validation",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/dto/change-email.dto.ts:ChangeEmailDto",
+   "type": "class",
+   "name": "ChangeEmailDto",
+   "filePath": "backend/src/modules/core/auth/dto/change-email.dto.ts",
+   "lineRange": [
+    3,
+    9
+   ],
+   "summary": "Validierte Eingabe für E-Mail-Änderung.",
+   "tags": [
+    "dto",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/dto/change-password.dto.ts",
+   "type": "file",
+   "name": "change-password.dto.ts",
+   "filePath": "backend/src/modules/core/auth/dto/change-password.dto.ts",
+   "summary": "DTO mit Validierung für die Passwortänderung (aktuelles und neues Passwort).",
+   "tags": [
+    "dto",
+    "validation",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/dto/change-password.dto.ts:ChangePasswordDto",
+   "type": "class",
+   "name": "ChangePasswordDto",
+   "filePath": "backend/src/modules/core/auth/dto/change-password.dto.ts",
+   "lineRange": [
+    3,
+    10
+   ],
+   "summary": "Validierte Eingabe für Passwortänderung.",
+   "tags": [
+    "dto",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/dto/consent.dto.ts",
+   "type": "file",
+   "name": "consent.dto.ts",
+   "filePath": "backend/src/modules/core/auth/dto/consent.dto.ts",
+   "summary": "DTOs für DSGVO-Einwilligungen: einzelne Einwilligungseinträge und die verschachtelte Liste beim Speichern.",
+   "tags": [
+    "dto",
+    "validation",
+    "gdpr",
+    "consent"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/dto/consent.dto.ts:ConsentItemDto",
+   "type": "class",
+   "name": "ConsentItemDto",
+   "filePath": "backend/src/modules/core/auth/dto/consent.dto.ts",
+   "lineRange": [
+    4,
+    10
+   ],
+   "summary": "Einzelne Einwilligung mit Typ und Zustimmung.",
+   "tags": [
+    "dto",
+    "validation",
+    "consent"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/dto/consent.dto.ts:ConsentDto",
+   "type": "class",
+   "name": "ConsentDto",
+   "filePath": "backend/src/modules/core/auth/dto/consent.dto.ts",
+   "lineRange": [
+    12,
+    18
+   ],
+   "summary": "Liste von Einwilligungen als verschachteltes DTO.",
+   "tags": [
+    "dto",
+    "validation",
+    "consent"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/dto/forgot-password.dto.ts",
+   "type": "file",
+   "name": "forgot-password.dto.ts",
+   "filePath": "backend/src/modules/core/auth/dto/forgot-password.dto.ts",
+   "summary": "DTO für die Anforderung eines Passwort-Reset-Links per E-Mail.",
+   "tags": [
+    "dto",
+    "validation",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/dto/forgot-password.dto.ts:ForgotPasswordDto",
+   "type": "class",
+   "name": "ForgotPasswordDto",
+   "filePath": "backend/src/modules/core/auth/dto/forgot-password.dto.ts",
+   "lineRange": [
+    3,
+    6
+   ],
+   "summary": "Validierte E-Mail für Passwort-vergessen.",
+   "tags": [
+    "dto",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:backend/src/modules/core/auth/dto/login.dto.ts",
+   "type": "file",
+   "name": "login.dto.ts",
+   "filePath": "backend/src/modules/core/auth/dto/login.dto.ts",
+   "summary": "DTO mit Validierung der Login-Daten (E-Mail und Passwort).",
+   "tags": [
+    "dto",
+    "validation",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:backend/src/modules/core/auth/dto/login.dto.ts:LoginDto",
+   "type": "class",
+   "name": "LoginDto",
+   "filePath": "backend/src/modules/core/auth/dto/login.dto.ts",
+   "lineRange": [
+    3,
+    9
+   ],
+   "summary": "Validierte Login-Daten.",
+   "tags": [
+    "dto",
+    "validation"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "target": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:getPool",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "target": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:needsRehash",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "target": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:needsRehash",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "target": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:hashPassword",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "target": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:hashPassword",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "target": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:comparePassword",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "target": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:comparePassword",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/database/rls.helper.ts",
+   "target": "function:backend/src/common/database/rls.helper.ts:withRls",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/database/rls.helper.ts",
+   "target": "function:backend/src/common/database/rls.helper.ts:withRls",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/loadtest/loadtest-key.guard.ts",
+   "target": "class:backend/src/common/loadtest/loadtest-key.guard.ts:LoadtestKeyGuard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/loadtest/loadtest-key.guard.ts",
+   "target": "class:backend/src/common/loadtest/loadtest-key.guard.ts:LoadtestKeyGuard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/loadtest/loadtest-key.guard.ts",
+   "target": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "target": "function:backend/src/common/loadtest/loadtest-key.ts:loadtestEnabled",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "target": "function:backend/src/common/loadtest/loadtest-key.ts:loadtestEnabled",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "target": "function:backend/src/common/loadtest/loadtest-key.ts:isLoadtestRequest",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "target": "function:backend/src/common/loadtest/loadtest-key.ts:isLoadtestRequest",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "target": "function:backend/src/common/loadtest/loadtest-key.ts:loadtestTokenTtlSeconds",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "target": "function:backend/src/common/loadtest/loadtest-key.ts:loadtestTokenTtlSeconds",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/route-class/route-class.decorator.ts",
+   "target": "function:backend/src/common/route-class/route-class.decorator.ts:RouteClass",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/route-class/route-class.decorator.ts",
+   "target": "function:backend/src/common/route-class/route-class.decorator.ts:RouteClass",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/route-class/route-class.gate.ts",
+   "target": "class:backend/src/common/route-class/route-class.gate.ts:RouteClassGate",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/common/route-class/route-class.gate.ts",
+   "target": "class:backend/src/common/route-class/route-class.gate.ts:RouteClassGate",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/common/route-class/route-class.gate.ts",
+   "target": "file:backend/src/common/route-class/route-class.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "class:backend/src/modules/core/auth/auth.controller.ts:AuthController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "class:backend/src/modules/core/auth/auth.controller.ts:AuthController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "file:backend/src/common/route-class/route-class.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "file:backend/src/modules/core/auth/auth.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "file:backend/src/modules/core/auth/dto/change-email.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "file:backend/src/modules/core/auth/dto/change-password.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "file:backend/src/modules/core/auth/dto/consent.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "file:backend/src/modules/core/auth/dto/forgot-password.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "file:backend/src/modules/core/auth/dto/login.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "file:backend/src/modules/core/auth/dto/register.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "target": "file:backend/src/modules/core/auth/dto/reset-password.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "class:backend/src/modules/core/auth/auth.module.ts:AuthModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "class:backend/src/modules/core/auth/auth.module.ts:AuthModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "file:backend/src/common/guards/jwt.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "file:backend/src/common/mail/mail.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "file:backend/src/modules/core/auth/auth.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "file:backend/src/modules/core/auth/auth.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "file:backend/src/modules/core/auth/seeds/agb.seed.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/agb-version.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.module.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "class:backend/src/modules/core/auth/auth.service.ts:AuthService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "class:backend/src/modules/core/auth/auth.service.ts:AuthService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/common/bcrypt/bcrypt-pool.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/common/crypto/crypto.helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/common/loadtest/loadtest-key.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/common/mail/mail.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/modules/core/auth/dto/consent.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/modules/core/auth/dto/login.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/modules/core/auth/dto/register.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/modules/core/auth/entities/refresh-token.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/modules/core/auth/entities/user.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/agb-version.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/consent-log.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/auth.service.ts",
+   "target": "file:backend/src/modules/core/profile/entities/profile.entity.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/change-email.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/change-email.dto.ts:ChangeEmailDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/change-email.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/change-email.dto.ts:ChangeEmailDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/change-password.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/change-password.dto.ts:ChangePasswordDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/change-password.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/change-password.dto.ts:ChangePasswordDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/consent.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/consent.dto.ts:ConsentItemDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/consent.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/consent.dto.ts:ConsentItemDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/consent.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/consent.dto.ts:ConsentDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/consent.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/consent.dto.ts:ConsentDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/forgot-password.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/forgot-password.dto.ts:ForgotPasswordDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/forgot-password.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/forgot-password.dto.ts:ForgotPasswordDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/login.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/login.dto.ts:LoginDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:backend/src/modules/core/auth/dto/login.dto.ts",
+   "target": "class:backend/src/modules/core/auth/dto/login.dto.ts:LoginDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/auth/auth.service.ts:AuthService",
+   "target": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:hashPassword",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/auth/auth.service.ts:AuthService",
+   "target": "function:backend/src/common/bcrypt/bcrypt-pool.helper.ts:comparePassword",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/auth/auth.service.ts:AuthService",
+   "target": "function:backend/src/common/loadtest/loadtest-key.ts:loadtestTokenTtlSeconds",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/common/loadtest/loadtest-key.guard.ts:LoadtestKeyGuard",
+   "target": "function:backend/src/common/loadtest/loadtest-key.ts:isLoadtestRequest",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/auth/auth.controller.ts:AuthController",
+   "target": "class:backend/src/modules/core/auth/auth.service.ts:AuthService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:backend/src/modules/core/auth/auth.service.ts:AuthService",
+   "target": "class:backend/src/common/mail/mail.service.ts:MailService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}
